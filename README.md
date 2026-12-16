@@ -5,7 +5,7 @@ pages, guides, architectures, benchmarks, comparisons, the video course and the 
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-- Angular 17 with server-side prerendering: every page is built as static HTML (232 routes at the time of writing) and
+- Angular 17 with server-side pre-rendering: every page is built as static HTML (232 routes at the time of writing) and
   then made interactive in the browser.
 - Plain SCSS and a trimmed Bootstrap 5.2.3 and Font Awesome Free 6.5.0. The font (Rubik) is served from the site itself,
   so the fonts come from the site itself and not from a font service.
