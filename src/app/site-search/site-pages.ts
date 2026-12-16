@@ -477,7 +477,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Compatible with Supabase, and the proof",
         "path": "/supabase-alternative/compatibility",
         "group": "Supabase alternative",
-        "text": "What of Supabase API Maker answers today, checked by 143 tests whose answers were recorded on Supabase itself. And what is not done yet.",
+        "text": "What of Supabase API Maker answers today, checked by 191 tests which ran on Supabase itself first. And what is not done yet.",
         "icon": "fa-right-left"
     },
     {

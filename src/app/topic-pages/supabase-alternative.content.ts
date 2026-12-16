@@ -190,7 +190,7 @@ const PILLAR_PAGE: TopicPage = {
     facts: [
         { icon: 'fa-plug', label: 'Supabase APIs', value: 'REST, Auth, Storage, Realtime, Edge Functions, GraphQL' },
         { icon: 'fa-code', label: 'Your app', value: 'supabase-js, one import changed' },
-        { icon: 'fa-vial-circle-check', label: 'Checked', value: '143 tests, answers recorded on Supabase' },
+        { icon: 'fa-vial-circle-check', label: 'Checked', value: '191 tests, run on Supabase first' },
         { icon: 'fa-code-fork', label: 'License', value: `Open source, ${OPEN_SOURCE.license}` },
         { icon: 'fa-server', label: 'Runs on', value: 'Your computer or your server' },
         { icon: 'fa-rotate-left', label: 'Back to Supabase', value: 'One command' },
@@ -284,7 +284,7 @@ const PILLAR_PAGE: TopicPage = {
         },
         {
             q: 'Is it a drop-in replacement for Supabase?',
-            a: 'For an app which uses Supabase\'s APIs, yes : the app keeps supabase-js, changes one import (or none) and keeps its .env. A Supabase app which uses most of Supabase passes its 143 tests on API Maker with the answers Supabase gave.',
+            a: 'For an app which uses Supabase\'s APIs, yes : the app keeps supabase-js, changes one import (or none) and keeps its .env. A Supabase app which uses most of Supabase passes its 191 tests on API Maker with the answers Supabase gave.',
         },
         {
             q: 'Do my users have to sign up again?',
@@ -989,7 +989,7 @@ const RLS: TopicPage = {
         { icon: 'fa-shield-halved', label: 'Policies', value: 'Applied by PostgreSQL' },
         { icon: 'fa-user', label: 'Roles', value: 'anon, authenticated, service_role' },
         { icon: 'fa-key', label: 'Claims', value: 'request.jwt.claims, auth.uid()' },
-        { icon: 'fa-vial-circle-check', label: 'Checked', value: '40 policies of the sample' },
+        { icon: 'fa-vial-circle-check', label: 'Checked', value: '44 policies of the sample' },
         { icon: 'fa-plug', label: 'Also on', value: 'API Maker\'s own APIs' },
         { icon: 'fa-magnifying-glass', label: 'Your code', value: 'Checked for data leaks' },
     ],
@@ -1040,7 +1040,7 @@ const RLS: TopicPage = {
     faqs: [
         { q: 'Do I have to rewrite my policies?', a: 'No. They stay in PostgreSQL, and PostgreSQL applies them to every request.' },
         { q: 'Does the service role still bypass RLS?', a: 'Yes. A request with the service role key or a secret key runs as service_role, as on Supabase.' },
-        { q: 'Is it tested?', a: 'Yes. The TeamBoard sample has 40 policies : own rows, membership through security definer helpers, a JWT claim, a restrictive policy. Its RLS tests answer the same on API Maker and on Supabase.' },
+        { q: 'Is it tested?', a: 'Yes. The TeamBoard sample has 44 policies : own rows, membership through security definer helpers, a JWT claim, a restrictive policy. Its RLS tests answer the same on API Maker and on Supabase.' },
     ],
     sources: [SUPABASE_SOURCE.keys],
     related: [part('rest-api'), part('auth'), { label: 'APIs Security Report', path: '/api-security-report', text: 'Finds data leaks in your code', icon: 'fa-shield-halved' }, PILLAR_LINK],
@@ -1724,7 +1724,7 @@ const CLIENTS: TopicPage = {
     ],
     faqs: [
         { q: 'Do I need api-maker-client?', a: 'No. Any Supabase SDK works against the engine\'s URL. The client only starts the engine for you on a developer\'s machine.' },
-        { q: 'Which versions were checked?', a: 'supabase-js 2.120 with 143 tests, supabase-py 2.34, supabase-csharp 8.17, supabase-kt 3.9, and the adapters of Go, Rust and PHP.' },
+        { q: 'Which versions were checked?', a: 'supabase-js 2.120 with 191 tests, supabase-py 2.34, supabase-csharp 8.17, supabase-kt 3.9, and the adapters of Go, Rust and PHP.' },
     ],
     sources: [SUPABASE_SOURCE.clients],
     related: [part('local-development'), part('compatibility'), part('migrate'), PILLAR_LINK],
@@ -1737,18 +1737,18 @@ const COMPATIBILITY: TopicPage = {
     name: 'Compatibility',
     parent: PARENT,
     metaTitle: 'Supabase Compatible : What API Maker Answers, and the Proof',
-    metaDescription: 'What of Supabase API Maker answers today, checked by 143 tests whose answers were recorded on Supabase itself. And what is not done yet.',
+    metaDescription: 'What of Supabase API Maker answers today, checked by 191 tests which ran on Supabase itself first. And what is not done yet.',
     chip: CHIP,
     edition: 'open',
     title: 'Compatible with Supabase, and the proof',
     answer: 'API Maker answers Supabase\'s REST, RPC, Auth, Storage, Realtime, Edge Functions, GraphQL and Queues. The proof is a Supabase app '
-        + 'that uses most of Supabase : its 143 tests were recorded on Supabase itself, then pass on API Maker with the same code and '
+        + 'that uses most of Supabase : its 191 tests ran on Supabase itself first, then pass on API Maker with the same code and '
         + 'Supabase stopped. What is not done yet is listed below.',
     facts: [
-        { icon: 'fa-vial-circle-check', label: 'Tests', value: '143, in 11 groups' },
+        { icon: 'fa-vial-circle-check', label: 'Tests', value: '191, in 13 groups' },
         { icon: 'fa-microphone', label: 'Answers', value: 'Recorded on Supabase CLI 3.6.0' },
         { icon: 'fa-code', label: 'Client', value: 'supabase-js 2.120.0' },
-        { icon: 'fa-list-check', label: 'Import', value: '166 of 166 objects' },
+        { icon: 'fa-list-check', label: 'Import', value: '178 of 178 objects' },
         { icon: 'fa-database', label: 'Database', value: 'Postgres 17' },
         { icon: 'fa-calendar-day', label: 'Checked', value: '16 Dec 2026, macOS and Linux (ARM64)' },
     ],
@@ -1791,12 +1791,12 @@ const COMPATIBILITY: TopicPage = {
             accent: 'checked',
             intro: 'TeamBoard is a Supabase app made for this : teams, projects, tasks, comments, labels, files, live updates.',
             specs: [
-                { icon: 'fa-table', label: 'Its database', value: '12 tables, 26 functions, 40 policies, 4 triggers, 2 views, a second schema' },
+                { icon: 'fa-table', label: 'Its database', value: '14 tables, 26 functions, 44 policies, 4 triggers, 2 views, a second schema' },
                 { icon: 'fa-user-lock', label: 'Its Auth', value: 'Passwords, codes, magic links, recovery, anonymous, MFA, OAuth, the admin API, SMS codes, hooks for tokens and SMS' },
                 { icon: 'fa-folder-open', label: 'Its Storage', value: 'A public bucket with limits, a private bucket with policies, signed URLs and uploads' },
                 { icon: 'fa-bolt', label: 'Its functions', value: '6 Edge Functions, a database webhook, pg_cron jobs, Vault' },
                 { icon: 'fa-microphone', label: 'The record', value: 'Every answer of Supabase CLI 3.6.0 kept, with ids, times and tokens made stable' },
-                { icon: 'fa-check-double', label: 'The check', value: 'The same 143 tests on API Maker, Supabase stopped : the same answers, on macOS and on Linux' },
+                { icon: 'fa-check-double', label: 'The check', value: 'The same 191 tests on API Maker, Supabase stopped : the same answers, on macOS and on Linux' },
             ],
         },
     ],
