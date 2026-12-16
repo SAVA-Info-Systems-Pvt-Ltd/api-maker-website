@@ -1,18 +1,18 @@
 # Every pull request asks these owners for a review (branch protection can make it a rule).
 # https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
-*                       @mayur-dit
+*                       @sava-info-systems
 
 # The license, the notice of what is excluded from it, and the policies
-/LICENSE                @mayur-dit
-/NOTICE                 @mayur-dit
-/SECURITY.md            @mayur-dit
-/CODE_OF_CONDUCT.md     @mayur-dit
+/LICENSE                @sava-info-systems
+/NOTICE                 @sava-info-systems
+/SECURITY.md            @sava-info-systems
+/CODE_OF_CONDUCT.md     @sava-info-systems
 
 # Images, logos, fonts and everything else which the NOTICE says is not under the license of the code
-/public/assets/         @mayur-dit
+/public/assets/         @sava-info-systems
 
 # What GitHub runs for this repository, and what is installed on a server
-/.github/               @mayur-dit
-/public/v4/             @mayur-dit
-/marketplace/           @mayur-dit
+/.github/               @sava-info-systems
+/public/v4/             @sava-info-systems
+/marketplace/           @sava-info-systems
