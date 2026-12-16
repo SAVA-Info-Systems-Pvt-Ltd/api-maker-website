@@ -441,7 +441,7 @@ const MIGRATE: TopicPage = {
         { icon: 'fa-database', label: 'Database', value: 'A copy : Supabase\'s data is only read' },
         { icon: 'fa-folder-tree', label: 'Your folder', value: 'api_maker/ beside supabase/' },
         { icon: 'fa-code-branch', label: 'Git', value: 'api_maker/ on a branch of its own' },
-        { icon: 'fa-stopwatch', label: 'The sample', value: '10 steps in 16 seconds' },
+        { icon: 'fa-stopwatch', label: 'The sample', value: '10 steps in 7 seconds' },
         { icon: 'fa-rotate-left', label: 'Back', value: 'npx api-maker supabase restore' },
     ],
     actions: [docs('migrate', 'A local project'), docs('hosted', 'A project of supabase.com'), PILLAR],
@@ -539,7 +539,7 @@ const MIGRATE: TopicPage = {
         },
         {
             q: 'How long does it take?',
-            a: 'TeamBoard, a sample Supabase app with 40 policies, Edge Functions and cron jobs, moved in 16 seconds on our Mac. A larger database takes longer to copy.',
+            a: 'TeamBoard, a sample Supabase app with 44 policies, Edge Functions and cron jobs, moved in 7 seconds on our Mac. A larger database takes longer to copy.',
         },
         {
             q: 'What if I have uncommitted changes?',
