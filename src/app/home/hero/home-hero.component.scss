@@ -1,0 +1,1546 @@
+// ── Platform hero ─────────────────────────────────────────────
+// Rules are nested under .ph so they win over the global element rules (dark theme `h2`, `p`, `a`, `ul`).
+.ph {
+    --ph-bg: #ffffff;
+    --ph-title: #0c53a4;
+    --ph-text: #475569;
+    --ph-muted: #64748b;
+    --ph-strong: #0f172a;
+    --ph-grad: linear-gradient(135deg, #00893f 0%, #0380d0 100%);
+    --ph-btn-grad: linear-gradient(135deg, #007f3b 0%, #0272bd 100%);
+    --ph-chip-bg: rgba(3, 128, 208, 0.06);
+    --ph-chip-border: rgba(3, 128, 208, 0.2);
+    --ph-chip-text: #0b5ea8;
+    --ph-line: rgba(15, 23, 42, 0.1);
+    --ph-card-bg: rgba(255, 255, 255, 0.82);
+    --ph-card-border: #e2e8f0;
+    --ph-tool-bg: #ffffff;
+    --ph-tool-hover: #f8fafc;
+    --ph-ring: rgba(3, 128, 208, 0.45);
+    --ph-grid-line: rgba(0, 137, 63, 0.05);
+    --ph-strike: #e11d48;
+    --ph-was: #94a3b8;
+    --ph-shadow: 0 30px 60px -40px rgba(15, 23, 42, 0.35);
+    // The Rust logo : black on a light page, white on a dark one
+    --ph-rust: #000;
+    // The belt of the badge : copper at the Rust gear, green at the other end
+    --ph-copper: #b7410e;
+    --ph-belt-end: #10b981;
+    // The colour of each band
+    --ph-development: #059669;
+    --ph-development-bg: rgba(5, 150, 105, 0.09);
+    --ph-testing: #a21caf;
+    --ph-testing-bg: rgba(162, 28, 175, 0.08);
+    --ph-deployment: #b45309;
+    --ph-deployment-bg: rgba(180, 83, 9, 0.08);
+    --ph-security: #0369a1;
+    --ph-security-bg: rgba(3, 105, 161, 0.09);
+    --ph-maintenance: #4f46e5;
+    --ph-maintenance-bg: rgba(79, 70, 229, 0.09);
+    // The badge On server : the tools which work right on your servers
+    --ph-server-text: #0b5ea8;
+    --ph-server-border: rgba(3, 128, 208, 0.32);
+    --ph-server-bg: rgba(3, 128, 208, 0.08);
+    --ph-server-wash: rgba(3, 128, 208, 0.035);
+    // The bell of the tools which mail you
+    --ph-bell: #b45309;
+    --ph-bell-bg: rgba(245, 158, 11, 0.16);
+    // The badge of the tools of API Maker Enterprise : quiet
+    --ph-ent: #475569;
+    --ph-ent-border: rgba(100, 116, 139, 0.35);
+    // The one line an app from Supabase changes
+    --ph-del: #be123c;
+    --ph-del-bg: rgba(225, 29, 72, 0.07);
+    --ph-ins: #047857;
+    --ph-ins-bg: rgba(5, 150, 105, 0.1);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: calc(80px + 2.25rem) 0 3.5rem;
+    background:
+        radial-gradient(ellipse 55% 45% at 0% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 50% at 100% 30%, rgba(3, 128, 208, 0.1) 0%, transparent 70%),
+        var(--ph-bg);
+    color: var(--ph-text);
+
+    // Faint grid, fading out towards the next section
+    .ph__bg {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            linear-gradient(to right, var(--ph-grid-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--ph-grid-line) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    p { margin: 0; }
+
+    // ── Top : the words on the left, the numbers and the buttons on the right ──
+    .ph__top {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: clamp(1.5rem, 4vw, 3.5rem);
+        align-items: end;
+    }
+
+    // The badge : the Rust logo is a gear in its left end, and the outline is the toothed belt which the gear drives.
+    // The sizes go together : 52px high, so the belt turns around the gear at 23.75px, where its 32 teeth are 4.66px apart.
+    // The width gives the straight parts 90 teeth more, at the same distance.
+    .ph__eyebrow {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        width: 262px;
+        height: 52px;
+        margin-bottom: 1.2rem;
+        padding-left: 5px;
+        border-radius: 26px;
+        background: var(--ph-chip-bg);
+        color: var(--ph-chip-text);
+        white-space: nowrap;
+    }
+
+    .ph__belt {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+
+        rect { fill: none; }
+    }
+
+    .ph__belt-from { stop-color: var(--ph-copper); }
+    .ph__belt-to { stop-color: var(--ph-belt-end); }
+
+    .ph__belt-back {
+        width: calc(100% - 1.5px);
+        height: calc(100% - 1.5px);
+        stroke-width: 1.5px;
+    }
+
+    // Counted in teeth, not in pixels. The offset puts a gap of the belt in front of each tooth of the gear.
+    .ph__belt-teeth {
+        width: calc(100% - 4.5px);
+        height: calc(100% - 4.5px);
+        stroke-width: 2.5px;
+        stroke-dasharray: 0.5 0.5;
+        stroke-dashoffset: 0.75;
+    }
+
+    .ph__gear {
+        flex: none;
+        color: var(--ph-rust);
+    }
+
+    // The engine starts with the page, then comes to rest. Under the mouse it runs again, from where it stopped.
+    .ph__gear,
+    .ph__belt-teeth {
+        animation-duration: 4.5s, 8s;
+        animation-timing-function: cubic-bezier(0.3, 0.4, 0.2, 1), linear;
+        animation-iteration-count: 1, infinite;
+        animation-fill-mode: both, none;
+        animation-play-state: running, paused;
+        animation-composition: add;
+    }
+
+    .ph__gear { animation-name: ph-gear-start, ph-turn; }
+    .ph__belt-teeth { animation-name: ph-belt-start, ph-belt; }
+
+    .ph__eyebrow:hover .ph__gear,
+    .ph__eyebrow:hover .ph__belt-teeth { animation-play-state: running; }
+
+    .ph__eyebrow-text {
+        display: grid;
+        gap: 0.12rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.2;
+
+        strong {
+            color: var(--ph-strong);
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: -0.005em;
+        }
+
+        em {
+            color: var(--ph-copper);
+            font-style: normal;
+        }
+    }
+
+    .ph__title {
+        margin: 0 0 1rem;
+        color: var(--ph-title);
+        font-size: clamp(2rem, 1.1rem + 2.4vw, 3.2rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+    }
+
+    // A line which wraps on a phone wraps in two even halves, no word left alone
+    .ph__title-lead,
+    .ph__title-main {
+        display: block;
+        text-wrap: balance;
+    }
+
+    .ph__title-lead {
+        color: var(--ph-strong);
+        animation: ph-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .ph__title-main { animation: ph-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+
+    .ph__title-grad {
+        background: var(--ph-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .ph__subtitle {
+        max-width: 40rem;
+        color: var(--ph-muted);
+        font-size: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
+        line-height: 1.55;
+        text-wrap: pretty;
+        animation: ph-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+
+        strong {
+            color: var(--ph-strong);
+            font-weight: 600;
+        }
+    }
+
+    // A few tools as small links, a dot in the colour of their section, then a button to the list of all
+    .ph__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        max-width: 38rem;
+        margin-top: 1.5rem;
+        animation: ph-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+
+        a,
+        button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-height: 2.1rem;
+            padding: 0.3rem 0.85rem 0.3rem 0.7rem;
+            border: 1px solid var(--ph-card-border);
+            border-radius: 999px;
+            background: var(--ph-card-bg);
+            color: var(--ph-text);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            line-height: 1.2;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+
+        a[data-band='development'] { --c: var(--ph-development); }
+        a[data-band='testing'] { --c: var(--ph-testing); }
+        a[data-band='deployment'] { --c: var(--ph-deployment); }
+        a[data-band='security'] { --c: var(--ph-security); }
+        a[data-band='maintenance'] { --c: var(--ph-maintenance); }
+
+        a::before {
+            content: '';
+            flex: none;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--c);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 20%, transparent);
+        }
+
+        a:hover,
+        a:focus-visible {
+            border-color: var(--c);
+            color: var(--ph-strong);
+            transform: translateY(-1px);
+        }
+
+        .ph__chips-more {
+            padding-left: 0.85rem;
+            border-style: dashed;
+            border-color: var(--ph-chip-border);
+            background: transparent;
+            color: var(--ph-chip-text);
+            font-weight: 700;
+            cursor: pointer;
+
+            svg {
+                width: 14px;
+                height: 14px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2.2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                transition: transform 0.2s;
+            }
+
+            &:hover,
+            &:focus-visible {
+                border-style: solid;
+                background: var(--ph-chip-bg);
+
+                svg { transform: translateX(3px); }
+            }
+        }
+    }
+
+    .ph__side {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+    }
+
+    // ── The one line an app from Supabase changes : its import ──
+    .ph-diff {
+        overflow: hidden;
+        border: 1px solid var(--ph-card-border);
+        border-radius: 14px;
+        background: var(--ph-tool-bg);
+        box-shadow: var(--ph-shadow);
+        animation: ph-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    .ph-diff__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.55rem 0.9rem;
+        border-bottom: 1px solid var(--ph-line);
+    }
+
+    .ph-diff__file {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--ph-strong);
+        font-size: 0.8rem;
+        font-weight: 600;
+
+        i { color: var(--ph-chip-text); }
+    }
+
+    .ph-diff__tag {
+        padding: 0.12rem 0.55rem;
+        border-radius: 999px;
+        background: var(--ph-ins-bg);
+        color: var(--ph-ins);
+        font-size: 0.7rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .ph-diff__code {
+        margin: 0;
+        padding: 0.65rem 0 0.35rem;
+        overflow-x: auto;
+        background: transparent;
+        color: var(--ph-text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+
+        code {
+            display: block;
+            padding: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+        }
+    }
+
+    // A line of the file : its sign in the margin, then the code. The line taken out is crossed by its colour alone
+    .ph-diff__line {
+        display: block;
+        padding: 0.1rem 0.9rem 0.1rem 2rem;
+        text-decoration: none;
+        text-indent: -1.1rem;
+
+        &::before {
+            content: '';
+            display: inline-block;
+            width: 1.1rem;
+            text-indent: 0;
+            font-weight: 700;
+        }
+    }
+
+    del.ph-diff__line {
+        background: var(--ph-del-bg);
+        color: var(--ph-del);
+
+        &::before { content: '-'; }
+    }
+
+    ins.ph-diff__line {
+        background: var(--ph-ins-bg);
+        color: var(--ph-ins);
+        font-weight: 600;
+
+        &::before { content: '+'; }
+    }
+
+    .ph-diff__more {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 0.15rem 0.9rem 0.7rem;
+        color: var(--ph-chip-text);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+
+        i {
+            font-size: 0.74rem;
+            transition: transform 0.2s ease;
+        }
+
+        &:hover {
+            color: var(--ph-title);
+
+            i { transform: translateX(3px); }
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--ph-ring);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+    }
+
+    .ph__buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+    }
+
+    .ph__cta,
+    .ph__demo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        min-height: 50px;
+        padding: 0.7rem 1.3rem;
+        border-radius: 12px;
+        font-size: 0.98rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, border-color 0.2s ease;
+
+        &:active { transform: translateY(0); }
+
+        &:focus-visible {
+            outline: 3px solid var(--ph-ring);
+            outline-offset: 3px;
+        }
+    }
+
+    .ph__cta {
+        flex: 1 1 auto;
+        background: var(--ph-btn-grad);
+        color: #ffffff;
+        box-shadow: 0 10px 26px -10px rgba(3, 128, 208, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+        &:hover {
+            color: #ffffff;
+            filter: brightness(1.07);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px -12px rgba(3, 128, 208, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+            .ph__cta-arrow { transform: translateX(3px); }
+        }
+    }
+
+    .ph__cta-arrow { transition: transform 0.2s ease; }
+
+    .ph__demo {
+        border: 1px solid var(--ph-card-border);
+        background: var(--ph-tool-bg);
+        color: var(--ph-title);
+
+        i { color: var(--ph-chip-text); }
+
+        &:hover {
+            color: var(--ph-title);
+            border-color: var(--ph-chip-border);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -16px rgba(3, 128, 208, 0.6);
+        }
+    }
+
+    .ph__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem 1rem;
+        font-size: 0.86rem;
+    }
+
+    .ph__proof {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--ph-muted);
+        text-decoration: none;
+
+        &:hover .ph__proof-text { color: var(--ph-title); }
+
+        &:focus-visible {
+            outline: 3px solid var(--ph-ring);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+    }
+
+    .ph__proof-avatars {
+        display: inline-flex;
+
+        img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid var(--ph-bg);
+            object-fit: cover;
+
+            & + img { margin-left: -9px; }
+        }
+    }
+
+    .ph__proof-stars {
+        color: #f59e0b;
+        font-size: 0.78rem;
+        letter-spacing: 1px;
+    }
+
+    .ph__license {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding-left: 1rem;
+        border-left: 1px solid var(--ph-line);
+        color: var(--ph-muted);
+        text-decoration: none;
+
+        i { color: var(--ph-chip-text); }
+        strong { color: var(--ph-strong); }
+
+        &:hover { color: var(--ph-title); }
+
+        &:focus-visible {
+            outline: 3px solid var(--ph-ring);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+    }
+
+    // ── The board : the tools in five bands, the engine under them ──
+    .ph__board {
+        margin-top: clamp(2rem, 4vw, 3rem);
+        padding: clamp(1rem, 2vw, 1.4rem);
+        border: 1px solid var(--ph-card-border);
+        border-radius: 22px;
+        background: var(--ph-card-bg);
+        box-shadow: var(--ph-shadow);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        animation: ph-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    .ph__board-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.4rem 1.5rem;
+        padding: 0.1rem 0.3rem 1rem;
+    }
+
+    .ph__board-title {
+        color: var(--ph-strong);
+        font-size: 1.05rem;
+
+        strong {
+            background: var(--ph-grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+    }
+
+    .ph__board-key {
+        color: var(--ph-muted);
+        font-size: 0.82rem;
+    }
+
+    // The badge of a tool of API Maker Enterprise : quiet, its tooltip says where it is sold
+    .ph-ent {
+        display: inline-block;
+        padding: 0.1rem 0.42rem;
+        border: 1px solid var(--ph-ent-border);
+        border-radius: 999px;
+        color: var(--ph-ent);
+        font-size: 0.62rem;
+        font-weight: 600;
+        line-height: 1.35;
+        white-space: nowrap;
+    }
+
+    // After the name of a tool. Above the stretched link, for its own tooltip
+    .ph-tool__ent {
+        position: relative;
+        z-index: 1;
+        margin-left: 0.4rem;
+        vertical-align: 0.1em;
+    }
+
+    // Three columns of about ten tools : Development, then Testing above Deployment, then Security above Maintenance
+    .ph__bands {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.75rem, 1.5vw, 1.1rem);
+    }
+
+    // A column : its bands one under the other. The last one reaches the bottom of the column, where its pipe leaves
+    // for the engine
+    .ph__col {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.75rem, 1.5vw, 1.1rem);
+        min-width: 0;
+
+        > .ph-band:last-child { flex: 1 1 auto; }
+        > .ph-band:not(:last-child)::after { display: none; }
+
+        // A column with fewer tools : the tools of its last band share the room left, so the columns end together
+        > .ph-band:last-child .ph-band__tools { flex: 1 1 auto; }
+        > .ph-band:last-child .ph-band__item { flex: 1 1 auto; }
+    }
+
+    // ── A band : Development, Testing, Deployment, Security or Maintenance ──
+    .ph-band {
+        --band: var(--ph-development);
+        --band-bg: var(--ph-development-bg);
+
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 0.85rem;
+        border-radius: 16px;
+        background: var(--band-bg);
+
+        &[data-band="testing"]     { --band: var(--ph-testing);     --band-bg: var(--ph-testing-bg); }
+        &[data-band="deployment"]  { --band: var(--ph-deployment);  --band-bg: var(--ph-deployment-bg); }
+        &[data-band="security"]    { --band: var(--ph-security);    --band-bg: var(--ph-security-bg); }
+        &[data-band="maintenance"] { --band: var(--ph-maintenance); --band-bg: var(--ph-maintenance-bg); }
+
+        // The pipe from the band down to the engine
+        &::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: calc(-1 * clamp(0.75rem, 1.5vw, 1.1rem) - 2px);
+            width: 2px;
+            height: calc(clamp(0.75rem, 1.5vw, 1.1rem) + 2px);
+            background: linear-gradient(to bottom, var(--band), transparent);
+            opacity: 0.6;
+        }
+    }
+
+    .ph-band__head {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "icon name"
+            "icon text";
+        column-gap: 0.65rem;
+        align-items: center;
+        padding: 0.1rem 0.25rem 0.75rem;
+    }
+
+    .ph-band__icon {
+        grid-area: icon;
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: var(--band);
+        color: #ffffff;
+        font-size: 1rem;
+        box-shadow: 0 8px 18px -10px var(--band);
+    }
+
+    .ph-band__name {
+        grid-area: name;
+        margin: 0;
+        color: var(--band);
+        font-size: 1.05rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+
+    .ph-band__text {
+        grid-area: text;
+        color: var(--ph-muted);
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+
+    .ph-band__tools {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+
+    .ph-band__item {
+        animation: ph-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(0.35s + var(--i, 0) * 0.045s) both;
+    }
+
+    // ── A tool : its name, what it does, what it replaces ──
+    // The card is the name, a link stretched over the whole card ; the icon, the bell and the badge On server sit in its
+    // row. The rail of videos floats on the right under that row : what the tool does and what it replaces run beside it,
+    // then under it on the whole width, so the words never wrap early beside an empty corner. A column with fewer tools
+    // makes its cards taller (they end with the other columns) : the words stay in the middle of the card
+    .ph-tool {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        padding: 0.6rem 0.7rem;
+        border: 1px solid var(--ph-card-border);
+        border-radius: 12px;
+        background: var(--ph-tool-bg);
+        color: var(--ph-text);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+        &:hover,
+        &:has(.ph-tool__link:focus-visible) {
+            border-color: var(--band);
+            background: var(--ph-tool-hover);
+            transform: translateX(3px);
+            box-shadow: 0 10px 22px -18px var(--band);
+
+            .ph-tool__arrow {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            .ph-tool__icon {
+                background: var(--band);
+                color: #ffffff;
+            }
+        }
+    }
+
+    // Holds the floating rail beside the words
+    .ph-tool__in {
+        display: flow-root;
+    }
+
+    // The row of the name : the whole card answers its click
+    .ph-tool__link {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: inherit;
+        text-decoration: none;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 12px;
+        }
+
+        &:hover,
+        &:focus {
+            color: inherit;
+        }
+
+        &:focus-visible {
+            outline: none;
+
+            &::after {
+                outline: 3px solid var(--ph-ring);
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    .ph-tool__icon {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--band-bg);
+        color: var(--band);
+        font-size: 0.92rem;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ph-tool__name {
+        flex: 1 1 auto;
+        min-width: 0;
+        line-height: 1.25;
+        color: var(--ph-strong);
+        font-size: 0.92rem;
+        font-weight: 700;
+    }
+
+    // The tools which mail you when something changes : a bell after the name, which rings when the card is pointed at.
+    // Above the stretched link, for its own tooltip ; a click on it still opens the tool
+    .ph-tool__bell {
+        position: relative;
+        z-index: 1;
+        display: inline-grid;
+        place-items: center;
+        width: 1.2rem;
+        height: 1.2rem;
+        margin-left: 0.35rem;
+        border-radius: 50%;
+        background: var(--ph-bell-bg);
+        color: var(--ph-bell);
+        font-size: 0.6rem;
+        vertical-align: 0.05em;
+
+        i { transform-origin: 50% 12%; }
+    }
+
+    .ph-tool:hover .ph-tool__bell i,
+    .ph-tool:has(.ph-tool__link:focus-visible) .ph-tool__bell i {
+        animation: ph-ring 0.9s ease-in-out both;
+    }
+
+    .ph-tool__text {
+        margin: 0.45rem 0 0;
+        line-height: 1.35;
+        color: var(--ph-text);
+        font-size: 0.78rem;
+    }
+
+    // What it replaces : crossed out by a line that draws itself, one tool after the other
+    .ph-tool__was {
+        margin: 0.3rem 0 0;
+        line-height: 1.35;
+        color: var(--ph-was);
+        font-size: 0.78rem;
+        font-weight: 500;
+    }
+
+    .ph-tool__was-label {
+        margin-right: 0.4rem;
+        color: var(--ph-muted);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .ph-tool__was {
+
+        s {
+            text-decoration: none;
+            background: linear-gradient(color-mix(in srgb, var(--ph-strike) 60%, transparent), color-mix(in srgb, var(--ph-strike) 60%, transparent)) no-repeat 0 60% / 0% 1px;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+            animation: ph-strike 0.45s ease-out calc(1.1s + var(--i, 0) * 0.09s) forwards;
+        }
+    }
+
+    .ph-tool__arrow {
+        flex: none;
+        color: var(--band);
+        font-size: 0.8rem;
+        opacity: 0;
+        transform: translateX(-4px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    // ── On server : the tools which work right on your servers, from DEV to PROD ──
+    // The badge : the same on a tool and in the line that says what it means
+    .ph-server {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.32rem;
+        padding: 0.16rem 0.5rem 0.16rem 0.42rem;
+        border: 1px solid var(--ph-server-border);
+        border-radius: 999px;
+        background: var(--ph-server-bg);
+        color: var(--ph-server-text);
+        font-size: 0.62rem;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+
+        i { font-size: 0.6rem; }
+    }
+
+    // Above the stretched link, for its own tooltip ; a click on it still opens the tool
+    .ph-tool__server {
+        position: relative;
+        z-index: 1;
+        flex: none;
+    }
+
+    // The line above the bands : the badge, what it means, and the button that lights those tools up
+    .ph__server-key {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        margin-bottom: clamp(0.75rem, 1.5vw, 1.1rem);
+        padding: 0.55rem 0.6rem 0.55rem 0.75rem;
+        border: 1px dashed var(--ph-server-border);
+        border-radius: 14px;
+        background: var(--ph-server-wash);
+    }
+
+    .ph__server-text {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.3rem 0.6rem;
+        color: var(--ph-text);
+        font-size: 0.84rem;
+
+        strong { color: var(--ph-strong); }
+    }
+
+    // The four servers of a team, as in the switch of servers of the tour
+    .ph__server-envs {
+        display: inline-flex;
+        gap: 0.25rem;
+
+        span {
+            padding: 0.05rem 0.4rem;
+            border-radius: 6px;
+            background: var(--ph-tool-bg);
+            box-shadow: 0 0 0 1px var(--ph-card-border);
+            color: var(--ph-muted);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
+    }
+
+    .ph__server-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-left: auto;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--ph-server-border);
+        border-radius: 999px;
+        background: var(--ph-tool-bg);
+        color: var(--ph-server-text);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+            border-color: var(--ph-server-text);
+        }
+
+        &[aria-pressed='true'] {
+            border-color: transparent;
+            background: var(--ph-btn-grad);
+            color: #ffffff;
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--ph-ring);
+            outline-offset: 2px;
+        }
+    }
+
+    // Lit up : the tools On server stand out, the others step back
+    .ph-band__item .ph-tool {
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .ph__board[data-server-only] {
+        .ph-band__item:not(.ph-band__item--server) .ph-tool {
+            opacity: 0.35;
+            filter: saturate(0.2);
+        }
+
+        .ph-band__item--server .ph-tool {
+            border-color: var(--ph-server-text);
+            box-shadow: 0 12px 26px -20px var(--ph-server-text);
+        }
+    }
+
+    // ── The engine : one program under every tool ──
+    .ph__engine {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.8rem 1.4rem;
+        margin-top: clamp(0.75rem, 1.5vw, 1.1rem);
+        padding: 0.85rem 1.1rem;
+        border-radius: 16px;
+        border: 1px solid transparent;
+        background:
+            linear-gradient(var(--ph-tool-bg), var(--ph-tool-bg)) padding-box,
+            var(--ph-grad) border-box;
+    }
+
+    .ph__engine-name {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+
+        span {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+        }
+
+        strong {
+            color: var(--ph-strong);
+            font-size: 0.98rem;
+        }
+
+        small {
+            color: var(--ph-muted);
+            font-size: 0.78rem;
+        }
+    }
+
+    .ph__engine-logo {
+        flex-shrink: 0;
+        color: var(--ph-rust);
+        // One turn once the tools are crossed off : the engine starts
+        animation: ph-turn 1.4s cubic-bezier(0.65, 0, 0.35, 1) 2.6s both;
+    }
+
+    .ph__dbs {
+        flex: 1 1 18rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+
+        li {
+            padding: 0.2rem 0.6rem;
+            border: 1px solid var(--ph-card-border);
+            border-radius: 999px;
+            background: var(--ph-card-bg);
+            color: var(--ph-text);
+            font-size: 0.74rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .ph__dbs-more {
+            border-color: var(--ph-ent-border);
+            background: none;
+            color: var(--ph-ent);
+        }
+    }
+
+    .ph__all {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-left: auto;
+        color: var(--ph-chip-text);
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+
+        i { transition: transform 0.2s ease; }
+
+        &:hover {
+            color: var(--ph-title);
+
+            i { transform: translateX(3px); }
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--ph-ring);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+    }
+}
+
+// ── Dark theme : the same design on a dark page ──
+[data-theme="dark"] .ph {
+    --ph-bg: #030d1a;
+    --ph-title: #60a5fa;
+    --ph-text: #cbd5e1;
+    --ph-muted: #94a3b8;
+    --ph-strong: #f1f5f9;
+    --ph-grad: linear-gradient(135deg, #34d399 0%, #60a5fa 100%);
+    --ph-chip-bg: rgba(52, 211, 153, 0.08);
+    --ph-chip-border: rgba(52, 211, 153, 0.25);
+    --ph-chip-text: #a7f3d0;
+    --ph-line: rgba(255, 255, 255, 0.12);
+    --ph-card-bg: rgba(255, 255, 255, 0.03);
+    --ph-card-border: rgba(255, 255, 255, 0.1);
+    --ph-tool-bg: #0b1626;
+    --ph-tool-hover: #0f1d33;
+    --ph-ring: rgba(96, 165, 250, 0.6);
+    --ph-grid-line: rgba(110, 231, 183, 0.05);
+    --ph-strike: #fb7185;
+    --ph-was: #64748b;
+    --ph-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8);
+    --ph-rust: #fff;
+    --ph-copper: #fb8b5a;
+    --ph-belt-end: #34d399;
+    --ph-development: #34d399;
+    --ph-development-bg: rgba(52, 211, 153, 0.07);
+    --ph-testing: #f0abfc;
+    --ph-testing-bg: rgba(240, 171, 252, 0.07);
+    --ph-deployment: #fbbf24;
+    --ph-deployment-bg: rgba(251, 191, 36, 0.07);
+    --ph-security: #60a5fa;
+    --ph-security-bg: rgba(96, 165, 250, 0.07);
+    --ph-maintenance: #a5b4fc;
+    --ph-maintenance-bg: rgba(165, 180, 252, 0.07);
+    --ph-server-text: #7cc4fa;
+    --ph-server-border: rgba(124, 196, 250, 0.35);
+    --ph-server-bg: rgba(124, 196, 250, 0.1);
+    --ph-server-wash: rgba(124, 196, 250, 0.04);
+    --ph-bell: #fbbf24;
+    --ph-bell-bg: rgba(251, 191, 36, 0.14);
+    --ph-ent: #94a3b8;
+    --ph-ent-border: rgba(148, 163, 184, 0.35);
+    --ph-del: #fda4af;
+    --ph-del-bg: rgba(251, 113, 133, 0.1);
+    --ph-ins: #6ee7b7;
+    --ph-ins-bg: rgba(52, 211, 153, 0.12);
+
+    background:
+        radial-gradient(ellipse 55% 45% at 0% 0%, rgba(16, 185, 129, 0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 50% at 100% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 70%),
+        var(--ph-bg);
+
+    // A light band colour under white would be hard to read : dark icons on the light colours
+    .ph-band__icon,
+    .ph-tool:hover .ph-tool__icon,
+    .ph-tool:has(.ph-tool__link:focus-visible) .ph-tool__icon { color: #030d1a; }
+}
+
+@keyframes ph-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ph-strike {
+    to { background-size: 100% 1px; }
+}
+
+@keyframes ph-turn {
+    to { transform: rotate(360deg); }
+}
+
+// The start of the engine : two turns of the gear, and the 64 teeth of the belt which go with them
+@keyframes ph-gear-start {
+    to { transform: rotate(720deg); }
+}
+
+@keyframes ph-belt-start {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -64; }
+}
+
+@keyframes ph-belt {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -32; }
+}
+
+@keyframes ph-ring {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(16deg); }
+    30% { transform: rotate(-14deg); }
+    45% { transform: rotate(10deg); }
+    60% { transform: rotate(-7deg); }
+    75% { transform: rotate(3deg); }
+}
+
+// ── Laptop : two columns, Development beside Testing and Deployment, then Security beside Maintenance ──
+@media (max-width: 1199px) {
+    .ph {
+        .ph__bands {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .ph__col:last-child {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .ph-band::after { display: none; }
+    }
+}
+
+// ── Tablet : the words above the buttons, the bands one under the other with their tools side by side ──
+@media (max-width: 991px) {
+    .ph {
+        .ph__top {
+            grid-template-columns: 1fr;
+            align-items: start;
+        }
+
+        .ph__side { max-width: 34rem; }
+
+        .ph__bands {
+            grid-template-columns: 1fr;
+        }
+
+        // The bands one under the other, in their order
+        .ph__col,
+        .ph__col:last-child {
+            display: contents;
+        }
+
+        .ph-band::after { display: none; }
+
+        .ph-band__head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            column-gap: 0.65rem;
+        }
+
+        .ph-band__tools {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+// ── Phones : one column, the short line of each tool left out ──
+@media (max-width: 575px) {
+    .ph {
+        padding-bottom: 2.5rem;
+
+        .ph__buttons { flex-direction: column; }
+
+        .ph__license {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        .ph__board { border-radius: 18px; }
+
+        .ph-band { padding: 0.65rem; }
+
+        .ph-band__text { display: none; }
+
+        .ph-band__tools { grid-template-columns: 1fr; }
+
+        .ph-tool__text { display: none; }
+
+        // The badge On server keeps only its icon : the line above the bands says what it means
+        .ph-tool__server {
+            gap: 0;
+            padding: 0.3rem 0.34rem;
+            font-size: 0;
+
+            i { font-size: 0.62rem; }
+        }
+
+        .ph__all { margin-left: 0; }
+    }
+}
+
+// On a phone the words of the hero are there from the first paint : they are its largest one, and while they faded in,
+// the largest paint came after every script of the page (Lighthouse, 16 Dec 2026 : 84 against 100)
+@media (max-width: 767.98px) {
+    .ph {
+        .ph__gear,
+        .ph__belt-teeth,
+        .ph__title-lead,
+        .ph__title-main,
+        .ph__subtitle { animation: none; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ph {
+        .ph__gear,
+        .ph__belt-teeth,
+        .ph__title-lead,
+        .ph__title-main,
+        .ph__subtitle,
+        .ph__chips,
+        .ph-diff,
+        .ph__board,
+        .ph-band__item,
+        .ph__engine-logo { animation: none; }
+
+        .ph-tool__was s {
+            animation: none;
+            background-size: 100% 1.5px;
+        }
+
+        .ph-tool:hover .ph-tool__bell i,
+        .ph-tool:has(.ph-tool__link:focus-visible) .ph-tool__bell i { animation: none; }
+
+        .ph__cta:hover,
+        .ph__demo:hover,
+        .ph-tool:hover,
+        .ph-tool:has(.ph-tool__link:focus-visible) { transform: none; }
+    }
+}
+
+// ── The tour (tablet and computer) : the switch of the card, the player, the jump of each tool ──
+.ph {
+    .ph__board-head {
+        align-items: center;
+    }
+
+    // The words under the title follow what the card shows
+    .ph__board-key--tour {
+        display: none;
+    }
+
+    .ph-switch {
+        display: inline-flex;
+        gap: 2px;
+        margin-left: auto;
+        padding: 3px;
+        border: 1px solid var(--ph-card-border);
+        border-radius: 12px;
+        background: var(--ph-chip-bg);
+    }
+
+    .ph-switch__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.85rem;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--ph-muted);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+
+        svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        &:hover {
+            color: var(--ph-title);
+        }
+
+        &[aria-pressed='true'] {
+            background: var(--ph-tool-bg);
+            color: var(--ph-title);
+            box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.45), 0 0 0 1px var(--ph-card-border);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--ph-ring);
+            outline-offset: 2px;
+        }
+    }
+
+    .ph-switch__len {
+        color: var(--ph-muted);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .ph__tour {
+        animation: ph-fade 0.45s ease both;
+    }
+
+    // The tour first : the list waits
+    .ph__board[data-mode='tour'] {
+        .ph__tools,
+        .ph__board-key--list {
+            display: none;
+        }
+
+        .ph__board-key--tour {
+            display: block;
+        }
+    }
+
+    .ph__board[data-mode='tools'] .ph__tour {
+        display: none;
+    }
+
+    // ── Watch a tool : a small rail on the right of its words ──
+    // Its moment in the tour above (Tour, neutral), then its own video on /videos (Video, in the colour of its band), one
+    // under the other, the same width, the time on the right. It floats right under the row of the name, its first button
+    // level with the first line of what the tool does ; above the stretched link of the card, so its buttons answer
+    .ph-watch {
+        position: relative;
+        z-index: 1;
+        float: right;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.22rem;
+        margin: 0.42rem 0 0.1rem 0.6rem;
+    }
+
+    .ph-watch__btn {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        min-width: 5.4rem;
+        padding: 0.12rem 0.5rem 0.12rem 0.42rem;
+        border: 1px solid var(--ph-card-border);
+        border-radius: 999px;
+        background: var(--ph-tool-bg);
+        color: var(--ph-muted);
+        font: inherit;
+        font-size: 0.66rem;
+        font-weight: 700;
+        line-height: 1.3;
+        font-variant-numeric: tabular-nums;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+        svg {
+            flex: none;
+            width: 9px;
+            height: 9px;
+            fill: currentColor;
+        }
+
+        &:hover,
+        &:focus-visible {
+            border-color: var(--band);
+            background: var(--band);
+            color: #ffffff;
+            box-shadow: 0 6px 14px -9px var(--band);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--ph-ring);
+            outline-offset: 2px;
+        }
+    }
+
+    .ph-watch__time {
+        margin-left: auto;
+        padding-left: 0.35rem;
+        font-weight: 600;
+    }
+
+    // Its own video : a screen with a play button, in the colour of its band
+    .ph-watch__btn--film {
+        border-color: color-mix(in srgb, var(--band) 40%, transparent);
+        background: var(--band-bg);
+        color: var(--band);
+
+        svg {
+            width: 11px;
+            height: 11px;
+        }
+
+        // Its page is on its way
+        &[aria-busy] svg {
+            animation: ph-blink 0.7s ease-in-out infinite alternate;
+        }
+    }
+
+    .ph-band__item:hover .ph-watch__btn--tour {
+        border-color: var(--band);
+        color: var(--band);
+    }
+
+    .ph-band__item:hover .ph-watch__btn--tour:hover {
+        color: #ffffff;
+    }
+}
+
+[data-theme='dark'] .ph .ph-watch__btn:hover,
+[data-theme='dark'] .ph .ph-watch__btn:focus-visible,
+[data-theme='dark'] .ph .ph-band__item:hover .ph-watch__btn--tour:hover {
+    color: #030d1a;
+}
+
+@keyframes ph-blink {
+    from { opacity: 1; }
+    to { opacity: 0.35; }
+}
+
+// ── A phone : the list, never the tour (nothing of it loads) ; each tool keeps its own video ──
+@media (max-width: 767px) {
+    .ph {
+        .ph__tour,
+        .ph-switch,
+        .ph-watch__btn--tour,
+        .ph__board-key--tour {
+            display: none !important;
+        }
+
+        .ph__board[data-mode] .ph__tools {
+            display: block;
+        }
+
+        .ph__board[data-mode] .ph__board-key--list {
+            display: block;
+        }
+    }
+}
+
+@keyframes ph-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ph .ph__tour,
+    .ph .ph-watch__btn--film[aria-busy] svg {
+        animation: none;
+    }
+}

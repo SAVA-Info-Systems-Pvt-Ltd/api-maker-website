@@ -1,0 +1,763 @@
+<!-- Hero : the promise, the way to the StackScript, and an installation as the log of a new server shows it -->
+<section class="oc-hero" aria-labelledby="oc-title">
+    <div class="oc-hero__bg" aria-hidden="true"><span class="oc-hero__grid"></span></div>
+    <div class="container">
+        <nav class="oc-hero__crumbs" aria-label="Breadcrumb">
+            <a routerLink="/">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">One-click install</span>
+        </nav>
+
+        <div class="oc-hero__layout">
+            <div class="oc-hero__copy">
+                <p class="oc-hero__chip"><i class="fa-solid fa-bolt" aria-hidden="true"></i> One-click install</p>
+                <h1 id="oc-title" class="oc-hero__title">API Maker on <span class="oc-grad">your favourite cloud</span>, in one click</h1>
+                <p class="oc-hero__lead">Create a server where you already have an account. API Maker installs itself at the first
+                    boot: the admin panel, HTTPS, Docker sandboxes for your code and Redis. No session to open, no command to type.</p>
+
+                <div class="oc-hero__actions">
+                    <a class="oc-btn oc-btn--primary" [href]="linodeUrl" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-linode" aria-hidden="true"></i> Deploy on Akamai Cloud
+                        <i class="fa-solid fa-arrow-up-right-from-square oc-btn__ext" aria-hidden="true"></i>
+                    </a>
+                    <button type="button" class="oc-btn oc-btn--ghost" (click)="scrollTo('oc-clouds')">
+                        <i class="fa-solid fa-cloud" aria-hidden="true"></i> Pick your cloud
+                    </button>
+                </div>
+
+                <!-- Any Ubuntu server : the one line, ready to copy -->
+                <div class="oc-hero__line">
+                    <span class="oc-hero__line-label">
+                        <i class="fa-brands fa-ubuntu" aria-hidden="true"></i> Any Ubuntu VPS, as root or with sudo
+                        <button type="button" class="oc-hero__line-more" (click)="scrollTo('oc-line')">Settings <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+                    </span>
+                    <div class="oc-hero__line-cmd">
+                        <span class="oc-hero__line-prompt" aria-hidden="true">#</span>
+                        <code>{{ oneCommand }}</code>
+                        <button type="button" class="oc-hero__line-copy" (click)="copy(oneCommand, 'hero')"
+                                [attr.aria-label]="copied() === 'hero' ? 'Copied' : 'Copy the line'">
+                            <i class="fa-solid" [class.fa-check]="copied() === 'hero'" [class.fa-copy]="copied() !== 'hero'" aria-hidden="true"></i>
+                            <span>{{ copied() === 'hero' ? 'Copied' : 'Copy' }}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <ul class="oc-hero__facts" aria-label="In short">
+                    <li><i class="fa-solid fa-gift" aria-hidden="true"></i> Free for 7 days, no card</li>
+                    <li><i class="fa-brands fa-ubuntu" aria-hidden="true"></i> Ubuntu 22.04, 24.04, 26.04</li>
+                    <li><i class="fa-solid fa-microchip" aria-hidden="true"></i> x86-64 and ARM64</li>
+                    <li><i class="fa-regular fa-clock" aria-hidden="true"></i> Ready in 2 to 3 minutes</li>
+                </ul>
+            </div>
+
+            <!-- The log of a new server : the lines of the installer, shortened (a run on Ubuntu 24.04, 7 Dec 2026) -->
+            <div class="oc-hero__visual" aria-hidden="true">
+                <div class="oc-term">
+                    <div class="oc-term__bar">
+                        <span class="oc-term__dots"><span></span><span></span><span></span></span>
+                        <span class="oc-term__title">root&#64;api-maker:~</span>
+                    </div>
+                    <div class="oc-term__body">
+                        <p class="oc-term__line" style="--i: 0"><span class="oc-term__prompt">$</span> tail -f {{ installLog }}</p>
+                        @for (line of heroLines; track $index) {
+                            <p class="oc-term__line" [attr.data-kind]="line.kind" [attr.style]="'--i: ' + ($index + 1)">{{ line.text }}</p>
+                        }
+                    </div>
+                </div>
+
+                <ul class="oc-hero__clouds">
+                    @for (c of heroMarks; track c.id; let i = $index) {
+                        <li class="oc-hero__cloud" [attr.style]="'--i: ' + i">
+                            <span class="oc-mark oc-mark--sm" [attr.style]="markStyle(c.mark)">
+                                @if (c.mark.icon) { <i [class]="c.mark.icon"></i> } @else { {{ c.mark.text }} }
+                            </span>
+                            {{ c.tile }}
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- One click, one paste, one line : the same installer behind the three ; one image : the official one of Docker Hub -->
+<section class="oc-band" id="oc-ways" aria-labelledby="oc-ways-title">
+    <div class="container">
+        <div class="oc-head">
+            <span class="section-chip"><i class="fa-solid fa-route" aria-hidden="true"></i> Four ways</span>
+            <h2 class="oc-h2" id="oc-ways-title">One click, one paste, one line <span>or one image</span></h2>
+            <p class="oc-head__lead">The official installer of API Maker runs behind the first three. The fourth is its official
+                image on Docker Hub. Take the one that fits your server.</p>
+        </div>
+
+        <div class="oc-ways">
+            @for (way of ways; track way.title; let i = $index) {
+                <article class="oc-way" [class.oc-way--first]="i === 0" [class.oc-way--docker]="i === 3">
+                    <span class="oc-way__num" aria-hidden="true">{{ i + 1 }}</span>
+                    <span class="oc-way__icon" aria-hidden="true"><i [class]="way.icon"></i></span>
+                    <h3>{{ way.title }}</h3>
+                    <p class="oc-way__who">{{ way.who }}</p>
+                    <p class="oc-way__text">{{ way.text }}</p>
+                    @switch (i) {
+                        @case (0) {
+                            <a class="oc-link" [href]="linodeUrl" target="_blank" rel="noopener">
+                                Open the StackScript <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        }
+                        @case (1) {
+                            <button type="button" class="oc-link" (click)="pickAndGo('aws')">
+                                Get the script <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                            </button>
+                        }
+                        @case (2) {
+                            <button type="button" class="oc-link" (click)="scrollTo('oc-line')">
+                                Get the line <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                            </button>
+                        }
+                        @default {
+                            <div class="oc-way__links">
+                                <a class="oc-link" [href]="dockerHubUrl" target="_blank" rel="noopener">
+                                    Docker Hub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                                <button type="button" class="oc-link" (click)="scrollTo('oc-docker')">
+                                    How to run it <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        }
+                    }
+                </article>
+            }
+        </div>
+
+        <p class="oc-ways__more">
+            <i class="fa-solid fa-laptop" aria-hidden="true"></i>
+            More than one server, a cluster or clustered databases? <a routerLink="/download">API Maker Launchpad</a> sets them
+            up from your computer.
+        </p>
+    </div>
+</section>
+
+<!-- The clouds : the steps of the selected one, and its script (or the fields of the StackScript) -->
+<section class="oc-band oc-band--alt" id="oc-clouds" aria-labelledby="oc-clouds-title">
+    <div class="container">
+        <div class="oc-head">
+            <span class="section-chip"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Your cloud</span>
+            <h2 class="oc-h2" id="oc-clouds-title">Pick <span>your cloud</span></h2>
+            <p class="oc-head__lead">The steps for each cloud, with the name of every box you fill in. The script follows your
+                choice and your settings.</p>
+        </div>
+
+        <div class="oc-tiles" role="group" aria-label="Clouds">
+            @for (c of clouds; track c.id) {
+                <button type="button" class="oc-tile" [class.is-on]="c.id === cloudId()" [attr.aria-pressed]="c.id === cloudId()"
+                        (click)="pick(c.id)">
+                    <span class="oc-mark" [attr.style]="markStyle(c.mark)" aria-hidden="true">
+                        @if (c.mark.icon) { <i [class]="c.mark.icon"></i> } @else { {{ c.mark.text }} }
+                    </span>
+                    <span class="oc-tile__text">
+                        <span class="oc-tile__name">{{ c.tile }}</span>
+                        <span class="oc-tile__way">{{ c.way }}</span>
+                    </span>
+                    @if (c.oneClick) { <span class="oc-tile__badge">One click</span> }
+                </button>
+            }
+        </div>
+
+        <div class="oc-detail">
+            <div class="oc-detail__steps">
+                <div class="oc-detail__head">
+                    <span class="oc-mark oc-mark--lg" [attr.style]="markStyle(cloud().mark)" aria-hidden="true">
+                        @if (cloud().mark.icon) { <i [class]="cloud().mark.icon"></i> } @else { {{ cloud().mark.text }} }
+                    </span>
+                    <div>
+                        <h3>{{ cloud().name }}</h3>
+                        <p>
+                            @if (cloud().oneClick) { One click: the StackScript of API Maker } @else { One paste: the script, in {{ cloud().way }} }
+                        </p>
+                    </div>
+                </div>
+
+                <ol class="oc-steps">
+                    @for (step of cloud().steps; track $index) {
+                        <li><span class="oc-steps__num" aria-hidden="true">{{ $index + 1 }}</span><span [innerHTML]="withPorts(step)"></span></li>
+                    }
+                </ol>
+
+                <div class="oc-callout">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <p><strong>Ports.</strong>&nbsp;<span [innerHTML]="withPorts(cloud().ports)"></span></p>
+                </div>
+                @if (cloud().note) {
+                    <div class="oc-callout oc-callout--note">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <p [innerHTML]="cloud().note"></p>
+                    </div>
+                }
+
+                <p class="oc-follow">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    Follow the installation over SSH:
+                    <code>tail -f {{ cloud().oneClick ? '/var/log/stackscript.log' : installLog }}</code>
+                </p>
+
+                @if (cloud().console; as link) {
+                    <a class="oc-btn oc-btn--outline" [href]="link.url" target="_blank" rel="noopener">
+                        {{ link.text }} <i class="fa-solid fa-arrow-up-right-from-square oc-btn__ext" aria-hidden="true"></i>
+                    </a>
+                }
+            </div>
+
+            <div class="oc-detail__side">
+                @if (cloud().oneClick) {
+                    <!-- Akamai Cloud : the fields of the StackScript, nothing to paste -->
+                    <div class="oc-stack">
+                        <div class="oc-stack__head">
+                            <span class="oc-stack__icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span>
+                            <div>
+                                <h4>The fields of the StackScript</h4>
+                                <p>All optional. Left empty, API Maker answers on http://&lt;IP of the Linode&gt; with the free
+                                    7-day trial.</p>
+                            </div>
+                        </div>
+                        <dl class="oc-stack__fields">
+                            @for (field of fields; track field.label) {
+                                <div><dt>{{ field.label }}</dt><dd>{{ field.value }}</dd></div>
+                            }
+                        </dl>
+                        <a class="oc-btn oc-btn--primary oc-btn--block" [href]="linodeUrl" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-linode" aria-hidden="true"></i> Deploy New Linode
+                            <i class="fa-solid fa-arrow-up-right-from-square oc-btn__ext" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                } @else {
+                    <!-- The script : its settings, then the text to paste -->
+                    <div class="oc-script">
+                        <div class="oc-script__bar">
+                            <span class="oc-term__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <span class="oc-script__title">api-maker-user-data.sh</span>
+                            <div class="oc-script__actions">
+                                <button type="button" class="oc-script__btn" (click)="copy(script(), 'script')">
+                                    <i class="fa-solid" [class.fa-check]="copied() === 'script'" [class.fa-copy]="copied() !== 'script'" aria-hidden="true"></i>
+                                    {{ copied() === 'script' ? 'Copied' : 'Copy' }}
+                                </button>
+                                <button type="button" class="oc-script__btn" (click)="download()" title="Download api-maker-user-data.sh">
+                                    <i class="fa-solid fa-download" aria-hidden="true"></i> Download
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="oc-settings-toggle" (click)="settingsOpen.set(!settingsOpen())"
+                                [attr.aria-expanded]="settingsOpen()" aria-controls="oc-settings">
+                            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                            <span class="oc-settings-toggle__label">Settings</span>
+                            @if (changed()) {
+                                <span class="oc-settings-toggle__count">{{ changed() }} changed</span>
+                            } @else {
+                                <span class="oc-settings-toggle__sub">Defaults: HTTP on the IP, the free 7-day trial</span>
+                            }
+                            <i class="fa-solid fa-chevron-down oc-settings-toggle__chevron" [class.is-open]="settingsOpen()" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="oc-settings" id="oc-settings" [attr.hidden]="settingsOpen() ? null : ''">
+                            <ng-container [ngTemplateOutlet]="settingsGrid" [ngTemplateOutletContext]="{ $implicit: '' }" />
+
+                            <p class="oc-settings__note">
+                                <i class="fa-solid fa-key" aria-hidden="true"></i>
+                                <span>No license key and no secret in the script: your cloud keeps the user data, and programs on
+                                    the server can read it. Paste your key in the admin panel: Licenses, then Set Key.</span>
+                            </p>
+                            @if (changed()) {
+                                <button type="button" class="oc-link oc-link--small" (click)="resetSettings()">
+                                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Back to the defaults
+                                </button>
+                            }
+                        </div>
+
+                        <pre class="oc-script__code" tabindex="0" aria-label="The script to paste"><code>@for (line of scriptLines(); track $index) {<span class="oc-script__line" [class.oc-script__line--comment]="line.kind === 'comment'" [class.oc-script__line--var]="line.kind === 'var'">{{ line.text || ' ' }}</span>}</code></pre>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- One line : the installer over SSH on any Ubuntu server, with the settings of the page in the line -->
+<section class="oc-band" id="oc-line" aria-labelledby="oc-line-title">
+    <div class="container">
+        <div class="oc-head">
+            <span class="section-chip"><i class="fa-brands fa-ubuntu" aria-hidden="true"></i> Any Ubuntu VPS</span>
+            <h2 class="oc-h2" id="oc-line-title">One line on <span>any Ubuntu server</span></h2>
+            <p class="oc-head__lead">A VPS from any provider, or a server of your own. Sign in over SSH, paste the line,
+                and API Maker answers 2 to 3 minutes later. The installer asks no question.</p>
+        </div>
+
+        <div class="oc-line">
+            <div class="oc-line__main">
+                <div class="oc-script oc-console">
+                    <div class="oc-script__bar">
+                        <span class="oc-term__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="oc-script__title">root&#64;your-vps:~</span>
+                        <div class="oc-script__actions">
+                            <a class="oc-script__btn" [href]="installerUrl" target="_blank" rel="noopener" title="The installer, as text">
+                                <i class="fa-solid fa-file-code" aria-hidden="true"></i> Read install.sh
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="oc-console__body">
+                        <p class="oc-console__line">
+                            <span class="oc-console__prompt" aria-hidden="true">#</span>
+                            <code>@for (t of lineTokens(); track $index) {<span [attr.data-kind]="t.kind || null">{{ t.text }}</span>}</code>
+                        </p>
+                        <button type="button" class="oc-console__copy" [class.is-done]="copied() === 'line'" (click)="copy(oneLine(), 'line')">
+                            <i class="fa-solid" [class.fa-check]="copied() === 'line'" [class.fa-copy]="copied() !== 'line'" aria-hidden="true"></i>
+                            {{ copied() === 'line' ? 'Copied: paste it over SSH' : 'Copy the line' }}
+                        </button>
+                    </div>
+
+                    <button type="button" class="oc-settings-toggle" (click)="lineSettingsOpen.set(!lineSettingsOpen())"
+                            [attr.aria-expanded]="lineSettingsOpen()" aria-controls="oc-line-settings">
+                        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                        <span class="oc-settings-toggle__label">Settings in the line</span>
+                        @if (lineVars().length) {
+                            <span class="oc-settings-toggle__count">{{ lineVars().length }} in the line</span>
+                        } @else {
+                            <span class="oc-settings-toggle__sub">Your domain, HTTPS, the web server, the version…</span>
+                        }
+                        <i class="fa-solid fa-chevron-down oc-settings-toggle__chevron" [class.is-open]="lineSettingsOpen()" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="oc-settings" id="oc-line-settings" [attr.hidden]="lineSettingsOpen() ? null : ''">
+                        <ng-container [ngTemplateOutlet]="settingsGrid" [ngTemplateOutletContext]="{ $implicit: 'line-' }" />
+                        <p class="oc-settings__note oc-settings__note--info">
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            <span>The installer checks that your domains point to this server: give their A records its IP
+                                first. The script of your cloud above takes the same settings.</span>
+                        </p>
+                        @if (changed()) {
+                            <button type="button" class="oc-link oc-link--small" (click)="resetSettings()">
+                                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Back to the defaults
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <ol class="oc-flow" aria-label="What the line does">
+                    @for (step of lineFlow; track step.title; let i = $index) {
+                        <li class="oc-flow__step">
+                            <span class="oc-flow__icon" aria-hidden="true"><i [class]="step.icon"></i><b>{{ i + 1 }}</b></span>
+                            <h3>{{ step.title }}</h3>
+                            <p>{{ step.text }}</p>
+                        </li>
+                    }
+                </ol>
+            </div>
+
+            <aside class="oc-need" aria-labelledby="oc-need-title">
+                <h3 id="oc-need-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Before you paste</h3>
+                <ul class="oc-need__list">
+                    @for (need of lineNeeds; track need.label) {
+                        <li>
+                            <span class="oc-need__icon" aria-hidden="true"><i [class]="need.icon"></i></span>
+                            <span><b>{{ need.label }}</b>{{ withPorts(need.value) }}</span>
+                        </li>
+                    }
+                </ul>
+                <div class="oc-need__tips">
+                    <p><i class="fa-solid fa-gift" aria-hidden="true"></i> No license key needed: the free 7-day trial runs
+                        until you paste one in the admin panel.</p>
+                    <p><i class="fa-solid fa-terminal" aria-hidden="true"></i> The header of <code>install.sh</code> lists every
+                        setting.</p>
+                    <p><i class="fa-solid fa-eye" aria-hidden="true"></i> It prints its work as it goes. Its logs stay in
+                        <code>/root/logs/install</code>.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- Docker : the official image of Docker Hub (its page : api_maker_be_rust/scripts/release/docker/README.md) -->
+<section class="oc-band oc-band--alt" id="oc-docker" aria-labelledby="oc-docker-title">
+    <div class="container">
+        <div class="oc-head">
+            <span class="section-chip"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker Hub</span>
+            <h2 class="oc-h2" id="oc-docker-title">The official <span>Docker image</span></h2>
+            <p class="oc-head__lead">Already run Docker? Pull API Maker from Docker Hub. Your data stays in a folder of the
+                server, and a new version is a new image.</p>
+        </div>
+
+        <div class="oc-docker">
+            <div class="oc-hub">
+                <div class="oc-hub__head">
+                    <span class="oc-hub__logo" aria-hidden="true"><i class="fa-brands fa-docker"></i></span>
+                    <div class="oc-hub__id">
+                        <p class="oc-hub__kicker">Docker Hub <span>Official image</span></p>
+                        <h3 class="oc-hub__name"><span>savainfosystems/</span>api-maker</h3>
+                        <ul class="oc-hub__badges" aria-label="Platforms">
+                            <li>linux/amd64</li>
+                            <li>linux/arm64</li>
+                            <li>SBOM</li>
+                            <li>Provenance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="oc-cmd oc-hub__pull">
+                    <code><span class="oc-hub__dollar" aria-hidden="true">$ </span>{{ dockerPull }}</code>
+                    <button type="button" class="oc-copy" (click)="copy(dockerPull, 'pull')"
+                            [attr.aria-label]="copied() === 'pull' ? 'Copied' : 'Copy the command'"
+                            [title]="copied() === 'pull' ? 'Copied' : 'Copy'">
+                        <i class="fa-solid" [class.fa-check]="copied() === 'pull'" [class.fa-copy]="copied() !== 'pull'" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="oc-hub__actions">
+                    <a class="oc-btn oc-btn--docker" [href]="dockerHubUrl" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-docker" aria-hidden="true"></i> View on Docker Hub
+                        <i class="fa-solid fa-arrow-up-right-from-square oc-btn__ext" aria-hidden="true"></i>
+                    </a>
+                    <a class="oc-btn oc-btn--ghost" [href]="dockerDocsUrl" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-book" aria-hidden="true"></i> Install with Docker
+                    </a>
+                </div>
+
+                <dl class="oc-hub__facts">
+                    @for (fact of dockerFacts; track fact.label) {
+                        <div>
+                            <dt><i [class]="fact.icon" aria-hidden="true"></i> {{ fact.label }}</dt>
+                            <dd>{{ fact.value }}</dd>
+                        </div>
+                    }
+                </dl>
+
+                <div class="oc-hub__tags">
+                    <div class="oc-hub__tags-head">
+                        <h4><i class="fa-solid fa-tags" aria-hidden="true"></i> Tags</h4>
+                        <a class="oc-link oc-link--small" [href]="dockerTagsUrl" target="_blank" rel="noopener">
+                            Every tag <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <ul>
+                        @for (row of dockerTags; track row.text) {
+                            <li>
+                                <span class="oc-hub__tag-names">
+                                    @for (tag of row.tags; track tag) { <code class="oc-tag">{{ tag }}</code> }
+                                </span>
+                                <span>{{ row.text }}</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="oc-docker__side">
+                <div class="oc-script oc-dterm">
+                    <div class="oc-script__bar oc-dterm__bar">
+                        <div class="oc-dterm__tabs" role="tablist" aria-label="Docker commands" (keydown)="dockerTabKey($event)">
+                            @for (tab of dockerTabs; track tab.id) {
+                                <button type="button" role="tab" class="oc-dterm__tab" [id]="'oc-docker-tab-' + tab.id"
+                                        [class.is-on]="tab.id === dockerTabId()" [attr.aria-selected]="tab.id === dockerTabId()"
+                                        [attr.tabindex]="tab.id === dockerTabId() ? 0 : -1" aria-controls="oc-docker-panel"
+                                        (click)="pickDockerTab(tab.id)">
+                                    <i [class]="tab.icon" aria-hidden="true"></i> {{ tab.label }}
+                                </button>
+                            }
+                        </div>
+                        <button type="button" class="oc-script__btn" (click)="copy(dockerText(), 'docker')">
+                            <i class="fa-solid" [class.fa-check]="copied() === 'docker'" [class.fa-copy]="copied() !== 'docker'" aria-hidden="true"></i>
+                            {{ copied() === 'docker' ? 'Copied' : 'Copy' }}
+                        </button>
+                    </div>
+                    <p class="oc-dterm__where" aria-hidden="true">{{ dockerTab().title }}</p>
+                    <pre class="oc-script__code oc-dterm__code" id="oc-docker-panel" role="tabpanel" tabindex="0"
+                         [attr.aria-labelledby]="'oc-docker-tab-' + dockerTabId()"><code>@for (line of dockerLines(); track $index) {<span class="oc-script__line">@if (line.prompt) {<span class="oc-dterm__prompt" aria-hidden="true">$ </span>}<span>{{ line.code }}</span><span class="oc-script__line--comment">{{ line.comment }}</span>{{ !line.code && !line.comment ? ' ' : '' }}</span>}</code></pre>
+                    <div class="oc-dterm__foot">
+                        <a class="oc-link oc-link--small" href="/v4/docker-compose.yml" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i> docker-compose.yml
+                        </a>
+                        <span>API Maker and its Redis, with comments on every setting.</span>
+                    </div>
+                </div>
+
+                <h3 class="oc-needs__title">What the container needs</h3>
+                <ul class="oc-needs">
+                    @for (need of dockerNeeds; track need.title) {
+                        <li>
+                            <span class="oc-needs__icon" aria-hidden="true"><i [class]="need.icon"></i></span>
+                            <div>
+                                <h4>{{ need.title }}</h4>
+                                <code>{{ need.code }}</code>
+                                <p>{{ need.text }}</p>
+                            </div>
+                        </li>
+                    }
+                </ul>
+
+                <div class="oc-callout oc-callout--note oc-docker__note">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <p><b>No web server in front.</b> The admin panel answers on port 4626, the APIs on 38246. For HTTPS, put
+                        your web server in front, and give its address to <code>AM_BE_HOST_PORT</code>. On a Mac or Windows,
+                        <a routerLink="/download">API Maker Launchpad</a> runs the same image for you.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What the installer puts on the server, whichever of the first three ways -->
+<section class="oc-band" aria-labelledby="oc-inside-title">
+    <div class="container">
+        <div class="oc-head">
+            <span class="section-chip"><i class="fa-solid fa-server" aria-hidden="true"></i> On the server</span>
+            <h2 class="oc-h2" id="oc-inside-title">One server with <span>all it needs</span></h2>
+            <p class="oc-head__lead">The click, the paste and the line run the same installer: they set up the same server.
+                Later upgrades come from the admin panel: Deploy API Maker.</p>
+        </div>
+
+        <div class="oc-inside">
+            @for (item of inside; track item.title) {
+                <article class="oc-inside__item">
+                    <span class="oc-inside__icon" aria-hidden="true"><i [class]="item.icon"></i></span>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.text }}</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- After the first boot : from the log to production -->
+<section class="oc-band oc-band--alt" aria-labelledby="oc-after-title">
+    <div class="container">
+        <div class="oc-head">
+            <span class="section-chip"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Next steps</span>
+            <h2 class="oc-h2" id="oc-after-title">After the <span>first boot</span></h2>
+        </div>
+
+        <ol class="oc-after">
+            <li class="oc-after__step">
+                <span class="oc-after__num" aria-hidden="true">1</span>
+                <div>
+                    <h3>Follow the installation</h3>
+                    <p>Over SSH: <code>tail -f {{ installLog }}</code>. On Akamai Cloud: <code>tail -f /var/log/stackscript.log</code>,
+                        or the Lish console.</p>
+                </div>
+            </li>
+            <li class="oc-after__step">
+                <span class="oc-after__num" aria-hidden="true">2</span>
+                <div>
+                    <h3>Sign in to the admin panel</h3>
+                    <p>At http://&lt;IP of the server&gt;, or https://&lt;your domain&gt;. The end of the log gives its URL and the
+                        default users: change their passwords at the first sign in.</p>
+                </div>
+            </li>
+            <li class="oc-after__step">
+                <span class="oc-after__num" aria-hidden="true">3</span>
+                <div>
+                    <h3>Point your domains</h3>
+                    <p>Give the A record of each domain the IP of the server. HTTPS by Let's Encrypt starts once they point to it.</p>
+                </div>
+            </li>
+            <li class="oc-after__step">
+                <span class="oc-after__num" aria-hidden="true">4</span>
+                <div>
+                    <h3>Paste your license key</h3>
+                    <p>In the admin panel: Licenses, then Set Key. Until then, the free 7-day trial runs.
+                        <a routerLink="/license-buy">Buy a license</a></p>
+                </div>
+            </li>
+            <li class="oc-after__step">
+                <span class="oc-after__num" aria-hidden="true">5</span>
+                <div>
+                    <h3>Before you go live</h3>
+                    <p>Go through the checklist of the docs.
+                        <a href="https://docs.apimaker.dev/v4/docs/security/go-live.html" target="_blank" rel="noopener">Go-live
+                            checklist <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                </div>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- More servers : API Maker Launchpad (its words are the ones of the download page and of the installer) -->
+<section class="oc-band" aria-labelledby="oc-lp-title">
+    <div class="container">
+        <div class="oc-lp">
+            <img src="assets/images/local-run/app-icon.svg" alt="" class="oc-lp__icon" width="88" height="88" loading="lazy">
+            <div class="oc-lp__text">
+                <h2 id="oc-lp-title">More than one server?</h2>
+                <p>API Maker Launchpad, the free desktop app for macOS, Windows and Linux, sets up servers you rent anywhere, over
+                    SSH from your computer: a load-balanced cluster drawn on a canvas, MongoDB replica sets, PostgreSQL and MySQL
+                    replicas, MariaDB Galera, upgrades and the health of every server.</p>
+            </div>
+            <a routerLink="/download" class="oc-btn oc-btn--outline">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download Launchpad
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Questions : the same list is the structured data of the page (one-click-install.component.ts) -->
+<section class="oc-band oc-band--alt" aria-labelledby="oc-faq-title">
+    <div class="container">
+        <div class="oc-head">
+            <span class="section-chip"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Questions</span>
+            <h2 class="oc-h2" id="oc-faq-title">Before you <span>create the server</span></h2>
+        </div>
+
+        <div class="oc-faq">
+            @for (faq of faqs; track faq.q; let first = $first) {
+                <details class="oc-faq__item" [attr.open]="first ? '' : null">
+                    <summary>{{ faq.q }}</summary>
+                    <p>{{ faq.a }}</p>
+                </details>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Next step -->
+<section class="oc-band oc-cta">
+    <div class="container">
+        <div class="oc-cta__panel">
+            <div>
+                <h2>Your API Maker is a few minutes away</h2>
+                <p>One click on Akamai Cloud, one paste on the cloud you already use, one line on any Ubuntu server, or one
+                    image on Docker.</p>
+            </div>
+            <div class="oc-cta__buttons">
+                <a class="oc-btn oc-btn--light" [href]="linodeUrl" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-linode" aria-hidden="true"></i> Deploy on Akamai Cloud
+                </a>
+                <button type="button" class="oc-btn oc-btn--dark-ghost" (click)="pickAndGo('aws')">
+                    <i class="fa-solid fa-paste" aria-hidden="true"></i> Get the script
+                </button>
+                <button type="button" class="oc-btn oc-btn--dark-ghost" (click)="copy(oneCommand, 'cta')">
+                    <i class="fa-solid" [class.fa-check]="copied() === 'cta'" [class.fa-terminal]="copied() !== 'cta'" aria-hidden="true"></i>
+                    {{ copied() === 'cta' ? 'Line copied' : 'Copy the line' }}
+                </button>
+                <a class="oc-btn oc-btn--dark-ghost" [href]="dockerHubUrl" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-docker" aria-hidden="true"></i> Docker Hub
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>
+
+<!-- The settings of the installer : in the script of a cloud and in the one line, one state for both ; p : the prefix of
+     their ids, the two can show at once -->
+<ng-template #settingsGrid let-p>
+    <div class="oc-settings__grid">
+        <div class="oc-field">
+            <label [for]="p + ids.apiDomain">Domain of the APIs</label>
+            <input [id]="p + ids.apiDomain" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                   placeholder="api.example.com" [value]="settings().apiDomain" (input)="setText('apiDomain', $event)"
+                   [attr.aria-invalid]="problemOf('apiDomain') ? 'true' : null">
+            @if (problemOf('apiDomain'); as problem) {
+                <small class="oc-field__problem">{{ problem }}</small>
+            } @else {
+                <small class="oc-field__hint">HTTPS by Let's Encrypt, once its A record points to the server.</small>
+            }
+        </div>
+        <div class="oc-field">
+            <label [for]="p + ids.panelDomain">Domain of the admin panel</label>
+            <input [id]="p + ids.panelDomain" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                   placeholder="admin.example.com" [value]="settings().panelDomain" (input)="setText('panelDomain', $event)"
+                   [attr.aria-invalid]="problemOf('panelDomain') ? 'true' : null">
+            @if (problemOf('panelDomain'); as problem) {
+                <small class="oc-field__problem">{{ problem }}</small>
+            } @else {
+                <small class="oc-field__hint">Empty: the admin panel on the domain of the APIs.</small>
+            }
+        </div>
+
+        <div class="oc-field oc-field--wide">
+            <span class="oc-field__label" [id]="p + ids.ssl">HTTPS</span>
+            <div class="oc-seg" role="group" [attr.aria-labelledby]="p + ids.ssl">
+                @for (choice of sslChoices; track choice.value) {
+                    <button type="button" [class.is-on]="settings().ssl === choice.value" [attr.aria-pressed]="settings().ssl === choice.value"
+                            (click)="setSsl(choice.value)">{{ choice.label }}</button>
+                }
+            </div>
+            @if (problemOf('ssl'); as problem) {
+                <small class="oc-field__problem">{{ problem }}</small>
+            } @else {
+                <small class="oc-field__hint">
+                    @switch (settings().ssl) {
+                        @case ('ip') { HTTPS on the IP of the server, without a domain. }
+                        @case ('no') { HTTP only. }
+                        @default { HTTPS when you give a domain, HTTP on the IP without one. }
+                    }
+                </small>
+            }
+        </div>
+
+        <div class="oc-field oc-field--wide">
+            <span class="oc-field__label" [id]="p + ids.proxy">Web server on ports 80 and 443</span>
+            <div class="oc-seg" role="group" [attr.aria-labelledby]="p + ids.proxy">
+                @for (choice of proxyChoices; track choice.value) {
+                    <button type="button" [class.is-on]="settings().proxy === choice.value" [attr.aria-pressed]="settings().proxy === choice.value"
+                            (click)="setProxy(choice.value)">{{ choice.label }}</button>
+                }
+            </div>
+            @if (problemOf('proxy'); as problem) {
+                <small class="oc-field__problem">{{ problem }}</small>
+            } @else {
+                <small class="oc-field__hint">
+                    @switch (settings().proxy) {
+                        @case ('caddy') { Caddy in front of API Maker. It needs a domain of its own for the admin panel. }
+                        @case ('none') { Nothing in front: API Maker answers on its own ports, 38246 and 4626. }
+                        @default { API Maker's own web server: nothing more to run. }
+                    }
+                </small>
+            }
+        </div>
+
+        <div class="oc-field">
+            <label [for]="p + ids.version">Version of API Maker</label>
+            <input [id]="p + ids.version" type="text" autocomplete="off" spellcheck="false" placeholder="latest"
+                   [value]="settings().version" (input)="setText('version', $event)"
+                   [attr.aria-invalid]="problemOf('version') ? 'true' : null">
+            @if (problemOf('version'); as problem) {
+                <small class="oc-field__problem">{{ problem }}</small>
+            } @else {
+                <small class="oc-field__hint">latest, or a version like 4.5.0.</small>
+            }
+        </div>
+        <div class="oc-field">
+            <label [for]="p + ids.serverName">Name of this server</label>
+            <input [id]="p + ids.serverName" type="text" autocomplete="off" spellcheck="false" placeholder="primary"
+                   [value]="settings().serverName" (input)="setText('serverName', $event)"
+                   [attr.aria-invalid]="problemOf('serverName') ? 'true' : null">
+            @if (problemOf('serverName'); as problem) {
+                <small class="oc-field__problem">{{ problem }}</small>
+            } @else {
+                <small class="oc-field__hint">Its name in the admin panel.</small>
+            }
+        </div>
+
+        <div class="oc-field">
+            <span class="oc-field__label" [id]="p + ids.oracleClient">Oracle Instant Client</span>
+            <div class="oc-seg" role="group" [attr.aria-labelledby]="p + ids.oracleClient">
+                <button type="button" [class.is-on]="settings().oracleClient" [attr.aria-pressed]="settings().oracleClient"
+                        (click)="setOracle(true)">Yes</button>
+                <button type="button" [class.is-on]="!settings().oracleClient" [attr.aria-pressed]="!settings().oracleClient"
+                        (click)="setOracle(false)">No</button>
+            </div>
+            <small class="oc-field__hint">For Oracle databases.</small>
+        </div>
+        <div class="oc-field">
+            <label [for]="p + ids.swapMb">Swap in MB</label>
+            <input [id]="p + ids.swapMb" type="text" inputmode="numeric" autocomplete="off" placeholder="2 GB a core"
+                   [value]="settings().swapMb" (input)="setText('swapMb', $event)"
+                   [attr.aria-invalid]="problemOf('swapMb') ? 'true' : null">
+            @if (problemOf('swapMb'); as problem) {
+                <small class="oc-field__problem">{{ problem }}</small>
+            } @else {
+                <small class="oc-field__hint">Empty: 2 GB a core, 16 GB at most. 0: as it is.</small>
+            }
+        </div>
+    </div>
+</ng-template>

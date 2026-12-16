@@ -1,0 +1,36 @@
+# Search engines and AI assistants are welcome to read every page of apimaker.dev.
+# A summary of the site for language models : https://apimaker.dev/llms.txt
+# The full text of every feature page       : https://apimaker.dev/llms-full.txt
+
+User-agent: *
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+User-agent: meta-externalagent
+User-agent: cohere-ai
+Allow: /
+Disallow: /cdn-cgi/
+
+# Googlebot reads every page, but not the files written for language models : llms.txt lists the Markdown twin of each
+# page, and Google counted each twin it found as a page it does not index (Search Console, 10 Dec 2026). The twins
+# answer with noindex (Caddyfile of apimaker.dev).
+User-agent: Googlebot
+Allow: /
+Disallow: /cdn-cgi/
+Disallow: /llms
+
+Sitemap: https://apimaker.dev/sitemap.xml
+Sitemap: https://apimaker.dev/sitemap_www.xml
+Sitemap: https://docs.apimaker.dev/sitemap.xml

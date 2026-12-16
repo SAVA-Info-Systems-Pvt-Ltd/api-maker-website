@@ -1,0 +1,167 @@
+<!-- Floating Pill Navbar -->
+<nav class="float-nav" [class.float-nav--scrolled]="scrolled" aria-label="Main">
+    <div class="float-nav__pill">
+
+        <!-- Logo -->
+        <a class="float-nav__logo" routerLink="/" (click)="scrollToTop()" aria-label="API Maker home">
+            <img class="logo-on-light" src="../../assets/images/logo.svg" alt="API Maker® - The open source backend engine" title="API Maker® - The open source backend engine" width="503" height="234">
+            <img class="logo-on-dark" src="../../assets/images/logo-dark.svg" alt="API Maker® - The open source backend engine" title="API Maker® - The open source backend engine" width="503" height="234">
+            <span class="float-nav__tagline">The open source<br>backend engine</span>
+        </a>
+
+        <!-- Desktop links (centered) -->
+        <ul class="float-nav__links">
+            <li><a routerLink="/features"      routerLinkActive="active" ariaCurrentWhenActive="page" (click)="scrollToTop()">Features</a></li>
+            <!-- One menu for the pages that show why API Maker is safe, fast and proven -->
+            <li class="float-nav__group" routerLinkActive="float-nav__group--active" #whyActive="routerLinkActive"
+                [class.open]="whyOpen"
+                (pointerenter)="onWhyPointerEnter($event)" (pointerleave)="onWhyPointerLeave($event)"
+                (focusout)="onWhyFocusOut($event)">
+                <button type="button" class="float-nav__group-btn" [class.active]="whyActive.isActive"
+                        (click)="toggleWhy($event)"
+                        [attr.aria-expanded]="whyOpen" aria-controls="nav-why-menu" aria-haspopup="true">
+                    Why API Maker <i class="fa-solid fa-chevron-down float-nav__chev" aria-hidden="true"></i>
+                </button>
+                <div class="float-nav__menu" id="nav-why-menu">
+                    <div class="float-nav__menu-card">
+                        @for (item of menuItems; track item.link) {
+                            <a class="float-nav__menu-item" [routerLink]="item.link" routerLinkActive="active" ariaCurrentWhenActive="page"
+                               (click)="closeWhy(); scrollToTop()">
+                                <span class="float-nav__menu-icon"><i class="fas" [class]="item.icon" aria-hidden="true"></i></span>
+                                <span class="float-nav__menu-text">
+                                    <span class="float-nav__menu-title">{{ item.title }}</span>
+                                    <span class="float-nav__menu-desc">{{ item.desc }}</span>
+                                </span>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </li>
+            <li><a routerLink="/videos"        routerLinkActive="active" ariaCurrentWhenActive="page" (click)="scrollToTop()">Videos</a></li>
+            <li>
+                <a href="https://docs.apimaker.dev" target="_blank" rel="noopener" title="Docs (opens in a new tab)">
+                    Docs <i class="fa-solid fa-arrow-up-right-from-square float-nav__ext" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Right: search + theme + CTA + burger -->
+        <div class="float-nav__right">
+            <button type="button" class="float-nav__search" (click)="openSearch()"
+                    (pointerenter)="prepareSearch()" (focus)="prepareSearch()"
+                    aria-haspopup="dialog" [attr.aria-expanded]="searchOpen" aria-keyshortcuts="Meta+K Control+K"
+                    aria-label="Search the site" title="Search every page ({{ searchKeys }})">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <span class="float-nav__search-label">Search</span>
+                <kbd class="float-nav__search-keys" aria-hidden="true">{{ searchKeys }}</kbd>
+            </button>
+            <button type="button" class="float-nav__icon-btn float-nav__theme" (click)="toggleTheme()"
+                    [title]="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+                    [attr.aria-label]="isDark ? 'Switch to light theme' : 'Switch to dark theme'">
+                <i class="fa-solid" [class.fa-sun]="isDark" [class.fa-moon]="!isDark" aria-hidden="true"></i>
+            </button>
+            <a routerLink="/download" (click)="scrollToTop()" class="float-nav__cta" title="API Maker Launchpad: free on your computer">
+                Start free <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <button type="button" class="float-nav__icon-btn float-nav__burger"
+                    (click)="menuOpen = !menuOpen"
+                    [class.open]="menuOpen"
+                    [attr.aria-expanded]="menuOpen"
+                    aria-controls="nav-drawer"
+                    [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+
+</nav>
+
+<!-- Dark overlay behind drawer -->
+<div class="nav-overlay" [class.open]="menuOpen" (click)="closeMenu()"></div>
+
+<!-- Mobile Side Drawer -->
+<div class="nav-drawer" id="nav-drawer" [class.open]="menuOpen" [attr.aria-hidden]="!menuOpen">
+    <div class="nav-drawer__header">
+        <img src="../../assets/images/logo.svg" alt="API Maker" title="API Maker" class="nav-drawer__logo logo-on-light" loading="lazy" decoding="async">
+        <img src="../../assets/images/logo-dark.svg" alt="API Maker" title="API Maker" class="nav-drawer__logo logo-on-dark" loading="lazy" decoding="async">
+        <button type="button" class="nav-drawer__close" (click)="closeMenu()" aria-label="Close menu">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <nav class="nav-drawer__nav">
+        <button type="button" class="nav-drawer__group-btn nav-drawer__search" (click)="openSearch()" [attr.tabindex]="menuOpen ? null : -1">
+            <span class="nav-drawer__icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+            Search every page
+        </button>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"
+           (click)="closeMenu(); scrollToTop()">
+            <span class="nav-drawer__icon"><i class="fas fa-home"></i></span>
+            Home
+        </a>
+        <a routerLink="/features" routerLinkActive="active"
+           (click)="closeMenu(); scrollToTop()">
+            <span class="nav-drawer__icon"><i class="fas fa-rocket"></i></span>
+            Features
+        </a>
+
+        <!-- Why API Maker : opens in place, open already when one of its pages is shown -->
+        <div class="nav-drawer__group" [class.open]="drawerWhyOpen" routerLinkActive="has-active" #drawerWhyActive="routerLinkActive">
+            <button type="button" class="nav-drawer__group-btn" [class.active]="drawerWhyActive.isActive"
+                    (click)="drawerWhyOpen = !drawerWhyOpen"
+                    [attr.aria-expanded]="drawerWhyOpen" aria-controls="nav-drawer-why">
+                <span class="nav-drawer__icon"><i class="fas fa-award"></i></span>
+                Why API Maker
+                <i class="fa-solid fa-chevron-down nav-drawer__chev" aria-hidden="true"></i>
+            </button>
+            <div class="nav-drawer__sub" id="nav-drawer-why">
+                <div class="nav-drawer__sub-inner">
+                    @for (item of menuItems; track item.link) {
+                        <a [routerLink]="item.link" routerLinkActive="active" [attr.tabindex]="drawerWhyOpen ? null : -1"
+                           (click)="closeMenu(); scrollToTop()">
+                            <span class="nav-drawer__icon nav-drawer__icon--sm"><i class="fas" [class]="item.icon"></i></span>
+                            {{ item.title }}
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <a routerLink="/videos" routerLinkActive="active"
+           (click)="closeMenu(); scrollToTop()">
+            <span class="nav-drawer__icon"><i class="fas fa-play-circle"></i></span>
+            Videos
+        </a>
+        <a routerLink="/about" routerLinkActive="active"
+           (click)="closeMenu(); scrollToTop()">
+            <span class="nav-drawer__icon"><i class="fas fa-info-circle"></i></span>
+            About
+        </a>
+        <a routerLink="/contact" routerLinkActive="active"
+           (click)="closeMenu(); scrollToTop()">
+            <span class="nav-drawer__icon"><i class="fas fa-envelope"></i></span>
+            Contact
+        </a>
+        <a href="https://docs.apimaker.dev" target="_blank" rel="noopener" (click)="closeMenu()">
+            <span class="nav-drawer__icon"><i class="fas fa-book"></i></span>
+            Docs <i class="fa-solid fa-arrow-up-right-from-square nav-drawer__ext" aria-hidden="true"></i>
+        </a>
+    </nav>
+
+    <div class="nav-drawer__footer">
+        <a routerLink="/download" class="nav-drawer__cta" (click)="closeMenu(); scrollToTop()">
+            Start free <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+
+</div>
+
+<!-- The search of every page (⌘K, Ctrl+K) : its code loads the first time it is asked for -->
+@defer (when searchReady) {
+    <app-site-search [open]="searchOpen" (closed)="searchOpen = false" />
+}
+
+<!-- The one main landmark of every page : the routed page is drawn next to the outlet, inside it -->
+<main id="main-content">
+    <router-outlet></router-outlet>
+</main>

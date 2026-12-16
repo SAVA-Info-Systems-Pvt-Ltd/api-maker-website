@@ -1,0 +1,101 @@
+<!-- Hero -->
+<section class="fo-hero" aria-labelledby="fo-title">
+    <div class="fo-hero__bg" aria-hidden="true"><span class="fo-hero__grid"></span></div>
+    <div class="container">
+        <nav class="fo-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="scrollToTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Features</span>
+        </nav>
+        <p class="fo-chip"><span class="fo-chip__dot" aria-hidden="true"></span>{{ count }} features</p>
+        <h1 id="fo-title" class="fo-hero__title">Everything <span class="fo-grad">API Maker</span> does</h1>
+        <p class="fo-hero__lead">
+            Open source, on your own server. Connect your databases and every table gets secure REST APIs. Add your own logic
+            in TypeScript where you need it, then test, cache, log and deploy it all from one admin panel.
+        </p>
+        <ul class="fo-jump" aria-label="Categories">
+            @for (group of groups; track group.category.id) {
+                <li>
+                    <a [href]="sectionHref(group.category.id)" (click)="jumpTo($event, group.category.id)" [attr.data-cat]="group.category.id">
+                        <i class="fa-solid {{ group.category.icon }}" aria-hidden="true"></i>
+                        {{ group.category.name }}
+                        <span class="fo-jump__count">{{ group.features.length }}</span>
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+<!-- Every feature, by category -->
+<section class="fo-list" aria-label="All features">
+    <div class="container">
+        <!-- Supabase's APIs first : the drop-in replacement, a page for each part -->
+        <section class="fo-supa" aria-labelledby="fo-supa-title">
+            <div class="fo-supa__copy">
+                <h2 class="fo-supa__title" id="fo-supa-title">Supabase's APIs, on your own server</h2>
+                <p class="fo-supa__text">A Supabase app keeps supabase-js and changes one import. Each part of Supabase has its page.</p>
+            </div>
+            <ul class="fo-supa__list">
+                @for (part of supabase; track part.path) {
+                    <li><a [routerLink]="part.path" (click)="scrollToTop()">{{ part.name }}</a></li>
+                }
+                <li><a class="fo-supa__all" routerLink="/supabase-alternative" (click)="scrollToTop()">The Supabase alternative
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+            </ul>
+        </section>
+        @for (group of groups; track group.category.id) {
+            <section class="fo-cat" [id]="group.category.id" [attr.data-cat]="group.category.id" [attr.aria-labelledby]="'fo-cat-' + group.category.id">
+                <header class="fo-cat__head">
+                    <span class="fo-cat__badge" aria-hidden="true"><i class="fa-solid {{ group.category.icon }}"></i></span>
+                    <div class="fo-cat__copy">
+                        <h2 class="fo-cat__name" [id]="'fo-cat-' + group.category.id">{{ group.category.name }}</h2>
+                        <p class="fo-cat__text">{{ group.category.text }}</p>
+                    </div>
+                    <span class="fo-cat__count">{{ group.features.length }} {{ group.features.length === 1 ? 'feature' : 'features' }}</span>
+                </header>
+                <div class="fo-cards">
+                    @for (feature of group.features; track feature.slug) {
+                        <a class="fo-card" [routerLink]="'/' + feature.slug" (click)="scrollToTop()">
+                            <span class="fo-card__mark" aria-hidden="true"><i class="fa-solid {{ feature.icon }}"></i></span>
+                            <span class="fo-card__top">
+                                <span class="fo-card__icon" aria-hidden="true"><i class="fa-solid {{ feature.icon }}"></i></span>
+                            </span>
+                            <span class="fo-card__title">{{ feature.name }}</span>
+                            <span class="fo-card__text">{{ feature.short }}</span>
+                            <span class="fo-card__more">Read more <span class="fo-card__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></span>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</section>
+
+<!-- Next steps -->
+<section class="fo-next" aria-labelledby="fo-next-title">
+    <div class="container">
+        <div class="fo-next__box">
+            <div class="fo-next__text">
+                <h2 id="fo-next-title" class="fo-next__title">Try it on your computer</h2>
+                <p>
+                    API Maker Launchpad is a free desktop app for macOS, Windows and Linux. It installs API Maker and starts
+                    Redis and your databases in Docker.
+                </p>
+            </div>
+            <div class="fo-next__actions">
+                <a class="fo-btn fo-btn--primary" routerLink="/download" (click)="scrollToTop()">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> Download
+                </a>
+                <a class="fo-btn" href="https://docs.apimaker.dev" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i> Read the docs
+                </a>
+                <a class="fo-btn" routerLink="/architectures" (click)="scrollToTop()">
+                    <i class="fa-solid fa-sitemap" aria-hidden="true"></i> Deployment architectures
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

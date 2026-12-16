@@ -1,0 +1,146 @@
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg-grid" aria-hidden="true"></div>
+
+    <div class="container">
+        <!-- One set of blocks; the grid places them for desktop, tablet and mobile -->
+        <div class="hero__grid">
+            <div class="hero__copy">
+                <p class="hero__eyebrow"><span class="hero__eyebrow-dot" aria-hidden="true"></span>Self-hosted backend engine · Built in Rust</p>
+                <!-- Main heading : the promise. Who writes what : AI the logic, API Maker everything around it -->
+                <!-- The three verbs are underlined by the cards below : hovering a card lights its verb. &ngsp; keeps the
+                     space between two elements, which Angular drops -->
+                <h1 id="hero-title" class="hero__title">
+                    <span class="hero__title-line hero__title-lead"><span class="hero__title-mark" aria-hidden="true">//</span>&ngsp;AI writes the logic.</span>
+                    <span class="hero__title-line"><span class="hero__title-brand">API Maker</span>&ngsp;<span class="hero__verb"
+                        data-verb="builds">builds</span>, <span class="hero__verb" data-verb="guards">guards</span>
+                        and <span class="hero__verb" data-verb="runs">runs</span> the rest.</span>
+                </h1>
+                <p class="hero__subtitle">Connect your database. You, or your AI, write only the business logic, in any of 8 languages.</p>
+
+                <!-- Proof strip : one fact for each verb of the promise (go_to_market.md 10.1), its page one click away.
+                     Numbers come from the docs : the API families, the databases, benchmarks (linode-shared-1-vcpu-1gb) -->
+                <ul class="hero-trio" aria-label="What API Maker does for you">
+                    @for (item of trio; track item.verb; let i = $index) {
+                        <li class="hero-trio__item" [style.--i]="i">
+                            <a class="hero-trio__card" [attr.data-verb]="item.key" [routerLink]="item.link" (click)="scrollToTop()" [attr.title]="item.title">
+                                <span class="hero-trio__verb"><i class="fa-solid" [class]="item.icon" aria-hidden="true"></i>{{ item.verb }}</span>
+                                <strong class="hero-trio__value">{{ item.value }}</strong>
+                                <span class="hero-trio__text">{{ item.text }}</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="hero__actions">
+                <div class="hero__buttons">
+                    <a routerLink="/download" (click)="scrollToTop()" class="hero__cta" title="Download API Maker Launchpad: free on your computer, for macOS, Windows and Linux">
+                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                        Start free on your computer
+                        <i class="fa-solid fa-arrow-right hero__cta-arrow" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://calendly.com/apimaker/api_maker_demo" target="_blank" rel="noopener" class="hero-download-btn" title="Book a demo of API Maker">
+                        <span class="hero-download-btn__icon" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i></span>
+                        <span>Book a <span class="hero__demo-long">30-minute </span>demo</span>
+                    </a>
+                </div>
+                <!-- Social proof, then the price model : one quiet line under the buttons -->
+                <div class="hero__meta">
+                    <!-- Jumps to the Google reviews further down -->
+                    <a href="#google-reviews" class="hero__proof" (click)="scrollToSection($event, 'google-reviews')">
+                        <span class="hero__proof-avatars" aria-hidden="true">
+                            <img src="../../assets/images/dipen_narola.webp" alt="" width="34" height="34" decoding="async">
+                            <img src="../../assets/images/pratik-santoki-review.webp" alt="" width="34" height="34" decoding="async">
+                            <img src="../../assets/images/vaidik-patel-review.webp" alt="" width="34" height="34" decoding="async">
+                            <img src="../../assets/images/shani-patel-review.webp" alt="" width="34" height="34" decoding="async">
+                        </span>
+                        <span class="hero__proof-body">
+                            <span class="hero__proof-stars" aria-hidden="true">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </span>
+                            <span class="hero__proof-text">5-star reviews on Google <i class="fa-solid fa-arrow-down hero__proof-arrow" aria-hidden="true"></i></span>
+                        </span>
+                    </a>
+                    <span class="hero__price" title="A perpetual licence per server: no bill per request or per user">
+                        <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                        <span><strong>Pay once</strong> per server</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Live diagram : databases, scaling, cache, self-healing, deployment and security -->
+            <div class="hero__visual">
+                <app-hero-live></app-hero-live>
+                <!-- Every way to deploy it, each with its own live diagram -->
+                <a routerLink="/architectures" (click)="scrollToTop()" class="hero__more">
+                    <span class="hero__more-icon" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span>
+                    <span class="hero__more-text">
+                        <strong>See all deployment architectures</strong>
+                        <small>From one VPS to a global, multi-tenant fleet, each one animated</small>
+                    </span>
+                    <i class="fa-solid fa-arrow-right hero__more-arrow" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <!-- Frame of reference : the backend frameworks API Maker replaces -->
+            <div class="hero__stack">
+                <p class="hero__stack-title">If your team builds backends with</p>
+                <!-- Each framework with the logo of its language -->
+                <ul class="hero__stack-list">
+                    <li title="C#">
+                        <svg class="hero__lang" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" focusable="false">
+                            <path fill="#9b4f96" d="M16 1.5l12.6 7.2v14.6L16 30.5 3.4 23.3V8.7z"/>
+                            <path fill="#68217a" d="M16 16l12.6-7.3v14.6L16 30.5z" opacity=".55"/>
+                            <path fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" d="M16.8 12.3a5.2 5.2 0 1 0 0 7.4"/>
+                            <path fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" d="M20.8 13v6M23.4 13v6M19.4 14.9h5.4M19.4 17.1h5.4"/>
+                        </svg>ASP.NET
+                    </li>
+                    <li title="Java">
+                        <svg class="hero__lang" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" focusable="false">
+                            <path fill="none" stroke="#e76f00" stroke-width="1.9" stroke-linecap="round" d="M15.8 2.3c2.8 2.5-3.9 4-1.4 7.6M19.8 4.6c1.8 1.7-2.4 2.7-1 5.3"/>
+                            <path fill="#5382a1" d="M7 13.3h15.5v6.5a6.2 6.2 0 0 1-6.2 6.2h-3.1A6.2 6.2 0 0 1 7 19.8z"/>
+                            <path fill="none" stroke="#5382a1" stroke-width="1.9" d="M22.3 15.2h1.8a2.8 2.8 0 0 1 0 5.6h-2"/>
+                            <path fill="none" stroke="#5382a1" stroke-width="1.9" stroke-linecap="round" d="M5 29.3h19.5"/>
+                        </svg>Spring Boot
+                    </li>
+                    <li title="PHP">
+                        <svg class="hero__lang" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" focusable="false">
+                            <ellipse cx="16" cy="16" rx="15.5" ry="9" fill="#777bb4"/>
+                            <text x="16" y="20" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="700" fill="#fff">php</text>
+                        </svg>Laravel
+                    </li>
+                    <li title="Ruby">
+                        <svg class="hero__lang" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" focusable="false">
+                            <path fill="#cc342d" d="M8.5 4h15l5.5 7.5L16 28.5 3 11.5z"/>
+                            <path fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" opacity=".6" d="M3 11.5h26M12 4l-3 7.5 7 17 7-17-3-7.5"/>
+                        </svg>Ruby on Rails
+                    </li>
+                    <li title="TypeScript">
+                        <svg class="hero__lang" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" focusable="false">
+                            <rect width="32" height="32" rx="4" fill="#3178c6"/>
+                            <path fill="#fff" d="M8.5 15h9.2v2.4h-3.3V27h-2.7v-9.6H8.5z"/>
+                            <path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M26.3 17.3c-.9-1.3-2.1-1.9-3.6-1.9-1.9 0-3.1.9-3.1 2.4 0 3.3 6.9 1.7 6.9 5.4 0 1.7-1.4 2.7-3.5 2.7-1.8 0-3.2-.7-4.2-2"/>
+                        </svg>NestJS
+                    </li>
+                    <li title="Python">
+                        <svg class="hero__lang" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" focusable="false">
+                            <path fill="#3776ab" d="M15.9 2.1c-7.1 0-6.7 3.1-6.7 3.1v3.2H16v1H6.5S2 8.8 2 16s4 7 4 7h2.3v-3.4s-.1-4 3.9-4h6.7s3.7.1 3.7-3.6V5.9s.6-3.8-6.7-3.8zm-3.8 2.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+                            <path fill="#ffd43b" d="M16.1 29.9c7.1 0 6.7-3.1 6.7-3.1v-3.2H16v-1h9.5S30 23.2 30 16s-4-7-4-7h-2.3v3.4s.1 4-3.9 4h-6.7s-3.7-.1-3.7 3.6v6.1s-.6 3.8 6.7 3.8zm3.8-2.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/>
+                        </svg>Django
+                    </li>
+                </ul>
+                <p class="hero__stack-verdict">
+                    API Maker replaces it for business apps, with the
+                    <strong><i class="fa-solid fa-bolt" aria-hidden="true"></i> APIs, security and operations already built</strong>, in
+                    <span class="hero__rust">
+                        <!-- Rust : the official logo (Simple Icons), black on a light page, white on a dark one -->
+                        <svg class="hero__rust-logo" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Rust" focusable="false">
+                            <path fill="currentColor" d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z"/>
+                        </svg>
+                        one Rust program
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

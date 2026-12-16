@@ -1,0 +1,311 @@
+// What the three pages of API Maker Enterprise share, on top of the look of /features : each component loads
+// ../../features/features.component.scss first (its tokens, its hero, its categories, its cards and its buttons), then this
+// file, then its own. Links set their colour on hover too : the global `a:hover` of the site turns them white.
+
+// ── Hero ──────────────────────────────────────────────────────
+.en-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.fo-btn {
+    min-height: 44px;
+
+    i { font-size: 0.85em; }
+}
+
+// ── Bands : white, then a light grey ──────────────────────────
+.en-band {
+    padding: clamp(3rem, 2.2rem + 2.6vw, 4.5rem) 0;
+    background: var(--fo-section);
+    scroll-margin-top: 70px;
+
+    &--alt { background: var(--fo-section-alt); }
+}
+
+.en-head {
+    max-width: 760px;
+    margin: 0 0 1.9rem;
+}
+
+.en-title {
+    margin: 0 0 0.55rem;
+    color: var(--fo-text);
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.en-sub {
+    max-width: 66ch;
+    margin: 0;
+    color: var(--fo-text-2);
+    font-size: 1.02rem;
+    line-height: 1.65;
+}
+
+// ── A list in parts, under the bar of links to them (part-bar) ──
+// The hero covers the band over the bar until the bar sticks
+.fo-hero { z-index: 21; }
+
+// A part opens under the menu and the bar
+.en-part { scroll-margin-top: 150px; }
+
+.en-search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 42px;
+    padding: 0 1rem;
+    border: 1px solid var(--fo-border);
+    border-radius: 999px;
+    background: var(--fo-surface);
+    color: var(--fo-text-3);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    input {
+        flex: 1 1 auto;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        color: var(--fo-text);
+        font: inherit;
+        font-size: 0.92rem;
+
+        &::placeholder { color: var(--fo-text-3); opacity: 1; }
+        &::-webkit-search-cancel-button { cursor: pointer; }
+    }
+
+    &:focus-within {
+        border-color: var(--fo-accent-2);
+        box-shadow: 0 0 0 3px var(--fo-chip-bg);
+    }
+}
+
+.en-none {
+    padding: 3rem 0;
+    color: var(--fo-text-2);
+    text-align: center;
+
+    button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--fo-accent-2);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover { text-decoration: underline; }
+    }
+}
+
+// ── Boxes ─────────────────────────────────────────────────────
+.en-two,
+.en-three {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.en-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.en-box {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.6rem;
+    border: 1px solid var(--fo-border);
+    border-radius: 20px;
+    background: var(--fo-surface);
+    box-shadow: var(--fo-shadow);
+    color: var(--fo-text-2);
+    line-height: 1.6;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.en-box:hover {
+    border-color: var(--fo-chip-border);
+    box-shadow: var(--fo-shadow-hover);
+    color: var(--fo-text-2);
+    transform: translateY(-3px);
+}
+
+a.en-box:focus-visible {
+    outline: 2px solid var(--fo-ring);
+    outline-offset: 3px;
+}
+
+.en-box__name {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.25rem;
+    color: var(--fo-text);
+    font-size: 1.12rem;
+    font-weight: 700;
+}
+
+.en-ticks {
+    display: grid;
+    gap: 0.6rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: 1.1rem minmax(0, 1fr);
+        gap: 0.55rem;
+        color: var(--fo-text-2);
+        font-size: 0.96rem;
+        line-height: 1.5;
+    }
+
+    i {
+        margin-top: 0.28rem;
+        color: var(--en-tick, var(--fo-code));
+        font-size: 0.82rem;
+    }
+}
+
+// ── Steps, in a row ───────────────────────────────────────────
+.en-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+
+    li {
+        position: relative;
+        padding-top: 3.1rem;
+        counter-increment: step;
+
+        &::before {
+            content: counter(step);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--fo-grad-btn);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        // The line to the next step
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 17px;
+            left: 48px;
+            right: -0.55rem;
+            height: 2px;
+            background: var(--fo-border);
+        }
+    }
+
+    h3 { margin: 0 0 0.3rem; color: var(--fo-text); font-size: 1.02rem; font-weight: 700; }
+    p { margin: 0; color: var(--fo-text-2); font-size: 0.94rem; line-height: 1.6; }
+}
+
+// ── Questions, beside a person to ask ─────────────────────────
+.en-ask {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.en-faqs {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.en-person {
+    position: sticky;
+    top: 92px;
+
+    .en-actions { margin-top: 1.2rem; }
+    p { margin: 0.4rem 0 0; }
+}
+
+.en-faq {
+    border: 1px solid var(--fo-border);
+    border-radius: 14px;
+    background: var(--fo-surface);
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.2rem;
+        border-radius: 14px;
+        color: var(--fo-text);
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker { display: none; }
+
+        &:focus-visible {
+            outline: 2px solid var(--fo-ring);
+            outline-offset: 2px;
+        }
+
+        i {
+            flex: none;
+            color: var(--fo-text-3);
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+    }
+
+    &[open] summary i { transform: rotate(180deg); }
+
+    p {
+        margin: 0;
+        padding: 0 1.2rem 1.1rem;
+        color: var(--fo-text-2);
+        line-height: 1.65;
+    }
+}
+
+// ── Smaller screens ───────────────────────────────────────────
+@media (max-width: 991.98px) {
+    .en-three,
+    .en-ask { grid-template-columns: minmax(0, 1fr); }
+    .en-person { position: static; }
+    .en-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .en-steps li:not(:last-child)::after { display: none; }
+}
+
+@media (max-width: 767.98px) {
+    .en-two { grid-template-columns: minmax(0, 1fr); }
+    .en-actions .fo-btn { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (max-width: 575.98px) {
+    .en-steps { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .en-steps li { padding: 0 0 0 3.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .en-box,
+    .en-search,
+    .en-faq summary i { transition: none; }
+    a.en-box:hover { transform: none; }
+}

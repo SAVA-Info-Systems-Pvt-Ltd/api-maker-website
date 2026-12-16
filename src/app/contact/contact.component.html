@@ -1,0 +1,166 @@
+<!-- header start -->
+<div class="inner-header-section d-flex align-items-center justify-content-center w-100">
+    <div class="inner-banner w-100">
+        <div class="container">
+            <div class="row align-items-center justify-content-between">
+                <div class="col-12 col-lg-6 col-md-6 col-sm-12">
+                    <div class="inner-banner-left">
+                        <span class="inner-banner-chip"><i class="fa-regular fa-comments" aria-hidden="true"></i> We read every message</span>
+                        <h1>Contact API Maker</h1>
+                        <p class="inner-banner-subtitle">A question, a project in mind or a partnership idea? Talk to the team that builds API Maker.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- header End -->
+
+<!-- Fastest ways to reach us -->
+<section class="ct-quick" aria-label="Ways to reach us">
+    <div class="container">
+        <div class="ct-quick__grid">
+            <a class="ct-quick__card ct-quick__card--demo" href="https://calendly.com/apimaker/api_maker_demo" target="_blank" rel="noopener">
+                <span class="ct-quick__icon"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span>
+                <span class="ct-quick__body"><strong>Book a demo</strong><small>Pick a time that suits you</small></span>
+                <i class="fa-solid fa-arrow-right ct-quick__arrow" aria-hidden="true"></i>
+            </a>
+            <a class="ct-quick__card" href="mailto:contact@apimaker.dev">
+                <span class="ct-quick__icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+                <span class="ct-quick__body"><strong>Email</strong><small>contact&#64;apimaker.dev</small></span>
+                <i class="fa-solid fa-arrow-right ct-quick__arrow" aria-hidden="true"></i>
+            </a>
+            <a class="ct-quick__card ct-quick__card--wa" href="https://wa.me/918866496158" target="_blank" rel="noopener">
+                <span class="ct-quick__icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+                <span class="ct-quick__body"><strong>WhatsApp</strong><small>Chat with us</small></span>
+                <i class="fa-solid fa-arrow-right ct-quick__arrow" aria-hidden="true"></i>
+            </a>
+            <a class="ct-quick__card" href="tel:+918866496158">
+                <span class="ct-quick__icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                <span class="ct-quick__body"><strong>Phone</strong><small>+91 88664 96158</small></span>
+                <i class="fa-solid fa-arrow-right ct-quick__arrow" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="ct-main">
+    <div class="container">
+        <div class="ct-main__grid">
+            <!-- The form -->
+            <div class="ct-form">
+                @if (state === 'sent') {
+                    <div class="ct-done" role="status">
+                        <span class="ct-done__icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                        <h2>Thank you, your message is on its way</h2>
+                        <p>The API Maker team will contact you soon, by email or phone.</p>
+                        <button type="button" class="ct-btn ct-btn--ghost" (click)="sendAnother()"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Send another message</button>
+                    </div>
+                } @else {
+                    <h2 class="ct-form__title">Send us a <span>message</span></h2>
+                    <p class="ct-form__sub">Tell us a little about your project. Fields with * are required.</p>
+
+                    <form #register="ngForm" (ngSubmit)="submitForm(register)" novalidate>
+                        <div class="ct-topics" role="group" aria-label="Topic">
+                            @for (topic of topics; track topic[1]) {
+                                <button type="button" class="ct-topic" [class.is-active]="userData.subject === topic[1]" [attr.aria-pressed]="userData.subject === topic[1]" (click)="pickTopic(topic[1])">
+                                    <i [class]="topic[0]" aria-hidden="true"></i>{{ topic[1] }}
+                                </button>
+                            }
+                        </div>
+
+                        <div class="ct-fields">
+                            <label class="ct-field">
+                                <span class="ct-field__label">Name *</span>
+                                <span class="ct-field__box"><i class="fa-regular fa-user" aria-hidden="true"></i>
+                                    <input type="text" name="name" [(ngModel)]="userData.name" #name="ngModel" autocomplete="name" required placeholder="Your name"></span>
+                                @if (name.invalid && (name.touched || register.submitted)) { <span class="ct-field__err">Please enter your name.</span> }
+                            </label>
+                            <label class="ct-field">
+                                <span class="ct-field__label">Email *</span>
+                                <span class="ct-field__box"><i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                    <input type="email" name="email" [(ngModel)]="userData.email" #email="ngModel" autocomplete="email" required email placeholder="you@company.com"></span>
+                                @if (email.invalid && (email.touched || register.submitted)) { <span class="ct-field__err">Please enter a valid email.</span> }
+                            </label>
+                            <label class="ct-field">
+                                <span class="ct-field__label">Company *</span>
+                                <span class="ct-field__box"><i class="fa-regular fa-building" aria-hidden="true"></i>
+                                    <input type="text" name="companyname" [(ngModel)]="userData.companyname" #companyname="ngModel" autocomplete="organization" required placeholder="Company name"></span>
+                                @if (companyname.invalid && (companyname.touched || register.submitted)) { <span class="ct-field__err">Please enter your company.</span> }
+                            </label>
+                            <label class="ct-field">
+                                <span class="ct-field__label">Mobile number (optional)</span>
+                                <span class="ct-field__box"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                                    <input type="tel" name="mobile" [(ngModel)]="userData.mobile" #mobile="ngModel" autocomplete="tel" inputmode="tel"
+                                        pattern="^\+?[0-9 ()-]{7,20}$" placeholder="+91 98765 43210"></span>
+                                @if (mobile.invalid && (mobile.touched || register.submitted)) { <span class="ct-field__err">Please enter a valid phone number.</span> }
+                            </label>
+                            <label class="ct-field ct-field--wide">
+                                <span class="ct-field__label">Subject *</span>
+                                <span class="ct-field__box"><i class="fa-solid fa-tag" aria-hidden="true"></i>
+                                    <input type="text" name="subject" [(ngModel)]="userData.subject" #subject="ngModel" required placeholder="What is it about?"></span>
+                                @if (subject.invalid && (subject.touched || register.submitted)) { <span class="ct-field__err">Pick a topic or write a subject.</span> }
+                            </label>
+                            <label class="ct-field ct-field--wide">
+                                <span class="ct-field__label">Message *</span>
+                                <span class="ct-field__box ct-field__box--area">
+                                    <textarea name="message" [(ngModel)]="userData.message" #message="ngModel" rows="5" required
+                                        placeholder="Your databases, what you want to build, your timeline…"></textarea></span>
+                                @if (message.invalid && (message.touched || register.submitted)) { <span class="ct-field__err">Please write your message.</span> }
+                            </label>
+                        </div>
+
+                        @if (state === 'failed') {
+                            <div class="ct-alert" role="alert">
+                                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                                <span>Your message could not be sent. Please try again, or write to <a href="mailto:contact@apimaker.dev">contact&#64;apimaker.dev</a>.</span>
+                            </div>
+                        }
+
+                        <div class="ct-form__foot">
+                            <button type="submit" class="ct-btn" [disabled]="state === 'sending'">
+                                @if (state === 'sending') {
+                                    <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Sending…
+                                } @else {
+                                    Send message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                                }
+                            </button>
+                            <span class="ct-form__privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> Only used to answer you.</span>
+                        </div>
+                    </form>
+                }
+            </div>
+
+            <!-- The office -->
+            <aside class="ct-side">
+                <div class="ct-office">
+                    <div class="ct-office__head">
+                        <span class="ct-office__icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                        <div>
+                            <h2>Our office</h2>
+                            <p>Office 4 &amp; 6, Gangotri Shopping Center, New Ranip, Ahmedabad, Gujarat, India - 382480</p>
+                        </div>
+                    </div>
+                    <div class="ct-office__map">
+                        <iframe [src]="mapUrl" width="100%" height="260" style="border:0; display:block;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" title="API Maker Office Location"></iframe>
+                    </div>
+                    <a class="ct-office__link" href="https://maps.app.goo.gl/2mtPQnGs2uFxA6SV8" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Get directions
+                    </a>
+                </div>
+
+                <div class="ct-next">
+                    <h2>What happens next</h2>
+                    <ol>
+                        <li><span>1</span><p><strong>We read your message</strong> and get back to you by email or phone.</p></li>
+                        <li><span>2</span><p><strong>We talk about your project</strong>: your databases, your apps and what you want to build.</p></li>
+                        <li><span>3</span><p><strong>We show API Maker</strong> on your use case in a demo.</p></li>
+                    </ol>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

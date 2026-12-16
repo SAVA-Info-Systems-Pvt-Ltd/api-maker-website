@@ -1,0 +1,113 @@
+<div class="dg" [class.is-full]="full" [class.is-stopped]="!playing" [style.--dg-w]="scene.layouts.wide.w"
+     [attr.role]="full ? 'dialog' : null" [attr.aria-modal]="full ? 'true' : null"
+     [attr.aria-label]="full ? 'Full canvas of the diagram' : null"
+     (focusin)="onFocusIn($event)" (focusout)="onFocusOut()">
+
+    <!-- Window bar -->
+    <div class="dg__bar">
+        <span class="dg__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="dg__title">
+            <img src="assets/images/logo-icon.svg" alt="" width="16" height="16">
+            <span class="dg__path"><span class="dg__path-root">api-maker<span class="dg__sep">/</span>@for (part of sectionParts; track $index) {{{ part }}<span class="dg__sep">/</span>}</span>{{ scene.id }}</span>
+        </span>
+        @if (!full) {
+            <button #expandButton type="button" class="dg__bar-btn" (click)="setFull(true)" title="Open on a full canvas you can zoom">
+                <i class="fa-solid fa-expand" aria-hidden="true"></i><span>Full canvas</span>
+            </button>
+        }
+        <span class="dg__live"><span class="dg__live-dot" aria-hidden="true"></span>Live</span>
+        @if (full) {
+            <button #closeButton type="button" class="dg__close" (click)="setFull(false)" title="Close (Esc)" aria-label="Close the full canvas">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        }
+    </div>
+
+    <!-- Live diagram -->
+    <div #stage class="dg__stage" [style.--ar-wide]="ratioWide" [style.--ar-tall]="ratioTall">
+        <canvas #canvas class="dg__canvas" role="img" [attr.aria-label]="scene.aria"></canvas>
+        @if (full) {
+            <div class="dg__zoom" role="group" aria-label="Zoom">
+                <button type="button" (click)="zoom(1 / 1.25)" title="Zoom out (-)" aria-label="Zoom out"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+                <span #zoomValue class="dg__zoom-value" aria-live="off">100%</span>
+                <button type="button" (click)="zoom(1.25)" title="Zoom in (+)" aria-label="Zoom in"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+                <span class="dg__zoom-sep" aria-hidden="true"></span>
+                <button type="button" (click)="fitView()" title="Fit to screen (0)" aria-label="Fit to screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+            </div>
+            <p class="dg__hint" aria-hidden="true">
+                <span><i class="fa-solid fa-magnifying-glass-plus"></i> Scroll or pinch to zoom</span>
+                <span><i class="fa-solid fa-hand"></i> Drag to move</span>
+                <span><kbd>Esc</kbd> to close</span>
+            </p>
+        }
+        <!-- Played once : the last frame stays under a glass that replays it. The camera setting only acts on the full canvas. -->
+        @if (glass) {
+            <app-anim-end label="Architecture diagram" [speed]="settings.speed" [autoAdvance]="settings.autoAdvance"
+                          [loop]="settings.loop" [traffic]="settings.traffic" [follow]="full ? settings.follow : null"
+                          (replay)="restart()" (closed)="closeGlass()"
+                          (speedChange)="updateSettings({ speed: $event })"
+                          (autoAdvanceChange)="updateSettings({ autoAdvance: $event })"
+                          (loopChange)="updateSettings({ loop: $event })"
+                          (trafficChange)="updateSettings({ traffic: $event })"
+                          (followChange)="updateSettings({ follow: $event })"></app-anim-end>
+        }
+    </div>
+
+    <!-- Colors of the requests, and the last event -->
+    <div class="dg__meta">
+        <ul class="dg__legend" aria-label="Legend">
+            @for (item of legend; track item.tone) {
+                <li><span class="dg__swatch" [style.--tone]="'var(--dg-' + item.tone + ')'" aria-hidden="true"></span>{{ item.label }}</li>
+            }
+            @if (secure) {
+                <li><i class="fa-solid fa-lock dg__seal" aria-hidden="true"></i>HTTPS and WSS up to Caddy</li>
+            }
+        </ul>
+        <p class="dg__log" aria-hidden="true"><span #logDot class="dg__log-dot"></span><span #logText class="dg__log-text"></span></p>
+    </div>
+
+    <!-- Live numbers : updated by the diagram -->
+    <dl class="dg__hud" [style.--metrics]="scene.metrics.length">
+        @for (metric of scene.metrics; track metric.label) {
+            <div class="dg__metric">
+                <dt>{{ metric.label }}</dt>
+                <dd><span #metricValue class="dg__value">{{ metric.initial }}</span><span class="dg__unit">{{ metric.unit }}</span></dd>
+            </div>
+        }
+    </dl>
+
+    <!-- Guided tour : one step per part of the story -->
+    <div class="dg__tour">
+        <div class="dg__steps" role="group" aria-label="Steps of the diagram" [style.--steps]="scene.steps.length">
+            @for (item of scene.steps; track item.label; let i = $index) {
+                <button #step type="button" class="dg__step"
+                        [class.is-active]="i === stepIndex" [class.is-done]="i < stepIndex"
+                        [attr.aria-pressed]="i === stepIndex" (click)="goTo(i)">
+                    <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>
+                    <span class="dg__step-label"><span class="dg__step-num">{{ i + 1 }}.</span> {{ item.label }}</span>
+                    <span class="dg__step-bar" aria-hidden="true"></span>
+                </button>
+            }
+        </div>
+        <!-- Every caption is in the page, the one of the current step is shown -->
+        <div class="dg__captions">
+            @for (item of scene.steps; track item.label; let i = $index) {
+                <p class="dg__caption" [class.is-active]="i === stepIndex" [attr.aria-hidden]="i !== stepIndex">
+                    <strong>{{ item.title }}</strong> {{ item.text }}
+                </p>
+            }
+        </div>
+    </div>
+
+    <!-- Player bar -->
+    <app-anim-controls label="Architecture diagram" [playing]="playing" [ended]="ended" [speed]="settings.speed"
+                       [autoAdvance]="settings.autoAdvance" [loop]="settings.loop" [traffic]="settings.traffic" [follow]="settings.follow"
+                       [canExpand]="true" [zoomable]="true" [expanded]="full"
+                       (playChange)="setPlaying($event)" (prev)="move(-1)" (next)="move(1)" (restart)="restart()"
+                       (speedChange)="updateSettings({ speed: $event })"
+                       (autoAdvanceChange)="updateSettings({ autoAdvance: $event })"
+                       (loopChange)="updateSettings({ loop: $event })"
+                       (trafficChange)="updateSettings({ traffic: $event })"
+                       (followChange)="updateSettings({ follow: $event })"
+                       (expand)="setFull($event)" (reset)="resetSettings()"></app-anim-controls>
+</div>

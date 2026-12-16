@@ -1,0 +1,144 @@
+:host {
+    --bp-frame: rgba(241, 245, 249, 0.9);
+    --bp-frame-edge: rgba(15, 23, 42, 0.16);
+    --bp-region: rgba(3, 128, 208, 0.04);
+    --bp-region-edge: rgba(3, 128, 208, 0.35);
+    --bp-wire: rgba(15, 23, 42, 0.22);
+    --bp-node: #ffffff;
+    --bp-node-edge: rgba(15, 23, 42, 0.16);
+    --bp-am: #f3f8fe;
+    --bp-am-edge: #0a8f4f;
+    --bp-pod: rgba(3, 128, 208, 0.16);
+    --bp-bar: rgba(12, 83, 164, 0.55);
+    --bp-line: rgba(15, 23, 42, 0.22);
+    --bp-line-faint: rgba(15, 23, 42, 0.1);
+    --bp-badge: #f1f5f9;
+    --bp-event: #db2777;
+    --bp-sync: #0891b2;
+    --bp-ok: #059669;
+    --bp-info: #0380d0;
+    --bp-a: #0284c7;
+    --bp-b: #c026d3;
+    --bp-c: #ea580c;
+    --bp-d: #0d9488;
+    --bp-warn: #d97706;
+    --bp-bad: #dc2626;
+
+    display: block;
+}
+
+:host-context([data-theme="dark"]) {
+    --bp-frame: rgba(15, 30, 52, 0.7);
+    --bp-frame-edge: rgba(148, 163, 184, 0.24);
+    --bp-region: rgba(96, 165, 250, 0.05);
+    --bp-region-edge: rgba(96, 165, 250, 0.4);
+    --bp-wire: rgba(148, 163, 184, 0.3);
+    --bp-node: #0d192b;
+    --bp-node-edge: rgba(148, 163, 184, 0.26);
+    --bp-am: #0e1f36;
+    --bp-am-edge: #34d399;
+    --bp-pod: rgba(96, 165, 250, 0.2);
+    --bp-bar: rgba(226, 232, 240, 0.6);
+    --bp-line: rgba(226, 232, 240, 0.3);
+    --bp-line-faint: rgba(226, 232, 240, 0.14);
+    --bp-badge: #e2e8f0;
+    --bp-event: #f472b6;
+    --bp-sync: #22d3ee;
+    --bp-ok: #34d399;
+    --bp-info: #60a5fa;
+    --bp-a: #38bdf8;
+    --bp-b: #e879f9;
+    --bp-c: #fb923c;
+    --bp-d: #2dd4bf;
+    --bp-warn: #fbbf24;
+    --bp-bad: #f87171;
+}
+
+.bp {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.bp__frame {
+    fill: var(--bp-frame);
+    stroke: var(--bp-frame-edge);
+    stroke-width: 1.5;
+
+    &--region {
+        fill: var(--bp-region);
+        stroke: var(--tone, var(--bp-region-edge));
+        stroke-dasharray: 7 6;
+    }
+
+    &--cluster {
+        fill: none;
+        stroke: var(--tone, var(--bp-info));
+        stroke-dasharray: 5 4;
+        opacity: 0.7;
+    }
+}
+
+.bp__wire {
+    fill: none;
+    stroke: var(--bp-wire);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+
+    // HTTPS and secure WebSockets from the apps to Caddy
+    &--https,
+    &--tls { stroke: color-mix(in srgb, var(--bp-ok) 60%, transparent); }
+
+    &--ws,
+    &--wss {
+        stroke: var(--bp-event);
+        stroke-dasharray: 6 5;
+        opacity: 0.7;
+    }
+
+    &--sync {
+        stroke: var(--bp-sync);
+        stroke-dasharray: 2 5;
+        stroke-width: 2;
+    }
+
+    &--tunnel {
+        stroke-width: 5;
+        opacity: 0.6;
+    }
+
+    &--dashed { stroke-dasharray: 5 5; }
+}
+
+.bp__tile {
+    fill: var(--bp-node);
+    stroke: var(--bp-node-edge);
+    stroke-width: 1.5;
+
+    &--am {
+        fill: var(--bp-am);
+        stroke: var(--bp-am-edge);
+        stroke-width: 1.8;
+    }
+}
+
+.bp__pod { fill: var(--bp-pod); }
+.bp__bar { fill: var(--bp-bar); }
+.bp__systemd { fill: color-mix(in srgb, var(--bp-ok) 30%, transparent); }
+
+.bp__badge {
+    fill: var(--dot, var(--bp-badge));
+    opacity: 0.9;
+}
+
+.bp__line { fill: var(--bp-line); }
+.bp__line--faint { fill: var(--bp-line-faint); }
+
+// A place for one more server : dashed outline only
+.is-ghost {
+    fill: none;
+    stroke: var(--bp-frame-edge);
+    stroke-dasharray: 5 4;
+}

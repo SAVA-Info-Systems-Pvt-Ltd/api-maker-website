@@ -1,0 +1,79 @@
+<dialog #dialog class="site-search" aria-labelledby="site-search-title" (close)="onClosed()" (click)="onDialogClick($event)">
+    <div class="ss-panel">
+        <h2 id="site-search-title" class="ss-hidden">Search the pages of apimaker.dev</h2>
+
+        <!-- What is typed -->
+        <div class="ss-head">
+            <i class="fa-solid fa-magnifying-glass ss-head__icon" aria-hidden="true"></i>
+            <input #input class="ss-head__input" type="text" role="combobox" autocomplete="off" autocapitalize="off"
+                   spellcheck="false" enterkeyhint="go" placeholder="Search pages, features, comparisons, videos…"
+                   aria-label="Search the site" aria-autocomplete="list" aria-expanded="true" aria-controls="site-search-list"
+                   [attr.aria-activedescendant]="flat.length ? 'site-search-item-' + active : null"
+                   [value]="query" (input)="onInput(input.value)" (keydown)="onKeydown($event)">
+            @if (query) {
+                <button type="button" class="ss-head__clear" (click)="clear()" aria-label="Clear the search">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            }
+            <button type="button" class="ss-head__close" (click)="close()" aria-label="Close the search">
+                <kbd>Esc</kbd>
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- The pages : in groups, the best first -->
+        <div #list class="ss-body" id="site-search-list" role="listbox" aria-label="Pages">
+            @for (group of groups; track group.name) {
+                <div class="ss-group" role="group" [attr.aria-label]="group.name">
+                    <div class="ss-group__name" aria-hidden="true">
+                        {{ group.name }}
+                        @if (query.trim()) { <span class="ss-group__count">{{ group.items.length }}</span> }
+                    </div>
+                    @for (found of group.items; track found.page.path) {
+                        <a class="ss-item" role="option"
+                           [id]="'site-search-item-' + indexOf(found)"
+                           [class.is-active]="indexOf(found) === active"
+                           [attr.aria-selected]="indexOf(found) === active"
+                           [href]="found.page.path"
+                           [attr.target]="isOutside(found.page) ? '_blank' : null"
+                           [attr.rel]="isOutside(found.page) ? 'noopener' : null"
+                           (pointermove)="hover(indexOf(found))"
+                           (click)="onItemClick($event, found.page)">
+                            <span class="ss-item__icon"><i class="fa-solid" [ngClass]="found.page.icon" aria-hidden="true"></i></span>
+                            <span class="ss-item__body">
+                                <span class="ss-item__title">@for (part of found.parts; track $index) {@if (part.marked) {<mark>{{ part.text }}</mark>} @else {{{ part.text }}}}</span>
+                                <span class="ss-item__text">{{ found.page.text }}</span>
+                            </span>
+                            @if (isOutside(found.page)) {
+                                <i class="fa-solid fa-arrow-up-right-from-square ss-item__out" aria-hidden="true" title="Opens in a new tab"></i>
+                            }
+                            <span class="ss-item__go" aria-hidden="true"><kbd>↵</kbd></span>
+                        </a>
+                    }
+                </div>
+            }
+
+            @if (query.trim() && !flat.length) {
+                <div class="ss-empty">
+                    <span class="ss-empty__icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+                    <p class="ss-empty__title">No page matches “{{ query.trim() }}”</p>
+                    <p class="ss-empty__text">Try another word, or look in the documentation.</p>
+                    <a class="ss-empty__docs" [href]="docsSearch" target="_blank" rel="noopener">
+                        Search the docs for “{{ query.trim() }}”
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </div>
+            }
+        </div>
+
+        <!-- What the keys do -->
+        <div class="ss-foot">
+            <span class="ss-foot__hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> choose</span>
+            <span class="ss-foot__hint" aria-hidden="true"><kbd>↵</kbd> open</span>
+            <span class="ss-foot__hint ss-foot__hint--wide" aria-hidden="true"><kbd>{{ isMac ? '⌘' : 'Ctrl' }}</kbd><kbd>↵</kbd> new tab</span>
+            <span class="ss-foot__count" aria-live="polite">
+                @if (query.trim()) { {{ flat.length }} {{ flat.length === 1 ? 'page' : 'pages' }} found } @else { {{ count }} pages }
+            </span>
+        </div>
+    </div>
+</dialog>

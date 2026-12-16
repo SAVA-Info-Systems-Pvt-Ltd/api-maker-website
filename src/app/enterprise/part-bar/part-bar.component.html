@@ -1,0 +1,14 @@
+<div class="container pb-row">
+    <ul class="pb-links" [attr.aria-label]="label">
+        @for (part of parts; track part.id) {
+            <li>
+                <a class="pb-link" [class.is-on]="current() === part.id" [attr.data-part]="part.id" [href]="path + '#' + part.id"
+                   [style.--tone]="part.color ?? null" [attr.aria-current]="current() === part.id ? 'true' : null"
+                   (click)="jump($event, part.id)">
+                    <i class="fa-solid {{ part.icon }}" aria-hidden="true"></i> {{ part.name }}
+                </a>
+            </li>
+        }
+    </ul>
+</div>
+<ng-content></ng-content>

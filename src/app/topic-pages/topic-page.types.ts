@@ -1,0 +1,248 @@
+import type { FeatureCodeLang } from '../features/feature-page/feature-code';
+import type { VideoEntry } from '../videos/videos.types';
+
+/*
+ * Content of a topic page : a comparison (/compare), the REST API of one database (/rest-api) or a guide (/guides).
+ * Every claim must be true today. A fact about API Maker comes from the docs or the code ; a fact about another product
+ * comes from its own pages, listed in `sources`, with the day they were read in `checked`.
+ */
+
+// A key fact of the "At a glance" card
+export interface TopicFact {
+    icon: string;   // Font Awesome class
+    label: string;
+    value: string;
+}
+
+// A button of the hero : a page of this site (path) or another site (url)
+export interface TopicAction {
+    label: string;
+    icon: string;
+    path?: string;
+    url?: string;
+}
+
+export interface TopicSnippet {
+    title: string;
+    file: string;           // shown in the header of the code block
+    code: string;
+    lang?: FeatureCodeLang; // guessed from the file when missing
+    note?: string;
+}
+
+export interface TopicStep {
+    title: string;
+    text: string;
+}
+
+// A logo the site keeps, drawn for light backgrounds : a database (assets/images/local-run/databases) or a language
+// (assets/images/languages). topic-logos.ts gives the file and the name of each one.
+export type TopicLogo =
+    | 'mongodb' | 'postgresql' | 'mysql' | 'mariadb' | 'sqlserver' | 'oracle' | 'tidb' | 'percona'
+    | 'typescript' | 'javascript' | 'nodejs' | 'python' | 'php' | 'csharp' | 'go' | 'rust' | 'java' | 'kotlin';
+
+export interface TopicRow {
+    label: string;
+    values: string[];       // one per column
+    logos?: TopicLogo[][];  // shown above the value of the same column ; [] for none
+}
+
+// ── The board : one tile per question a reader who is not a developer asks, the answer of each product beside ──
+
+// What a lane draws above its sentence
+export type TopicFigure =
+    | { kind: 'logos'; groups: { label: string; logos: TopicLogo[]; more?: string }[] }  // more : a chip after the logos
+    | { kind: 'icons'; items: { icon: string; label: string; path?: string }[]; more?: { label: string; path: string } }
+    | { kind: 'sticks'; gb: number; of?: number; caption: string }  // memory : a stick a GB, gb filled, `of` in all
+    | { kind: 'price'; value: string; unit: string }
+    | { kind: 'speed'; low: number; high: number; max: number; unit: string };  // a dial : the band low to high
+
+export interface TopicLane {
+    name: string;           // 'API Maker' for the first lane, else the other product
+    text: string;           // one or two short sentences
+    figure?: TopicFigure;
+}
+
+export interface TopicTile {
+    icon: string;           // Font Awesome class of the question
+    theme: string;          // 'Freedom'
+    ask: string;            // the question, in the words of the reader
+    lead?: string;          // what API Maker gives more of, on a badge : only when the lanes show it
+    lanes: TopicLane[];     // API Maker first
+    link?: { label: string; path: string };
+    wide?: boolean;         // the whole width of the board, its lanes side by side : many icons, or a lane alone
+}
+
+// One side of "Choose … if"
+export interface TopicSide {
+    name: string;
+    icon: string;
+    items: string[];
+}
+
+export interface TopicCard {
+    icon: string;           // Font Awesome class, solid unless it names its style ('fa-brands fa-aws')
+    title: string;
+    text: string;
+    path?: string;          // the card opens this page of the site
+    url?: string;           // or this page of another site, in a new tab
+    mark?: string;          // a letter in a circle in place of the icon : the first letter of another product
+    leads?: string[];       // what API Maker gives more of, on small badges
+}
+
+export interface TopicLink {
+    label: string;
+    path: string;
+    text: string;
+    icon: string;
+}
+
+// ── A benchmark : API Maker and another product measured on the same server ──────────────────────────────────
+// Every number comes from the data file of the run (src/app/shared/*-benchmark-data.ts), never typed on a page.
+
+// A number : the bars are drawn from `value`, the reader sees `text`
+export interface TopicMeasure {
+    value: number;
+    text: string;           // '4,960', '4 min 40 s'
+    none?: boolean;         // the product has no such number : `text` says why, and no bar is drawn
+}
+
+// One measure, API Maker against the other product (and the products of the section's `also`)
+export interface TopicDuel {
+    icon: string;
+    label: string;          // what was measured, in plain words
+    unit: string;           // under the label : 'requests a second'
+    better: 'more' | 'less';
+    us: TopicMeasure;
+    them: TopicMeasure;
+    also?: TopicMeasure[];  // one for each name of the section's `also`
+    lead: string;           // the badge : '7.9× more'
+}
+
+// What the bars of a race can show : the reader switches between them
+export interface TopicMetric {
+    label: string;          // 'Answers a second'
+    unit: string;           // after each value : 'req/s', 'ms'
+    better: 'more' | 'less';
+    digits?: number;        // decimals a value shows : 1 when missing
+}
+
+// A database of a race : the reader switches between them, and sees the groups of the one picked
+export interface TopicRaceSet {
+    label: string;          // 'PostgreSQL' : the `set` of its groups
+    logo?: TopicLogo;
+}
+
+// An API on both products, or on one : `missing` says why the other side has no bar
+export interface TopicRaceRow {
+    label: string;
+    us?: number[];          // one value per metric
+    them?: number[];
+    also?: (number[] | string)[];   // one for each name of the section's `also` : its values, or why it has none
+    missing?: string;
+}
+
+export interface TopicRaceGroup {
+    title: string;
+    text?: string;          // what each side ran
+    rows: TopicRaceRow[];
+    set?: string;           // shown only when this set of the section's `sets` is picked ; without it, always
+}
+
+// A set of settings of the other product, tried before its measured runs : the fastest is kept
+export interface TopicTry {
+    label: string;          // 'The settings of its official Docker Compose example'
+    chips: string[];        // what was set : 'LOG_LEVEL=info'
+    values: number[];       // one per measure of the section
+    text?: string;          // under the bars : what the server did
+    kept?: boolean;         // the settings of the measured runs
+}
+
+// A step of a request on its way from the app to the database
+export interface TopicHop {
+    icon: string;
+    name: string;
+    text: string;           // what it does there
+    cpu?: string;           // its share of the CPU under load : '0.54 vCPU'
+    box?: boolean;          // a container of its own
+    logo?: TopicLogo | 'api-maker';  // in place of the icon
+}
+
+export interface TopicPath {
+    name: string;           // 'API Maker' first
+    hops: TopicHop[];
+    cost: string;           // '0.40 ms'
+    costLabel: string;      // 'of CPU for each read'
+}
+
+// A part of a server in squares of memory : its color is a tone of the page (0 : API Maker)
+export interface TopicBlockPart {
+    name: string;
+    role: string;           // what it does, in two or three words
+    mb: number;
+    tone: number;
+}
+
+export interface TopicBlockSide {
+    name: string;           // 'API Maker' first
+    total: string;          // '83 MB'
+    parts: TopicBlockPart[];
+}
+
+export interface TopicSpec {
+    icon: string;
+    label: string;
+    value: string;
+}
+
+interface SectionHead {
+    title: string;
+    accent: string;         // end of the title, in the colors of the brand
+    intro?: string;
+    id?: string;            // the anchor of the section : /compare/supabase#benchmark
+    nav?: { label: string; icon: string };  // a link of "On this page", above the sections
+    note?: string;          // under the section : how to read it
+}
+
+export type TopicSection =
+    | SectionHead & { kind: 'table'; rowTitle: string; columns: string[]; rows: TopicRow[] }  // rowTitle : head of the first column
+    | SectionHead & { kind: 'board'; tiles: TopicTile[] }
+    | SectionHead & { kind: 'choose'; sides: TopicSide[] }
+    | SectionHead & { kind: 'steps'; steps: TopicStep[] }
+    | SectionHead & { kind: 'cards'; cards: TopicCard[] }
+    | SectionHead & { kind: 'code'; snippets: TopicSnippet[] }
+    | SectionHead & { kind: 'list'; items: string[] }
+    // vs : the other product ; also : more products beside it, in the same order as each duel's or row's `also`
+    | SectionHead & { kind: 'duels'; vs: string; also?: string[]; duels: TopicDuel[] }
+    | SectionHead & { kind: 'race'; vs: string; also?: string[]; metrics: TopicMetric[]; groups: TopicRaceGroup[]; sets?: TopicRaceSet[] }
+    // tries : the settings of the other product, one scale ; us : what API Maker gave with its defaults, beside them
+    | SectionHead & { kind: 'tries'; vs: string; measures: TopicMetric[]; tries: TopicTry[]; us: { label: string; values: number[]; text: string } }
+    | SectionHead & { kind: 'paths'; paths: TopicPath[] }
+    | SectionHead & { kind: 'blocks'; unit: number; sides: TopicBlockSide[] }  // unit : MB a square
+    | SectionHead & { kind: 'specs'; specs: TopicSpec[]; steps?: TopicStep[] };
+
+export interface TopicPage {
+    path: string;                               // '/compare/supabase'
+    name: string;                               // last step of the breadcrumb
+    parent?: { name: string; path: string };    // the list page of the family
+    metaTitle: string;
+    metaDescription: string;                    // at most 160 characters
+    chip: { icon: string; label: string };
+    // The edition the page is about, beside the chip : 'open' (free and open source) or 'enterprise' (API Maker
+    // Enterprise alone, with where it is sold under the answer). None : a page about both, or about another product.
+    edition?: 'open' | 'enterprise';
+    title: string;                              // the h1
+    answer: string;                             // the direct answer : the first thing on the page
+    checked?: string;                           // when the facts about other products were read
+    factsTitle?: string;                        // "At a glance" when missing
+    facts?: TopicFact[];
+    actions: TopicAction[];
+    sections: TopicSection[];
+    video?: VideoEntry;
+    faqs?: { q: string; a: string }[];
+    sources?: { label: string; url: string }[];
+    related: TopicLink[];
+    markdown?: boolean;                         // also written as <path>.md for AI assistants (build-work/llms.ts) ; the page opens it on a click
+    jsonLd?: Record<string, unknown>[];         // more structured data : a Dataset for a benchmark
+    dataLicense?: { name: string; url: string };    // the license of the numbers on the page : shown under the sources, and the `license` of its Dataset
+}

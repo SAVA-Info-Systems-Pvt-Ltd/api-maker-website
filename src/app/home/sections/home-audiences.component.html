@@ -1,0 +1,32 @@
+<section class="aud" aria-labelledby="aud-title">
+    <div class="container">
+        <header class="aud__head">
+            <span class="section-chip"><i class="fa-regular fa-compass" aria-hidden="true"></i> Who it is for</span>
+            <h2 id="aud-title" class="aud__title">Made for teams that <span>ship business software</span></h2>
+        </header>
+
+        <div class="aud__grid">
+            @for (audience of audiences; track audience.id) {
+                <article class="aud-card" [attr.data-kind]="audience.id">
+                    <div class="aud-card__head">
+                        <span class="aud-card__icon" aria-hidden="true"><i class="fa-solid" [class]="audience.icon"></i></span>
+                        <p class="aud-card__who">{{ audience.who }}</p>
+                    </div>
+                    <h3 class="aud-card__title">{{ audience.title }}</h3>
+                    <ul class="aud-card__points">
+                        @for (point of audience.points; track point) {
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>{{ point }}</li>
+                        }
+                    </ul>
+                    @if (audience.cta.href) {
+                        <a class="aud-card__cta" [href]="audience.cta.href" target="_blank" rel="noopener">{{ audience.cta.text }}
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    } @else {
+                        <a class="aud-card__cta" [routerLink]="audience.cta.link">{{ audience.cta.text }}
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    }
+                </article>
+            }
+        </div>
+    </div>
+</section>

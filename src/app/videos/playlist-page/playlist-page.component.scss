@@ -1,0 +1,320 @@
+@use '../videos-theme' as vx;
+
+@include vx.page-base;
+
+// ── Hero ──────────────────────────────────────────────────────
+.pl-hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.pl-hero__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1.1rem;
+}
+
+.pl-hero__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--tone) 14%, var(--vx-surface));
+    color: var(--tone);
+    font-size: 1.3rem;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tone) 35%, transparent);
+}
+
+.pl-hero__title {
+    margin: 0 0 0.9rem;
+    color: var(--vx-text);
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.pl-hero__lead {
+    max-width: 640px;
+    margin: 0 0 1.7rem;
+    color: var(--vx-text-2);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.pl-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+// What the visitor watched of this playlist
+// The feature pages of the topic
+.pl-hero__read {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.9rem;
+    margin: -0.7rem 0 1.6rem;
+    color: var(--vx-text-2);
+    font-size: 0.92rem;
+
+    a {
+        color: var(--vx-text);
+        font-weight: 600;
+        text-underline-offset: 3px;
+    }
+}
+
+.pl-progress {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 420px;
+    margin: -0.5rem 0 1.5rem;
+}
+
+.pl-progress__text {
+    color: var(--vx-text-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    i { margin-right: 0.3rem; color: var(--vx-watched); }
+}
+
+.pl-progress__bar {
+    display: block;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--vx-surface-2);
+    box-shadow: inset 0 0 0 1px var(--vx-border);
+
+    span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--vx-grad);
+    }
+}
+
+// Three thumbnails, stacked like a deck : the first one on top
+.pl-deck {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10.5;
+    margin: 0 1.5rem;
+
+    &:hover {
+        .pl-deck__card--1 { transform: translate(-6%, -9%) rotate(-5deg) scale(0.9); }
+        .pl-deck__card--2 { transform: translate(6%, -9%) rotate(5deg) scale(0.9); }
+        .pl-deck__play { transform: translate(-50%, -50%) scale(1.08); }
+    }
+}
+
+.pl-deck__card {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 24px 48px -24px rgba(2, 6, 23, 0.6), 0 0 0 1px rgba(148, 163, 184, 0.2);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    &--0 { z-index: 3; }
+    &--1 { z-index: 2; transform: translate(-4%, -7%) rotate(-3deg) scale(0.92); filter: brightness(0.75); }
+    &--2 { z-index: 1; transform: translate(4%, -7%) rotate(3deg) scale(0.92); filter: brightness(0.75); }
+}
+
+.pl-deck__play {
+    position: absolute;
+    z-index: 4;
+    top: calc(50% + 6%);
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--vx-grad-btn);
+    color: #ffffff;
+    font-size: 1.4rem;
+    box-shadow: 0 16px 40px -10px rgba(3, 128, 208, 0.75);
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease;
+
+    i { margin-left: 0.18em; }
+}
+
+// ── The videos ────────────────────────────────────────────────
+.pl-list__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin: 0 0 1.4rem;
+}
+
+.pl-list__title {
+    margin: 0;
+    color: var(--vx-text);
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.pl-videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &--list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.45rem;
+    }
+}
+
+// The videos of the topic that are in other parts of the course
+.pl-extras {
+    margin-top: 2.75rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--vx-border);
+}
+
+.pl-extras__title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.35rem;
+    color: var(--vx-text);
+    font-size: 1.2rem;
+    font-weight: 700;
+
+    i { color: var(--tone, var(--vx-accent-2)); font-size: 0.9em; }
+}
+
+.pl-extras__text {
+    margin: 0 0 1.1rem;
+    color: var(--vx-text-3);
+    font-size: 0.92rem;
+}
+
+// The part before and after this one
+.pl-pager {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.pl-pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    background: var(--vx-surface);
+    border: 1px solid var(--vx-border);
+    box-shadow: var(--vx-shadow);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        border-color: var(--vx-chip-border);
+
+        .pl-pager__name { color: var(--vx-accent-2); }
+    }
+
+    &--next {
+        grid-column: 2;
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    @include vx.focus-ring(3px);
+}
+
+.pl-pager__dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--vx-text-3);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.pl-pager__name {
+    color: var(--vx-text);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+// ── The other playlists, and the course ───────────────────────
+.pl-others {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 2rem 0 0;
+    color: var(--vx-text-3);
+    font-size: 0.9rem;
+}
+
+.pl-others__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    background: var(--vx-surface);
+    border: 1px solid var(--vx-border);
+    color: var(--vx-text);
+    font-weight: 600;
+    text-decoration: none;
+
+    i { color: var(--tone, var(--vx-accent-2)); font-size: 0.85em; }
+
+    &:hover {
+        color: var(--vx-text);
+        border-color: var(--vx-chip-border);
+    }
+
+    @include vx.focus-ring(2px);
+}
+
+// ── Smaller screens ───────────────────────────────────────────
+@media (max-width: 991.98px) {
+    .pl-hero__layout { grid-template-columns: minmax(0, 1fr); }
+
+    .pl-deck {
+        max-width: 520px;
+        width: 100%;
+        margin: 1rem auto 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pl-pager { grid-template-columns: minmax(0, 1fr); }
+
+    .pl-pager__link--next { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pl-deck__card,
+    .pl-pager__link { transition: none; }
+}

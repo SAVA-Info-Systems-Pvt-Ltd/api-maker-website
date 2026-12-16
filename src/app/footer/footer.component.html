@@ -1,0 +1,172 @@
+<!-- footer start -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="sf-top">
+
+            <!-- Brand -->
+            <div class="sf-brand">
+                <a routerLink="/" (click)="scrollToTop()" class="sf-logo-link">
+                    <img class="logo-on-light" src="../../assets/images/logo.svg" width="95" height="44" alt="API Maker® - The open source backend engine" title="API Maker® - The open source backend engine" loading="lazy" decoding="async">
+                    <img class="logo-on-dark" src="../../assets/images/logo-dark.svg" width="95" height="44" alt="API Maker® - The open source backend engine" title="API Maker® - The open source backend engine" loading="lazy" decoding="async">
+                </a>
+                <div class="sf-cta">
+                    <a routerLink="/download" (click)="scrollToTop()" class="sf-btn sf-btn-primary"><i class="fa-solid fa-download"></i> Download</a>
+                    <a href="https://docs.apimaker.dev" target="_blank" rel="noopener" class="sf-btn sf-btn-ghost"><i class="fa-solid fa-book"></i> Read the docs</a>
+                </div>
+                <div class="sf-socials">
+                    @if (github) {
+                        <a [href]="github" aria-label="API Maker on GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                    }
+                    <a href="https://x.com/api_maker" aria-label="API Maker on X" title="X" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://www.youtube.com/@api_maker" aria-label="API Maker on YouTube" title="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.linkedin.com/company/api-maker/" aria-label="API Maker on LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://dev.to/apimaker" aria-label="API Maker on DEV" title="DEV" target="_blank" rel="noopener"><i class="fa-brands fa-dev"></i></a>
+                    <a href="https://www.facebook.com/people/API-Maker/100066612363965/" aria-label="API Maker on Facebook" title="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <!-- Product -->
+            <nav class="sf-col" aria-label="Product">
+                <h2 class="sf-col-title">Product</h2>
+                <ul class="sf-links">
+                    <li><a routerLink="/features" (click)="scrollToTop()">Features</a></li>
+                    <li><a routerLink="/supabase-alternative" (click)="scrollToTop()">Supabase alternative</a></li>
+                    <li><a routerLink="/open-source" (click)="scrollToTop()">Open source</a></li>
+                    <li><a routerLink="/api-security-report" (click)="scrollToTop()">Security report</a></li>
+                    <li><a routerLink="/architectures" (click)="scrollToTop()">Architectures</a></li>
+                    <li><a routerLink="/benchmarks" (click)="scrollToTop()">Benchmarks</a></li>
+                    <!-- Hidden for now, page still open by direct URL. Enable later. -->
+                    <li><a routerLink="/platform-tree" (click)="scrollToTop()">API routes</a></li>
+                </ul>
+            </nav>
+
+            <!-- Resources -->
+            <nav class="sf-col" aria-label="Resources">
+                <h2 class="sf-col-title">Resources</h2>
+                <ul class="sf-links">
+                    <li><a href="https://docs.apimaker.dev" target="_blank" rel="noopener">Docs <i class="fa-solid fa-arrow-up-right-from-square sf-ext"></i></a></li>
+                    <li><a routerLink="/videos" (click)="scrollToTop()">Videos</a></li>
+                    <li><a routerLink="/download" (click)="scrollToTop()">Download</a></li>
+                    <li><a routerLink="/api-maker-one-click-install-options" (click)="scrollToTop()">Install options</a></li>
+                    @if (namesEnterprise) {
+                        <li><a routerLink="/enterprise" (click)="scrollToTop()">Enterprise</a></li>
+                    }
+                    <li><a routerLink="/faq" (click)="scrollToTop()">FAQs</a></li>
+                </ul>
+            </nav>
+
+            <!-- Company -->
+            <nav class="sf-col" aria-label="Company">
+                <h2 class="sf-col-title">Company</h2>
+                <ul class="sf-links">
+                    <li><a routerLink="/contact" (click)="scrollToTop()">Contact Us</a></li>
+                    <li><a routerLink="/privacy-policy" (click)="scrollToTop()">Privacy Policy</a></li>
+                    <li><a routerLink="/terms" (click)="scrollToTop()">Terms</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contact -->
+            <div class="sf-col sf-contact">
+                <h2 class="sf-col-title">Get in touch</h2>
+                <a class="sf-contact-item" href="mailto:contact@apimaker.dev">
+                    <span class="sf-contact-icon"><i class="fa-solid fa-envelope"></i></span>
+                    <span>contact&#64;apimaker.dev</span>
+                </a>
+                <a class="sf-contact-item" href="https://maps.app.goo.gl/2mtPQnGs2uFxA6SV8" target="_blank" rel="noopener">
+                    <span class="sf-contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+                    <span>Office 4 &amp; 6, Gangotri Shopping Center, New Ranip, Ahmedabad, Gujarat, India - 382480</span>
+                </a>
+                <div class="sf-iso">
+                    <img src="../../assets/images/iso_1.webp" width="51" height="46" alt="ISO 9001 Certified" title="ISO 9001 Certified" loading="lazy" decoding="async">
+                    <img src="../../assets/images/iso_2.webp" width="33" height="46" alt="ISO 9001 certificate" title="ISO 9001 certificate" loading="lazy" decoding="async">
+                    <span>ISO 9001<br>certified</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Wide rows of pages, one row per family -->
+        <div class="sf-more">
+            <!-- The drop-in replacement for Supabase : its pages, one per part of Supabase -->
+            <nav class="sf-more__row" aria-label="API Maker for Supabase apps">
+                <h2 class="sf-more__title">Supabase</h2>
+                <ul class="sf-more__list">
+                    <li><a routerLink="/supabase-alternative" (click)="scrollToTop()">Supabase alternative</a></li>
+                    <li><a routerLink="/supabase-alternative/self-hosted" (click)="scrollToTop()">Self-hosted Supabase</a></li>
+                    <li><a routerLink="/supabase-alternative/migrate" (click)="scrollToTop()">Migrate from Supabase</a></li>
+                    <li><a routerLink="/supabase-alternative/pricing" (click)="scrollToTop()">Supabase pricing</a></li>
+                    <li><a routerLink="/supabase-alternative/rest-api" (click)="scrollToTop()">REST API</a></li>
+                    <li><a routerLink="/supabase-alternative/auth" (click)="scrollToTop()">Auth</a></li>
+                    <li><a routerLink="/supabase-alternative/emails-and-sms" (click)="scrollToTop()">Auth emails and SMS</a></li>
+                    <li><a routerLink="/supabase-alternative/row-level-security" (click)="scrollToTop()">Row Level Security</a></li>
+                    <li><a routerLink="/supabase-alternative/storage" (click)="scrollToTop()">Storage</a></li>
+                    <li><a routerLink="/supabase-alternative/realtime" (click)="scrollToTop()">Realtime</a></li>
+                    <li><a routerLink="/supabase-alternative/edge-functions" (click)="scrollToTop()">Edge Functions</a></li>
+                    <li><a routerLink="/supabase-alternative/lovable" (click)="scrollToTop()">Lovable apps</a></li>
+                    <li><a routerLink="/supabase-alternative/compatibility" (click)="scrollToTop()">Compatibility</a></li>
+                </ul>
+            </nav>
+            <nav class="sf-more__row" aria-label="Features">
+                <h2 class="sf-more__title">Features</h2>
+                <ul class="sf-more__list">
+                    <li><a routerLink="/auto-generated-apis-from-database" (click)="scrollToTop()">REST API generator</a></li>
+                    <li><a routerLink="/custom-api" (click)="scrollToTop()">Custom APIs</a></li>
+                    <li><a routerLink="/typescript" (click)="scrollToTop()">TypeScript</a></li>
+                    <li><a routerLink="/hooks" (click)="scrollToTop()">Hooks</a></li>
+                    <li><a routerLink="/schema-validation" (click)="scrollToTop()">Schema and validation</a></li>
+                    <li><a routerLink="/master-save" (click)="scrollToTop()">Master Save</a></li>
+                    <li><a routerLink="/utility-classes" (click)="scrollToTop()">Utility classes</a></li>
+                    <li><a routerLink="/access-management" (click)="scrollToTop()">Access management</a></li>
+                    <li><a routerLink="/single-sign" (click)="scrollToTop()">Single sign-on</a></li>
+                    <li><a routerLink="/secrets-management" (click)="scrollToTop()">Secrets</a></li>
+                    <li><a routerLink="/security" (click)="scrollToTop()">Security features</a></li>
+                    <li><a routerLink="/ssr-websites" (click)="scrollToTop()">SSR websites</a></li>
+                    <li><a routerLink="/database-installer" (click)="scrollToTop()">Database Installer</a></li>
+                    <li><a routerLink="/git-deployment" (click)="scrollToTop()">Git deployment</a></li>
+                    <li><a routerLink="/monitoring" (click)="scrollToTop()">Logs and monitoring</a></li>
+                </ul>
+            </nav>
+            <nav class="sf-more__row" aria-label="REST API by database">
+                <h2 class="sf-more__title">REST API for</h2>
+                <ul class="sf-more__list">
+                    <li><a routerLink="/rest-api/postgresql" (click)="scrollToTop()">PostgreSQL</a></li>
+                    <li><a routerLink="/rest-api/mysql" (click)="scrollToTop()">MySQL</a></li>
+                    <li><a routerLink="/rest-api/mariadb" (click)="scrollToTop()">MariaDB</a></li>
+                    <li><a routerLink="/rest-api/mongodb" (click)="scrollToTop()">MongoDB</a></li>
+                    <li><a routerLink="/rest-api/tidb" (click)="scrollToTop()">TiDB</a></li>
+                    <li><a routerLink="/rest-api" (click)="scrollToTop()">All databases</a></li>
+                </ul>
+            </nav>
+            <nav class="sf-more__row" aria-label="Comparisons">
+                <h2 class="sf-more__title">Compare</h2>
+                <ul class="sf-more__list">
+                    <li><a routerLink="/compare/supabase" (click)="scrollToTop()">API Maker vs Supabase</a></li>
+                    <li><a routerLink="/compare/supabase-alternatives" (click)="scrollToTop()">Supabase alternatives</a></li>
+                    <li><a routerLink="/compare/supabase-vs-firebase" (click)="scrollToTop()">Supabase vs Firebase</a></li>
+                    <li><a routerLink="/compare/hasura" (click)="scrollToTop()">Hasura alternative</a></li>
+                    <li><a routerLink="/compare/postgrest" (click)="scrollToTop()">PostgREST alternative</a></li>
+                    <li><a routerLink="/compare/dreamfactory" (click)="scrollToTop()">DreamFactory alternative</a></li>
+                    <li><a routerLink="/compare/directus" (click)="scrollToTop()">Directus alternative</a></li>
+                    <li><a routerLink="/compare/xano" (click)="scrollToTop()">Xano alternative</a></li>
+                    <li><a routerLink="/compare/firebase" (click)="scrollToTop()">Firebase alternative</a></li>
+                    <li><a routerLink="/compare" (click)="scrollToTop()">All comparisons</a></li>
+                </ul>
+            </nav>
+            <nav class="sf-more__row" aria-label="Guides">
+                <h2 class="sf-more__title">Guides</h2>
+                <ul class="sf-more__list">
+                    <li><a routerLink="/guides/how-to-auto-generate-a-rest-api" (click)="scrollToTop()">Auto-generate a REST API</a></li>
+                    <li><a routerLink="/guides/how-to-generate-rest-apis-from-databases" (click)="scrollToTop()">REST APIs from databases</a></li>
+                    <li><a routerLink="/guides/how-to-create-apis-from-databases-instantly" (click)="scrollToTop()">APIs from a database instantly</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="sf-bottom">
+            <span>API Maker® &copy; {{ year }}. <a routerLink="/open-source" (click)="scrollToTop()">Open source</a>, {{ licenseName }}.</span>
+            <span>Developed by <a href="https://savainfosystems.com" target="_blank" rel="noopener">SAVA Info Systems</a></span>
+        </div>
+    </div>
+</footer>
+<!-- footer End -->
+<button id="scroll" *ngIf="showScrollButton" (click)="scrollToTop()"><img class="scroll-on-light" src="../../assets/images/scroll-icon.svg" alt="Page Scroll" title="Page Scroll"><img class="scroll-on-dark" src="../../assets/images/scroll-icon-dark.svg" alt="Page Scroll" title="Page Scroll"></button>

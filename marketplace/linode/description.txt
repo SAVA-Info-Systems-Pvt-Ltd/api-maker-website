@@ -1,0 +1,26 @@
+API Maker : the backend engine for the AI era. Secure APIs for any database.
+
+A self-hosted backend engine in Rust : secure REST APIs for every table of MongoDB, PostgreSQL, MySQL, SQL Server and Oracle. AI writes the logic ; API Maker builds, guards and runs the rest.
+
+This StackScript runs the official installer of API Maker v4 (https://apimaker.dev/v4/install.sh) on a fresh Ubuntu 22.04, 24.04 or 26.04 LTS Linode, without a question. It installs :
+- API Maker, run by systemd, its own data in SQLite
+- API Maker's built-in web server on ports 80 and 443 (or Caddy), with HTTPS by Let's Encrypt when you give a domain
+- Docker for the sandboxes of your code, and Redis in Docker on 127.0.0.1 (a cluster : your MongoDB and Redis instead)
+- the Oracle Instant Client, swap, and kernel settings for many WebSocket clients
+
+Free trial : leave the license key empty. A new server works for 7 days without a licence key : no card, nothing to request. After them, paste a key in the admin panel ; nothing is deleted. Buy a licence : https://apimaker.dev/license-buy
+
+Minimum : 1 vCPU, 1 GB RAM, 20 GB storage (a Nanode is enough).
+
+After the Linode boots :
+1. Follow the installation in the Lish console, or over SSH : tail -f /var/log/stackscript.log
+2. Open the admin panel : http://<IP of the Linode>, or https://<your domain>. The end of /var/log/stackscript.log gives its URL and its default users : change their passwords after the first sign in.
+3. With a domain : point its A record to the IP of the Linode. HTTPS starts once it does.
+
+Before you go live : https://docs.apimaker.dev/v4/docs/security/go-live.html
+
+A cluster of several servers : first a MongoDB (a replica set) and a Redis with a password, on the private network of the region (API Maker reaches Redis without TLS). Then deploy each server from this StackScript with the same "Cluster" fields : the MongoDB URL, the Redis host:port and password, and the three secrets (make them once : openssl rand -hex 16), plus a name and a license key of its own, and "none" as the web server. A load balancer in front, with HTTPS (a small Linode with Caddy : certificates by Let's Encrypt, web sockets, health checks on /ping), passes the APIs and web sockets to port 38246 and the admin panel to port 4626 of the servers : give its URL as "Public URL". "More settings" takes any other setting of API Maker (am__...).
+
+More servers, a cluster, clustered databases, upgrades and the health of every server, from your computer : API Maker Launchpad, the free desktop app for macOS, Windows and Linux (https://apimaker.dev/download).
+
+Website : https://apimaker.dev

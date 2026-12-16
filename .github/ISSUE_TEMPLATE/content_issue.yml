@@ -1,0 +1,26 @@
+name: Wrong or old information
+description: A page says something that is not true, not clear, or not true any more.
+title: "[Content] "
+labels: ["content"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      placeholder: https://apimaker.dev/...
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: The sentence or number that is wrong
+      description: Copy it from the page.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct
+      description: Say what is true, and how we can check it (a link, a command you ran, a version number).
+    validations:
+      required: true

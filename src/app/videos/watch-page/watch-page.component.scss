@@ -1,0 +1,651 @@
+@use '../videos-theme' as vx;
+
+@include vx.page-base;
+
+// ── Stage : the player and its playlist ───────────────────────
+.wx-stage {
+    padding-bottom: 2.5rem;
+}
+
+.wx-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    align-items: start;
+    gap: 1.75rem;
+}
+
+.wx-player {
+    scroll-margin-top: 90px;
+}
+
+.wx-head {
+    padding: 1.4rem 0.25rem 0;
+}
+
+.wx-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin: 0 0 0.7rem;
+    color: var(--vx-text-3);
+    font-size: 0.86rem;
+
+    i { margin-right: 0.25rem; opacity: 0.8; }
+}
+
+// Its number in its series, and its part of the course (or API Maker Enterprise)
+.wx-facts__num {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--vx-grad-btn);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.wx-facts__part {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--vx-chip-bg);
+    border: 1px solid var(--vx-chip-border);
+    color: var(--vx-chip-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover { color: var(--vx-accent-2); border-color: var(--vx-accent-2); }
+
+    @include vx.focus-ring(2px);
+}
+
+.wx-title {
+    margin: 0 0 0.75rem;
+    color: var(--vx-text);
+    font-size: clamp(1.55rem, 1.1rem + 1.6vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+}
+
+.wx-hook {
+    max-width: 820px;
+    margin: 0 0 1.4rem;
+    color: var(--vx-text-2);
+    font-size: 1.04rem;
+    line-height: 1.7;
+}
+
+// What changed since the video was recorded, with the page about it
+.wx-since {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem;
+    max-width: 820px;
+    margin: -0.4rem 0 1.4rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--vx-chip-border);
+    border-radius: 14px;
+    background: var(--vx-chip-bg);
+    color: var(--vx-text-2);
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+    i { margin-top: 0.3rem; color: var(--vx-chip-text); }
+
+    a {
+        color: var(--vx-chip-text);
+        font-weight: 600;
+    }
+}
+
+.wx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+
+    .vx-btn {
+        min-height: 42px;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+.wx-lists {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+}
+
+.wx-lists__label {
+    margin-right: 0.25rem;
+    color: var(--vx-text-3);
+    font-size: 0.8rem;
+}
+
+.wx-lists__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
+    background: color-mix(in srgb, var(--tone) 8%, transparent);
+    color: var(--vx-text);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    i { color: var(--tone); font-size: 0.8em; }
+
+    &:hover {
+        color: var(--vx-text);
+        border-color: var(--tone);
+    }
+
+    @include vx.focus-ring(2px);
+}
+
+// The playlist, next to the player
+.wx-aside {
+    position: sticky;
+    top: 96px;
+}
+
+.wx-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 120px);
+    border-radius: 20px;
+    background: var(--vx-surface);
+    border: 1px solid var(--vx-border);
+    box-shadow: var(--vx-shadow);
+    overflow: hidden;
+}
+
+.wx-panel__head {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--vx-border);
+    background:
+        radial-gradient(ellipse 80% 120% at 0% 0%, color-mix(in srgb, var(--tone) 14%, transparent), transparent 70%),
+        var(--vx-surface);
+}
+
+.wx-panel__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    color: var(--tone);
+}
+
+.wx-panel__titles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.wx-panel__kicker {
+    color: var(--vx-text-3);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.wx-panel__title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+
+    a {
+        color: var(--vx-text);
+        text-decoration: none;
+
+        &:hover { color: var(--vx-accent-2); }
+
+        @include vx.focus-ring(2px);
+    }
+}
+
+.wx-panel__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+    list-style: none;
+    overscroll-behavior: contain;
+}
+
+.wx-panel__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    padding: 0.7rem 1.1rem;
+    border-top: 1px solid var(--vx-border);
+    color: var(--vx-text-3);
+    font-size: 0.8rem;
+
+    a {
+        color: var(--vx-accent-2);
+        font-weight: 600;
+        text-decoration: none;
+
+        i { margin-left: 0.2rem; font-size: 0.85em; }
+
+        &:hover { text-decoration: underline; }
+
+        @include vx.focus-ring(2px);
+    }
+}
+
+// ── Chapters, learn, transcript ───────────────────────────────
+.wx-body__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+
+    &--one { grid-template-columns: minmax(0, 1fr); }
+}
+
+.wx-card {
+    padding: 1.4rem 1.4rem 1.2rem;
+    border-radius: 20px;
+    background: var(--vx-surface);
+    border: 1px solid var(--vx-border);
+    box-shadow: var(--vx-shadow);
+}
+
+.wx-card__title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1rem;
+    color: var(--vx-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    i { color: var(--vx-accent); font-size: 0.95em; }
+}
+
+.wx-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wx-chapter {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--vx-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+
+    &:hover {
+        background: var(--vx-current);
+
+        .wx-chapter__go { opacity: 1; transform: none; }
+        .wx-chapter__time { background: var(--vx-grad-btn); color: #ffffff; }
+    }
+
+    @include vx.focus-ring(1px);
+}
+
+.wx-chapter__time {
+    flex: none;
+    min-width: 3.4rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 8px;
+    background: var(--vx-chip-bg);
+    color: var(--vx-chip-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.wx-chapter__name {
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.wx-chapter__go {
+    color: var(--vx-accent-2);
+    font-size: 0.75rem;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.wx-learn {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        gap: 0.7rem;
+        color: var(--vx-text-2);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    i {
+        flex: none;
+        margin-top: 0.22rem;
+        color: var(--vx-accent);
+    }
+}
+
+.wx-docs {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--vx-border);
+    background: var(--vx-surface-2);
+    color: var(--vx-text);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+
+    > i { color: var(--vx-text-3); font-size: 0.8rem; }
+
+    &:hover {
+        color: var(--vx-text);
+        border-color: var(--vx-chip-border);
+        transform: translateY(-2px);
+    }
+
+    @include vx.focus-ring(2px);
+}
+
+.wx-docs__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--vx-grad-btn);
+    color: #ffffff;
+}
+
+.wx-docs__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.wx-docs__kicker {
+    color: var(--vx-text-3);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.wx-docs__name {
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+// The transcript : closed, it keeps the page short ; open, it reads like an article
+.wx-transcript {
+    border-radius: 20px;
+    background: var(--vx-surface);
+    border: 1px solid var(--vx-border);
+    box-shadow: var(--vx-shadow);
+
+    summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem 1rem;
+        padding: 1.1rem 1.4rem;
+        border-radius: 20px;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker { display: none; }
+
+        @include vx.focus-ring(2px);
+    }
+
+    &[open] summary {
+        border-bottom: 1px solid var(--vx-border);
+        border-radius: 20px 20px 0 0;
+
+        .wx-transcript__chevron { transform: rotate(180deg); }
+    }
+}
+
+.wx-transcript__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--vx-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    i { color: var(--vx-accent); }
+}
+
+.wx-transcript__hint {
+    flex: 1;
+    color: var(--vx-text-3);
+    font-size: 0.85rem;
+}
+
+.wx-transcript__chevron {
+    color: var(--vx-text-3);
+    transition: transform 0.2s ease;
+}
+
+.wx-transcript__body {
+    max-width: 860px;
+    padding: 0.5rem 1.4rem 1.5rem;
+}
+
+.wx-transcript__heading {
+    margin: 1.4rem 0 0.5rem;
+    color: var(--vx-text);
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.wx-transcript__part {
+    margin: 0 0 0.85rem;
+    color: var(--vx-text-2);
+    font-size: 0.97rem;
+    line-height: 1.75;
+}
+
+.wx-transcript__time {
+    margin-right: 0.35rem;
+    padding: 0.05rem 0.45rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--vx-chip-bg);
+    color: var(--vx-chip-text);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    vertical-align: 0.08em;
+    cursor: pointer;
+
+    &:hover { background: var(--vx-grad-btn); color: #ffffff; }
+
+    @include vx.focus-ring(2px);
+}
+
+// ── Keep watching ─────────────────────────────────────────────
+.wx-more__head { margin: 3rem auto 1.75rem; }
+
+.wx-more__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+// Where the video is in the course
+.wx-map { margin-top: 3rem; }
+
+.wx-pager {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.wx-pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+    border: 1px solid var(--vx-border);
+    background: var(--vx-surface);
+    color: var(--vx-text);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+        color: var(--vx-text);
+        border-color: var(--vx-chip-border);
+        transform: translateY(-2px);
+    }
+
+    &--next { text-align: right; }
+
+    @include vx.focus-ring(2px);
+}
+
+.wx-pager__dir {
+    color: var(--vx-accent-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.wx-pager__name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-weight: 600;
+    line-height: 1.4;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.wx-pager__all {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    color: var(--vx-text-2);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover { color: var(--vx-accent-2); }
+
+    @include vx.focus-ring(2px);
+}
+
+// ── Smaller screens ───────────────────────────────────────────
+@media (max-width: 1199.98px) {
+    .wx-layout { grid-template-columns: minmax(0, 1fr); }
+
+    .wx-aside { position: static; }
+
+    .wx-panel { max-height: none; }
+
+    .wx-panel__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wx-more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 991.98px) {
+    .wx-body__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 767.98px) {
+    .wx-panel__list { grid-template-columns: minmax(0, 1fr); }
+
+    .wx-pager {
+        grid-template-columns: minmax(0, 1fr);
+
+        > span:empty { display: none; }
+    }
+
+    .wx-pager__all { order: 3; justify-self: center; }
+
+    .wx-pager__link--next { text-align: left; }
+}
+
+@media (max-width: 575.98px) {
+    .wx-more__grid { grid-template-columns: minmax(0, 1fr); }
+
+    .wx-actions .vx-btn { flex: 1 1 auto; }
+
+    .wx-card,
+    .wx-transcript summary,
+    .wx-transcript__body { padding-left: 1rem; padding-right: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wx-chapter,
+    .wx-chapter__go,
+    .wx-docs,
+    .wx-pager__link,
+    .wx-transcript__chevron { transition: none; }
+}
+
+// "Mark as watched" : green once the video is watched
+.wx-watched.is-on {
+    border-color: var(--vx-watched);
+    color: var(--vx-watched);
+
+    &:hover { color: var(--vx-watched); }
+}

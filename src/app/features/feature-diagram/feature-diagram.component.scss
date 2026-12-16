@@ -1,0 +1,662 @@
+// ── Tokens ────────────────────────────────────────────────────
+// Same window as the live diagram of the home hero and the architecture diagrams
+:host {
+    --fd-bg: #ffffff;
+    --fd-border: rgba(15, 23, 42, 0.1);
+    --fd-shadow: 0 32px 64px -34px rgba(15, 23, 42, 0.32), 0 14px 28px -18px rgba(15, 23, 42, 0.12);
+    --fd-chrome: #f8fafc;
+    --fd-line: rgba(15, 23, 42, 0.07);
+    --fd-stage: #fcfdff;
+    --fd-dots: rgba(15, 23, 42, 0.08);
+    --fd-text: #0f172a;
+    --fd-text-2: #475569;
+    --fd-text-3: #64748b;
+    --fd-accent: #00893f;
+    --fd-grad: linear-gradient(90deg, #00893f 0%, #0380d0 100%);
+    --fd-live-bg: rgba(16, 185, 129, 0.1);
+    --fd-live-text: #047857;
+    --fd-hover: rgba(15, 23, 42, 0.04);
+    --fd-track: rgba(15, 23, 42, 0.08);
+    --fd-ring: rgba(3, 128, 208, 0.45);
+    --fd-float: rgba(255, 255, 255, 0.9);
+    --fd-float-border: rgba(15, 23, 42, 0.1);
+    --fd-float-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.3);
+    --fd-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+    // Colors of the canvas
+    --fd-req: #0380d0;
+    --fd-res: #00893f;
+    --fd-cache: #d97706;
+    --fd-write: #7c3aed;
+    --fd-event: #db2777;
+    --fd-sync: #0891b2;
+    --fd-ok: #059669;
+    --fd-bad: #dc2626;
+    --fd-warn: #d97706;
+    --fd-info: #0380d0;
+    --fd-a: #0284c7;
+    --fd-b: #c026d3;
+    --fd-c: #ea580c;
+    --fd-d: #0d9488;
+
+    display: block;
+    margin: 0 0 2.25rem; // first thing of the page content : room before the text
+}
+
+:host-context([data-theme="dark"]) {
+    --fd-bg: #081424;
+    --fd-border: rgba(148, 163, 184, 0.16);
+    --fd-shadow: 0 36px 72px -34px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    --fd-chrome: #0b182b;
+    --fd-line: rgba(148, 163, 184, 0.12);
+    --fd-stage: #050f1d;
+    --fd-dots: rgba(148, 163, 184, 0.11);
+    --fd-text: #f1f5f9;
+    --fd-text-2: #cbd5e1;
+    --fd-text-3: #94a3b8;
+    --fd-accent: #34d399;
+    --fd-grad: linear-gradient(90deg, #34d399 0%, #60a5fa 100%);
+    --fd-live-bg: rgba(52, 211, 153, 0.12);
+    --fd-live-text: #6ee7b7;
+    --fd-hover: rgba(255, 255, 255, 0.04);
+    --fd-track: rgba(148, 163, 184, 0.16);
+    --fd-ring: rgba(96, 165, 250, 0.6);
+    --fd-float: rgba(11, 24, 43, 0.9);
+    --fd-float-border: rgba(148, 163, 184, 0.22);
+    --fd-float-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.8);
+
+    --fd-req: #60a5fa;
+    --fd-res: #34d399;
+    --fd-cache: #fbbf24;
+    --fd-write: #a78bfa;
+    --fd-event: #f472b6;
+    --fd-sync: #22d3ee;
+    --fd-ok: #34d399;
+    --fd-bad: #f87171;
+    --fd-warn: #fbbf24;
+    --fd-info: #60a5fa;
+    --fd-a: #38bdf8;
+    --fd-b: #e879f9;
+    --fd-c: #fb923c;
+    --fd-d: #2dd4bf;
+}
+
+// ── Window ────────────────────────────────────────────────────
+.fd {
+    container: fd / inline-size;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--fd-bg);
+    border: 1px solid var(--fd-border);
+    box-shadow: var(--fd-shadow);
+    text-align: left;
+    line-height: normal;
+}
+
+.fd__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 42px;
+    padding: 0.55rem 0.9rem;
+    background: var(--fd-chrome);
+    border-bottom: 1px solid var(--fd-line);
+}
+
+.fd__dots {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 6px;
+
+    span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff5f57;
+
+        &:nth-child(2) { background: #febc2e; }
+        &:nth-child(3) { background: #28c840; }
+    }
+}
+
+.fd__title {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 0;
+    color: var(--fd-text-3);
+    font-family: var(--fd-mono);
+    font-size: 0.74rem;
+
+    img {
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.fd__path {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fd__sep {
+    margin: 0 0.2rem;
+    opacity: 0.45;
+}
+
+.fd__live {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--fd-live-bg);
+    color: var(--fd-live-text);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.fd__live-dot {
+    position: relative;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+
+    // The ring leaving the dot : a copy that grows and fades. Scale and opacity only, so it does not paint the page
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: inherit;
+        opacity: 0;
+        animation: fd-live 1.8s ease-out infinite;
+    }
+}
+
+// Paused or played to its end : the dot holds still
+.fd.is-stopped .fd__live-dot::after { animation: none; }
+
+.fd__close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--fd-hover);
+    color: var(--fd-text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover { background: var(--fd-track); }
+
+    &:focus-visible {
+        outline: 2px solid var(--fd-ring);
+        outline-offset: 2px;
+    }
+}
+
+// ── Diagram ───────────────────────────────────────────────────
+// Same proportions as the layout drawn : the canvas is filled without empty bands
+.fd__stage {
+    position: relative;
+    aspect-ratio: var(--ar-wide);
+    background:
+        radial-gradient(circle, var(--fd-dots) 1px, transparent 1.4px) 0 0 / 18px 18px,
+        var(--fd-stage);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.fd__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+// How to close the full canvas : fades out once read
+.fd__hint {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    margin: 0;
+    pointer-events: none;
+    animation: fd-hint 6s ease 0.4s both;
+
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.65rem;
+        border: 1px solid var(--fd-float-border);
+        border-radius: 999px;
+        background: var(--fd-float);
+        color: var(--fd-text-2);
+        font-size: 0.72rem;
+        box-shadow: var(--fd-float-shadow);
+    }
+
+    kbd {
+        padding: 0.05rem 0.35rem;
+        border: 1px solid var(--fd-float-border);
+        border-radius: 4px;
+        background: var(--fd-hover);
+        color: var(--fd-text);
+        font-family: var(--fd-mono);
+        font-size: 0.66rem;
+    }
+}
+
+// ── Legend and last event ─────────────────────────────────────
+.fd__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.55rem 0.9rem;
+    background: var(--fd-chrome);
+    border-top: 1px solid var(--fd-line);
+}
+
+.fd__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 0;
+        padding: 0;
+        color: var(--fd-text-3);
+        font-size: 0.72rem;
+        font-weight: 500;
+        line-height: 1.4;
+        white-space: nowrap;
+
+        // Pages style every li with a marker : not these
+        &::before,
+        &::after { content: none; display: none; }
+    }
+}
+
+.fd__swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tone);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 18%, transparent);
+}
+
+.fd__log {
+    display: flex;
+    flex: 1 1 16rem;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    color: var(--fd-text-2);
+    font-family: var(--fd-mono);
+    font-size: 0.72rem;
+    line-height: 1.4;
+
+    &.is-new .fd__log-text { animation: fd-log-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+.fd__log-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tone, var(--fd-info));
+}
+
+.fd__log-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:empty::before {
+        content: 'waiting for events…';
+        opacity: 0.6;
+    }
+}
+
+// ── Numbers ───────────────────────────────────────────────────
+.fd__hud {
+    display: grid;
+    grid-template-columns: repeat(var(--metrics, 4), minmax(0, 1fr));
+    margin: 0;
+    background: var(--fd-chrome);
+    border-top: 1px solid var(--fd-line);
+}
+
+.fd__metric {
+    min-width: 0;
+    padding: 0.55rem 0.9rem 0.6rem;
+
+    & + & { border-left: 1px solid var(--fd-line); }
+
+    dt {
+        margin: 0 0 0.12rem;
+        overflow: hidden;
+        color: var(--fd-text-3);
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-overflow: ellipsis;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    dd {
+        display: flex;
+        align-items: baseline;
+        gap: 0.3rem;
+        margin: 0;
+        white-space: nowrap;
+    }
+}
+
+.fd__value {
+    color: var(--fd-text);
+    font-size: 1.08rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.fd__unit {
+    overflow: hidden;
+    color: var(--fd-text-3);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+}
+
+// ── Guided tour ───────────────────────────────────────────────
+.fd__tour {
+    padding: 0.7rem 0.8rem 0.95rem;
+    border-top: 1px solid var(--fd-line);
+}
+
+.fd__steps {
+    display: grid;
+    grid-template-columns: repeat(var(--steps, 6), minmax(0, 1fr));
+    gap: 0.25rem;
+}
+
+.fd__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.32rem;
+    min-width: 0;
+    padding: 0.5rem 0.2rem 0.7rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--fd-text-3);
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.15;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease;
+
+    i {
+        font-size: 0.95rem;
+        transition: color 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &:hover {
+        background: var(--fd-hover);
+        color: var(--fd-text);
+
+        i { transform: translateY(-1px) scale(1.08); }
+    }
+
+    &.is-active {
+        color: var(--fd-text);
+
+        i { color: var(--fd-accent); }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fd-ring);
+        outline-offset: 1px;
+    }
+}
+
+.fd__step-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fd__step-num {
+    opacity: 0.55;
+    font-variant-numeric: tabular-nums;
+}
+
+.fd__step-bar {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 0.28rem;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--fd-track);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--fd-grad);
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+}
+
+.fd__step.is-done .fd__step-bar::after { transform: scaleX(1); }
+// A layer of its own : the diagram moves it on each of its frames, without painting the page around it
+.fd__step.is-active .fd__step-bar::after {
+    transform: scaleX(var(--progress, 0));
+    will-change: transform;
+}
+
+// All captions share one cell : the box keeps the height of the longest, nothing below jumps
+.fd__captions {
+    display: grid;
+    margin-top: 0.5rem;
+}
+
+.fd__caption {
+    grid-area: 1 / 1;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0 0.4rem;
+    color: var(--fd-text-2);
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.55;
+    text-align: center;
+    text-wrap: balance;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: opacity 0.3s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+
+    strong {
+        color: var(--fd-text);
+        font-weight: 600;
+    }
+
+    &.is-active {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.4s ease 0.12s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, visibility 0s;
+    }
+}
+
+// ── Full canvas ───────────────────────────────────────────────
+// In the top layer (shared/top-layer.ts) : over the navbar. Its popover defaults (size, margin, border) are undone.
+.fd.is-full {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: inherit;
+    animation: fd-full-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .fd__stage {
+        flex: 1;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+
+    // The steps get tighter : the drawing keeps the room
+    .fd__tour { padding: 0.45rem 0.8rem 0.6rem; }
+
+    .fd__step {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.4rem 0.2rem 0.6rem;
+
+        i { font-size: 0.85rem; }
+    }
+
+    .fd__captions { margin-top: 0.3rem; }
+}
+
+// Short screens : the diagram keeps the room, the numbers and the steps go
+@media (max-height: 620px) {
+    .fd.is-full {
+        .fd__hud,
+        .fd__meta,
+        .fd__steps { display: none; }
+
+        .fd__captions { margin-top: 0; }
+    }
+}
+
+// ── Narrow window ─────────────────────────────────────────────
+@container fd (width < 760px) {
+    .fd__step {
+        padding-inline: 0;
+        font-size: 0.68rem;
+    }
+
+    .fd__step-num { display: none; }
+
+    .fd__metric { padding-inline: 0.7rem; }
+}
+
+// Same width as the narrow layout of the diagram (feature-engine.ts, COMPACT_BELOW)
+@container fd (width < 600px) {
+    .fd__stage { aspect-ratio: var(--ar-compact); }
+
+    .fd__bar { padding: 0.5rem 0.75rem; }
+    .fd__title { font-size: 0.7rem; }
+    .fd__path-root { display: none; } // the name of the feature only
+
+    .fd__hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .fd__metric {
+        padding: 0.55rem 0.75rem;
+
+        &:nth-child(odd) { border-left: 0; }
+        &:nth-child(n + 3) { border-top: 1px solid var(--fd-line); }
+    }
+
+    .fd__value { font-size: 1rem; }
+
+    .fd__log { justify-content: flex-start; }
+
+    // Icons only : the caption below names the step
+    .fd__step {
+        padding: 0.6rem 0 0.75rem;
+
+        i { font-size: 1rem; }
+    }
+
+    .fd__step-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .fd__caption { font-size: 0.86rem; }
+}
+
+// 6px out of the 6px dot
+@keyframes fd-live {
+    0% { opacity: 0.55; transform: scale(1); }
+    80%, 100% { opacity: 0; transform: scale(3); }
+}
+
+@keyframes fd-log-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes fd-hint {
+    0%, 75% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes fd-full-in {
+    from { opacity: 0; transform: scale(0.985); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fd__live-dot::after { animation: none; }
+    .fd.is-full { animation: none; }
+    .fd__log.is-new .fd__log-text { animation: none; }
+
+    .fd__caption,
+    .fd__caption.is-active {
+        transform: none;
+        transition: opacity 0.3s ease, visibility 0s;
+    }
+}

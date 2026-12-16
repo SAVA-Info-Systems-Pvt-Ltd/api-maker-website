@@ -1,0 +1,36 @@
+<section class="own" aria-labelledby="own-title">
+    <div class="container">
+        <div class="own__head">
+            <span class="section-chip"><i class="fa-solid fa-server" aria-hidden="true"></i> Owned</span>
+            <h2 id="own-title" class="own__title">Your server. Your data. <span>Open source.</span></h2>
+            <p class="own__lead">API Maker is one Rust program that runs on any Ubuntu server: a {{ '$' + price }} VPS to start, and as
+                many servers as you need when you grow, in any cloud or in your own data centre. It is free, under the
+                {{ licenseName }}: no bill per request, no bill per user, and the code is yours to read and change.</p>
+        </div>
+
+        <ul class="own__kpis">
+            @for (kpi of kpis; track kpi.unit) {
+                <li class="own-kpi">
+                    <span class="own-kpi__value">{{ kpi.value }}<small>{{ kpi.unit }}</small></span>
+                    <span class="own-kpi__text">{{ kpi.text }}</span>
+                </li>
+            }
+        </ul>
+        <p class="own__measured">Measured on API Maker Enterprise, which runs on the same engine.</p>
+
+        <div class="own__clouds">
+            <p class="own__clouds-label">Installed by API Maker Launchpad on</p>
+            <ul class="own__providers">
+                @for (p of providers; track p.name) {
+                    <li title="{{ p.name }}"><img [src]="p.logo" [alt]="p.name" width="44" height="44" loading="lazy"><span>{{ p.name }}</span></li>
+                }
+            </ul>
+        </div>
+
+        <div class="own__actions">
+            <a routerLink="/benchmarks" class="own__link"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Every benchmark, with its raw output</a>
+            <a routerLink="/open-source" class="own__link"><i class="fa-solid fa-code-fork" aria-hidden="true"></i> API Maker is open source</a>
+            <a routerLink="/architectures" class="own__link"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> From one VPS to a global fleet</a>
+        </div>
+    </div>
+</section>

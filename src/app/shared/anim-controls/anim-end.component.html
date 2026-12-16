@@ -1,0 +1,51 @@
+<div class="ae" role="group" [attr.aria-label]="label + ' ended'">
+    <div class="ae__card">
+        <button type="button" class="ae__close" (click)="closed.emit()" title="Close" aria-label="Close and keep the last frame">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="ae__replay" (click)="replay.emit()">
+            <span class="ae__replay-icon" aria-hidden="true"><i class="fa-solid fa-rotate-left"></i></span>
+            <span>Replay</span>
+        </button>
+
+        <div class="ae__settings">
+            <div class="ae__row">
+                <span class="ae__label" aria-hidden="true">Speed</span>
+                <div class="ae__seg" role="radiogroup" aria-label="Speed">
+                    @for (s of speeds; track s) {
+                        <button type="button" role="radio" [class.is-on]="s === speed" [attr.aria-checked]="s === speed"
+                                (click)="speedChange.emit(s)">{{ speedLabel(s) }}</button>
+                    }
+                </div>
+            </div>
+            @if (traffic !== null) {
+                <div class="ae__row">
+                    <span class="ae__label" aria-hidden="true">Traffic</span>
+                    <div class="ae__seg" role="radiogroup" aria-label="Traffic">
+                        @for (level of trafficLevels; track level.value) {
+                            <button type="button" role="radio" [class.is-on]="level.value === traffic" [attr.aria-checked]="level.value === traffic"
+                                    (click)="trafficChange.emit(level.value)">{{ level.label }}</button>
+                        }
+                    </div>
+                </div>
+            }
+            <div class="ae__toggles">
+                <button type="button" role="switch" class="ae__toggle" [attr.aria-checked]="autoAdvance"
+                        title="When off, only the current step plays" (click)="autoAdvanceChange.emit(!autoAdvance)">
+                    <span class="ae__switch" aria-hidden="true"><span></span></span>Auto-play steps
+                </button>
+                <button type="button" role="switch" class="ae__toggle" [attr.aria-checked]="loop"
+                        title="Starts again instead of stopping" (click)="loopChange.emit(!loop)">
+                    <span class="ae__switch" aria-hidden="true"><span></span></span>Loop
+                </button>
+                @if (follow !== null) {
+                    <button type="button" role="switch" class="ae__toggle" [attr.aria-checked]="follow"
+                            title="Zooms to each step" (click)="followChange.emit(!follow)">
+                        <span class="ae__switch" aria-hidden="true"><span></span></span>Camera follows steps
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,148 @@
+.privacy-h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 2.5rem;
+}
+
+.privacy-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-bottom: 2.5rem;
+}
+
+// ── Card ───────────────────────────────────────────────────────
+.prv-card {
+    position: relative;
+    background: var(--bg-white) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm) !important;
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+
+    // Mouse-following border glow
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1.5px;
+        background: radial-gradient(
+            220px circle at var(--x, -500px) var(--y, -500px),
+            #00893f,
+            transparent 70%
+        );
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        z-index: 1;
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 28px rgba(0, 137, 63, 0.1) !important;
+        border-color: rgba(0, 137, 63, 0.3) !important;
+
+        &::before { opacity: 1; }
+    }
+
+    // Intro card
+    &--intro {
+        border-left: 4px solid var(--clr-primary) !important;
+
+        .prv-card__body { padding-top: 1.75rem; }
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1.5rem;
+        background: linear-gradient(135deg, rgba(0, 137, 63, 0.06) 0%, rgba(3, 128, 208, 0.06) 100%) !important;
+        border-bottom: 1px solid var(--border-light) !important;
+    }
+
+    &__num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 28px;
+        padding: 0 0.55rem;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: #ffffff !important;
+        background: linear-gradient(135deg, #00893f 0%, #0380d0 100%);
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+
+    &__title {
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        color: var(--text-dark) !important;
+        margin: 0 !important;
+    }
+
+    &__body {
+        padding: 1.25rem 1.5rem;
+        color: var(--text-medium) !important;
+        font-size: 0.925rem;
+        line-height: 1.75;
+
+        p { margin-bottom: 0.75rem; color: var(--text-medium) !important; }
+        p:last-child { margin-bottom: 0; }
+
+        strong { color: var(--text-dark) !important; }
+
+        a { color: var(--clr-primary); text-decoration: none; font-weight: 500; word-break: break-all; }
+
+        .common-listing {
+            margin: 0.5rem 0 0.75rem;
+
+            ul { margin: 0; padding: 0; }
+
+            li {
+                color: var(--text-medium) !important;
+                font-size: 0.925rem !important;
+                font-weight: 400 !important;
+                line-height: 1.7 !important;
+                padding-left: 1.75rem !important;
+                margin-bottom: 0.4rem !important;
+
+                &::after {
+                    font-size: 0.95rem !important;
+                    color: var(--clr-secondary) !important;
+                    top: 2px !important;
+                }
+            }
+        }
+    }
+}
+
+// ── Dark theme ─────────────────────────────────────────────────
+[data-theme="dark"] {
+    .prv-card {
+        &--intro {
+            background: rgba(0, 137, 63, 0.07) !important;
+        }
+
+        &__header {
+            background: rgba(255, 255, 255, 0.04) !important;
+            border-color: var(--border-light) !important;
+        }
+
+        &__body {
+            p { color: var(--text-medium) !important; }
+            strong { color: var(--text-dark) !important; }
+        }
+    }
+}

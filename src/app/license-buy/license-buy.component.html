@@ -1,0 +1,217 @@
+<!-- Hero : what this page is for, the way to API Maker Cloud, and a license as API Maker Cloud shows it -->
+<section class="inner-header-section lb-hero">
+    <div class="container">
+        <div class="lb-hero__grid">
+            <div class="lb-hero__copy">
+                <span class="lb-hero__chip"><i class="fa-solid fa-cloud" aria-hidden="true"></i> API Maker Cloud</span>
+                <h1>Get your API Maker <span>license</span></h1>
+                <p class="lb-hero__lead">One license runs API Maker on one server. Buy it on API Maker Cloud in a few minutes, paste
+                    the key in your admin panel, and your APIs keep running.</p>
+
+                <div class="lb-hero__buttons">
+                    <a class="lb-btn lb-btn--primary" [href]="cloudUrl" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Buy on API Maker Cloud
+                        <i class="fa-solid fa-arrow-up-right-from-square lb-btn__ext" aria-hidden="true"></i>
+                    </a>
+                    <button type="button" class="lb-btn lb-btn--ghost" (click)="scrollTo('lb-steps')">
+                        <i class="fa-solid fa-list-ol" aria-hidden="true"></i> How it works
+                    </button>
+                </div>
+
+                <ul class="lb-hero__facts" aria-label="Ways to pay">
+                    <li><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Card, netbanking or UPI</li>
+                    <li><i class="fa-solid fa-wallet" aria-hidden="true"></i> Or from your wallet</li>
+                    <li><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> An invoice for each payment</li>
+                </ul>
+            </div>
+
+            <!-- An example license, drawn like a row of the Licenses page of API Maker Cloud -->
+            <div class="lb-hero__visual" aria-hidden="true">
+                <div class="lb-card">
+                    <div class="lb-card__top">
+                        <span class="lb-card__logo"><i class="fa-solid fa-key"></i></span>
+                        <div class="lb-card__name">
+                            <strong>orders-api</strong>
+                            <small>Production server</small>
+                        </div>
+                        <span class="lb-pill lb-pill--brand"><i class="fa-solid fa-infinity"></i> Lifetime</span>
+                    </div>
+
+                    <div class="lb-card__key">
+                        <span class="lb-card__key-text">••••••••-••••-••••-••••-••••7F3A</span>
+                        <span class="lb-card__copy"><i class="fa-regular fa-copy"></i> Copy</span>
+                    </div>
+
+                    <dl class="lb-card__rows">
+                        <div><dt>Valid till</dt><dd>Never expires</dd></div>
+                        <div><dt>Last validated</dt><dd><span class="lb-dot"></span> Today</dd></div>
+                        <div><dt>Status</dt><dd><span class="lb-pill lb-pill--ok"><i class="fa-solid fa-check"></i> Active</span></dd></div>
+                    </dl>
+                </div>
+
+                <div class="lb-float lb-float--mail">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span><strong>Reminder</strong><small>Ends in 7 days. Renew?</small></span>
+                </div>
+                <div class="lb-float lb-float--ticket">
+                    <i class="fa-solid fa-headset"></i>
+                    <span><strong>Ticket #1042</strong><small>Support replied</small></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How long : Lifetime first, then the terms -->
+<section class="lb-terms">
+    <div class="container">
+        <div class="lb-head">
+            <span class="section-chip"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Choose how long</span>
+            <h2 class="lb-h2">Pay once, or <span>pay for a term</span></h2>
+            <p class="lb-head__lead">The price for your account is shown on API Maker Cloud before you pay.</p>
+        </div>
+
+        <div class="lb-terms__grid">
+            <article class="lb-lifetime">
+                <span class="lb-lifetime__badge"><i class="fa-solid fa-star" aria-hidden="true"></i> Recommended</span>
+                <span class="lb-lifetime__icon" aria-hidden="true"><i class="fa-solid fa-infinity"></i></span>
+                <h3>Lifetime</h3>
+                <p class="lb-lifetime__lead">Pay once. The license never ends.</p>
+                <ul class="lb-check">
+                    <li>No renewal to plan, no reminder mails</li>
+                    <li>Your APIs never pause because a date has passed</li>
+                    <li>Moves with you to a new machine</li>
+                </ul>
+                <a class="lb-btn lb-btn--primary" [href]="cloudUrl" target="_blank" rel="noopener">
+                    Buy Lifetime <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </article>
+
+            <article class="lb-term-box">
+                <h3>A term</h3>
+                <p>For a project with an end date, or to start small.</p>
+                <div class="lb-term-list">
+                    @for (term of terms; track term.value + term.unit) {
+                        <div class="lb-term">
+                            <span class="lb-term__value">{{ term.value }}</span>
+                            <span class="lb-term__unit">{{ term.unit }}</span>
+                        </div>
+                    }
+                </div>
+                <ul class="lb-check lb-check--muted">
+                    <li>Reminder mails 10, 7, 3 and 1 day before the end</li>
+                    <li>Renew any time with the same key, or move to Lifetime</li>
+                </ul>
+                <p class="lb-term-box__note"><i class="fa-solid fa-building" aria-hidden="true"></i> An agency with many clients?
+                    <a routerLink="/contact">Write to us</a> for packs.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- The steps, from the cloud to a server which runs with its key -->
+<section class="lb-steps" id="lb-steps">
+    <div class="container">
+        <div class="lb-head">
+            <span class="section-chip"><i class="fa-solid fa-route" aria-hidden="true"></i> How it works</span>
+            <h2 class="lb-h2">From API Maker Cloud to <span>your server</span></h2>
+            <p class="lb-head__lead">Six steps, a few minutes. Nothing to install on the server: the key goes into the admin panel.</p>
+        </div>
+
+        <ol class="lb-steps__list">
+            @for (step of steps; track step.title; let i = $index) {
+                <li class="lb-step">
+                    <span class="lb-step__num">{{ i + 1 }}</span>
+                    <span class="lb-step__icon" aria-hidden="true"><i [class]="step.icon"></i></span>
+                    <h3>{{ step.title }}</h3>
+                    <p>{{ step.text }}</p>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+<!-- Everything else API Maker Cloud does : licenses, renewals, helpdesk, wallet, moves, API -->
+<section class="lb-services">
+    <div class="container">
+        <div class="lb-head">
+            <span class="section-chip"><i class="fa-solid fa-cloud" aria-hidden="true"></i> More than a checkout</span>
+            <h2 class="lb-h2">Your account on <span>API Maker Cloud</span></h2>
+            <p class="lb-head__lead">The place for your licenses, your payments and your talks with our team, long after the first
+                purchase.</p>
+        </div>
+
+        <div class="lb-services__grid">
+            @for (service of services; track service.title) {
+                <article class="lb-service">
+                    <span class="lb-service__icon" aria-hidden="true"><i [class]="service.icon"></i></span>
+                    <h3>{{ service.title }}</h3>
+                    <p class="lb-service__lead">{{ service.lead }}</p>
+                    <ul class="lb-check">
+                        @for (point of service.points; track point) {
+                            <li>{{ point }}</li>
+                        }
+                    </ul>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Not ready yet : the free trial and Launchpad -->
+<section class="lb-trial">
+    <div class="container">
+        <div class="lb-trial__panel">
+            <span class="lb-trial__icon" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></span>
+            <div class="lb-trial__text">
+                <h2>Not ready to buy yet?</h2>
+                <p>A new server works for 7 days without a key: no card, nothing to request. And API Maker Launchpad runs API Maker
+                    on your own computer, free for ever.</p>
+            </div>
+            <a routerLink="/download" class="lb-btn lb-btn--outline">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download Launchpad
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Questions : the same list is the structured data of the page (license-buy.component.ts) -->
+<section class="lb-faq">
+    <div class="container">
+        <div class="lb-head">
+            <span class="section-chip"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Questions</span>
+            <h2 class="lb-h2">Before you <span>buy</span></h2>
+        </div>
+
+        <div class="lb-faq__list">
+            @for (faq of faqs; track faq.q; let first = $first) {
+                <details class="lb-faq__item" [attr.open]="first ? '' : null">
+                    <summary>{{ faq.q }}</summary>
+                    <p>{{ faq.a }}</p>
+                </details>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Next step -->
+<section class="lb-cta">
+    <div class="container">
+        <div class="lb-cta__panel">
+            <div>
+                <h2>Your license is a few minutes away</h2>
+                <p>Open API Maker Cloud, choose Lifetime, and paste the key in your admin panel.</p>
+            </div>
+            <div class="lb-cta__buttons">
+                <a class="lb-btn lb-btn--light" [href]="cloudUrl" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-cloud" aria-hidden="true"></i> Open API Maker Cloud
+                </a>
+                <a routerLink="/contact" class="lb-btn lb-btn--dark-ghost">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i> Contact us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

@@ -1,0 +1,267 @@
+<!-- Hero : what it is, and what it is made of -->
+<section class="fo-hero" aria-labelledby="en-title">
+    <div class="fo-hero__bg" aria-hidden="true"><span class="fo-hero__grid"></span></div>
+    <div class="container">
+        <nav class="fo-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="toTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Enterprise</span>
+        </nav>
+
+        <div class="ep-hero">
+            <div>
+                <h1 id="en-title" class="fo-hero__title">API Maker <span class="fo-grad">Enterprise</span></h1>
+                <p class="fo-hero__lead">
+                    The same engine and the same APIs, with more databases, seven more languages, AI in the admin panel, and backups,
+                    indexes and deployments that run by themselves.
+                </p>
+                <div class="en-actions">
+                    <a class="fo-btn fo-btn--primary" [routerLink]="comparePath" (click)="toTop()">
+                        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Compare with API Maker
+                    </a>
+                    <a class="fo-btn" [routerLink]="videosPath" (click)="toTop()">
+                        <i class="fa-solid fa-circle-play" aria-hidden="true"></i> Watch the videos
+                    </a>
+                    <a class="fo-btn" [href]="path + '#get-it'" (click)="jump($event, 'get-it')">
+                        <i class="fa-solid fa-cloud" aria-hidden="true"></i> Get it
+                    </a>
+                </div>
+                <p class="ep-hero__for">
+                    In your own cloud account:
+                    @for (place of marketplaces; track place.key) {
+                        <span><i class="{{ place.icon }}" aria-hidden="true"></i> {{ place.cloud }}</span>
+                    }
+                </p>
+            </div>
+
+            <!-- More features, plus support, plus the open source API Maker : read down to the engine it all stands on -->
+            <ul class="ep-stack" aria-label="What API Maker Enterprise is made of">
+                <li class="ep-layer">
+                    <p class="ep-layer__name">More features</p>
+                    <ul class="ep-mods">
+                        @for (category of categories; track category.id) {
+                            <li>
+                                <a class="ep-mod" [attr.data-cat]="tone(category.id)" [href]="path + '#' + category.id" (click)="jump($event, category.id)">
+                                    <i class="fa-solid {{ category.icon }}" aria-hidden="true"></i> {{ category.name }}
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </li>
+                <li class="ep-layer ep-layer--support">
+                    <span class="ep-plus" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                    <span class="ep-layer__icon" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
+                    <div>
+                        <p class="ep-layer__name">Support</p>
+                        <p class="ep-layer__text">From the team which makes API Maker.</p>
+                    </div>
+                </li>
+                <li class="ep-layer ep-layer--engine">
+                    <span class="ep-plus" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                    <p class="ep-layer__name">
+                        <img src="assets/images/logo-icon.svg" alt="" width="26" height="26"> API Maker <small>free and open source</small>
+                    </p>
+                    <ul class="ep-parts">
+                        @for (part of engineParts; track part) {
+                            <li>{{ part }}</li>
+                        }
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- What it adds : a card for each thing, by group, with a search -->
+<section class="fo-list ep-list pt-0" id="features" aria-label="What Enterprise adds">
+    <app-part-bar class="has-end" [parts]="groupLinks" [path]="path" label="Groups of features" (choose)="query.set('')"></app-part-bar>
+    <div class="ep-finder">
+        <div class="container">
+            <label class="en-search ep-find">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <span class="visually-hidden">Find a feature of Enterprise</span>
+                <input type="search" placeholder="Find: Oracle, backup…" autocomplete="off" enterkeyhint="search"
+                       [value]="query()" (input)="find($any($event.target).value)">
+            </label>
+        </div>
+    </div>
+
+    <div class="container" aria-live="polite">
+        @for (group of groups(); track group.category.id) {
+            <section class="fo-cat en-part" [id]="group.category.id" [attr.data-cat]="tone(group.category.id)" [attr.aria-labelledby]="'en-' + group.category.id">
+                <header class="fo-cat__head">
+                    <span class="fo-cat__badge" aria-hidden="true"><i class="fa-solid {{ group.category.icon }}"></i></span>
+                    <div class="fo-cat__copy">
+                        <h2 class="fo-cat__name" [id]="'en-' + group.category.id">{{ group.category.name }}</h2>
+                        <p class="fo-cat__text">{{ group.category.text }}</p>
+                    </div>
+                </header>
+                <div class="fo-cards ep-cards">
+                    @for (item of group.items; track item.id) {
+                        <article class="fo-card ep-card" [id]="item.id" [class.is-target]="target() === item.id" [class.ep-card--still]="!item.path && !item.docs">
+                            <span class="fo-card__mark" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>
+                            <div class="ep-card__head">
+                                @if (item.logo) {
+                                    <span class="fo-card__icon ep-card__logo" aria-hidden="true"><img [src]="logos[item.logo].src" alt="" width="24" height="24" loading="lazy"></span>
+                                } @else {
+                                    <span class="fo-card__icon" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>
+                                }
+                                <h3 class="fo-card__title mb-0">{{ item.name }}</h3>
+                            </div>
+                            <p class="fo-card__text">{{ item.short }}</p>
+                            <ul class="ep-card__more">
+                                @for (fact of item.more; track fact) {
+                                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ fact }}</span></li>
+                                }
+                            </ul>
+                            @if (item.path || item.docs || item.videos) {
+                                <div class="ep-card__foot">
+                                    @if (item.path) {
+                                        <a class="ep-card__go" [routerLink]="item.path" (click)="toTop()">Read more<span class="visually-hidden"> on {{ item.name }}</span>
+                                            <span class="fo-card__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a>
+                                    } @else if (item.docs) {
+                                        <a class="ep-card__go" [href]="item.docs" target="_blank" rel="noopener">Read the docs<span class="visually-hidden"> on {{ item.name }}, in a new tab</span>
+                                            <span class="fo-card__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+                                    }
+                                    @if (item.videos; as videos) {
+                                        <a class="ep-card__watch" [routerLink]="videoPath(videos[0])" [attr.aria-label]="'Watch ' + item.name + ', ' + lengthOf(videos[0])">
+                                            <i class="fa-solid fa-play" aria-hidden="true"></i> {{ lengthOf(videos[0]) }}
+                                        </a>
+                                    }
+                                </div>
+                            }
+                        </article>
+                    }
+                </div>
+            </section>
+        } @empty {
+            <p class="en-none">Nothing here matches “{{ query() }}”. <button type="button" (click)="find('')">Show everything</button></p>
+        }
+    </div>
+</section>
+
+<!-- The two editions, side by side : the short form of the comparison -->
+<section class="en-band en-band--alt" id="compare" aria-labelledby="ep-vs-title">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="ep-vs-title" class="en-title">One engine, two editions</h2>
+            <p class="en-sub">Start with the open source API Maker. Enterprise is the same one, with more features and support.</p>
+        </header>
+        <div class="en-two ep-vs">
+            <div class="en-box ep-vs__box">
+                <h3 class="en-box__name"><i class="fa-solid fa-code-fork" aria-hidden="true"></i> API Maker</h3>
+                <p class="ep-vs__tag">Free, under the Apache License 2.0</p>
+                <ul class="en-ticks">
+                    @for (item of open; track item) {
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ item }}</span></li>
+                    }
+                </ul>
+            </div>
+            <div class="en-box ep-vs__box ep-vs__box--enterprise">
+                <h3 class="en-box__name"><i class="fa-solid fa-building" aria-hidden="true"></i> {{ name }}</h3>
+                <p class="ep-vs__tag">Billed by your cloud</p>
+                <ul class="en-ticks">
+                    @for (item of more; track item) {
+                        <li><i class="fa-solid fa-plus" aria-hidden="true"></i><span>{{ item }}</span></li>
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="ep-vs__foot">
+            <a class="fo-btn fo-btn--primary" [routerLink]="comparePath" (click)="toTop()">
+                <i class="fa-solid fa-table-list" aria-hidden="true"></i> Compare them row by row
+            </a>
+            <a class="fo-btn" routerLink="/open-source" (click)="toTop()"><i class="fa-solid fa-code-fork" aria-hidden="true"></i> API Maker, open source</a>
+        </div>
+    </div>
+</section>
+
+<!-- On video : the series of Enterprise starts here too -->
+<section class="en-band" id="videos" aria-label="On video">
+    <div class="container">
+        <app-video-spotlight [video]="video" [more]="moreVideos" [link]="videosLink" kicker="On the real admin panel"
+                             heading="Watch Enterprise work"
+                             text="Ask for an API in a chat, stop your code on a line, bring back one table from last night. Each video has chapters and a transcript."></app-video-spotlight>
+    </div>
+</section>
+
+<!-- The architectures which need it -->
+<section class="en-band en-band--alt" id="architectures" aria-labelledby="ep-arch-title">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="ep-arch-title" class="en-title">Built for many customers</h2>
+            <p class="en-sub">Two architectures which give each customer a database of its own, each with a live diagram and the size of every server.</p>
+        </header>
+        <div class="en-two">
+            @for (arch of architectures; track arch.info.slug) {
+                <a class="en-box ep-arch" [routerLink]="['/architectures', arch.info.slug]" (click)="toTop()">
+                    <span class="ep-arch__draw" aria-hidden="true"><app-arch-blueprint [scene]="arch.scene"></app-arch-blueprint></span>
+                    <span class="ep-arch__words">
+                        <span class="en-box__name">{{ arch.info.name }}</span>
+                        <span>{{ arch.info.tagline }}</span>
+                    </span>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- How to get it -->
+<section class="en-band" id="get-it" aria-labelledby="ep-get-title">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="ep-get-title" class="en-title">Get it from your cloud</h2>
+            <p class="en-sub">{{ name }} is sold on {{ words }} only. It runs as a server in your own account, and nothing of yours is sent to us.</p>
+        </header>
+        <ol class="en-steps mb-4">
+            <li><h3>Pick it</h3><p>Open the marketplace of your cloud and choose {{ name }}.</p></li>
+            <li><h3>Start a server</h3><p>It starts from a ready image, in your own cloud account. Give it 2 GB of memory or more.</p></li>
+            <li><h3>Choose your password</h3><p>Open the admin panel a minute later. The server made its own secrets at its first start.</p></li>
+            <li><h3>Work</h3><p>There is no key to paste: the server asks its cloud, which bills it with the rest of your account.</p></li>
+        </ol>
+        <div class="en-three">
+            @for (place of marketplaces; track place.key) {
+                @if (place.url) {
+                    <a class="en-box ep-place" [href]="place.url" target="_blank" rel="noopener">
+                        <i class="{{ place.icon }}" aria-hidden="true"></i>
+                        <span><span class="en-box__name">{{ place.name }}</span><span>Open the listing</span></span>
+                    </a>
+                } @else {
+                    <div class="en-box ep-place">
+                        <i class="{{ place.icon }}" aria-hidden="true"></i>
+                        <div><h3 class="en-box__name">{{ place.name }}</h3><p>Coming soon</p></div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Questions, and a person to ask -->
+<section class="en-band en-band--alt" aria-labelledby="ep-faq-title">
+    <div class="container">
+        <header class="en-head"><h2 id="ep-faq-title" class="en-title">Questions</h2></header>
+        <div class="en-ask">
+            <div class="en-faqs">
+                @for (faq of faqs; track faq.q; let first = $first) {
+                    <details class="en-faq" [open]="first">
+                        <summary>{{ faq.q }}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                        <p>{{ faq.a }}</p>
+                    </details>
+                }
+            </div>
+            <aside class="en-box en-person" aria-labelledby="ep-ask-title">
+                <h3 id="ep-ask-title" class="en-box__name"><i class="fa-solid fa-comments" aria-hidden="true"></i> Not sure which one you need?</h3>
+                <p>Tell us your databases, your languages and how many customers you serve. We help you pick.</p>
+                <div class="en-actions">
+                    <a class="fo-btn fo-btn--primary" routerLink="/contact" (click)="toTop()">Talk to us</a>
+                    <a class="fo-btn" href="https://docs.apimaker.dev/v4/docs/enterprise/index.html" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-book-open" aria-hidden="true"></i> Enterprise in the docs
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

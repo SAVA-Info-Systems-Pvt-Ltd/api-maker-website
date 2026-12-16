@@ -1,0 +1,113 @@
+<section class="asec" id="security" aria-labelledby="asec-title">
+    <div class="container">
+        <div class="asec__grid">
+            <div class="asec__copy">
+                <span class="asec__chip"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Every API locked. Every line checked.</span>
+                <h2 id="asec-title" class="asec__title">The backend that <span>checks your AI's work</span></h2>
+                <p class="asec__lead">A data leak is rarely a broken database. It is one missing check in one API. API Maker does not
+                    wait for an audit: it checks the code that you and your AI assistant write, shows where data could leak, and
+                    prepares the fix.</p>
+
+                <ol class="asec-steps">
+                    @for (step of steps; track step.title) {
+                        <li class="asec-step">
+                            <span class="asec-step__icon" aria-hidden="true"><i class="fa-solid" [class]="step.icon"></i></span>
+                            <div>
+                                <h3 class="asec-step__title">{{ step.title }}</h3>
+                                <p class="asec-step__text">{{ step.text }}</p>
+                            </div>
+                        </li>
+                    }
+                </ol>
+
+                <a routerLink="/api-security-report" class="asec__cta">See the APIs Security Report &amp; Actions
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <!-- A report of the shop account, on its first scan and after its actions -->
+            <div class="asec__visual">
+                <div class="asec-card">
+                    <div class="asec-card__bar">
+                        <span class="asec-card__name"><i class="fa-solid fa-file-shield" aria-hidden="true"></i> API Security Report · shop</span>
+                        <div class="asec-switch" role="group" aria-label="Show the report">
+                            <button type="button" [attr.aria-pressed]="!after()" [class.is-on]="!after()" (click)="show(false)">First scan</button>
+                            <button type="button" [attr.aria-pressed]="after()" [class.is-on]="after()" (click)="show(true)">After the actions</button>
+                        </div>
+                    </div>
+
+                    <div class="asec-score" [attr.data-grade]="view().grade">
+                        <svg class="asec-score__ring" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="asec-score__track" cx="60" cy="60" r="52"></circle>
+                            <circle class="asec-score__value" cx="60" cy="60" r="52" [attr.stroke-dasharray]="ringLength"
+                                [style.stroke-dashoffset]="ringOffset()"></circle>
+                        </svg>
+                        <div class="asec-score__number"><strong>{{ view().score }}</strong><small>/ 100</small></div>
+                        <div class="asec-score__about">
+                            <p class="asec-score__grade"><span class="asec-score__letter">{{ view().grade }}</span> {{ view().label }}</p>
+                            <p class="asec-score__counts" aria-live="polite">
+                                <span><b>{{ view().open }}</b> open</span>
+                                <span><b>{{ view().fixed }}</b> fixed</span>
+                                <span><b>{{ view().skipped }}</b> skipped</span>
+                            </p>
+                            <p class="asec-score__rule">Each open finding takes points off 100: 20 critical, 10 high, 4 medium, 1 low.</p>
+                        </div>
+                    </div>
+
+                    <ul class="asec-findings">
+                        @for (f of findings; track f.title; let i = $index) {
+                            <li class="asec-f" [attr.data-sev]="f.sev" [class.is-done]="after()" [style.--i]="i">
+                                <span class="asec-f__sev">{{ severityLabel[f.sev] }}</span>
+                                <div class="asec-f__body">
+                                    <p class="asec-f__title">{{ f.title }}</p>
+                                    @if (f.proof) {
+                                        <p class="asec-f__proof"><code>{{ f.proof.request }}</code>
+                                            <span class="asec-f__result" [class.is-safe]="after()">
+                                                <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+                                                {{ after() ? f.proof.after : f.proof.before }}
+                                            </span>
+                                        </p>
+                                    }
+                                    @if (after()) {
+                                        <p class="asec-f__how">{{ f.how }}</p>
+                                    }
+                                </div>
+                                @if (after()) {
+                                    <span class="asec-f__state" [attr.data-status]="f.status">
+                                        <i class="fa-solid" [class]="f.status === 'fixed' ? 'fa-circle-check' : 'fa-forward'" aria-hidden="true"></i>
+                                        {{ f.status === 'fixed' ? 'Fixed' : 'Skipped' }}
+                                    </span>
+                                } @else {
+                                    <span class="asec-f__action">
+                                        <i class="fa-solid" [class]="f.preparedIcon" aria-hidden="true"></i> {{ f.prepared }}
+                                    </span>
+                                }
+                            </li>
+                        }
+                    </ul>
+
+                    <p class="asec-card__foot">
+                        <i class="fa-brands fa-git-alt" aria-hidden="true"></i>
+                        @if (after()) {
+                            <span>Committed: <code>API Security Report : score 100/100 (A), 0 open findings - automatic scan</code></span>
+                        } @else {
+                            <span>In your repository: <code>src/api_security_report/</code> README.md · report.md · report.yaml · actions.yaml</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- What the report looks at -->
+        <div class="asec-checks">
+            <p class="asec-checks__label">What the report looks at</p>
+            <ul class="asec-checks__list">
+                @for (check of checks; track check.title) {
+                    <li class="asec-check">
+                        <span class="asec-check__icon" aria-hidden="true"><i class="fa-solid" [class]="check.icon"></i></span>
+                        <span class="asec-check__text"><strong>{{ check.title }}</strong><small>{{ check.question }}</small></span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,40 @@
+<section class="hv" aria-labelledby="hv-title">
+    <div class="container">
+        <div class="hv__head">
+            <span class="section-chip"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> See it work</span>
+            <h2 id="hv-title" class="hv__title">Ninety seconds. <span>The whole idea.</span></h2>
+            <p class="hv__lead">What API Maker does, shown on the real product: your databases in, secure APIs out. Recorded on
+                <a routerLink="/enterprise">API Maker Enterprise</a>, which has a few tools more.</p>
+        </div>
+
+        <div class="hv__grid">
+            <figure class="hv__main">
+                <div class="hv__frame">
+                    <app-video-player [video]="intro" sizes="(max-width: 992px) 92vw, 720px"></app-video-player>
+                </div>
+                <figcaption class="hv__caption">
+                    <a routerLink="/videos/trailer">{{ intro.title }}</a>
+                    <span aria-hidden="true">·</span>
+                    <a routerLink="/videos/playlists/start-here">Start here: the playlist for new users</a>
+                </figcaption>
+            </figure>
+
+            <div class="hv__side">
+                <p class="hv__side-title">Then go deeper</p>
+                <ul class="hv__list">
+                    @for (video of deeper; track video.slug) {
+                        <li><app-video-card [video]="video" [row]="true"></app-video-card></li>
+                    }
+                </ul>
+                <a class="hv__all" routerLink="/videos">
+                    <span class="hv__all-icon" aria-hidden="true"><i class="fa-solid fa-photo-film"></i></span>
+                    <span class="hv__all-body">
+                        <span class="hv__all-title">The video library</span>
+                        <span class="hv__all-text">{{ total }} videos, {{ length }}: one numbered course, every feature</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-right hv__all-go" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

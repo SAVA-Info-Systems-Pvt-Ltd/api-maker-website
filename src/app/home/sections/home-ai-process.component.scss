@@ -1,0 +1,424 @@
+// Home, API Maker + AI : who does what from the database to production, and what the engine enforces
+:host {
+    display: block;
+
+    --aip-you: #b45309;
+    --aip-you-bg: rgba(245, 158, 11, 0.13);
+    --aip-ai: #7c3aed;
+    --aip-ai-bg: rgba(124, 58, 237, 0.1);
+    --aip-am: #00893f;
+    --aip-am-bg: rgba(0, 137, 63, 0.1);
+}
+
+.aip {
+    padding: 4.5rem 0;
+    background:
+        radial-gradient(720px 360px at 50% 0%, rgba(124, 58, 237, 0.06), transparent 70%),
+        var(--page-bg-alt);
+}
+
+.aip__intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.aip__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--aip-ai);
+    background: var(--aip-ai-bg);
+    border: 1px solid rgba(124, 58, 237, 0.22);
+    margin-bottom: 0.8rem;
+}
+
+.aip__title {
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--clr-primary);
+    margin: 0 0 0.8rem;
+
+    span { color: var(--clr-secondary); }
+}
+
+.aip__lead {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-medium);
+    margin: 0 0 1rem;
+}
+
+// The problem in numbers : three facts with their sources
+.aip-facts {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0.4rem 0 1.4rem;
+    padding: 0;
+}
+
+.aip-fact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.9rem 0.9rem 0.8rem;
+    border-radius: 14px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+}
+
+.aip-fact__value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #c2410c;
+}
+
+.aip-fact__text {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--text-medium);
+}
+
+.aip-fact__source {
+    margin-top: auto;
+    padding-top: 0.25rem;
+    font-size: 0.72rem;
+    color: var(--text-medium);
+    opacity: 0.8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover { opacity: 1; }
+}
+
+.aip__legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+// You, AI assistant, API Maker
+.aip-who {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--aip-am);
+    background: var(--aip-am-bg);
+
+    &::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    &[data-who='you'] { color: var(--aip-you); background: var(--aip-you-bg); }
+    &[data-who='ai'] { color: var(--aip-ai); background: var(--aip-ai-bg); }
+}
+
+// ── The flow ────────────────────────────────────────────────
+.aip-flow {
+    position: relative;
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+
+    // The line joining the stages, behind the cards
+    &::before {
+        content: '';
+        position: absolute;
+        top: 42px;
+        left: 6%;
+        right: 6%;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, rgba(3, 128, 208, 0.35) 0 8px, transparent 8px 14px);
+    }
+}
+
+.aip-stage {
+    --lead: var(--aip-am);
+    --lead-bg: var(--aip-am-bg);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.2rem 1.05rem 1.05rem;
+    border-radius: 18px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 12px 30px -22px rgba(15, 23, 42, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    // The color of whoever leads the stage
+    &::after {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 18px;
+        right: 18px;
+        height: 3px;
+        border-radius: 0 0 3px 3px;
+        background: var(--lead);
+    }
+
+    &[data-lead='you'] { --lead: var(--aip-you); --lead-bg: var(--aip-you-bg); }
+    &[data-lead='ai'] { --lead: var(--aip-ai); --lead-bg: var(--aip-ai-bg); }
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -22px rgba(15, 23, 42, 0.4);
+    }
+}
+
+.aip-stage__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.aip-stage__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    color: var(--lead);
+    background: var(--lead-bg);
+}
+
+.aip-stage[data-lead='am'] .aip-stage__icon {
+    color: #ffffff;
+    background: linear-gradient(135deg, #00893f, #0380d0);
+    box-shadow: 0 8px 18px -8px rgba(3, 128, 208, 0.6);
+}
+
+.aip-stage__n {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: rgba(15, 23, 42, 0.12);
+}
+
+.aip-stage__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin: 0 0 0.4rem;
+}
+
+.aip-stage__text {
+    flex: 1;
+    font-size: 0.85rem;
+    line-height: 1.58;
+    color: var(--text-medium);
+    margin: 0;
+}
+
+.aip-stage__who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0.9rem 0 0;
+}
+
+// ── What the engine enforces ────────────────────────────────
+.aip-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 1.6rem;
+}
+
+.aip-pillar {
+    --tone: #0380d0;
+    --tone-soft: rgba(3, 128, 208, 0.07);
+    --tone-line: rgba(3, 128, 208, 0.2);
+
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.5rem 1.3rem;
+    border-radius: 22px;
+    background:
+        radial-gradient(420px 200px at 100% 0%, var(--tone-soft), transparent 70%),
+        var(--bg-white);
+    border: 1px solid var(--tone-line);
+    box-shadow: 0 16px 36px -26px rgba(15, 23, 42, 0.4);
+
+    &[data-kind='secure'] {
+        --tone: #00893f;
+        --tone-soft: rgba(0, 137, 63, 0.08);
+        --tone-line: rgba(0, 137, 63, 0.22);
+    }
+}
+
+.aip-pillar__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.aip-pillar__icon {
+    flex: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #ffffff;
+    background: var(--tone);
+    box-shadow: 0 10px 20px -10px var(--tone);
+}
+
+.aip-pillar__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin: 0.1rem 0 0.25rem;
+}
+
+.aip-pillar__lead {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-sub);
+    margin: 0;
+}
+
+.aip-pillar__points {
+    flex: 1;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+
+    li {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--text-dark);
+    }
+
+    i {
+        flex: none;
+        margin-top: 0.28rem;
+        font-size: 0.72rem;
+        color: var(--tone);
+    }
+}
+
+.aip-pillar__link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--tone);
+    text-decoration: none;
+    transition: gap 0.2s ease;
+
+    i { font-size: 0.75rem; }
+
+    &:hover { gap: 0.6rem; color: var(--tone); }
+}
+
+// ── Dark theme ──────────────────────────────────────────────
+:host-context([data-theme='dark']) {
+    --aip-you: #fbbf24;
+    --aip-you-bg: rgba(251, 191, 36, 0.13);
+    --aip-ai: #a78bfa;
+    --aip-ai-bg: rgba(167, 139, 250, 0.14);
+    --aip-am: #34d399;
+    --aip-am-bg: rgba(52, 211, 153, 0.13);
+
+    .aip {
+        background:
+            radial-gradient(720px 360px at 50% 0%, rgba(167, 139, 250, 0.08), transparent 70%),
+            #0b1120;
+    }
+
+    .aip-fact__value { color: #fb923c; }
+
+    .aip__title { color: #f1f5f9; }
+    .aip__kicker { border-color: rgba(167, 139, 250, 0.3); }
+
+    .aip-flow::before { background: repeating-linear-gradient(90deg, rgba(96, 165, 250, 0.4) 0 8px, transparent 8px 14px); }
+
+    .aip-stage,
+    .aip-pillar {
+        background-color: #111c2f;
+        border-color: rgba(148, 163, 184, 0.14);
+    }
+
+    .aip-stage__n { color: rgba(226, 232, 240, 0.14); }
+
+    .aip-pillar {
+        --tone: #60a5fa;
+        --tone-soft: rgba(96, 165, 250, 0.1);
+        background:
+            radial-gradient(420px 200px at 100% 0%, var(--tone-soft), transparent 70%),
+            #111c2f;
+
+        &[data-kind='secure'] {
+            --tone: #34d399;
+            --tone-soft: rgba(52, 211, 153, 0.1);
+        }
+    }
+
+    .aip-pillar__icon { color: #0b1322; }
+}
+
+// ── Smaller screens ─────────────────────────────────────────
+@media (max-width: 1199px) {
+    .aip-flow::before { display: none; }
+}
+
+@media (max-width: 991px) {
+    .aip-pillars { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 767px) {
+    .aip { padding: 3rem 0; }
+    .aip__title { font-size: 1.5rem; }
+    .aip__lead { font-size: 0.93rem; }
+    .aip-facts { grid-template-columns: minmax(0, 1fr); }
+
+    .aip-flow { grid-template-columns: minmax(0, 1fr); }
+
+    .aip-pillar { padding: 1.25rem 1.1rem 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aip-stage,
+    .aip-pillar__link { transition: none; }
+}

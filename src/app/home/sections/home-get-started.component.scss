@@ -1,0 +1,525 @@
+// Get started : a brand panel with three steps and the ways to begin, light in the light theme, dark in the dark one
+:host { display: block; }
+
+.gs {
+    padding: 4.5rem 0 5rem;
+    background: var(--page-bg);
+}
+
+.gs__panel {
+    position: relative;
+    padding: 3rem 2.5rem 2.6rem;
+    border-radius: 28px;
+    color: #cbd5e1;
+    background:
+        radial-gradient(700px 320px at 0% 0%, rgba(0, 137, 63, 0.35), transparent 65%),
+        radial-gradient(700px 360px at 100% 100%, rgba(3, 128, 208, 0.38), transparent 65%),
+        linear-gradient(135deg, #07162c 0%, #0a1f3d 50%, #071a24 100%);
+    box-shadow: 0 30px 70px -35px rgba(7, 22, 44, 0.8);
+    overflow: hidden;
+
+    // Faint grid of dots
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 24px 24px;
+        mask-image: linear-gradient(180deg, #000, transparent 80%);
+        pointer-events: none;
+    }
+
+    > * { position: relative; }
+}
+
+.gs__head {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2.25rem;
+}
+
+.gs__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #6ee7b7;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    margin-bottom: 0.85rem;
+}
+
+.gs__title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.22;
+    color: #ffffff;
+    margin: 0 0 0.7rem;
+
+    span {
+        background: linear-gradient(135deg, #34d399, #60a5fa);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+.gs__sub {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #aab8cc;
+    margin: 0;
+}
+
+// ── Steps ───────────────────────────────────────────────────
+// Step 1, Launchpad, is the large card on the left ; steps 2 and 3 stand on its right, one above the other
+.gs__steps {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1rem;
+    counter-reset: none;
+}
+
+.gs-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.35rem 1.3rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 0;
+    transition: border-color 0.25s ease, background 0.25s ease;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(96, 165, 250, 0.35);
+    }
+}
+
+.gs-step__n {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(135deg, #00893f, #0380d0);
+    margin-bottom: 0.9rem;
+}
+
+.gs-step__title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.4rem;
+}
+
+.gs-step__text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #aab8cc;
+    margin: 0 0 1rem;
+}
+
+.gs-step__download {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #00893f, #0380d0);
+    margin-bottom: 0.7rem;
+    transition: filter 0.2s ease, transform 0.2s ease;
+
+    &:hover { color: #ffffff; filter: brightness(1.1); transform: translateY(-1px); }
+}
+
+.gs-step__os {
+    display: inline-flex;
+    gap: 0.35rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 0.85rem;
+}
+
+// ── Step 1 : API Maker Launchpad ────────────────────────────
+// A gradient border and a soft glow : the one card to start from
+.gs-step--launch {
+    grid-row: span 2;
+    padding: 1.5rem 1.5rem 1.4rem;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(160deg, rgba(16, 185, 129, 0.14), rgba(3, 128, 208, 0.12) 60%, rgba(255, 255, 255, 0.04)) padding-box,
+        linear-gradient(#0b1d36, #0b1d36) padding-box,
+        linear-gradient(135deg, rgba(52, 211, 153, 0.7), rgba(96, 165, 250, 0.55)) border-box;
+    box-shadow: 0 24px 50px -30px rgba(16, 185, 129, 0.55);
+
+    &:hover {
+        background:
+            linear-gradient(160deg, rgba(16, 185, 129, 0.18), rgba(3, 128, 208, 0.15) 60%, rgba(255, 255, 255, 0.05)) padding-box,
+            linear-gradient(#0b1d36, #0b1d36) padding-box,
+            linear-gradient(135deg, rgba(52, 211, 153, 0.85), rgba(96, 165, 250, 0.7)) border-box;
+        border-color: transparent;
+    }
+
+    .gs-step__n { margin-bottom: 0; }
+    .gs-step__title { font-size: 1.3rem; }
+    .gs-step__text { margin-bottom: 0; }
+}
+
+.gs-launch__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+}
+
+.gs-launch__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #0b1f3a;
+    background: linear-gradient(135deg, #6ee7b7, #93c5fd);
+
+    i { font-size: 0.7rem; }
+}
+
+.gs-launch__brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.gs-launch__icon {
+    flex: none;
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.7);
+}
+
+// Where Launchpad installs, and what it sets up : three rows
+.gs-launch__modes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.gs-mode {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gs-mode__icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: #6ee7b7;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.gs-mode__title {
+    margin: 0.05rem 0 0.2rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.gs-mode__text {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #aab8cc;
+}
+
+.gs-launch__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin-top: auto;
+
+    .gs-step__download {
+        margin-bottom: 0;
+        padding: 0.7rem 1.2rem;
+        font-size: 0.95rem;
+        box-shadow: 0 12px 26px -12px rgba(3, 128, 208, 0.8);
+    }
+}
+
+.gs-launch__free {
+    font-size: 0.82rem;
+    color: #8193ab;
+}
+
+.gs-step__logos {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+
+    li {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+    }
+
+    // The whole tile opens the page of the database
+    a {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+    }
+}
+
+.gs-step__links {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #dbe7f5;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        transition: background 0.2s ease;
+
+        i { font-size: 0.75rem; color: #60a5fa; }
+
+        &:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    }
+}
+
+// ── Ways to begin ───────────────────────────────────────────
+.gs__cta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.gs__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); }
+
+    &--primary {
+        color: #0b1f3a;
+        background: #ffffff;
+        border-color: #ffffff;
+        box-shadow: 0 10px 28px -10px rgba(255, 255, 255, 0.45);
+
+        &:hover { color: #0b1f3a; background: #ffffff; box-shadow: 0 14px 32px -10px rgba(255, 255, 255, 0.55); }
+    }
+}
+
+// ── Light theme ─────────────────────────────────────────────
+// The rules above draw the dark panel ; in the light theme the same panel is light, with the brand tints kept
+:host-context([data-theme='light']) {
+    .gs__panel {
+        color: #334155;
+        background:
+            radial-gradient(700px 320px at 0% 0%, rgba(0, 137, 63, 0.1), transparent 65%),
+            radial-gradient(700px 360px at 100% 100%, rgba(3, 128, 208, 0.12), transparent 65%),
+            linear-gradient(135deg, #f4fbf7 0%, #f3f8fd 50%, #f1f9fb 100%);
+        border: 1px solid #dbe7f0;
+        box-shadow: 0 30px 70px -40px rgba(12, 83, 164, 0.35);
+
+        &::before { background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px); }
+    }
+
+    .gs__chip {
+        color: #047857;
+        background: rgba(0, 137, 63, 0.08);
+        border-color: rgba(0, 137, 63, 0.25);
+    }
+
+    .gs__title {
+        color: var(--clr-primary);
+
+        span { background-image: linear-gradient(135deg, #00893f, #0380d0); }
+    }
+
+    .gs__sub,
+    .gs-step__text,
+    .gs-mode__text { color: #4b5563; }
+
+    .gs-step {
+        background: rgba(255, 255, 255, 0.75);
+        border-color: #e2e8f0;
+        box-shadow: 0 10px 24px -20px rgba(15, 23, 42, 0.35);
+
+        &:hover {
+            background: #ffffff;
+            border-color: rgba(3, 128, 208, 0.35);
+        }
+    }
+
+    .gs-step__title,
+    .gs-mode__title { color: #0f172a; }
+
+    .gs-step--launch {
+        background:
+            linear-gradient(160deg, rgba(16, 185, 129, 0.08), rgba(3, 128, 208, 0.07) 60%, rgba(255, 255, 255, 0)) padding-box,
+            linear-gradient(#ffffff, #ffffff) padding-box,
+            linear-gradient(135deg, rgba(0, 137, 63, 0.55), rgba(3, 128, 208, 0.5)) border-box;
+        border-color: transparent;
+        box-shadow: 0 24px 50px -30px rgba(16, 185, 129, 0.45);
+
+        &:hover {
+            background:
+                linear-gradient(160deg, rgba(16, 185, 129, 0.11), rgba(3, 128, 208, 0.1) 60%, rgba(255, 255, 255, 0)) padding-box,
+                linear-gradient(#ffffff, #ffffff) padding-box,
+                linear-gradient(135deg, rgba(0, 137, 63, 0.75), rgba(3, 128, 208, 0.7)) border-box;
+            border-color: transparent;
+        }
+    }
+
+    .gs-launch__badge {
+        color: #ffffff;
+        background: linear-gradient(135deg, #00893f, #0380d0);
+    }
+
+    .gs-launch__icon { box-shadow: 0 12px 26px -14px rgba(15, 23, 42, 0.45); }
+
+    .gs-mode {
+        background: #f8fafc;
+        border-color: #e2e8f0;
+    }
+
+    .gs-mode__icon {
+        color: #047857;
+        background: rgba(0, 137, 63, 0.08);
+        border-color: rgba(0, 137, 63, 0.2);
+    }
+
+    .gs-launch__free { color: #64748b; }
+
+    .gs-step__logos li {
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 10px -8px rgba(15, 23, 42, 0.4);
+    }
+
+    .gs-step__links a {
+        color: #334155;
+        background: #ffffff;
+        border-color: #e2e8f0;
+
+        i { color: #0380d0; }
+
+        &:hover { background: #f1f5f9; color: #0f172a; }
+    }
+
+    .gs__btn {
+        color: #0f172a;
+        background: #ffffff;
+        border-color: #cbd5e1;
+
+        &:hover { color: #0f172a; background: #f8fafc; border-color: #94a3b8; }
+
+        &--primary {
+            color: #ffffff;
+            background: linear-gradient(135deg, #00893f, #0380d0);
+            border-color: transparent;
+            box-shadow: 0 12px 26px -12px rgba(3, 128, 208, 0.7);
+
+            &:hover { color: #ffffff; background: linear-gradient(135deg, #00893f, #0380d0); filter: brightness(1.08); box-shadow: 0 14px 30px -12px rgba(3, 128, 208, 0.8); }
+        }
+    }
+}
+
+// ── Smaller screens ─────────────────────────────────────────
+@media (max-width: 991px) {
+    .gs__steps { grid-template-columns: minmax(0, 1fr); }
+    .gs-step--launch { grid-row: auto; }
+    .gs-step__logos,
+    .gs-step__links { margin-top: 0.25rem; }
+}
+
+@media (max-width: 767px) {
+    .gs { padding: 3rem 0 3.5rem; }
+    .gs__panel { padding: 2.1rem 1.1rem 1.8rem; border-radius: 22px; }
+    .gs__title { font-size: 1.55rem; }
+    .gs__sub { font-size: 0.92rem; }
+    .gs__btn { width: 100%; justify-content: center; }
+    .gs-step--launch { padding: 1.25rem 1.05rem 1.2rem; }
+    .gs-launch__brand { gap: 0.8rem; }
+    .gs-launch__icon { width: 48px; height: 48px; border-radius: 13px; }
+    .gs-step--launch .gs-step__title { font-size: 1.15rem; }
+    .gs-mode { padding: 0.7rem 0.75rem; gap: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gs-step,
+    .gs-step__download,
+    .gs__btn { transition: none; }
+}

@@ -1,0 +1,58 @@
+name: Bug report
+description: A page, a control or the build does not work as it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. **Do not use this form for a security problem**: read the [security policy](https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-website/security/policy).
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      description: The address of the page (for a build problem, write the command you ran).
+      placeholder: https://apimaker.dev/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you see, and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      placeholder: |
+        1. Open ...
+        2. Click ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser and device
+      description: For a build problem, write your Node.js and pnpm versions instead.
+      placeholder: Firefox 140 on Windows 11, or iPhone 15 with Safari
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options:
+        - Light
+        - Dark
+        - Not sure or not related
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot, console errors
+      description: Drag an image here, or paste the errors of the browser console.
+    validations:
+      required: false

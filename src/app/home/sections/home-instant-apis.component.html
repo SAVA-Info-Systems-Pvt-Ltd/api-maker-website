@@ -1,0 +1,77 @@
+<section class="ia" aria-labelledby="ia-title">
+    <div class="container">
+        <div class="ia__grid">
+            <!-- What it is -->
+            <div class="ia__copy">
+                <span class="section-chip"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Instant APIs</span>
+                <h2 id="ia-title" class="ia__title">Your database, as an API, <span class="ia__accent">in seconds</span></h2>
+                <p class="ia__lead">Connect a database and every table answers at a URL you can guess, with filters, sorting, paging,
+                    field selection, deep populate and streams. Call it from any language: it is plain REST.</p>
+
+                <!-- The parts of a generated API URL -->
+                <div class="ia-url" aria-label="Parts of a generated API URL">
+                    <span class="ia-url__seg ia-url__seg--kind"><b>/api/gen</b><small>generated</small></span>
+                    <span class="ia-url__seg ia-url__seg--path"><b>/admin</b><small>your path</small></span>
+                    <span class="ia-url__seg ia-url__seg--inst"><b>/shop</b><small>instance</small></span>
+                    <span class="ia-url__seg ia-url__seg--db"><b>/main</b><small>database</small></span>
+                    <span class="ia-url__seg ia-url__seg--table"><b>/products</b><small>table</small></span>
+                </div>
+
+                <ol class="ia-steps">
+                    <li><span class="ia-steps__n">1</span><div><strong>Connect a database</strong><span>Its connection string stays in an encrypted secret.</span></div></li>
+                    <li><span class="ia-steps__n">2</span><div><strong>Choose who can call what</strong><span>Groups allow APIs, tables and fields per API user.</span></div></li>
+                    <li><span class="ia-steps__n">3</span><div><strong>Call it from any app</strong><span>Client code in 21 languages is ready to copy.</span></div></li>
+                </ol>
+
+                <div class="ia-front">
+                    <p class="ia-front__label">Works with any frontend</p>
+                    <ul class="ia-front__list">
+                        @for (item of frontends; track item[1]) {
+                            <li><i [class]="item[0]" aria-hidden="true"></i>{{ item[1] }}</li>
+                        }
+                    </ul>
+                </div>
+
+                <a routerLink="/auto-generated-apis-from-database" class="ia__link">See every generated API <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <!-- The same call in several languages, and its answer -->
+            <div class="ia-win">
+                <div class="ia-win__bar">
+                    <span class="ia-win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="ia-win__tabs" role="tablist" aria-label="Language of the example">
+                        @for (sample of samples; track sample.id; let i = $index) {
+                            <button type="button" role="tab" class="ia-win__tab" [attr.data-id]="sample.id"
+                                [attr.aria-selected]="active() === sample.id" [attr.tabindex]="active() === sample.id ? 0 : -1"
+                                [attr.aria-controls]="'ia-panel-' + sample.id" [id]="'ia-tab-' + sample.id"
+                                [class.is-active]="active() === sample.id" (click)="select(sample.id)" (keydown)="onKey($event, i)">
+                                <i [class]="sample.icon" aria-hidden="true"></i>{{ sample.label }}
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                @for (sample of samples; track sample.id) {
+                    <div class="ia-win__code" role="tabpanel" [id]="'ia-panel-' + sample.id" [attr.aria-labelledby]="'ia-tab-' + sample.id"
+                        [class.is-active]="active() === sample.id" [attr.hidden]="active() === sample.id ? null : ''">
+                        <div class="ia-win__file">
+                            <span><i class="fa-regular fa-file-code" aria-hidden="true"></i> {{ sample.file }}</span>
+                            <button type="button" class="ia-win__copy" (click)="copy()" [attr.aria-label]="'Copy the ' + sample.label + ' example'">
+                                <i [class]="copied() ? 'fa-solid fa-check' : 'fa-regular fa-copy'" aria-hidden="true"></i>{{ copied() ? 'Copied' : 'Copy' }}
+                            </button>
+                        </div>
+                        <pre><code>@for (line of sample.lines; track $index) {<span class="ia-line">@for (token of line; track $index) {<span [class]="'tk tk--' + token.kind">{{ token.text }}</span>}</span>}</code></pre>
+                    </div>
+                }
+
+                <div class="ia-win__res">
+                    <div class="ia-win__status">
+                        <span class="ia-win__badge">200 OK</span>
+                        <span class="ia-win__meta">application/json · the same answer in every language</span>
+                    </div>
+                    <pre><code>@for (line of response; track $index) {<span class="ia-line">@for (token of line; track $index) {<span [class]="'tk tk--' + token.kind">{{ token.text }}</span>}</span>}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

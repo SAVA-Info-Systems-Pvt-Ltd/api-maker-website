@@ -1,0 +1,570 @@
+@use '../videos-theme' as vx;
+
+@include vx.page-base;
+
+// ── Hero ──────────────────────────────────────────────────────
+.vh-hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 4rem);
+}
+
+.vh-hero__eyebrow { margin: 0 0 1rem; }
+
+.vh-hero__title {
+    margin: 0 0 1rem;
+    color: var(--vx-text);
+    font-size: clamp(2.2rem, 1.35rem + 3vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+
+    .vx-grad { display: inline-block; }
+}
+
+.vh-hero__lead {
+    max-width: 600px;
+    margin: 0 0 1.6rem;
+    color: var(--vx-text-2);
+    font-size: 1.06rem;
+    line-height: 1.7;
+}
+
+.vh-stats {
+    display: grid;
+    // Never narrower than what a box says ("11 h 5 min")
+    grid-template-columns: repeat(4, minmax(max-content, 1fr));
+    gap: 0.6rem;
+    max-width: 600px;
+    margin: 0 0 1.8rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        padding: 0.75rem 0.85rem;
+        border-radius: 14px;
+        background: var(--vx-surface);
+        border: 1px solid var(--vx-border);
+        box-shadow: var(--vx-shadow);
+    }
+
+    strong {
+        @include vx.grad-text;
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.15;
+        white-space: nowrap;
+    }
+
+    span {
+        color: var(--vx-text-3);
+        font-size: 0.78rem;
+        line-height: 1.3;
+    }
+}
+
+.vh-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+// The trailer, in a glowing frame
+.vh-feature {
+    position: relative;
+    margin: 0;
+}
+
+.vh-feature__frame {
+    position: relative;
+    padding: 7px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(0, 137, 63, 0.55), rgba(3, 128, 208, 0.55));
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 8% 6% -6%;
+        z-index: -1;
+        border-radius: 30px;
+        background: linear-gradient(135deg, rgba(0, 137, 63, 0.5), rgba(3, 128, 208, 0.55));
+        filter: blur(38px);
+        opacity: 0.55;
+    }
+}
+
+.vh-feature__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    margin-top: 1rem;
+    padding: 0 0.25rem;
+
+    a {
+        color: var(--vx-text);
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover { color: var(--vx-accent-2); }
+
+        @include vx.focus-ring(2px);
+    }
+}
+
+.vh-feature__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--vx-chip-bg);
+    border: 1px solid var(--vx-chip-border);
+    color: var(--vx-chip-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+
+// ── Your progress ─────────────────────────────────────────────
+.vh-progress {
+    padding: 2.5rem 0;
+}
+
+.vh-progress__box {
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse 50% 90% at 100% 0%, rgba(3, 128, 208, 0.08), transparent 70%),
+        var(--vx-surface);
+    border: 1px solid var(--vx-border);
+    box-shadow: var(--vx-shadow);
+}
+
+.vh-progress__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: 1.25rem;
+
+    .vx-kicker { margin-bottom: 0.35rem; }
+}
+
+.vh-progress__title {
+    margin: 0;
+    color: var(--vx-text);
+    font-size: clamp(1.3rem, 1.05rem + 1vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.vh-progress__meter {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 0 1 360px;
+}
+
+.vh-progress__bar {
+    flex: 1;
+    display: block;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--vx-surface-2);
+    box-shadow: inset 0 0 0 1px var(--vx-border);
+
+    span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--vx-grad);
+    }
+}
+
+.vh-progress__percent {
+    color: var(--vx-text-2);
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.vh-progress__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 1.25rem 2rem;
+
+    &--one { grid-template-columns: minmax(0, 1fr); }
+}
+
+.vh-progress__col { min-width: 0; }
+
+.vh-progress__label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.55rem;
+    color: var(--vx-text-3);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    i { color: var(--vx-accent); }
+}
+
+.vh-progress__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vh-progress__all {
+    margin: 0;
+    color: var(--vx-text-2);
+    font-weight: 600;
+
+    i { margin-right: 0.4rem; color: var(--vx-amber); }
+}
+
+.vh-progress__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 1.25rem 0 0;
+    color: var(--vx-text-3);
+    font-size: 0.8rem;
+}
+
+.vh-progress__forget {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--vx-text-3);
+    font-size: 0.82rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &:hover { color: var(--vx-accent-2); }
+
+    @include vx.focus-ring(2px);
+}
+
+// ── The course : search, view, results ────────────────────────
+.vh-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+    margin: 0 0 1.5rem;
+}
+
+.vh-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 320px;
+    max-width: 560px;
+
+    > i {
+        position: absolute;
+        left: 1.1rem;
+        color: var(--vx-text-3);
+        pointer-events: none;
+    }
+
+    input {
+        width: 100%;
+        height: 54px;
+        padding: 0 3rem 0 2.9rem;
+        border-radius: 999px;
+        border: 1px solid var(--vx-border);
+        background: var(--vx-surface);
+        color: var(--vx-text);
+        font: inherit;
+        font-size: 1rem;
+        box-shadow: var(--vx-shadow);
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        -webkit-appearance: none;
+        appearance: none;
+
+        &::placeholder { color: var(--vx-text-3); }
+
+        &::-webkit-search-cancel-button { display: none; }
+
+        &:focus {
+            border-color: var(--vx-accent-2);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--vx-accent-2) 18%, transparent);
+        }
+    }
+}
+
+.vh-search__clear {
+    position: absolute;
+    right: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--vx-surface-2);
+    color: var(--vx-text-2);
+    cursor: pointer;
+
+    &:hover { color: var(--vx-text); }
+
+    @include vx.focus-ring(2px);
+}
+
+.vh-count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0 0 1.5rem;
+    color: var(--vx-text-3);
+    font-size: 0.9rem;
+}
+
+.vh-count__reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--vx-accent-2);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; }
+
+    @include vx.focus-ring(2px);
+}
+
+// Videos of API Maker Enterprise with the words of the search too, and what the videos were recorded on : one quiet line
+.vh-count__more a,
+.vh-recorded a {
+    color: var(--vx-accent-2);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+
+    @include vx.focus-ring(2px);
+}
+
+.vh-recorded {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 1.75rem 0 0;
+    color: var(--vx-text-3);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.vh-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &--list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.45rem;
+    }
+}
+
+.vh-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 3rem 1rem;
+    border-radius: 20px;
+    border: 1px dashed var(--vx-border);
+    color: var(--vx-text-2);
+    text-align: center;
+
+    > i { color: var(--vx-text-3); font-size: 2rem; }
+
+    p { margin: 0; }
+}
+
+// ── The Short, and API Maker 3 ────────────────────────────────
+.vh-extra__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.vh-short,
+.vh-upgrade {
+    padding: 1.6rem;
+    border-radius: 22px;
+    background: var(--vx-surface);
+    border: 1px solid var(--vx-border);
+    box-shadow: var(--vx-shadow);
+}
+
+.vh-short {
+    display: grid;
+    grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.vh-short__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.vh-extra__title {
+    margin: 0 0 0.6rem;
+    color: var(--vx-text);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.vh-extra__text {
+    margin: 0 0 1rem;
+    color: var(--vx-text-2);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.vh-upgrade {
+    --tone: var(--vx-amber);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background:
+        radial-gradient(ellipse 60% 50% at 100% 0%, color-mix(in srgb, var(--tone) 12%, transparent), transparent 70%),
+        var(--vx-surface);
+}
+
+.vh-upgrade__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    color: var(--tone);
+    font-size: 1.2rem;
+}
+
+.vh-upgrade__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+// ── Try it ────────────────────────────────────────────────────
+.vh-cta {
+    padding: 4rem 0 4.5rem;
+    background: var(--vx-section);
+}
+
+.vh-cta__box {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 3rem);
+    border-radius: 26px;
+    background: #07111f;
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 30px 60px -30px rgba(2, 6, 23, 0.7);
+}
+
+.vh-cta__glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 50% 80% at 0% 0%, rgba(3, 128, 208, 0.45), transparent 70%),
+        radial-gradient(ellipse 50% 80% at 100% 100%, rgba(0, 137, 63, 0.4), transparent 70%);
+}
+
+.vh-cta__title {
+    margin: 0 0 0.75rem;
+    color: #ffffff;
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.vh-cta__text {
+    max-width: 560px;
+    margin: 0 auto 1.6rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.02rem;
+    line-height: 1.6;
+}
+
+.vh-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+
+    .vx-btn--ghost {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+
+        &:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.45); }
+    }
+}
+
+
+// ── Smaller screens ───────────────────────────────────────────
+@media (max-width: 991.98px) {
+    .vh-hero__layout { grid-template-columns: minmax(0, 1fr); }
+
+    .vh-extra__grid { grid-template-columns: minmax(0, 1fr); }
+
+    .vh-progress__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 575.98px) {
+    .vh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .vh-hero__actions .vx-btn { flex: 1; }
+
+    .vh-short { grid-template-columns: minmax(0, 1fr); }
+
+    .vh-short__player {
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
+    }
+
+    .vh-progress__meter { flex-basis: 100%; }
+}

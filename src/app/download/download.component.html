@@ -1,0 +1,473 @@
+<!-- Download button : the file of the detected computer, else a jump to every platform -->
+<ng-template #downloadCta>
+    <a *ngIf="heroFile as f; else choosePlatform" class="dl-cta" [href]="f.url" [title]="f.name">
+        <span class="dl-cta__icon"><i class="fa-brands" [ngClass]="osIcon(f.os)"></i></span>
+        <span class="dl-cta__text">
+            <span class="dl-cta__title">Download for {{ osName(f.os) }}</span>
+            <span class="dl-cta__meta">{{ archName(f.arch) }} · {{ f.ext }} · {{ f.sizeText }}</span>
+        </span>
+        <span class="dl-cta__arrow"><i class="fa-solid fa-arrow-down"></i></span>
+    </a>
+    <ng-template #choosePlatform>
+        <button type="button" class="dl-cta" (click)="scrollToSection('dl-platforms')">
+            <span class="dl-cta__icon"><i class="fa-solid fa-download"></i></span>
+            <span class="dl-cta__text">
+                <span class="dl-cta__title">Choose your platform</span>
+                <span class="dl-cta__meta">macOS · Windows · Linux</span>
+            </span>
+            <span class="dl-cta__arrow"><i class="fa-solid fa-arrow-down"></i></span>
+        </button>
+    </ng-template>
+</ng-template>
+
+<!-- Hero start -->
+<section class="dl-hero">
+    <div class="dl-hero__bg" aria-hidden="true">
+        <span class="dl-hero__grid"></span>
+        <span class="dl-hero__glow dl-hero__glow--blue"></span>
+        <span class="dl-hero__glow dl-hero__glow--green"></span>
+    </div>
+
+    <div class="container">
+        <div class="dl-hero__inner">
+            <div class="dl-hero__copy">
+                <span class="dl-hero__chip"><span class="dl-hero__chip-dot"></span> Version {{ release.version }} · Desktop app</span>
+                <h1 class="dl-hero__title">Download <span class="dl-hero__title-grad">API Maker Launchpad</span></h1>
+                <p class="dl-hero__lead">
+                    Run the open source API Maker and your databases on your own computer, or install it on your own server.
+                    Pick a folder, press Start, and the app does the rest. Free, with no account to make.
+                </p>
+
+                <div class="dl-hero__actions">
+                    <ng-container *ngTemplateOutlet="downloadCta"></ng-container>
+                    <button *ngIf="heroFile" type="button" class="dl-ghost" (click)="scrollToSection('dl-platforms')">
+                        All platforms <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
+
+                <p *ngIf="isMobile" class="dl-hero__mobile">
+                    <i class="fa-solid fa-desktop"></i>
+                    Launchpad is a desktop app. Open this page on your Mac, Windows or Linux computer to install it.
+                </p>
+
+                <ul class="dl-hero__facts">
+                    <li><i class="fa-solid fa-gift"></i> Free</li>
+                    <li><i class="fa-regular fa-calendar"></i> Released {{ release.date | date: 'd MMM y' }}</li>
+                    <li><i class="fa-brands fa-docker"></i> Runs on Docker</li>
+                    <li><i class="fa-solid fa-memory"></i> 4 GB free RAM</li>
+                </ul>
+            </div>
+
+            <!-- Platforms orbiting the app icon -->
+            <div class="dl-orbit" aria-hidden="true">
+                <span class="dl-orbit__halo"></span>
+
+                <div class="dl-orbit__ring dl-orbit__ring--outer">
+                    <span class="dl-orbit__spark"></span>
+                    <span class="dl-orbit__item" style="--a: -60deg"><span class="dl-orbit__upright"><span class="dl-orbit__chip dl-orbit__chip--ubuntu"><i class="fa-brands fa-ubuntu"></i></span></span></span>
+                    <span class="dl-orbit__item" style="--a: 0deg"><span class="dl-orbit__upright"><span class="dl-orbit__chip dl-orbit__chip--pill">ARM64</span></span></span>
+                    <span class="dl-orbit__item" style="--a: 60deg"><span class="dl-orbit__upright"><span class="dl-orbit__chip dl-orbit__chip--debian"><i class="fa-brands fa-debian"></i></span></span></span>
+                    <span class="dl-orbit__item" style="--a: 120deg"><span class="dl-orbit__upright"><span class="dl-orbit__chip dl-orbit__chip--docker"><i class="fa-brands fa-docker"></i></span></span></span>
+                    <span class="dl-orbit__item" style="--a: 180deg"><span class="dl-orbit__upright"><span class="dl-orbit__chip dl-orbit__chip--pill">x64</span></span></span>
+                    <span class="dl-orbit__item" style="--a: 240deg"><span class="dl-orbit__upright"><span class="dl-orbit__chip dl-orbit__chip--fedora"><i class="fa-brands fa-fedora"></i></span></span></span>
+                </div>
+
+                <div class="dl-orbit__ring dl-orbit__ring--inner">
+                    <span class="dl-orbit__spark"></span>
+                    <span class="dl-orbit__item" style="--a: -90deg"><span class="dl-orbit__upright">
+                        <span class="dl-orbit__chip dl-orbit__chip--os dl-orbit__chip--apple" [class.is-you]="os === 'macos'"><i class="fa-brands fa-apple"></i></span>
+                    </span></span>
+                    <span class="dl-orbit__item" style="--a: 30deg"><span class="dl-orbit__upright">
+                        <span class="dl-orbit__chip dl-orbit__chip--os dl-orbit__chip--windows" [class.is-you]="os === 'windows'"><i class="fa-brands fa-windows"></i></span>
+                    </span></span>
+                    <span class="dl-orbit__item" style="--a: 150deg"><span class="dl-orbit__upright">
+                        <span class="dl-orbit__chip dl-orbit__chip--os dl-orbit__chip--linux" [class.is-you]="os === 'linux'"><i class="fa-brands fa-linux"></i></span>
+                    </span></span>
+                </div>
+
+                <div class="dl-orbit__core">
+                    <img src="assets/images/local-run/app-icon.svg" alt="" width="200" height="200" fetchpriority="high">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Hero End -->
+
+<!-- Platforms start -->
+<section class="dl-platforms" id="dl-platforms">
+    <div class="container">
+        <div class="dl-head">
+            <span class="section-chip"><i class="fa-solid fa-download"></i> All Downloads</span>
+            <h2 class="section-h2 dl-head__title">Pick your <span class="light-text">platform</span></h2>
+            <p class="dl-head__sub">Version {{ release.version }} for macOS, Windows and Linux, on Intel, AMD and ARM processors.</p>
+        </div>
+
+        <div class="dl-cards">
+
+            <!-- macOS -->
+            <article class="dl-card dl-card--macos" [class.dl-card--you]="os === 'macos'"
+                     (mousemove)="onCardMouseMove($event)" (mouseleave)="onCardMouseLeave($event)">
+                <span *ngIf="os === 'macos'" class="dl-card__you"><i class="fa-solid fa-star"></i> Recommended for you</span>
+                <span class="dl-card__deco" aria-hidden="true"><i class="fa-brands fa-apple"></i></span>
+                <div class="dl-card__head">
+                    <span class="dl-tile dl-tile--macos"><i class="fa-brands fa-apple"></i></span>
+                    <div>
+                        <h3 class="dl-card__title">macOS</h3>
+                        <p class="dl-card__req">macOS&nbsp;13 Ventura or later</p>
+                    </div>
+                </div>
+                <div class="dl-card__arch">
+                    <span class="dl-card__arch-label"><i class="fa-solid fa-microchip"></i> Universal</span>
+                    <span class="dl-badges"><span class="dl-badge">Apple silicon</span><span class="dl-badge">Intel</span></span>
+                </div>
+                <div class="dl-files">
+                    <a *ngFor="let f of filesOf('macos', 'universal'); let first = first" class="dl-file" [class.dl-file--primary]="first" [href]="f.url" [title]="f.name">
+                        <span class="dl-file__icon"><i [ngClass]="f.icon"></i></span>
+                        <span class="dl-file__text">
+                            <span class="dl-file__label">{{ f.label }}</span>
+                            <span class="dl-file__meta">{{ f.ext }} · {{ f.sizeText }}</span>
+                        </span>
+                        <span class="dl-file__go"><i class="fa-solid fa-arrow-down"></i></span>
+                    </a>
+                </div>
+                <p class="dl-card__note"><i class="fa-solid fa-circle-info"></i> Open the .dmg and drag the app to Applications.</p>
+            </article>
+
+            <!-- Windows -->
+            <article class="dl-card dl-card--windows" [class.dl-card--you]="os === 'windows'"
+                     (mousemove)="onCardMouseMove($event)" (mouseleave)="onCardMouseLeave($event)">
+                <span *ngIf="os === 'windows'" class="dl-card__you"><i class="fa-solid fa-star"></i> Recommended for you</span>
+                <span class="dl-card__deco" aria-hidden="true"><i class="fa-brands fa-windows"></i></span>
+                <div class="dl-card__head">
+                    <span class="dl-tile dl-tile--windows"><i class="fa-brands fa-windows"></i></span>
+                    <div>
+                        <h3 class="dl-card__title">Windows</h3>
+                        <p class="dl-card__req">Windows&nbsp;10 and&nbsp;11</p>
+                    </div>
+                </div>
+                <div class="dl-card__arch">
+                    <span class="dl-card__arch-label"><i class="fa-solid fa-microchip"></i> Processor</span>
+                    <div class="dl-switch" [class.dl-switch--second]="arch.windows === 'arm64'" role="group" aria-label="Windows processor">
+                        <button type="button" [class.active]="arch.windows === 'x64'" [attr.aria-pressed]="arch.windows === 'x64'" (click)="arch.windows = 'x64'">x64</button>
+                        <button type="button" [class.active]="arch.windows === 'arm64'" [attr.aria-pressed]="arch.windows === 'arm64'" (click)="arch.windows = 'arm64'">ARM64</button>
+                    </div>
+                </div>
+                <div class="dl-files">
+                    <a *ngFor="let f of filesOf('windows', arch.windows); let first = first" class="dl-file" [class.dl-file--primary]="first" [href]="f.url" [title]="f.name">
+                        <span class="dl-file__icon"><i [ngClass]="f.icon"></i></span>
+                        <span class="dl-file__text">
+                            <span class="dl-file__label">{{ f.label }}</span>
+                            <span class="dl-file__meta">{{ f.ext }} · {{ f.sizeText }}</span>
+                        </span>
+                        <span class="dl-file__go"><i class="fa-solid fa-arrow-down"></i></span>
+                    </a>
+                </div>
+                <p class="dl-card__note"><i class="fa-solid fa-circle-info"></i> Installs for your user, no admin rights needed.</p>
+            </article>
+
+            <!-- Linux -->
+            <article class="dl-card dl-card--linux" [class.dl-card--you]="os === 'linux'"
+                     (mousemove)="onCardMouseMove($event)" (mouseleave)="onCardMouseLeave($event)">
+                <span *ngIf="os === 'linux'" class="dl-card__you"><i class="fa-solid fa-star"></i> Recommended for you</span>
+                <span class="dl-card__deco" aria-hidden="true"><i class="fa-brands fa-linux"></i></span>
+                <div class="dl-card__head">
+                    <span class="dl-tile dl-tile--linux"><i class="fa-brands fa-linux"></i></span>
+                    <div>
+                        <h3 class="dl-card__title">Linux</h3>
+                        <p class="dl-card__req">Ubuntu&nbsp;22.04+, Debian&nbsp;12+, Fedora&nbsp;39+</p>
+                    </div>
+                </div>
+                <div class="dl-card__arch">
+                    <span class="dl-card__arch-label"><i class="fa-solid fa-microchip"></i> Processor</span>
+                    <div class="dl-switch" [class.dl-switch--second]="arch.linux === 'arm64'" role="group" aria-label="Linux processor">
+                        <button type="button" [class.active]="arch.linux === 'x64'" [attr.aria-pressed]="arch.linux === 'x64'" (click)="arch.linux = 'x64'">x64</button>
+                        <button type="button" [class.active]="arch.linux === 'arm64'" [attr.aria-pressed]="arch.linux === 'arm64'" (click)="arch.linux = 'arm64'">ARM64</button>
+                    </div>
+                </div>
+                <div class="dl-files">
+                    <a *ngFor="let f of filesOf('linux', arch.linux); let first = first" class="dl-file" [class.dl-file--primary]="first" [href]="f.url" [title]="f.name">
+                        <span class="dl-file__icon"><i [ngClass]="f.icon"></i></span>
+                        <span class="dl-file__text">
+                            <span class="dl-file__label">{{ f.label }}</span>
+                            <span class="dl-file__meta">{{ f.ext }} · {{ f.sizeText }}</span>
+                        </span>
+                        <span class="dl-file__go"><i class="fa-solid fa-arrow-down"></i></span>
+                    </a>
+                </div>
+                <p class="dl-card__note"><i class="fa-solid fa-circle-info"></i> Needs GTK 3 and WebKitGTK 4.1, the .deb installs them.</p>
+            </article>
+
+        </div>
+
+        <!-- Checksums -->
+        <details class="dl-verify">
+            <summary class="dl-verify__summary">
+                <span class="dl-verify__icon"><i class="fa-solid fa-shield-halved"></i></span>
+                <span class="dl-verify__text">
+                    <span class="dl-verify__title">Verify your download</span>
+                    <span class="dl-verify__sub">SHA-256 checksum of every file</span>
+                </span>
+                <i class="fa-solid fa-chevron-down dl-verify__chevron"></i>
+            </summary>
+            <div class="dl-verify__body">
+                <p class="dl-verify__how">
+                    Run <code>shasum -a 256 &lt;file&gt;</code> on macOS, <code>Get-FileHash &lt;file&gt;</code> in Windows PowerShell
+                    or <code>sha256sum &lt;file&gt;</code> on Linux, then compare the result with the checksum below.
+                </p>
+                <div class="dl-sums">
+                    <div *ngFor="let f of files" class="dl-sum">
+                        <i class="fa-brands dl-sum__os" [ngClass]="osIcon(f.os)" aria-hidden="true"></i>
+                        <div class="dl-sum__file">
+                            <span class="dl-sum__name"><a [href]="f.url">{{ f.name }}</a> <span class="dl-sum__size">{{ f.sizeText }}</span></span>
+                            <code class="dl-sum__hash">{{ f.sha256 }}</code>
+                        </div>
+                        <button type="button" class="dl-copy" (click)="copy(f.sha256, f.name)"
+                                [title]="copied === f.name ? 'Copied' : 'Copy SHA-256'" [attr.aria-label]="'Copy the SHA-256 of ' + f.name">
+                            <i class="fa-solid" [ngClass]="copied === f.name ? 'fa-check' : 'fa-copy'"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </details>
+    </div>
+</section>
+<!-- Platforms End -->
+
+<!-- Guide start -->
+<section class="dl-guide">
+    <div class="container">
+        <div class="dl-head">
+            <span class="section-chip"><i class="fa-solid fa-rocket"></i> Get Started</span>
+            <h2 class="section-h2 dl-head__title">Up and running in <span class="light-text">4 steps</span></h2>
+        </div>
+
+        <div class="dl-tabs" role="group" aria-label="Operating system">
+            <button *ngFor="let o of osList" type="button" class="dl-tabs__btn" [class.active]="guideOs === o"
+                    [attr.aria-pressed]="guideOs === o" (click)="guideOs = o">
+                <i class="fa-brands" [ngClass]="osIcon(o)"></i> {{ osName(o) }}
+            </button>
+        </div>
+
+        <ol class="dl-steps">
+            <li class="dl-step">
+                <span class="dl-step__num">1</span>
+                <div class="dl-step__card">
+                    <h3 class="dl-step__title"><i class="fa-brands fa-docker"></i> Install Docker</h3>
+                    <p class="dl-step__text">Launchpad starts Redis and your databases in Docker. Any Docker with Compose v2 works:</p>
+                    <div class="dl-step__chips">
+                        <span *ngFor="let app of dockerApps[guideOs]" class="dl-chip">{{ app }}</span>
+                    </div>
+                    <a class="dl-link" href="https://docs.docker.com/get-started/get-docker/" target="_blank" rel="noopener">
+                        Get Docker <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </li>
+
+            <li class="dl-step">
+                <span class="dl-step__num">2</span>
+                <div class="dl-step__card" [ngSwitch]="guideOs">
+                    <h3 class="dl-step__title"><i class="fa-solid fa-box-open"></i> Install the app</h3>
+                    <p *ngSwitchCase="'macos'" class="dl-step__text">
+                        Open <code>{{ file('macos', 'universal', 'dmg')?.name }}</code> and drag
+                        <strong>API Maker Launchpad</strong> to <strong>Applications</strong>.
+                    </p>
+                    <p *ngSwitchCase="'windows'" class="dl-step__text">
+                        Run <code>{{ file('windows', arch.windows, 'exe')?.name }}</code>. It installs for your user, with Start menu
+                        and desktop shortcuts. Prefer no install? Unzip the portable <code>.zip</code> and run the app from there.
+                    </p>
+                    <ng-container *ngSwitchCase="'linux'">
+                        <p class="dl-step__text">In the folder you downloaded it to, run one of these:</p>
+                        <div class="dl-term">
+                            <div class="dl-term__bar">
+                                <span class="dl-term__dots"><span></span><span></span><span></span></span>
+                                <span class="dl-term__title">Terminal</span>
+                                <div class="dl-switch dl-switch--dark" [class.dl-switch--second]="arch.linux === 'arm64'" role="group" aria-label="Linux processor">
+                                    <button type="button" [class.active]="arch.linux === 'x64'" [attr.aria-pressed]="arch.linux === 'x64'" (click)="arch.linux = 'x64'">x64</button>
+                                    <button type="button" [class.active]="arch.linux === 'arm64'" [attr.aria-pressed]="arch.linux === 'arm64'" (click)="arch.linux = 'arm64'">ARM64</button>
+                                </div>
+                            </div>
+                            <div class="dl-term__body">
+                                <p class="dl-term__comment"># Debian, Ubuntu and their derivatives</p>
+                                <div class="dl-term__line">
+                                    <code><span class="dl-term__prompt">$</span> {{ debCommand }}</code>
+                                    <button type="button" class="dl-copy dl-copy--dark" (click)="copy(debCommand, 'deb')"
+                                            [title]="copied === 'deb' ? 'Copied' : 'Copy'" aria-label="Copy the apt command">
+                                        <i class="fa-solid" [ngClass]="copied === 'deb' ? 'fa-check' : 'fa-copy'"></i>
+                                    </button>
+                                </div>
+                                <p class="dl-term__comment"># Any other distribution</p>
+                                <div class="dl-term__line">
+                                    <code><span class="dl-term__prompt">$</span> {{ tarCommand }}</code>
+                                    <button type="button" class="dl-copy dl-copy--dark" (click)="copy(tarCommand, 'tar')"
+                                            [title]="copied === 'tar' ? 'Copied' : 'Copy'" aria-label="Copy the install command">
+                                        <i class="fa-solid" [ngClass]="copied === 'tar' ? 'fa-check' : 'fa-copy'"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </li>
+
+            <li class="dl-step">
+                <span class="dl-step__num">3</span>
+                <div class="dl-step__card" [ngSwitch]="guideOs">
+                    <h3 class="dl-step__title"><i class="fa-solid fa-door-open"></i> Open it</h3>
+                    <p *ngSwitchCase="'macos'" class="dl-step__text">
+                        macOS may block the first launch. Open <strong>System Settings → Privacy &amp; Security</strong> and click
+                        <strong>Open Anyway</strong>. On macOS 14 and earlier, right-click the app and choose <strong>Open</strong>.
+                        You only do this once.
+                    </p>
+                    <p *ngSwitchCase="'windows'" class="dl-step__text">
+                        If SmartScreen says <em>Windows protected your PC</em>, click <strong>More info → Run anyway</strong>.
+                        Then start <strong>API Maker Launchpad</strong> from the Start menu or the desktop.
+                    </p>
+                    <p *ngSwitchCase="'linux'" class="dl-step__text">
+                        Start <strong>API Maker Launchpad</strong> from your applications menu. The .deb also adds the
+                        <code>api-maker-launchpad</code> command.
+                    </p>
+                </div>
+            </li>
+
+            <li class="dl-step">
+                <span class="dl-step__num">4</span>
+                <div class="dl-step__card">
+                    <h3 class="dl-step__title"><i class="fa-solid fa-play"></i> Pick a folder and press Start</h3>
+                    <p class="dl-step__text">
+                        Choose an empty folder, a project name and the API Maker version. Launchpad installs API Maker, starts
+                        its Redis, then shows you the admin panel URL and sign-in details.
+                    </p>
+                </div>
+            </li>
+        </ol>
+
+        <!-- The same, on video -->
+        <div class="dl-watch">
+            <app-video-spotlight [video]="launchpadVideo" [more]="launchpadMore" [link]="launchpadLink" kicker="Watch it done"
+                                 heading="From download to your first API, on video"></app-video-spotlight>
+        </div>
+    </div>
+</section>
+<!-- Guide End -->
+
+<!-- Inside start -->
+<section class="dl-inside">
+    <div class="container">
+        <div class="dl-inside__grid">
+            <div class="dl-inside__copy">
+                <span class="section-chip"><i class="fa-solid fa-cubes"></i> What's Inside</span>
+                <h2 class="section-h2 dl-inside__title">Your whole backend, <span class="light-text">on your machine</span></h2>
+                <p class="dl-inside__sub">
+                    Everything a project needs stays in the folder you pick: the API Maker install, its configuration, logs
+                    and every database file.
+                </p>
+                <ul class="dl-features">
+                    <li class="dl-feature">
+                        <span class="dl-feature__icon"><i class="fa-solid fa-rocket"></i></span>
+                        <div>
+                            <h3 class="dl-feature__title">API Maker, ready to go</h3>
+                            <p class="dl-feature__text">The native API Maker v4 program, downloaded from npm and checked against its hash before it runs.
+                                In Full Docker, its official image from Docker Hub.</p>
+                        </div>
+                    </li>
+                    <li class="dl-feature">
+                        <span class="dl-feature__icon"><i class="fa-solid fa-server"></i></span>
+                        <div>
+                            <h3 class="dl-feature__title">Nothing else to set up</h3>
+                            <p class="dl-feature__text">API Maker keeps its own data in SQLite, inside itself, and its Redis starts in Docker.</p>
+                        </div>
+                    </li>
+                    <li class="dl-feature">
+                        <span class="dl-feature__icon"><i class="fa-solid fa-database"></i></span>
+                        <div>
+                            <h3 class="dl-feature__title">Your databases in one click</h3>
+                            <p class="dl-feature__text">PostgreSQL, MySQL, MariaDB and MongoDB: run several of each, with their API Maker instance.</p>
+                        </div>
+                    </li>
+                    <li class="dl-feature">
+                        <span class="dl-feature__icon"><i class="fa-solid fa-layer-group"></i></span>
+                        <div>
+                            <h3 class="dl-feature__title">Projects side by side</h3>
+                            <p class="dl-feature__text">Every project runs on its own ports, all at the same time.</p>
+                        </div>
+                    </li>
+                    <li class="dl-feature">
+                        <span class="dl-feature__icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                        <div>
+                            <h3 class="dl-feature__title">Cloud mode for your own server</h3>
+                            <p class="dl-feature__text">Launchpad installs API Maker on your Ubuntu server over SSH, with HTTPS and your databases, single
+                                or clustered, and upgrades it later.</p>
+                        </div>
+                    </li>
+                    <li class="dl-feature">
+                        <span class="dl-feature__icon"><i class="fa-brands fa-docker"></i></span>
+                        <div>
+                            <h3 class="dl-feature__title">Prefer plain Docker?</h3>
+                            <p class="dl-feature__text">The official image <code>savainfosystems/api-maker</code> runs on any Linux server:
+                                <code>docker compose up -d</code>, and <code>docker compose pull</code> to upgrade.
+                                <a href="https://docs.apimaker.dev/v4/docs/getting-started/install-with-docker.html" target="_blank" rel="noopener">Install with Docker</a></p>
+                        </div>
+                    </li>
+                    <li class="dl-feature">
+                        <span class="dl-feature__icon"><i class="fa-solid fa-right-left"></i></span>
+                        <div>
+                            <h3 class="dl-feature__title">Coming from Supabase?</h3>
+                            <p class="dl-feature__text">The page Supabase To API Maker moves your project, checks it, and can bring it back. Your app keeps
+                                supabase-js. <a routerLink="/supabase-alternative/migrate">How the move works</a></p>
+                        </div>
+                    </li>
+                    <li class="dl-feature">
+                        <span class="dl-feature__icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></span>
+                        <div>
+                            <h3 class="dl-feature__title">Upgrading from v3?</h3>
+                            <p class="dl-feature__text">The V3 to V4 Migration page moves a server of API Maker v3 to v4, with its databases,
+                                and can roll back. <a href="https://docs.apimaker.dev/v4/docs/getting-started/upgrade-from-v3.html" target="_blank" rel="noopener">How it works</a></p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="dl-constellation">
+                <svg class="dl-constellation__lines" viewBox="0 0 300 300" aria-hidden="true">
+                    <line x1="150" y1="150" x2="44" y2="44"/>
+                    <line x1="150" y1="150" x2="256" y2="44"/>
+                    <line x1="150" y1="150" x2="44" y2="256"/>
+                    <line x1="150" y1="150" x2="256" y2="256"/>
+                </svg>
+                <div class="dl-constellation__grid">
+                    <div class="dl-constellation__core">
+                        <img src="assets/images/local-run/app-icon.svg" alt="API Maker Launchpad" title="API Maker Launchpad" width="120" height="120" loading="lazy">
+                    </div>
+                    <div *ngFor="let db of databases" class="dl-db" [title]="db.name" [style.grid-area]="db.at">
+                        <img [src]="'assets/images/local-run/databases/' + db.logo + '.svg'" [alt]="db.name" width="44" height="44" loading="lazy">
+                        <span class="dl-db__name">{{ db.name }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Inside End -->
+
+<!-- Final call to action start -->
+<section class="dl-final">
+    <div class="container">
+        <div class="dl-final__card">
+            <img src="assets/images/local-run/app-icon.svg" alt="" class="dl-final__icon" width="112" height="112" loading="lazy">
+            <div class="dl-final__copy">
+                <h2 class="dl-final__title">Your own API Maker is one download away</h2>
+                <p class="dl-final__sub">macOS, Windows and Linux · Version {{ release.version }}</p>
+            </div>
+            <div class="dl-final__actions">
+                <ng-container *ngTemplateOutlet="downloadCta"></ng-container>
+                <a href="https://docs.apimaker.dev" target="_blank" class="dl-ghost">
+                    <i class="fa-solid fa-book-open"></i> Docs
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Final call to action End -->
+
+<app-footer></app-footer>

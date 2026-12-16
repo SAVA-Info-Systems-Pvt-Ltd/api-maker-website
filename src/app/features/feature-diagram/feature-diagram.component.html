@@ -1,0 +1,95 @@
+<div #frame class="fd" [class.is-full]="full" [class.is-stopped]="!playing"
+     [attr.role]="full ? 'dialog' : null" [attr.aria-modal]="full ? 'true' : null"
+     [attr.aria-label]="full ? 'Full canvas of the diagram' : null"
+     (focusin)="onFocusIn($event)" (focusout)="onFocusOut()">
+
+    <!-- Window bar -->
+    <div class="fd__bar">
+        <span class="fd__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="fd__title">
+            <img src="assets/images/logo-icon.svg" alt="" width="16" height="16">
+            <span class="fd__path"><span class="fd__path-root">api-maker<span class="fd__sep">/</span>features<span class="fd__sep">/</span></span>{{ scene.id }}</span>
+        </span>
+        <span class="fd__live"><span class="fd__live-dot" aria-hidden="true"></span>Live</span>
+        @if (full) {
+            <button #closeButton type="button" class="fd__close" (click)="setFull(false)" title="Close (Esc)" aria-label="Close the full canvas">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        }
+    </div>
+
+    <!-- Live diagram : a double-click opens it on the full canvas, and closes it -->
+    <div class="fd__stage" [style.--ar-wide]="ratioWide" [style.--ar-compact]="ratioCompact" (dblclick)="setFull(!full)">
+        <canvas #canvas class="fd__canvas" role="img" [attr.aria-label]="scene.aria"></canvas>
+        @if (full) {
+            <p class="fd__hint" aria-hidden="true"><span><kbd>Esc</kbd> or double-click to close</span></p>
+        }
+        <!-- Played once : the last frame stays under a glass that replays it -->
+        @if (glass) {
+            <app-anim-end label="Feature diagram" [speed]="settings.speed" [autoAdvance]="settings.autoAdvance"
+                          [loop]="settings.loop" [traffic]="null"
+                          (replay)="restart()" (closed)="closeGlass()"
+                          (speedChange)="updateSettings({ speed: $event })"
+                          (autoAdvanceChange)="updateSettings({ autoAdvance: $event })"
+                          (loopChange)="updateSettings({ loop: $event })"></app-anim-end>
+        }
+    </div>
+
+    <!-- Colors of what travels, and the last event -->
+    <div class="fd__meta">
+        @if (scene.legend) {
+            <ul class="fd__legend no-marker" aria-label="Legend">
+                @for (item of scene.legend; track item[1]) {
+                    <li><span class="fd__swatch" [style.--tone]="'var(--fd-' + item[0] + ')'" aria-hidden="true"></span>{{ item[1] }}</li>
+                }
+            </ul>
+        }
+        <p class="fd__log" aria-hidden="true"><span #logDot class="fd__log-dot"></span><span #logText class="fd__log-text"></span></p>
+    </div>
+
+    <!-- Live numbers : updated by the diagram -->
+    @if (scene.metrics) {
+        <dl class="fd__hud" [style.--metrics]="scene.metrics.length">
+            @for (metric of scene.metrics; track metric.label) {
+                <div class="fd__metric">
+                    <dt>{{ metric.label }}</dt>
+                    <dd><span #metricValue class="fd__value">{{ metric.initial }}</span><span class="fd__unit">{{ metric.unit }}</span></dd>
+                </div>
+            }
+        </dl>
+    }
+
+    <!-- Guided tour : one step per part of the story -->
+    <div class="fd__tour">
+        <div class="fd__steps" role="group" aria-label="Steps of the diagram" [style.--steps]="scene.steps.length">
+            @for (item of scene.steps; track item.label; let i = $index) {
+                <button #step type="button" class="fd__step"
+                        [class.is-active]="i === stepIndex" [class.is-done]="i < stepIndex"
+                        [attr.aria-pressed]="i === stepIndex" (click)="goTo(i)">
+                    <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>
+                    <span class="fd__step-label"><span class="fd__step-num">{{ i + 1 }}.</span> {{ item.label }}</span>
+                    <span class="fd__step-bar" aria-hidden="true"></span>
+                </button>
+            }
+        </div>
+        <!-- Every caption is in the page, the one of the current step is shown -->
+        <div class="fd__captions">
+            @for (item of scene.steps; track item.label; let i = $index) {
+                <p class="fd__caption" [class.is-active]="i === stepIndex" [attr.aria-hidden]="i !== stepIndex">
+                    <strong>{{ item.title }}</strong> {{ item.text }}
+                </p>
+            }
+        </div>
+    </div>
+
+    <!-- Player bar -->
+    <!-- No traffic setting : the scenes play their story, not a stream of requests -->
+    <app-anim-controls label="Feature diagram" [playing]="playing" [ended]="ended" [speed]="settings.speed"
+                       [autoAdvance]="settings.autoAdvance" [loop]="settings.loop" [traffic]="null"
+                       [canExpand]="true" [expanded]="full"
+                       (playChange)="setPlaying($event)" (prev)="move(-1)" (next)="move(1)" (restart)="restart()"
+                       (speedChange)="updateSettings({ speed: $event })"
+                       (autoAdvanceChange)="updateSettings({ autoAdvance: $event })"
+                       (loopChange)="updateSettings({ loop: $event })"
+                       (expand)="setFull($event)" (reset)="resetSettings()"></app-anim-controls>
+</div>

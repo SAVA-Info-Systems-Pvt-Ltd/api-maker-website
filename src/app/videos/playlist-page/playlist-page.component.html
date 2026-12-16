@@ -1,0 +1,167 @@
+<span class="vx-busy" [class.is-on]="nav.busy()" aria-hidden="true"></span>
+
+<!-- Hero : the playlist, its place in the course, the progress of the visitor, "Play" -->
+<section class="vx-hero pl-hero vx-tone--{{ list.tone }}" aria-labelledby="pl-title">
+    <span class="vx-hero__grid" aria-hidden="true"></span>
+    <div class="container">
+        <nav class="vx-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a routerLink="/videos">Videos</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">{{ list.name }}</span>
+        </nav>
+
+        <div class="pl-hero__layout">
+            <div class="pl-hero__copy">
+                <p class="pl-hero__eyebrow">
+                    <span class="pl-hero__icon" aria-hidden="true"><i class="fa-solid {{ list.icon }}"></i></span>
+                    @switch (kind) {
+                        @case ('part') {
+                            <span class="vx-chip">Part {{ part!.index + 1 }} of {{ partCount }} · videos {{ part!.first }} to {{ part!.last }} · {{ length }}</span>
+                        }
+                        @case ('course') {
+                            <span class="vx-chip">{{ partCount }} parts · {{ videos.length }} videos · {{ length }}</span>
+                        }
+                        @default {
+                            <span class="vx-chip">Playlist · {{ videos.length }} videos · {{ length }}</span>
+                        }
+                    }
+                </p>
+                <h1 id="pl-title" class="pl-hero__title">{{ list.title }}</h1>
+                <p class="pl-hero__lead">@if (intro) {{{ intro }} }{{ list.description }}</p>
+                @if (features.length) {
+                    <p class="pl-hero__read">
+                        <span>Read about it:</span>
+                        @for (feature of features; track feature.slug) {
+                            <a [routerLink]="'/' + feature.slug">{{ feature.name }}</a>
+                        }
+                    </p>
+                }
+                @if (started) {
+                    <div class="pl-progress">
+                        <span class="pl-progress__text">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            {{ watched === videos.length ? 'You watched every video of this ' + (kind === 'part' ? 'part' : kind === 'course' ? 'course' : 'playlist')
+                                : 'You watched ' + watched + ' of ' + videos.length + ' videos' }}
+                        </span>
+                        <span class="pl-progress__bar" role="progressbar" aria-label="Videos watched" aria-valuemin="0" [attr.aria-valuemax]="videos.length"
+                              [attr.aria-valuenow]="watched"><span [style.width.%]="watchedPercent"></span></span>
+                    </div>
+                }
+                <div class="pl-hero__actions">
+                    @if (videos.length) {
+                        @if (started && resume && watched < videos.length) {
+                            <a class="vx-btn vx-btn--primary" [routerLink]="videoPath(resume.slug)" [state]="linkState">
+                                <i class="fa-solid fa-play" aria-hidden="true"></i> Continue: {{ resume.number }}. {{ resume.label }}
+                            </a>
+                        } @else {
+                            <a class="vx-btn vx-btn--primary" [routerLink]="videoPath(videos[0].slug)" [state]="linkState">
+                                <i class="fa-solid" [class.fa-play]="!watched" [class.fa-rotate-left]="watched" aria-hidden="true"></i>
+                                {{ watched ? 'Watch again' : kind === 'part' ? 'Play part ' + (part!.index + 1) : 'Play all' }}
+                            </a>
+                        }
+                    }
+                    <a class="vx-btn vx-btn--ghost" routerLink="/videos">
+                        <i class="fa-solid fa-list-ol" aria-hidden="true"></i> The whole course
+                    </a>
+                </div>
+            </div>
+
+            <!-- The first videos, as a deck -->
+            @if (videos.length) {
+                <a class="pl-deck" [routerLink]="videoPath(videos[0].slug)" [state]="linkState" tabindex="-1" aria-hidden="true">
+                    @for (video of videos.slice(0, 3); track video.slug; let i = $index) {
+                        <img class="pl-deck__card pl-deck__card--{{ i }}" [src]="thumb(video.slug, i > 0)" [attr.srcset]="i === 0 ? srcset(video.slug) : null"
+                             sizes="(max-width: 992px) 80vw, 460px" alt="" width="1280" height="720" [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+                             [attr.fetchpriority]="i === 0 ? 'high' : null" decoding="async">
+                    }
+                    <span class="pl-deck__play"><i class="fa-solid fa-play"></i></span>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- The videos, in order -->
+<section class="vx-section pl-list" aria-labelledby="pl-list-title">
+    <div class="container">
+        <div class="pl-list__head">
+            <h2 id="pl-list-title" class="pl-list__title">
+                @switch (kind) {
+                    @case ('part') { The {{ videos.length }} videos of part {{ part!.index + 1 }} }
+                    @case ('course') { Every video, part after part }
+                    @default { The videos of this playlist }
+                }
+            </h2>
+            <app-video-view-toggle></app-video-view-toggle>
+        </div>
+
+        @if (kind === 'course') {
+            <app-course-outline [from]="from" [level]="3"></app-course-outline>
+        } @else {
+            <ul class="pl-videos" [class.pl-videos--list]="views.view() === 'list'">
+                @for (video of videos; track video.slug) {
+                    <li>
+                        <app-video-card [video]="video" [list]="views.view() === 'list'" [hook]="true" [from]="from"
+                                        [note]="kind === 'playlist' ? partName(video) : ''"></app-video-card>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (extras.length) {
+            <div class="pl-extras">
+                <h2 class="pl-extras__title"><i class="fa-solid fa-link" aria-hidden="true"></i> Also on this topic</h2>
+                <p class="pl-extras__text">These videos belong to other parts of the course: their number says where.</p>
+                <ul class="pl-videos" [class.pl-videos--list]="views.view() === 'list'">
+                    @for (video of extras; track video.slug) {
+                        <li><app-video-card [video]="video" [list]="views.view() === 'list'" [from]="from" [note]="partName(video)"></app-video-card></li>
+                    }
+                </ul>
+            </div>
+        }
+
+        @if (part) {
+            <nav class="pl-pager" aria-label="Parts of the course">
+                @if (prevPart) {
+                    <a class="pl-pager__link" [routerLink]="playlistPath(prevPart.list.slug)">
+                        <span class="pl-pager__dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Part {{ prevPart.index + 1 }}</span>
+                        <span class="pl-pager__name">{{ prevPart.list.name }}</span>
+                    </a>
+                } @else {
+                    <span></span>
+                }
+                @if (nextPart) {
+                    <a class="pl-pager__link pl-pager__link--next" [routerLink]="playlistPath(nextPart.list.slug)">
+                        <span class="pl-pager__dir">Part {{ nextPart.index + 1 }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <span class="pl-pager__name">{{ nextPart.list.name }}</span>
+                    </a>
+                }
+            </nav>
+        }
+
+        <!-- The playlists which are not a part of the course -->
+        @if (others.length) {
+            <p class="pl-others">
+                <span>More playlists:</span>
+                @for (other of others; track other.slug) {
+                    <a class="pl-others__link vx-tone--{{ other.tone }}" [routerLink]="playlistPath(other.slug)">
+                        <i class="fa-solid {{ other.icon }}" aria-hidden="true"></i> {{ other.name }}
+                    </a>
+                }
+            </p>
+        }
+    </div>
+</section>
+
+<!-- Where this is in the course, and the other playlists -->
+@if (kind !== 'course') {
+    <nav class="vx-section vx-section--alt pl-course" aria-label="The course">
+        <div class="container">
+            <app-course-map [current]="part?.list?.slug ?? ''"></app-course-map>
+        </div>
+    </nav>
+}
+
+<app-footer></app-footer>

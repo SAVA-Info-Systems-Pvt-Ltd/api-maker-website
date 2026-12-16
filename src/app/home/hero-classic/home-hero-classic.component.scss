@@ -1,0 +1,1416 @@
+// The first hero of the home page : the promise, the proof strip and the live diagram. Moved here as it was from
+// home.component.scss when the platform hero (../hero) took its place. Rules stay global (ViewEncapsulation.None).
+
+// ── Hero ──────────────────────────────────────────────────────
+// Rules are nested under .hero so they win over the global element rules (e.g. dark theme `h2`, `p`).
+.hero {
+    --hero-bg: #ffffff;
+    --hero-title: #0C53A4;
+    --hero-text: #475569;
+    --hero-muted: #64748b;
+    --hero-grad: linear-gradient(135deg, #00893f 0%, #0380d0 100%);
+    --hero-btn-grad: linear-gradient(135deg, #007f3b 0%, #0272bd 100%);
+    --hero-chip-bg: rgba(3, 128, 208, 0.06);
+    --hero-chip-border: rgba(3, 128, 208, 0.2);
+    --hero-chip-text: #0b5ea8;
+    --hero-line: rgba(15, 23, 42, 0.1);
+    --hero-pill-bg: #ffffff;
+    --hero-pill-border: #e2e8f0;
+    --hero-pill-text: #1e3a5f;
+    --hero-ring: rgba(3, 128, 208, 0.45);
+    --hero-grid-line: rgba(0, 137, 63, 0.05);
+    --hero-rust: #b7410e;
+    // The Rust logo : black on a light page, white on a dark one
+    --hero-rust-logo: #000;
+    --hero-rust-bg: rgba(183, 65, 14, 0.07);
+    --hero-rust-border: rgba(183, 65, 14, 0.25);
+    --hero-more-tint: linear-gradient(120deg, rgba(0, 137, 63, 0.06) 0%, rgba(3, 128, 208, 0.08) 100%);
+    --hero-more-border: linear-gradient(135deg, rgba(0, 137, 63, 0.3) 0%, rgba(3, 128, 208, 0.3) 100%);
+    --hero-more-glow: rgba(3, 128, 208, 0.4);
+    --hero-more-shine: rgba(255, 255, 255, 0.7);
+    --hero-shine: #10b981;
+    --hero-shine-2: #0ea5e9;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(100vh, 1000px);
+    padding: calc(80px + 2.5rem) 0 3.5rem;
+    background:
+        radial-gradient(ellipse 55% 50% at 0% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 55% at 100% 45%, rgba(3, 128, 208, 0.09) 0%, transparent 70%),
+        var(--hero-bg);
+
+    // Faint grid, fading out towards the next section
+    .hero__bg-grid {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+    }
+
+    // Desktop : text and actions on the left, live diagram on the right, comparison strip below
+    .hero__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "copy    visual"
+            "actions visual"
+            "stack   stack";
+        column-gap: clamp(1.5rem, 4vw, 3.5rem);
+        align-items: center;
+    }
+
+    .hero__copy {
+        grid-area: copy;
+        align-self: end;
+    }
+
+    .hero__actions {
+        grid-area: actions;
+        align-self: start;
+    }
+
+    .hero__visual {
+        grid-area: visual;
+    }
+
+    .hero__stack {
+        grid-area: stack;
+    }
+
+    // ── Heading ───────────────────────────────────────────────
+    .hero__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0 0 1.35rem;
+        padding: 0.4rem 1rem 0.4rem 0.8rem;
+        border-radius: 999px;
+        background: var(--hero-chip-bg);
+        border: 1px solid var(--hero-chip-border);
+        color: var(--hero-chip-text);
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+    }
+
+    .hero__eyebrow-dot {
+        position: relative;
+        flex-shrink: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #10b981;
+
+        // The ring leaving the dot : a copy that grows and fades, once. Scale and opacity only, so it does not paint the page
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: inherit;
+            opacity: 0;
+            animation: hero-ping 2.2s ease-out 0.5s;
+        }
+    }
+
+    // The promise in two lines : who writes the logic, then what API Maker does with the rest
+    .hero__title {
+        margin: 0 0 1rem;
+        color: var(--hero-title);
+        font-size: clamp(2.1rem, 1.25rem + 2.3vw, 3.35rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+    }
+
+    .hero__title-line {
+        display: block;
+    }
+
+    .hero__title-brand {
+        background: var(--hero-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+
+    .hero__subtitle {
+        max-width: 34rem;
+        margin: 0 0 1.6rem;
+        color: var(--hero-text);
+        font-size: clamp(1rem, 0.93rem + 0.3vw, 1.15rem);
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+    // ── Moving lines (stage, then tiles) ──────────────────────
+    .hero-story {
+        margin-bottom: 2rem;
+    }
+
+    // Stage and tiles share one grid cell : the box has the height of the tallest of both from the start,
+    // so nothing below moves from one line to the next
+    .hero-story__box {
+        display: grid;
+    }
+
+    .hero-story__stage,
+    .hero-story__tiles {
+        grid-area: 1 / 1;
+        min-width: 0;
+    }
+
+    .hero-story__stage {
+        display: grid;
+    }
+
+    // One line on stage : the old one leaves quickly, the new one follows a moment later. The lines off stage wait
+    // without any transform (a moved element waiting there is counted as a layout shift when the page moves) :
+    // the movement is a keyframe of the line entering or leaving only
+    .hero-beat {
+        grid-area: 1 / 1;
+        align-self: center;
+        min-width: 0;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+
+        &.is-active {
+            opacity: 1;
+            transition: opacity 0.45s ease 0.15s;
+            animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+        }
+
+        &.is-leaving {
+            animation: hero-leave 0.4s ease forwards;
+        }
+    }
+
+    .hero-beat__kicker {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0 0 0.8rem;
+        color: var(--hero-chip-text);
+        font-size: 0.76rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .hero-beat__kicker-icon {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--hero-btn-grad);
+        color: #ffffff;
+        font-size: 0.72rem;
+        letter-spacing: 0;
+        box-shadow: 0 6px 14px -8px rgba(3, 128, 208, 0.8);
+    }
+
+    .hero-beat__ask {
+        margin: 0 0 0.35rem;
+        color: var(--hero-text);
+        font-size: clamp(1.12rem, 0.9rem + 0.6vw, 1.5rem);
+        font-weight: 600;
+        line-height: 1.3;
+        text-wrap: balance;
+    }
+
+    .hero-beat__word {
+        display: inline-block;
+        margin-right: 0.27em;
+
+        &:last-child { margin-right: 0; }
+    }
+
+    .hero-beat__line {
+        margin: 0 0 0.7rem;
+        color: var(--hero-pill-text);
+        font-size: clamp(1.45rem, 0.95rem + 1.25vw, 2.2rem);
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+
+        em {
+            font-style: normal;
+            background: var(--hero-grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+    }
+
+    .hero-beat__line--answer {
+        transform-origin: left center;
+    }
+
+    .hero-beat__proof {
+        margin: 0;
+        max-width: 34rem;
+        color: var(--hero-text);
+        font-size: clamp(0.92rem, 0.86rem + 0.2vw, 1.02rem);
+        line-height: 1.55;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .hero-beat.is-active .hero-beat__proof {
+        opacity: 1;
+        transition: opacity 0.5s ease 0.5s;
+    }
+
+    // A question : its words come one by one, then the answer pops, then the proof
+    .hero-beat--ask {
+        .hero-beat__word,
+        .hero-beat__line--answer {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        &.is-active {
+            .hero-beat__word {
+                opacity: 1;
+                transition: opacity 0.4s ease calc(0.25s + var(--w) * 0.075s);
+                animation: hero-word-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--w) * 0.075s) both;
+            }
+
+            .hero-beat__line--answer {
+                opacity: 1;
+                transition: opacity 0.4s ease calc(0.5s + var(--words) * 0.075s);
+                animation: hero-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.5s + var(--words) * 0.075s) both;
+            }
+
+            .hero-beat__proof {
+                transition: opacity 0.5s ease calc(0.85s + var(--words) * 0.075s);
+            }
+        }
+    }
+
+    // Small drawings next to the kicker, played while their line is on stage
+    .hero-viz {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-left: 0.25rem;
+        padding-left: 0.8rem;
+        border-left: 1px solid var(--hero-chip-border);
+        font-size: 0.85rem;
+        letter-spacing: 0;
+
+        svg {
+            display: block;
+            overflow: visible;
+        }
+    }
+
+    // Four servers, three switch off : the same traffic on one
+    .hero-viz--vps i {
+        color: #10b981;
+    }
+
+    .hero-beat.is-active .hero-viz--vps i {
+        &:first-child { animation: hero-viz-glow 0.9s ease 1.7s; }
+        &:not(:first-child) { animation: hero-viz-off 0.45s ease calc(0.9s + var(--k) * 0.2s) forwards; }
+    }
+
+    // Three bugs, each one turns into a check
+    .hero-viz__slot {
+        display: inline-grid;
+
+        i { grid-area: 1 / 1; }
+        .fa-bug { color: #ef4444; }
+
+        // Waits at opacity 0 only : a scaled down element waiting there is counted as a layout shift when the page moves
+        .fa-circle-check {
+            color: #10b981;
+            opacity: 0;
+        }
+    }
+
+    .hero-beat.is-active .hero-viz__slot {
+        .fa-bug { animation: hero-viz-out 0.3s ease calc(1.3s + var(--k) * 0.3s) forwards; }
+        .fa-circle-check { animation: hero-viz-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(1.38s + var(--k) * 0.3s) forwards; }
+    }
+
+    // A curve going up, drawn from the left, a dot at its end
+    .hero-viz--trend {
+        polyline {
+            fill: none;
+            stroke: #10b981;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+        }
+
+        circle {
+            fill: #10b981;
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+    }
+
+    .hero-beat.is-active .hero-viz--trend {
+        polyline { animation: hero-viz-draw 1.1s ease-out 1.5s forwards; }
+        circle { animation: hero-viz-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 2.5s forwards; }
+    }
+
+    // Every line at once, never seen : the text for screen readers and search engines, and the height of the box
+    .hero-story__tiles {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        justify-items: start;
+        gap: 0.55rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .hero-story__tiles {
+        pointer-events: none;
+    }
+
+    .hero-tile {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        min-width: 0;
+        color: var(--hero-pill-text);
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.4;
+        text-align: left;
+        opacity: 0;
+
+        em {
+            font-style: normal;
+            font-weight: 700;
+            background: var(--hero-grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+    }
+
+    // A bare icon in the colour of the brand, no box
+    .hero-tile__icon {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 1.1rem;
+        color: var(--hero-chip-text);
+        font-size: 0.85rem;
+        transform: translateY(1px);
+
+        .hero-rust-logo { width: 15px; height: 15px; }
+    }
+
+    .hero-tile__text {
+        min-width: 0;
+    }
+
+    .hero-tile--ask {
+        color: var(--hero-text);
+    }
+
+    .hero-rust-logo {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    // Progress : one bar per line, a click plays that line
+    .hero-story__bar {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-height: 30px;
+        margin-top: 1rem;
+    }
+
+    .hero-story__segs {
+        display: flex;
+        flex: 1;
+        gap: 6px;
+    }
+
+    .hero-story__seg {
+        position: relative;
+        flex: 1;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--hero-line);
+        cursor: pointer;
+
+        // A larger target than the thin bar
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -9px -3px;
+        }
+    }
+
+    .hero-story__fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--hero-grad);
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+
+    .hero-story__seg.is-past .hero-story__fill {
+        transform: none;
+    }
+
+    // Its end moves the story on (onStoryAnimationEnd), so it runs once the page listens
+    .hero-story.is-running .hero-story__seg.is-active .hero-story__fill {
+        animation: hero-story-fill var(--s) linear forwards;
+    }
+
+    // Hover, focus or a hidden page holds the line on stage. Same selector as above plus .is-paused : the shorthand
+    // above sets the play state back to running, so a weaker selector loses
+    .hero-story.is-running.is-paused .hero-story__seg.is-active .hero-story__fill {
+        animation-play-state: paused;
+    }
+
+    // ── Actions ───────────────────────────────────────────────
+    .hero__buttons {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem;
+    }
+
+    .hero__cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        min-height: 50px;
+        padding: 0.7rem 1.45rem;
+        border-radius: 12px;
+        background: var(--hero-btn-grad);
+        color: #ffffff;
+        font-size: 0.98rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 10px 26px -10px rgba(3, 128, 208, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+        &:hover {
+            color: #ffffff;
+            filter: brightness(1.07);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px -12px rgba(3, 128, 208, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+            .hero__cta-arrow { transform: translateX(3px); }
+        }
+
+        &:active { transform: translateY(0); }
+
+        &:focus-visible {
+            outline: 3px solid var(--hero-ring);
+            outline-offset: 3px;
+        }
+    }
+
+    .hero__cta-arrow {
+        font-size: 0.85em;
+        transition: transform 0.2s ease;
+    }
+
+    // Reviewer faces + stars, links to the Google reviews section
+    .hero__proof {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1.6rem;
+        border-radius: 12px;
+        color: var(--hero-muted);
+        text-decoration: none;
+        text-align: left;
+
+        &:hover {
+            color: var(--hero-text);
+
+            .hero__proof-arrow {
+                opacity: 1;
+                transform: translateY(2px);
+            }
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--hero-ring);
+            outline-offset: 4px;
+        }
+    }
+
+    .hero__proof-avatars {
+        display: flex;
+        flex-shrink: 0;
+
+        img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 2px solid var(--hero-bg);
+            background: var(--hero-pill-border);
+            object-fit: cover;
+
+            & + img { margin-left: -10px; }
+        }
+    }
+
+    .hero__proof-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        line-height: 1.2;
+    }
+
+    .hero__proof-stars {
+        display: inline-flex;
+        gap: 2px;
+        color: #f59e0b;
+        font-size: 0.75rem;
+    }
+
+    .hero__proof-text {
+        font-size: 0.86rem;
+        font-weight: 500;
+    }
+
+    .hero__proof-arrow {
+        margin-left: 0.2rem;
+        font-size: 0.75em;
+        opacity: 0.55;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    // ── Live diagram (hero-live component) ────────────────────
+    .hero__visual {
+        position: relative;
+        width: 100%;
+        max-width: 640px;
+        justify-self: end;
+        animation: hero-visual-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    // Link to the architectures, right under the window of the diagram :
+    // soft gradient border and tinted fill ; on hover it glows and a light sweeps across
+    .hero__more {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-top: 0.9rem;
+        padding: 0.75rem 0.85rem 0.75rem 0.75rem;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        background:
+            var(--hero-more-tint) padding-box,
+            linear-gradient(var(--hero-bg), var(--hero-bg)) padding-box,
+            var(--hero-more-border) border-box;
+        color: var(--hero-text);
+        text-align: left;
+        text-decoration: none;
+        box-shadow: 0 12px 26px -20px rgba(15, 23, 42, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        // Light sweep, played on hover only
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, transparent 30%, var(--hero-more-shine) 50%, transparent 70%);
+            transform: translateX(-100%);
+            pointer-events: none;
+        }
+
+        &:hover {
+            color: var(--hero-text);
+            box-shadow: 0 18px 36px -16px var(--hero-more-glow);
+            transform: translateY(-2px);
+
+            &::before { animation: hero-more-shine 1s ease-in-out; }
+
+            .hero__more-arrow {
+                background: var(--hero-btn-grad);
+                border-color: transparent;
+                color: #ffffff;
+                transform: translateX(3px);
+            }
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--hero-ring);
+            outline-offset: 3px;
+        }
+    }
+
+    .hero__more-icon {
+        position: relative;
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: var(--hero-btn-grad);
+        color: #ffffff;
+        font-size: 1rem;
+        box-shadow: 0 8px 18px -10px rgba(3, 128, 208, 0.8);
+    }
+
+    .hero__more-text {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        min-width: 0;
+        line-height: 1.3;
+
+        strong {
+            background: var(--hero-grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        small {
+            color: var(--hero-muted);
+            font-size: 0.8rem;
+        }
+    }
+
+    .hero__more-arrow {
+        position: relative;
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        margin-left: auto;
+        border: 1px solid var(--hero-chip-border);
+        border-radius: 50%;
+        background: var(--hero-chip-bg);
+        color: var(--hero-chip-text);
+        font-size: 0.8rem;
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    // ── Framework comparison strip ────────────────────────────
+    .hero__stack {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem 1rem;
+        margin-top: clamp(2rem, 4.5vh, 3.25rem);
+        padding-top: 1.6rem;
+
+        // Hairline that fades out at both ends
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--hero-line) 15%, var(--hero-line) 85%, transparent);
+        }
+    }
+
+    .hero__stack-title,
+    .hero__stack-verdict {
+        margin: 0;
+        color: var(--hero-muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .hero__stack-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.8rem 0.3rem 0.55rem;
+            border-radius: 999px;
+            background: var(--hero-pill-bg);
+            border: 1px solid var(--hero-pill-border);
+            color: var(--hero-pill-text);
+            font-size: 0.83rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+    }
+
+    .hero__lang {
+        flex-shrink: 0;
+        display: block;
+    }
+
+    // The verdict : its own centered line below the frameworks
+    .hero__stack-verdict {
+        flex-basis: 100%;
+        line-height: 1.9;
+        text-align: center;
+    }
+
+    .hero__stack-verdict strong {
+        font-weight: 700;
+        background: var(--hero-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+
+    .hero__rust {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-left: 0.15rem;
+        padding: 0.12rem 0.7rem 0.12rem 0.4rem;
+        border-radius: 999px;
+        background: var(--hero-rust-bg);
+        border: 1px solid var(--hero-rust-border);
+        color: var(--hero-rust);
+        font-weight: 600;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    .hero__rust-logo {
+        flex-shrink: 0;
+        display: block;
+        color: var(--hero-rust-logo);
+    }
+
+}
+
+[data-theme="dark"] .hero {
+    --hero-bg: #030d1a;
+    --hero-title: #60a5fa;
+    --hero-text: #cbd5e1;
+    --hero-muted: #94a3b8;
+    --hero-grad: linear-gradient(135deg, #34d399 0%, #60a5fa 100%);
+    --hero-chip-bg: rgba(52, 211, 153, 0.08);
+    --hero-chip-border: rgba(52, 211, 153, 0.25);
+    --hero-chip-text: #a7f3d0;
+    --hero-line: rgba(255, 255, 255, 0.12);
+    --hero-pill-bg: rgba(255, 255, 255, 0.04);
+    --hero-pill-border: rgba(255, 255, 255, 0.1);
+    --hero-pill-text: #dbeafe;
+    --hero-ring: rgba(96, 165, 250, 0.6);
+    --hero-grid-line: rgba(110, 231, 183, 0.05);
+    --hero-rust: #f4a37a;
+    --hero-rust-logo: #fff;
+    --hero-rust-bg: rgba(244, 163, 122, 0.08);
+    --hero-rust-border: rgba(244, 163, 122, 0.3);
+    --hero-more-tint: linear-gradient(120deg, rgba(52, 211, 153, 0.1) 0%, rgba(96, 165, 250, 0.12) 100%);
+    --hero-more-border: linear-gradient(135deg, rgba(52, 211, 153, 0.28) 0%, rgba(96, 165, 250, 0.28) 100%);
+    --hero-more-glow: rgba(52, 211, 153, 0.35);
+    --hero-more-shine: rgba(255, 255, 255, 0.07);
+    --hero-shine: #6ee7b7;
+    --hero-shine-2: #a5f3fc;
+
+    background:
+        radial-gradient(ellipse 55% 50% at 0% 0%, rgba(16, 185, 129, 0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 55% at 100% 45%, rgba(59, 130, 246, 0.1) 0%, transparent 70%),
+        var(--hero-bg);
+}
+
+// 7px out of the 8px dot
+@keyframes hero-ping {
+    0% { opacity: 0.55; transform: scale(1); }
+    80%, 100% { opacity: 0; transform: scale(2.75); }
+}
+
+@keyframes hero-more-shine {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(100%); }
+}
+
+@keyframes hero-visual-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+// The bar of the line on stage ; its name is read by onStoryAnimationEnd
+@keyframes hero-story-fill {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+// Movement only : the opacity of the lines is a transition
+@keyframes hero-rise {
+    from { transform: translateY(0.6rem); }
+}
+
+@keyframes hero-leave {
+    to { transform: translateY(-0.6rem); }
+}
+
+@keyframes hero-word-in {
+    from { transform: translateY(0.45em); }
+}
+
+@keyframes hero-pop {
+    from { transform: scale(0.9); }
+}
+
+@keyframes hero-viz-off {
+    to { opacity: 0.18; transform: scale(0.8) translateY(1px); }
+}
+
+@keyframes hero-viz-glow {
+    50% { transform: scale(1.25); filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.8)); }
+}
+
+@keyframes hero-viz-out {
+    to { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+}
+
+@keyframes hero-viz-in {
+    from { opacity: 0; transform: scale(0.3); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-viz-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+// Short desktop screens : less room below the strip
+@media (min-width: 992px) and (max-height: 760px) {
+    .hero { padding-bottom: 2.5rem; }
+}
+
+// Tablet and mobile : one centered column, call to action before the animation
+@media (max-width: 991px) {
+    .hero {
+        min-height: 0;
+        padding: calc(80px + 2rem) 0 3rem;
+        text-align: center;
+
+        .hero__grid {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                "copy"
+                "actions"
+                "visual"
+                "stack";
+        }
+
+        .hero__copy,
+        .hero__actions { align-self: auto; }
+
+        // The lines on stage are centered ; the text of the tiles stays on the left
+        .hero-story {
+            max-width: 620px;
+            margin-inline: auto;
+        }
+
+        .hero-beat__kicker { justify-content: center; }
+        .hero-beat__proof { margin-inline: auto; }
+        .hero-beat__line--answer { transform-origin: center; }
+
+        .hero-story__bar { justify-content: center; }
+
+        .hero__subtitle { margin-inline: auto; margin-bottom: 1.75rem; }
+
+        .hero__buttons { justify-content: center; }
+
+        .hero__visual {
+            max-width: 600px;
+            justify-self: center;
+            margin-top: 2.25rem;
+        }
+
+        // Label, frameworks, verdict : one centered line each
+        .hero__stack { margin-top: 2rem; }
+
+        .hero__stack-title,
+        .hero__stack-verdict { flex-basis: 100%; }
+    }
+}
+
+@media (max-width: 575px) {
+    .hero {
+        padding: calc(80px + 1.25rem) 0 2.5rem;
+
+        .hero__eyebrow {
+            margin-bottom: 1rem;
+            font-size: 0.78rem;
+        }
+
+        .hero__buttons {
+            flex-direction: column;
+            align-items: stretch;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+
+        .hero__cta,
+        .hero-download-btn { justify-content: center; }
+
+        .hero__visual { margin-top: 1.75rem; }
+
+        .hero__stack { gap: 0.6rem; }
+    }
+}
+
+// Phones : smaller lines
+@media (max-width: 575px) {
+    .hero {
+        .hero-story__tiles { gap: 0.45rem; }
+
+        .hero-tile {
+            gap: 0.45rem;
+            font-size: 0.82rem;
+            line-height: 1.35;
+        }
+
+        .hero-tile__icon {
+            width: 0.95rem;
+            font-size: 0.75rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero {
+        .hero__eyebrow-dot::after,
+        .hero__visual { animation: none; }
+
+        // Lines come with a plain fade ; the drawings show their last frame
+        .hero-beat,
+        .hero-beat__word,
+        .hero-beat__line--answer { animation: none !important; }
+
+        .hero-viz i,
+        .hero-viz polyline,
+        .hero-viz circle { animation: none !important; }
+
+        .hero-viz--vps i:not(:first-child) { opacity: 0.18; }
+        .hero-viz__slot .fa-bug { opacity: 0; }
+
+        .hero-viz__slot .fa-circle-check,
+        .hero-viz--trend circle {
+            opacity: 1;
+            transform: none;
+        }
+
+        .hero-viz--trend polyline { stroke-dashoffset: 0; }
+
+        .hero__cta,
+        .hero__cta:hover,
+        .hero__more,
+        .hero__more:hover { transform: none; }
+        .hero__more:hover::before { animation: none; }
+    }
+}
+
+// ── Download button (to /download) ────────────────────────────
+.hero-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 50px;
+    padding: 0.45rem 1.1rem 0.45rem 0.5rem;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        linear-gradient(135deg, #00893f, #0380d0) border-box;
+    color: #0f172a;
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 18px rgba(3, 128, 208, 0.14);
+    transition: box-shadow 0.25s ease, transform 0.2s ease;
+
+    &::after, &::before { display: none; }
+
+    &:hover {
+        color: #0f172a;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(3, 128, 208, 0.26);
+
+        .hero-download-btn__icon i { animation: hero-download-drop 0.6s ease; }
+
+        .hero-download-btn__os i {
+            transform: translateY(-2px);
+
+            &.fa-apple { color: #1d1d1f; }
+            &.fa-windows { color: #0078d4; transition-delay: 0.05s; }
+            &.fa-linux { color: #e8a200; transition-delay: 0.1s; }
+        }
+    }
+
+    &:focus-visible {
+        outline: 3px solid rgba(3, 128, 208, 0.45);
+        outline-offset: 3px;
+    }
+
+    &__icon {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        overflow: hidden;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #00893f, #0380d0);
+        color: #ffffff;
+        font-size: 0.8rem;
+    }
+
+    &__os {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-left: 0.75rem;
+        border-left: 1px solid #e2e8f0;
+        color: #94a3b8;
+        font-size: 1rem;
+
+        i { transition: color 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    }
+}
+
+// The arrow falls out, then comes back from the top
+@keyframes hero-download-drop {
+    0% { transform: translateY(0); opacity: 1; }
+    45% { transform: translateY(140%); opacity: 0; }
+    46% { transform: translateY(-140%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-download-btn,
+    .hero-download-btn:hover { transform: none; }
+
+    .hero-download-btn:hover .hero-download-btn__icon i { animation: none; }
+
+    .hero-download-btn__os i,
+    .hero-download-btn:hover .hero-download-btn__os i { transform: none; }
+}
+
+// ── Dark theme : the download button ──
+[data-theme="dark"] {
+    // ── Hero download button ───────────────────────────────────
+    .hero-download-btn {
+        background:
+            linear-gradient(#0b1626, #0b1626) padding-box,
+            linear-gradient(135deg, #00893f, #0380d0) border-box;
+        color: #f1f5f9;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+
+        &:hover {
+            color: #ffffff;
+            box-shadow: 0 8px 28px rgba(3, 128, 208, 0.3);
+
+            .hero-download-btn__os i.fa-apple { color: #f5f5f7; }
+            .hero-download-btn__os i.fa-linux { color: #ffc93c; }
+        }
+
+        &__os {
+            border-left-color: rgba(255, 255, 255, 0.14);
+            color: #64748b;
+        }
+    }
+}
+
+// ── The promise and its proof : one card per verb of the title (go_to_market.md 10.1) ──────────────────────────────────
+// The title follows the width of its column (cqi), so its second sentence keeps two lines on a laptop too. The clamp of
+// .hero__title stays for browsers without container units
+.hero .hero__copy {
+    container-type: inline-size;
+}
+
+.hero .hero__title {
+    font-size: clamp(2.1rem, 8.4cqi, 3.35rem);
+}
+
+// No lonely word at the end of a line of the title
+.hero .hero__title-line {
+    text-wrap: balance;
+}
+
+// The first line is a lead in : small, quiet, in the code font, after a code comment mark. The second line stays the title
+.hero .hero__title-lead {
+    margin-bottom: 0.55rem;
+    color: var(--hero-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+
+}
+
+// The mark is in the markup, not in a ::before : a "//" in the content of a rule cut the rest of this file out of the
+// styles Angular serves
+.hero .hero__title-mark {
+    color: var(--hero-shine);
+    font-weight: 600;
+}
+
+// A verb of the title : no line under it, only colour. A shine of the brand colour passes through each verb once, one
+// after the other as its card comes in, and the verb takes the brand gradient while its card is hovered. At both ends of
+// the shine the visible third of the gradient is the colour of the title, so the word rests as the rest of the title
+.hero .hero__verb {
+    white-space: nowrap;
+    background-image: linear-gradient(100deg, var(--hero-title) 38%, var(--hero-shine) 47%, var(--hero-shine-2) 53%,
+        var(--hero-title) 62%);
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: hero-verb-shine 1.1s ease-in-out var(--d, 0.6s) both;
+
+    &[data-verb="builds"] { --d: 0.6s; }
+    &[data-verb="guards"] { --d: 0.85s; }
+    &[data-verb="runs"] { --d: 1.1s; }
+}
+
+@each $verb in builds, guards, runs {
+    .hero .hero__copy:has(.hero-trio__card[data-verb="#{$verb}"]:is(:hover, :focus-visible)) .hero__verb[data-verb="#{$verb}"] {
+        background-image: var(--hero-grad);
+        background-size: 100% 100%;
+        animation: none;
+    }
+}
+
+.hero .hero-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    max-width: 36rem;
+    margin: 0 0 1.9rem;
+    padding: 0;
+    list-style: none;
+}
+
+.hero .hero-trio__item {
+    display: flex;
+    min-width: 0;
+    animation: hero-trio-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.35s + var(--i, 0) * 0.15s) both;
+}
+
+.hero .hero-trio__card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0.85rem 0.9rem 0.9rem;
+    border: 1px solid var(--hero-pill-border);
+    border-radius: 14px;
+    background: var(--hero-pill-bg);
+    box-shadow: 0 12px 26px -22px rgba(15, 23, 42, 0.5);
+    color: var(--hero-text);
+    text-align: left;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+    // A short bar of the brand on top, which runs across the card on hover
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--hero-grad);
+        transform: scaleX(0.2);
+        transform-origin: left center;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--hero-text);
+        border-color: var(--hero-chip-border);
+        transform: translateY(-2px);
+        box-shadow: 0 18px 32px -20px var(--hero-more-glow);
+
+        &::before { transform: none; }
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--hero-ring);
+        outline-offset: 2px;
+    }
+}
+
+.hero .hero-trio__verb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--hero-chip-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+
+    i { font-size: 0.72rem; }
+}
+
+.hero .hero-trio__value {
+    font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    background: var(--hero-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero .hero-trio__text {
+    color: var(--hero-muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
+}
+
+// Reviews and the price model : one quiet line under the buttons
+.hero .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.4rem;
+    margin-top: 1.5rem;
+
+    .hero__proof { margin-top: 0; }
+}
+
+.hero .hero__price {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-left: 1.4rem;
+    border-left: 1px solid var(--hero-line);
+    color: var(--hero-muted);
+    font-size: 0.86rem;
+    font-weight: 500;
+    line-height: 1.3;
+
+    i { color: var(--hero-chip-text); }
+
+    strong {
+        font-weight: 700;
+        color: var(--hero-pill-text);
+    }
+}
+
+@keyframes hero-trio-in {
+    from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes hero-verb-shine {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+}
+
+// Laptops : both buttons on one line, the demo with its short label
+@media (min-width: 992px) and (max-width: 1399px) {
+    .hero .hero__demo-long { display: none; }
+}
+
+// Tablet and mobile : the centered column of the hero
+@media (max-width: 991px) {
+    .hero .hero-trio { margin-inline: auto; }
+    .hero .hero__meta { justify-content: center; }
+}
+
+// Phones : three small cards side by side, the meta on two lines
+@media (max-width: 575px) {
+    .hero .hero-trio {
+        gap: 0.45rem;
+        margin-bottom: 1.6rem;
+    }
+
+    .hero .hero-trio__card {
+        align-items: center;
+        padding: 0.7rem 0.4rem 0.75rem;
+        text-align: center;
+
+        &::before { transform-origin: center; }
+    }
+
+    .hero .hero-trio__verb {
+        gap: 0.3rem;
+        font-size: 0.64rem;
+        letter-spacing: 0.06em;
+    }
+
+    .hero .hero-trio__value { font-size: 0.98rem; }
+    .hero .hero-trio__text { font-size: 0.72rem; }
+
+    .hero .hero__meta {
+        flex-direction: column;
+        gap: 0.6rem;
+        margin-top: 1.25rem;
+    }
+
+    .hero .hero__price {
+        padding-left: 0;
+        border-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero .hero__verb,
+    .hero .hero-trio__item { animation: none; }
+}

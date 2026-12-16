@@ -1,0 +1,46 @@
+<section class="aip" aria-labelledby="aip-title">
+    <div class="container">
+        <div class="aip__intro">
+            <span class="aip__kicker"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> API Maker + AI</span>
+            <h2 id="aip-title" class="aip__title">How API Maker + AI changes <span>the whole development process</span></h2>
+            <p class="aip__lead">An AI assistant writes code in seconds. On a traditional backend, all of that code is still yours to
+                review, secure, test and scale. On API Maker, the assistant writes only the business logic, and API Maker generates,
+                checks and runs everything around it.</p>
+            <!-- The problem in numbers, each with its source -->
+            <ul class="aip-facts" aria-label="AI writes fast, and leaks fast">
+                @for (fact of facts; track fact.value) {
+                    <li class="aip-fact">
+                        <span class="aip-fact__value">{{ fact.value }}</span>
+                        <span class="aip-fact__text">{{ fact.text }}</span>
+                        <a class="aip-fact__source" [href]="fact.url" target="_blank" rel="noopener">{{ fact.source }}</a>
+                    </li>
+                }
+            </ul>
+            <ul class="aip__legend" aria-label="Who does what">
+                @for (w of legend; track w) {
+                    <li class="aip-who" [attr.data-who]="w">{{ whoLabel[w] }}</li>
+                }
+            </ul>
+        </div>
+
+        <!-- From the database to production : who does what -->
+        <ol class="aip-flow">
+            @for (stage of stages; track stage.title; let i = $index) {
+                <li class="aip-stage" [attr.data-lead]="stage.who[0]">
+                    <div class="aip-stage__top">
+                        <span class="aip-stage__icon" aria-hidden="true"><i class="fa-solid" [class]="stage.icon"></i></span>
+                        <span class="aip-stage__n" aria-hidden="true">0{{ i + 1 }}</span>
+                    </div>
+                    <h3 class="aip-stage__title">{{ stage.title }}</h3>
+                    <p class="aip-stage__text">{{ stage.text }}</p>
+                    <p class="aip-stage__who"><span class="visually-hidden">Done by:</span>
+                        @for (w of stage.who; track w) {
+                            <span class="aip-who" [attr.data-who]="w">{{ whoLabel[w] }}</span>
+                        }
+                    </p>
+                </li>
+            }
+        </ol>
+
+    </div>
+</section>

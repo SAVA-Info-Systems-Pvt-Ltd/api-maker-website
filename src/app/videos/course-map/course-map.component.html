@@ -1,0 +1,47 @@
+<div class="cm">
+    <div class="cm__head">
+        <div>
+            <p class="cm__kicker"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> The course · {{ parts.length }} parts</p>
+            <h2 class="cm__title">Where you are in the course</h2>
+        </div>
+        <p class="cm__total">
+            @if (watched()) {
+                <strong>{{ watched() }} of {{ total }}</strong> videos watched
+            } @else {
+                <strong>{{ total }} videos</strong> · {{ length }}
+            }
+        </p>
+    </div>
+    <ol class="cm__parts">
+        @for (part of parts; track part.list.slug) {
+            <li>
+                <a class="cm__part vx-tone--{{ part.list.tone }}" [class.is-current]="part.list.slug === current"
+                   [class.is-done]="watchedIn(part) === part.videos.length" [routerLink]="playlistPath(part.list.slug)"
+                   [attr.aria-current]="part.list.slug === current ? 'page' : null">
+                    <span class="cm__num" aria-hidden="true">
+                        @if (watchedIn(part) === part.videos.length) {
+                            <i class="fa-solid fa-check"></i>
+                        } @else {
+                            {{ part.index + 1 }}
+                        }
+                    </span>
+                    <span class="cm__body">
+                        <span class="cm__name">
+                            <span class="visually-hidden">Part {{ part.index + 1 }}: </span>{{ part.list.name }}
+                            @if (part.list.slug === current) {
+                                <span class="cm__here">You are here</span>
+                            } @else if (part.list.slug === nextPart() && watched()) {
+                                <span class="cm__here cm__here--next">Up next</span>
+                            }
+                        </span>
+                        <span class="cm__meta">Videos {{ part.first }} to {{ part.last }} · {{ minutes(part.part.seconds) }}</span>
+                    </span>
+                    <span class="cm__progress">
+                        <span class="cm__count">{{ watchedIn(part) }}/{{ part.videos.length }}</span>
+                        <span class="cm__bar" aria-hidden="true"><span [style.width.%]="percentIn(part)"></span></span>
+                    </span>
+                </a>
+            </li>
+        }
+    </ol>
+</div>

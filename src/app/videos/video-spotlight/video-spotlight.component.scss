@@ -1,0 +1,97 @@
+@use '../videos-theme' as vx;
+
+:host {
+    display: block;
+}
+
+.vs {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.vs__player {
+    position: relative;
+
+    // A soft glow of the brand behind the player
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 12% 8% -6%;
+        z-index: -1;
+        border-radius: 30px;
+        background: linear-gradient(135deg, rgba(0, 137, 63, 0.45), rgba(3, 128, 208, 0.5));
+        filter: blur(36px);
+        opacity: 0.45;
+    }
+}
+
+.vs__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.vs__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.7rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    background: var(--vx-chip-bg);
+    border: 1px solid var(--vx-chip-border);
+    color: var(--vx-chip-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.vs__title {
+    margin: 0 0 0.7rem;
+    color: var(--vx-text);
+    font-size: clamp(1.35rem, 1.05rem + 1vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+.vs__text {
+    margin: 0 0 1.1rem;
+    color: var(--vx-text-2);
+    font-size: 0.98rem;
+    line-height: 1.65;
+}
+
+.vs__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    width: 100%;
+    margin: 0 0 0.9rem;
+    padding: 0;
+    list-style: none;
+}
+
+.vs__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--vx-accent-2);
+    font-weight: 600;
+    text-decoration: none;
+
+    i { transition: transform 0.2s ease; }
+
+    &:hover {
+        color: var(--vx-accent-2);
+
+        i { transform: translateX(3px); }
+    }
+
+    @include vx.focus-ring(3px);
+}
+
+@media (max-width: 991.98px) {
+    .vs { grid-template-columns: minmax(0, 1fr); }
+}

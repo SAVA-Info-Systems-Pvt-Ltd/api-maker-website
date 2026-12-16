@@ -1,0 +1,30 @@
+<div class="vp" [class.vp--vertical]="vertical" [class.vp--playing]="playing">
+    @if (playing) {
+        <iframe #frame class="vp__frame" [src]="src" [title]="title"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen (load)="connect()"></iframe>
+    } @else {
+        <button type="button" class="vp__facade" (click)="play()" [attr.aria-label]="ariaLabel">
+            @if (poster) {
+                <img class="vp__img" [src]="poster" [attr.srcset]="srcset || null" [attr.sizes]="srcset ? sizes : null" alt=""
+                     [attr.width]="vertical ? 540 : 1280" [attr.height]="vertical ? 960 : 720"
+                     [attr.loading]="eager ? 'eager' : 'lazy'" [attr.fetchpriority]="eager ? 'high' : null" decoding="async">
+            }
+            <span class="vp__shade" aria-hidden="true"></span>
+            <!-- In a corner : the thumbnails carry their title in the middle -->
+            <span class="vp__cta" aria-hidden="true">
+                <span class="vp__icon"><i class="fa-solid fa-play"></i></span>
+                <span class="vp__watch">{{ resuming ? 'Resume' : 'Watch' }}</span>
+                <span class="vp__time">{{ resuming ? left + ' left' : length }}</span>
+            </span>
+            @if (startLabel) {
+                <span class="vp__start" aria-hidden="true">{{ startLabel }}</span>
+            } @else if (watched) {
+                <span class="vp__start vp__start--done" aria-hidden="true"><i class="fa-solid fa-circle-check"></i> Watched</span>
+            }
+            @if (percent > 0) {
+                <span class="vp__bar" aria-hidden="true"><span [style.width.%]="percent"></span></span>
+            }
+        </button>
+    }
+</div>

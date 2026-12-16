@@ -1,0 +1,8 @@
+{
+    "name": "api-maker-website-videos",
+    "private": true,
+    "description": "The image tool of generate.ts (npm run generate-videos of the website). Not part of the website build.",
+    "dependencies": {
+        "sharp": "0.34.5"
+    }
+}

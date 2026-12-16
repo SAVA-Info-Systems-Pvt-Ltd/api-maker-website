@@ -1,0 +1,116 @@
+<!-- Hero -->
+<section class="ap-hero">
+    <div class="ap-hero__bg" aria-hidden="true"><span class="ap-hero__grid"></span></div>
+    <div class="container">
+        <nav class="ap-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="scrollToTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a routerLink="/architectures" (click)="scrollToTop()">Architectures</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Migration</span>
+        </nav>
+
+        <div class="ap-hero__grid-layout">
+            <div class="ap-hero__copy">
+                <p class="ap-hero__eyebrow">
+                    <span class="mg-chip"><i class="fa-solid fa-right-left" aria-hidden="true"></i> Migration</span>
+                </p>
+                <h1 class="ap-hero__title">From your backend to API Maker</h1>
+                <p class="ap-hero__tagline">One API at a time</p>
+                <p class="ap-hero__summary">
+                    No big rewrite and no data to copy. API Maker joins on a new server and uses the database you have.
+                    The frontend moves over one API at a time, and each move can be undone.
+                </p>
+                <div class="ap-hero__actions">
+                    <a [attr.href]="sectionHref('live-diagram')" (click)="jumpTo($event, 'live-diagram')" class="ap-btn ap-btn--primary"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch it live</a>
+                    <a [attr.href]="sectionHref('phases')" (click)="jumpTo($event, 'phases')" class="ap-btn ap-btn--ghost"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> See the steps</a>
+                </div>
+            </div>
+
+            <!-- What stays the same -->
+            <aside class="ap-glance" aria-label="What stays the same">
+                <p class="ap-glance__title">What stays the same</p>
+                <ul class="mg-keeps">
+                    @for (keep of keeps; track keep.text; let i = $index) {
+                        <li [style.--i]="i"><i class="fa-solid {{ keep.icon }}" aria-hidden="true"></i> {{ keep.text }}</li>
+                    }
+                </ul>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- Live diagram -->
+<section class="ap-live" id="live-diagram" aria-labelledby="live-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="live-title" class="ap-head__title">See it <span class="ap-grad">live</span></h2>
+            <p class="ap-head__sub">
+                The old backend on the left, API Maker on a new server, the same database for both. Slow it down, pause, go step by step, or open the full canvas and zoom in.
+            </p>
+        </div>
+        <app-arch-diagram [scene]="migration"></app-arch-diagram>
+    </div>
+</section>
+
+<!-- The steps of the diagram, in three phases -->
+<section class="ap-how" id="phases" aria-labelledby="phases-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="phases-title" class="ap-head__title">The move in <span class="ap-grad">three phases</span></h2>
+            <p class="ap-head__sub">The same steps as the diagram, in more detail.</p>
+        </div>
+        <ol class="mg-phases">
+            @for (phase of phases; track phase.name; let p = $index) {
+                <li class="mg-phase" [style.--p]="p">
+                    <header class="mg-phase__head">
+                        <span class="mg-phase__icon" aria-hidden="true"><i class="fa-solid {{ phase.icon }}"></i></span>
+                        <span>
+                            <span class="mg-phase__num">Phase {{ p + 1 }}</span>
+                            <span class="mg-phase__name">{{ phase.name }}</span>
+                            <span class="mg-phase__text">{{ phase.text }}</span>
+                        </span>
+                    </header>
+                    <ol class="mg-steps">
+                        @for (i of phase.steps; track i) {
+                            <li class="mg-step">
+                                <span class="mg-step__num" aria-hidden="true">{{ i + 1 }}</span>
+                                <div class="mg-step__body">
+                                    <h3 class="mg-step__title"><i class="fa-solid {{ migration.steps[i].icon }}" aria-hidden="true"></i> {{ migration.steps[i].title }}</h3>
+                                    <p class="mg-step__text">{{ migration.steps[i].detail }}</p>
+                                    <button type="button" class="mg-step__show" (click)="showStep(i)">
+                                        <i class="fa-solid fa-play" aria-hidden="true"></i> Show step {{ i + 1 }} in the diagram
+                                    </button>
+                                </div>
+                            </li>
+                        }
+                    </ol>
+                </li>
+            }
+        </ol>
+
+        <div class="mg-end">
+            <a href="https://calendly.com/apimaker/api_maker_demo" target="_blank" rel="noopener" class="ap-btn ap-btn--primary">
+                <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Plan your move with us
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Every architecture, and on to the microservices -->
+<nav class="ap-pager" aria-label="Other architecture pages">
+    <div class="container">
+        <div class="ap-pager__grid">
+            <span></span>
+            <a class="ap-pager__all" routerLink="/architectures" (click)="scrollToTop()">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i> All architectures
+            </a>
+            <a class="ap-pager__link ap-pager__link--next" routerLink="/architectures/microservices" (click)="scrollToTop()">
+                <span class="ap-pager__dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                <span class="ap-pager__name">Microservices</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<app-footer></app-footer>

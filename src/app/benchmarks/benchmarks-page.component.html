@@ -1,0 +1,68 @@
+<!-- header start : what was measured, how it is tested, where to check it -->
+<section class="inner-header-section bhero w-100" aria-labelledby="bhero-title">
+    <div class="container">
+        <div class="bhero__grid">
+            <div class="bhero__copy">
+                <span class="bhero__chip"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Load tested on {{ servers }} Linode servers · {{ tested }}</span>
+                <h1 id="bhero-title">Benchmarks: <span class="bhero__accent">proven under real load</span></h1>
+                <p class="bhero__sub">Requests per second for REST APIs and connected clients for WebSockets, measured on cloud servers
+                    from {{ '$' + smallest.price }} a month to {{ mostVcpus }} vCPUs. Measured on API Maker Enterprise, which runs on the same
+                    engine as the open source API Maker. The method and the raw output of every run are public, so anyone can
+                    check them.</p>
+                <div class="bhero__actions">
+                    <button type="button" class="bhero__btn bhero__btn--main" (click)="showResults()">
+                        Explore the results <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                    </button>
+                    <a class="bhero__btn" href="https://docs.apimaker.dev/v4/docs/benchmarks/index.html" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-terminal" aria-hidden="true"></i> Raw output
+                    </a>
+                    <a class="bhero__btn" href="https://docs.apimaker.dev/v4/docs/benchmarks/methodology.html" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-flask" aria-hidden="true"></i> How it is measured
+                    </a>
+                </div>
+                <a class="bhero__fleet" routerLink="/architectures">From one server to a fleet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <aside class="bhero__setup" aria-labelledby="bhero-setup-title">
+                <h2 id="bhero-setup-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> How it is tested</h2>
+                <ul>
+                    @for (step of setup; track step.title) {
+                        <li>
+                            <i class="fa-solid {{ step.icon }}" aria-hidden="true"></i>
+                            <div><b>{{ step.title }}</b><span>{{ step.text }}</span></div>
+                        </li>
+                    }
+                </ul>
+            </aside>
+        </div>
+    </div>
+</section>
+<!-- header End -->
+
+<div id="bpage-results" class="bpage__results">
+<app-home-benchmarks></app-home-benchmarks>
+</div>
+
+<!-- Load tested live, on video -->
+<section class="bpage__watch" aria-label="Load tested live, on video">
+    <div class="container">
+        <app-video-spotlight [video]="rustVideo" [more]="rustMore" [link]="perfLink" kicker="Watch it measured"></app-video-spotlight>
+    </div>
+</section>
+
+<!-- Why it stays small : the page Low Memory Footprint, merged here (/low-memory-footprint redirects to this page) -->
+<section class="bpage__lean container" aria-labelledby="bpage-lean-title">
+    <h2 id="bpage-lean-title">Why it stays small</h2>
+    <p class="bpage__lean-lead">The numbers above come from how API Maker is built, not from tuning. Memory still depends on your
+        traffic, your data and your code: measure with your own load.</p>
+    <ul class="bpage__lean-list">
+        @for (point of lean; track point.title) {
+            <li>
+                <i class="fa-solid {{ point.icon }}" aria-hidden="true"></i>
+                <strong>{{ point.title }}</strong>
+                <span>{{ point.text }}</span>
+            </li>
+        }
+    </ul>
+</section>
+<app-footer></app-footer>

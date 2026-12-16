@@ -1,0 +1,336 @@
+<!-- Hero : the same light hero as the feature pages -->
+<section class="ptree-hero" aria-labelledby="ptree-title">
+    <div class="ptree-hero__bg" aria-hidden="true"><span class="ptree-hero__grid"></span></div>
+    <div class="container">
+        <nav class="ptree-hero__crumbs" aria-label="Breadcrumb">
+            <a routerLink="/">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">API routes</span>
+        </nav>
+        <p class="ptree-hero__chip"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> API reference</p>
+        <h1 id="ptree-title" class="ptree-hero__title">The URLs of <span class="ptree-hero__grad">every API</span></h1>
+        <p class="ptree-hero__lead">One server. One token header. Your tables, your own code and the ready-made tools each get
+            a path of their own.</p>
+    </div>
+</section>
+<!-- Hero End -->
+
+<div class="inner-mid-section ptree">
+
+    <!-- The whole map : one row per family of URLs, each jumps to its section -->
+    <section class="ptree__section" aria-labelledby="ptree-map">
+        <div class="container">
+            <p class="ptree__kicker">The map</p>
+            <h2 class="ptree__h2" id="ptree-map">Everything sits under one server</h2>
+            <div class="ptree__tree">
+                <div class="ptree__root"><i class="fa-solid fa-server" aria-hidden="true"></i> <code>https://&lt;your host&gt;</code></div>
+                <ul class="ptree__branches">
+                    @for (f of families; track f.root) {
+                        <li>
+                            <a class="ptree__branch" [href]="'/platform-tree#' + f.target" (click)="jump(f.target, $event)">
+                                <code class="ptree__branch-path"><b>{{ f.root }}</b>@for (p of f.parts; track $index) {<wbr>{{ p }}}</code>
+                                <span class="ptree__branch-does">{{ f.does }}</span>
+                                <span class="ptree__badge">{{ f.badge }}</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- URL builder : type your own names, pick an operation, copy the URL or the curl command -->
+    <section class="ptree__section" id="build" aria-labelledby="ptree-build">
+        <div class="container">
+            <p class="ptree__kicker">Try it</p>
+            <h2 class="ptree__h2" id="ptree-build">Build the URL of a table API</h2>
+            <p class="ptree__intro">Type the names of your own server and table. Pick an operation. The URL and its curl command
+                follow.</p>
+
+            <div class="ptree__card ptree__builder">
+                <div class="ptree__controls">
+                    <div class="ptree__control">
+                        <span class="ptree__label" id="ptree-family">Family</span>
+                        <div class="ptree__toggle" role="group" aria-labelledby="ptree-family">
+                            <button type="button" [class.is-on]="family() === 'schema'" [attr.aria-pressed]="family() === 'schema'"
+                                (click)="family.set('schema')">/schema</button>
+                            <button type="button" [class.is-on]="family() === 'gen'" [attr.aria-pressed]="family() === 'gen'"
+                                (click)="family.set('gen')">/gen</button>
+                        </div>
+                    </div>
+                    <label class="ptree__control ptree__control--op">
+                        <span class="ptree__label">Operation</span>
+                        <!-- The first choice comes from the selected attribute : the page is rendered on the server, where an
+                             option has no selected property, and a select has no value property. In the browser, the
+                             component sets the value of the select after each change (afterRender). -->
+                        <select #opSelect class="ptree__input" (change)="setOp($event)">
+                            @for (g of groups; track g.key) {
+                                <optgroup [label]="g.name">
+                                    @for (op of operations; track op.id) {
+                                        @if (op.group === g.key) {
+                                            <option [value]="op.id" [attr.selected]="op.id === opId() ? '' : null">{{ op.method }} · {{ op.name }}{{ op.mongoOnly ? ' (MongoDB)' : '' }}</option>
+                                        }
+                                    }
+                                </optgroup>
+                            }
+                        </select>
+                    </label>
+                </div>
+
+                <div class="ptree__fields">
+                    @for (field of fields; track field.key) {
+                        <label class="ptree__control" [attr.data-kind]="field.key">
+                            <span class="ptree__label"><i class="ptree__dot" aria-hidden="true"></i>{{ field.label }}</span>
+                            <input class="ptree__input" type="text" spellcheck="false" autocomplete="off" [value]="parts()[field.key]"
+                                (input)="setPart(field.key, $event)">
+                        </label>
+                    }
+                </div>
+
+                <!-- The URL, each part in its colour -->
+                <div class="ptree__result">
+                    <div class="ptree__result-head">
+                        <span class="ptree__method" [attr.data-method]="op().method">{{ op().method }}</span>
+                        <span class="ptree__result-name">{{ op().name }}</span>
+                        @if (op().mongoOnly) { <span class="ptree__tag">MongoDB only</span> }
+                        <button type="button" class="ptree__copy" (click)="copy('url')">
+                            <i class="fa-solid" [class.fa-check]="copied() === 'url'" [class.fa-copy]="copied() !== 'url'" aria-hidden="true"></i>
+                            {{ copied() === 'url' ? 'Copied' : 'Copy URL' }}
+                        </button>
+                    </div>
+                    <div class="ptree__url" aria-label="The URL, part by part">
+                        @for (seg of segments(); track seg.kind) {
+                            <span class="ptree__seg" [attr.data-kind]="seg.kind"><b>{{ seg.text }}</b><small>{{ seg.label }}</small></span>
+                        }
+                    </div>
+                    <p class="ptree__result-does">{{ op().does }}
+                        @if (op().mongoOnly) { On an SQL table it answers <code>400</code>. }
+                        <a [href]="opDoc(op())" target="_blank" rel="noopener">Read the docs <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </p>
+                </div>
+
+                <div class="ptree__code">
+                    <div class="ptree__code-head">
+                        <span>curl</span>
+                        <button type="button" class="ptree__copy ptree__copy--dark" (click)="copy('curl')">
+                            <i class="fa-solid" [class.fa-check]="copied() === 'curl'" [class.fa-copy]="copied() !== 'curl'" aria-hidden="true"></i>
+                            {{ copied() === 'curl' ? 'Copied' : 'Copy' }}
+                        </button>
+                    </div>
+                    <pre><code>{{ curl() }}</code></pre>
+                </div>
+            </div>
+
+            <!-- What each part means -->
+            <dl class="ptree__legend">
+                @for (part of legend; track part.kind) {
+                    <div class="ptree__legend-item" [attr.data-kind]="part.kind">
+                        <dt><code>{{ part.text }}</code> {{ part.name }}</dt>
+                        <dd>{{ part.means }}</dd>
+                    </div>
+                }
+            </dl>
+        </div>
+    </section>
+
+    <!-- Schema or gen -->
+    <section class="ptree__section" id="schema-or-gen" aria-labelledby="ptree-families">
+        <div class="container">
+            <p class="ptree__kicker">Two families</p>
+            <h2 class="ptree__h2" id="ptree-families">Schema or gen ?</h2>
+            <p class="ptree__intro">Each table gets its APIs twice. The paths and operations are the same. Only the handling of
+                your data differs.</p>
+            <div class="ptree__compare">
+                <article class="ptree__card ptree__fam">
+                    <h3 class="ptree__h3"><code>/api/schema</code> <span class="ptree__pill ptree__pill--blue">Recommended for writes</span></h3>
+                    <ul class="ptree__checks">
+                        <li>Reads the <a routerLink="/schema-validation">schema</a> of the table.</li>
+                        <li>Converts values to their types, validates them, encrypts and fills defaults.</li>
+                        <li>Needs a schema. Without one, it answers <code>400</code>.</li>
+                    </ul>
+                    <p class="ptree__fam-use"><b>Use it</b> for the tables your app writes to.</p>
+                </article>
+                <article class="ptree__card ptree__fam">
+                    <h3 class="ptree__h3"><code>/api/gen</code> <span class="ptree__pill">No schema needed</span></h3>
+                    <ul class="ptree__checks">
+                        <li>Works on every table, with or without a schema.</li>
+                        <li>Passes your data as it is. A number sent as <code>"22"</code> stays a string.</li>
+                        <li>Same paths, same query params, same answers.</li>
+                    </ul>
+                    <p class="ptree__fam-use"><b>Use it</b> for quick reads, and tables without a schema.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- The operations of a table -->
+    <section class="ptree__section" id="tables" aria-labelledby="ptree-ops">
+        <div class="container">
+            <p class="ptree__kicker">Table APIs</p>
+            <div class="ptree__head-row">
+                <div>
+                    <h2 class="ptree__h2" id="ptree-ops">{{ db() === 'sql' ? 14 : 17 }} operations on every table</h2>
+                    <p class="ptree__intro ptree__intro--left">Each path comes after
+                        <code>/api/schema/&lt;user-path&gt;/&lt;instance&gt;/&lt;database&gt;/&lt;table&gt;</code>, or the same under
+                        <code>/api/gen</code>. A dimmed part is optional.</p>
+                </div>
+                <div class="ptree__toggle" role="group" aria-label="Database type">
+                    <button type="button" [class.is-on]="db() === 'mongo'" [attr.aria-pressed]="db() === 'mongo'" (click)="db.set('mongo')">MongoDB · 17</button>
+                    <button type="button" [class.is-on]="db() === 'sql'" [attr.aria-pressed]="db() === 'sql'" (click)="db.set('sql')">SQL databases · 14</button>
+                </div>
+            </div>
+            @if (db() === 'sql') {
+                <p class="ptree__note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> MySQL, MariaDB, PostgreSQL, SQL Server,
+                    Oracle, TiDB and Percona. Replace by id, array operations and aggregate are for MongoDB only.</p>
+            }
+
+            <div class="ptree__card ptree__card--flush">
+                <!-- data-scrollwrap : this box scrolls the table already. Without it, app.component.ts moves the table into
+                     a wrapper before the page hydrates, and the buttons of the page stop working. -->
+                <div class="ptree__table-wrap">
+                    <table class="ptree__table" data-scrollwrap="1">
+                        <thead>
+                            <tr>
+                                <th scope="col">Operation</th>
+                                <th scope="col">Method and path</th>
+                                <th scope="col">What it does</th>
+                                <th scope="col"><span class="visually-hidden">Try it</span></th>
+                            </tr>
+                        </thead>
+                        @for (g of opsByGroup(); track g.key) {
+                            <tbody>
+                                <tr class="ptree__group-row">
+                                    <th scope="colgroup" colspan="4">{{ g.name }} <span>{{ g.hint }}</span></th>
+                                </tr>
+                                @for (op of g.ops; track op.id) {
+                                    <tr>
+                                        <td class="ptree__op-name">
+                                            <a [href]="opDoc(op)" target="_blank" rel="noopener">{{ op.name }}</a>
+                                            @if (op.mongoOnly) { <span class="ptree__tag">MongoDB</span> }
+                                        </td>
+                                        <td class="ptree__op-path">
+                                            <span class="ptree__method" [attr.data-method]="op.method">{{ op.method }}</span>
+                                            <code>{{ op.path }}@if (op.optional) {<span class="ptree__opt">{{ op.optional }}</span>}</code>
+                                        </td>
+                                        <td class="ptree__op-does">{{ op.does }}</td>
+                                        <td class="ptree__op-try">
+                                            <button type="button" class="ptree__try" (click)="tryOp(op)" [attr.aria-label]="'Build the URL of ' + op.name">
+                                                Build URL <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        }
+                    </table>
+                </div>
+            </div>
+            <p class="ptree__aside">Every read takes the same query params : <code>find</code>, <code>select</code>, <code>sort</code>,
+                <code>skip</code>, <code>limit</code>, <code>deep</code>, <code>getTotalCount</code>. The query APIs take them in the body.
+                <a routerLink="/auto-generated-apis-from-database">How the table APIs work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </div>
+    </section>
+
+    <!-- Your own code -->
+    <section class="ptree__section" id="code" aria-labelledby="ptree-code">
+        <div class="container">
+            <p class="ptree__kicker">Your code</p>
+            <h2 class="ptree__h2" id="ptree-code">Your own APIs, and live messages</h2>
+            <div class="ptree__trio">
+                <article class="ptree__card">
+                    <span class="ptree__icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+                    <h3 class="ptree__h3">Custom APIs</h3>
+                    <p class="ptree__pattern"><code>/api/custom-api/&lt;user-path&gt;/&lt;your path&gt;</code></p>
+                    <div class="ptree__methods">
+                        <span class="ptree__method" data-method="GET">GET</span>
+                        <span class="ptree__method" data-method="POST">POST</span>
+                        <span class="ptree__method" data-method="PUT">PUT</span>
+                        <span class="ptree__method" data-method="DELETE">DELETE</span>
+                    </div>
+                    <p class="ptree__text">A function in TypeScript, Python, PHP, C#, Go, Rust, Java or Kotlin. You choose its path and
+                        method. It answers as soon as you save it.</p>
+                    <a class="ptree__link" routerLink="/custom-api">Custom APIs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="ptree__card">
+                    <span class="ptree__icon" aria-hidden="true"><i class="fa-solid fa-satellite-dish"></i></span>
+                    <h3 class="ptree__h3">WebSockets</h3>
+                    <p class="ptree__pattern"><code>wss://&lt;your host&gt;/?x-am-authorization=&lt;token&gt;</code></p>
+                    <p class="ptree__text">Same host and port as the APIs, with <code>ws://</code> on plain HTTP. Apps listen for the calls
+                        of a table, a custom API, a system API or an event of yours.</p>
+                    <a class="ptree__link" routerLink="/websockets">WebSockets <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="ptree__card">
+                    <span class="ptree__icon" aria-hidden="true"><i class="fa-solid fa-gears"></i></span>
+                    <h3 class="ptree__h3">Code without a URL</h3>
+                    <p class="ptree__text">Some of your code runs on its own, with no path to call.</p>
+                    <ul class="ptree__nourl">
+                        <li><a routerLink="/hooks">Pre and post hooks</a> run before or after any API.</li>
+                        <li><a routerLink="/events-management">Events</a> run after a successful call, or when code emits them.</li>
+                        <li><a routerLink="/schedule">Schedulers</a> run at intervals, or on a cron.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- System APIs -->
+    <section class="ptree__section" id="system" aria-labelledby="ptree-sys">
+        <div class="container">
+            <p class="ptree__kicker">Ready-made tools</p>
+            <h2 class="ptree__h2" id="ptree-sys">22 system APIs</h2>
+            <p class="ptree__intro">All are <span class="ptree__method" data-method="POST">POST</span> under
+                <code>/api/system-api/&lt;user-path&gt;</code>. They are closed to outside callers until their settings open them.
+                Only <code>/token</code> is open. Your code calls each of them through <code>g.sys</code>.</p>
+            <div class="ptree__sys">
+                @for (group of systemGroups; track group.name) {
+                    <article class="ptree__card ptree__sys-group">
+                        <h3 class="ptree__h3"><i class="fa-solid {{ group.icon }}" aria-hidden="true"></i> {{ group.name }}
+                            <span class="ptree__count">{{ group.apis.length }}</span></h3>
+                        <ul class="ptree__sys-list">
+                            @for (api of group.apis; track api.path) {
+                                <li>
+                                    <a [href]="sysDoc(api)" target="_blank" rel="noopener">
+                                        <code>/{{ api.path }}</code>
+                                        <span>{{ api.does }}</span>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </article>
+                }
+            </div>
+            <a class="ptree__link" routerLink="/inbuilt-system">About the system APIs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <!-- Shared by every call -->
+    <section class="ptree__section" aria-labelledby="ptree-shared">
+        <div class="container">
+            <p class="ptree__kicker">Same everywhere</p>
+            <h2 class="ptree__h2" id="ptree-shared">What every call shares</h2>
+            <div class="ptree__shared">
+                <a class="ptree__card ptree__shared-item" [href]="docs + '/apis-all/header/requestHeader.html'" target="_blank" rel="noopener">
+                    <span class="ptree__label">Send</span>
+                    <code>x-am-authorization: &lt;token&gt;</code>
+                    <span>A token in this header. Other <code>x-am-…</code> headers change the answer.</span>
+                </a>
+                <a class="ptree__card ptree__shared-item" [href]="docs + '/apis-all/query-params/query-params.html'" target="_blank" rel="noopener">
+                    <span class="ptree__label">Ask</span>
+                    <code>?find=…&amp;limit=10&amp;deep=…</code>
+                    <span>The same query params on every read.</span>
+                </a>
+                <a class="ptree__card ptree__shared-item" [href]="docs + '/apis-all/response-format.html'" target="_blank" rel="noopener">
+                    <span class="ptree__label">Get back</span>
+                    <code>{{ '{' }} success, statusCode, data {{ '}' }}</code>
+                    <span>One shape for every answer.</span>
+                </a>
+            </div>
+            <p class="ptree__more">Every operation, with its body, query params and answers :
+                <a [href]="docs + '/apis-all/overview.html'" target="_blank" rel="noopener">All APIs at a glance</a>.</p>
+        </div>
+    </section>
+
+</div>
+<app-footer></app-footer>

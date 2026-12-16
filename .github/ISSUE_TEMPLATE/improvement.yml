@@ -1,0 +1,25 @@
+name: Idea or improvement
+description: A new page, a clearer explanation, a faster page, a change of design.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem
+      description: What can a visitor not find, not understand or not do today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you propose
+    validations:
+      required: true
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Pull request
+      options:
+        - label: I want to make the change myself, after a maintainer agrees to it.
+          required: false

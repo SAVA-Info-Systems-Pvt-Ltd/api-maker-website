@@ -1,0 +1,753 @@
+<!-- Hero : the question's answer first, then the key facts -->
+<section class="fx-hero">
+    <div class="fx-hero__bg" aria-hidden="true"><span class="fx-hero__grid"></span></div>
+    <div class="container">
+        <nav class="fx-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="scrollToTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            @if (page.parent) {
+                <a [routerLink]="page.parent.path" (click)="scrollToTop()">{{ page.parent.name }}</a>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            }
+            <span aria-current="page">{{ page.name }}</span>
+        </nav>
+
+        <div class="fx-hero__layout" [class.tp-hero--solo]="!page.facts">
+            <div class="fx-hero__copy">
+                <p class="fx-hero__eyebrow">
+                    <span class="fx-chip"><i class="fa-solid {{ page.chip.icon }}" aria-hidden="true"></i> {{ page.chip.label }}</span>
+                    <!-- The edition the page is about (src/app/shared/editions.ts) -->
+                    @if (page.edition === 'enterprise') {
+                        <a class="fx-chip fx-chip--enterprise" [routerLink]="enterprisePath" (click)="scrollToTop()" title="Part of API Maker Enterprise">
+                            <i class="fa-solid fa-building" aria-hidden="true"></i> Enterprise
+                        </a>
+                    } @else if (page.edition === 'open') {
+                        <a class="fx-chip fx-chip--open" routerLink="/open-source" (click)="scrollToTop()" [title]="'Free and open source, ' + openLicense">
+                            <i class="fa-solid fa-code-fork" aria-hidden="true"></i> Open source
+                        </a>
+                    }
+                </p>
+                <h1 class="fx-hero__title">{{ page.title }}</h1>
+                <p class="fx-hero__summary tp-answer">{{ page.answer }}</p>
+                @if (page.edition === 'enterprise') {
+                    <p class="fx-edition-line">
+                        <i class="fa-solid fa-building" aria-hidden="true"></i>
+                        <span>{{ enterpriseLine }} <a [routerLink]="enterprisePath" (click)="scrollToTop()">About Enterprise</a></span>
+                    </p>
+                }
+                @if (page.checked) {
+                    <p class="tp-checked"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> {{ page.checked }}</p>
+                }
+                <div class="fx-hero__actions">
+                    @for (action of page.actions; track action.label; let first = $first) {
+                        @if (action.path) {
+                            <a [routerLink]="action.path" (click)="scrollToTop()" class="fx-btn" [class.fx-btn--primary]="first" [class.fx-btn--ghost]="!first">
+                                <i class="fa-solid {{ action.icon }}" aria-hidden="true"></i> {{ action.label }}
+                            </a>
+                        } @else {
+                            <a [href]="action.url" target="_blank" rel="noopener" class="fx-btn" [class.fx-btn--primary]="first" [class.fx-btn--ghost]="!first">
+                                <i class="fa-solid {{ action.icon }}" aria-hidden="true"></i> {{ action.label }}
+                            </a>
+                        }
+                    }
+                </div>
+            </div>
+
+            @if (page.facts) {
+                <aside class="fx-glance" [attr.aria-label]="page.factsTitle ?? 'At a glance'">
+                    <p class="fx-glance__title">{{ page.factsTitle ?? 'At a glance' }}</p>
+                    <dl class="fx-glance__list">
+                        @for (fact of page.facts; track fact.label) {
+                            <div>
+                                <dt><i class="fa-solid {{ fact.icon }}" aria-hidden="true"></i> {{ fact.label }}</dt>
+                                <dd>{{ fact.value }}</dd>
+                            </div>
+                        }
+                    </dl>
+                </aside>
+            }
+        </div>
+
+        <!-- On this page : the sections which have a link, the questions, the page as Markdown -->
+        @if (nav.length) {
+            <nav class="tp-toc" aria-label="On this page">
+                <span class="tp-toc__title">On this page</span>
+                <ul class="tp-toc__list">
+                    @for (item of nav; track item.id) {
+                        <li>
+                            <a class="tp-toc__link" [href]="page.path + '#' + item.id" (click)="jump($event, item.id)">
+                                <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i> {{ item.label }}
+                            </a>
+                        </li>
+                    }
+                    @if (markdownPath) {
+                        <li>
+                            <!-- Opened by a click, never a link : Google counts every .md it finds as a page it does not index -->
+                            <a class="tp-toc__link tp-toc__link--md" role="link" tabindex="0" (click)="openMarkdown()" (keydown.enter)="openMarkdown()"
+                               title="The whole page in Markdown, for AI assistants">
+                                <i class="fa-brands fa-markdown" aria-hidden="true"></i> Markdown for AI
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    </div>
+</section>
+
+@for (section of sections; track section; let si = $index) {
+    <section class="fx-section tp-section" [attr.id]="section.id ?? null" [attr.aria-labelledby]="'tp-' + si">
+        <div class="container">
+            <div class="fx-head">
+                <h2 [id]="'tp-' + si" class="fx-head__title">{{ section.title }} <span class="fx-grad">{{ section.accent }}</span></h2>
+                @if (section.intro) {
+                    <p class="fx-head__sub">{{ section.intro }}</p>
+                }
+            </div>
+
+            @if (section.table; as table) {
+                <div class="tp-table__frame" [class.tp-table__frame--narrow]="table.columns.length < 2">
+                    <!-- data-scrollwrap : the app must not move this table into a scroll box of its own -->
+                    <table class="tp-table" data-scrollwrap="1">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{ table.rowTitle }}</th>
+                                @for (column of table.columns; track column) {
+                                    <th scope="col">{{ column }}</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (row of table.rows; track row.label) {
+                                <tr>
+                                    <th scope="row">{{ row.label }}</th>
+                                    @for (cell of row.cells; track $index) {
+                                        <td [attr.data-label]="table.columns[$index]">
+                                            <!-- The text names every logo : the logos are for the eye only -->
+                                            @if (cell.logos.length) {
+                                                <span class="tp-cell-logos" aria-hidden="true">
+                                                    @for (logo of cell.logos; track logo.src) {
+                                                        <img [src]="logo.src" alt="" [title]="logo.name" width="18" height="18" loading="lazy">
+                                                    }
+                                                </span>
+                                            }
+                                            {{ cell.value }}
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <!-- The board : a question a tile, API Maker in the first lane, the other product under it -->
+            @if (section.tiles) {
+                <div class="tp-board">
+                    @for (tile of section.tiles; track tile.theme) {
+                        <article class="tp-tile" [class.tp-tile--wide]="tile.wide">
+                            <header class="tp-tile__head">
+                                <span class="tp-tile__icon" aria-hidden="true"><i class="fa-solid {{ tile.icon }}"></i></span>
+                                <div>
+                                    <p class="tp-tile__theme">{{ tile.theme }}</p>
+                                    <h3 class="tp-tile__ask">{{ tile.ask }}</h3>
+                                </div>
+                            </header>
+
+                            <div class="tp-tile__lanes" [class.tp-tile__lanes--pair]="tile.lanes.length > 1" [class.tp-tile__lanes--even]="tile.even">
+                                @for (lane of tile.lanes; track lane.name; let first = $first) {
+                                    @if (!first) {
+                                        <p class="tp-vs" aria-hidden="true"><span>vs</span></p>
+                                    }
+                                    <div class="tp-lane" [class.tp-lane--us]="lane.us" [class.tp-lane--dial]="lane.dial">
+                                        <p class="tp-lane__name">
+                                            @if (lane.us) {
+                                                <img class="tp-lane__logo" src="assets/images/logo-icon.svg" alt="" width="22" height="22">
+                                            } @else {
+                                                <span class="tp-mark" aria-hidden="true">{{ lane.mark }}</span>
+                                            }
+                                            <span>{{ lane.name }}</span>
+                                            @if (lane.us && tile.lead) {
+                                                <span class="tp-lead"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ tile.lead }}</span>
+                                            }
+                                        </p>
+
+                                        @if (lane.groups) {
+                                            @for (group of lane.groups; track group.label) {
+                                                <div class="tp-logos">
+                                                    <p class="tp-logos__label">{{ group.label }}</p>
+                                                    <ul class="tp-logos__list">
+                                                        @for (logo of group.logos; track logo.src) {
+                                                            <li class="tp-logo" [title]="logo.name"><img [src]="logo.src" [alt]="logo.name" width="24" height="24" loading="lazy"></li>
+                                                        }
+                                                        @if (group.more) {
+                                                            <li class="tp-logos__more">{{ group.more }}</li>
+                                                        }
+                                                    </ul>
+                                                </div>
+                                            }
+                                        }
+
+                                        @if (lane.icons) {
+                                            <ul class="tp-icons">
+                                                @for (item of lane.icons; track item.label) {
+                                                    <li>
+                                                        @if (item.path) {
+                                                            <a class="tp-icon tp-icon--link" [routerLink]="item.path" (click)="scrollToTop()">
+                                                                <span class="tp-icon__glyph" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>
+                                                                <span class="tp-icon__label">{{ item.label }}</span>
+                                                            </a>
+                                                        } @else {
+                                                            <span class="tp-icon">
+                                                                <span class="tp-icon__glyph" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>
+                                                                <span class="tp-icon__label">{{ item.label }}</span>
+                                                            </span>
+                                                        }
+                                                    </li>
+                                                }
+                                                @if (lane.more; as more) {
+                                                    <li>
+                                                        <a class="tp-icon tp-icon--link tp-icon--more" [routerLink]="more.path" (click)="scrollToTop()">
+                                                            <span class="tp-icon__glyph" aria-hidden="true"><i class="fa-solid fa-ellipsis"></i></span>
+                                                            <span class="tp-icon__label">{{ more.label }}</span>
+                                                        </a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        }
+
+                                        @if (lane.sticks) {
+                                            <div class="tp-sticks">
+                                                <span class="tp-sticks__row" aria-hidden="true">
+                                                    @for (fill of lane.sticks; track $index) {
+                                                        <span class="tp-stick" [class.tp-stick--ghost]="fill === 0" [style.--fill]="fill"></span>
+                                                    }
+                                                </span>
+                                                <span class="tp-sticks__caption">{{ lane.caption }}</span>
+                                            </div>
+                                        }
+
+                                        @if (lane.price; as price) {
+                                            <p class="tp-price">
+                                                <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                                                <span class="tp-price__value">{{ price.value }}</span>
+                                                <span class="tp-price__unit">{{ price.unit }}</span>
+                                            </p>
+                                        }
+
+                                        @if (lane.dial; as dial) {
+                                            <div class="tp-dial">
+                                                <svg class="tp-dial__svg" viewBox="0 0 120 66" aria-hidden="true" [style.--sweep]="dial.sweep">
+                                                    <!-- The colors of the brand, for the dial of API Maker only : one id on the page -->
+                                                    @if (lane.us) {
+                                                        <defs>
+                                                            <linearGradient id="tp-dial-grad" x1="0" y1="0" x2="1" y2="0">
+                                                                <stop offset="0" stop-color="#00893f"/>
+                                                                <stop offset="1" stop-color="#0380d0"/>
+                                                            </linearGradient>
+                                                        </defs>
+                                                    }
+                                                    <path class="tp-dial__track" [attr.d]="dial.track"/>
+                                                    <path class="tp-dial__band" [attr.d]="dial.band"/>
+                                                    @for (tick of dial.ticks; track $index) {
+                                                        <line class="tp-dial__tick" [attr.x1]="tick.x1" [attr.y1]="tick.y1" [attr.x2]="tick.x2" [attr.y2]="tick.y2"/>
+                                                    }
+                                                    <line class="tp-dial__needle" x1="60" y1="60" [attr.x2]="dial.needle.x" [attr.y2]="dial.needle.y"/>
+                                                    <circle class="tp-dial__hub" cx="60" cy="60" r="4.5"/>
+                                                </svg>
+                                                <p class="tp-dial__scale" aria-hidden="true"><span>0</span><span>{{ dial.max }}</span></p>
+                                                <p class="tp-dial__value"><strong>{{ dial.value }}</strong> <span>{{ dial.unit }}</span></p>
+                                            </div>
+                                        }
+
+                                        <p class="tp-lane__text">{{ lane.text }}</p>
+                                    </div>
+                                }
+                            </div>
+
+                            @if (tile.link; as link) {
+                                <a class="tp-tile__link" [routerLink]="link.path" (click)="scrollToTop()">{{ link.label }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            }
+                        </article>
+                    }
+                </div>
+            }
+
+            <!-- Duels : one measure a card, API Maker above the other products, the bars on one scale -->
+            @if (section.duels; as duels) {
+                <div class="tp-duels" [class.tp-duels--three]="duels.items.length === 3" [class.tp-duels--many]="duels.names.length > 2">
+                    @for (duel of duels.items; track duel.label) {
+                        <article class="tp-duel">
+                            <header class="tp-duel__head">
+                                <span class="tp-duel__icon" aria-hidden="true"><i class="fa-solid {{ duel.icon }}"></i></span>
+                                <div>
+                                    <h3 class="tp-duel__label">{{ duel.label }}</h3>
+                                    <p class="tp-duel__unit">{{ duel.unit }}</p>
+                                </div>
+                            </header>
+                            <dl class="tp-duel__sides">
+                                @for (side of duel.sides; track side.name; let i = $index) {
+                                    <div class="tp-duel__side" [class.tp-duel__side--us]="side.us" [class.tp-duel__side--also]="i > 1">
+                                        <dt>
+                                            @if (side.us) {
+                                                <img src="assets/images/logo-icon.svg" alt="" width="16" height="16">
+                                            } @else {
+                                                <span class="tp-mark tp-mark--small" aria-hidden="true">{{ side.name.charAt(0) }}</span>
+                                            }
+                                            {{ side.name }}
+                                        </dt>
+                                        <dd>
+                                            @if (side.none) {
+                                                <span class="tp-duel__none">{{ side.text }}</span>
+                                            } @else {
+                                                <span class="tp-duel__value">{{ side.text }}</span>
+                                                <span class="tp-duel__track" aria-hidden="true"><span class="tp-duel__fill" [style.width.%]="side.pct"></span></span>
+                                            }
+                                        </dd>
+                                    </div>
+                                }
+                            </dl>
+                            <p class="tp-duel__foot">
+                                <span class="tp-lead tp-lead--small"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ duel.lead }}</span>
+                                <span class="tp-duel__better">
+                                    <i class="fa-solid" [class.fa-arrow-up]="duel.better === 'more'" [class.fa-arrow-down]="duel.better === 'less'" aria-hidden="true"></i>
+                                    {{ duel.better === 'more' ? 'More is better' : 'Less is better' }}
+                                </span>
+                            </p>
+                        </article>
+                    }
+                </div>
+            }
+
+            <!-- A race : a row an API, a bar for each product, one scale ; the switch picks what the bars show -->
+            @if (section.race; as race) {
+                <figure class="tp-race">
+                    <!-- The database : the groups of the one picked, and those of every database -->
+                    @if (race.sets; as sets) {
+                        <div class="tp-sets" role="group" aria-label="Database">
+                            @for (set of sets; track set.label; let s = $index) {
+                                <button type="button" class="tp-sets__btn" [class.is-active]="setOf(si) === s" [attr.aria-pressed]="setOf(si) === s" (click)="pickSet(si, s)">
+                                    @if (set.src) {
+                                        <span class="tp-sets__logo" aria-hidden="true"><img [src]="set.src" alt="" width="20" height="20"></span>
+                                    }
+                                    <span>{{ set.label }}</span>
+                                </button>
+                            }
+                        </div>
+                    }
+                    <div class="tp-race__top">
+                        <ul class="tp-race__legend">
+                            @for (name of race.names; track name; let i = $index) {
+                                <li><span class="tp-key" [class.tp-key--us]="i === 0" [class.tp-key--them]="i === 1" [class.tp-key--also]="i > 1" aria-hidden="true"></span> {{ name }}</li>
+                            }
+                        </ul>
+                        <div class="tp-seg" role="group" aria-label="What the bars show">
+                            @for (metric of race.metrics; track metric.label; let m = $index) {
+                                <button type="button" class="tp-seg__btn" [class.is-active]="metricOf(si) === m" [attr.aria-pressed]="metricOf(si) === m" (click)="setMetric(si, m)">
+                                    <i class="fa-solid" [class.fa-arrow-up]="metric.better === 'more'" [class.fa-arrow-down]="metric.better === 'less'" aria-hidden="true"></i>
+                                    {{ metric.label }}
+                                </button>
+                            }
+                        </div>
+                    </div>
+                    <p class="tp-race__hint">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>{{ race.metrics[metricOf(si)].better === 'more' ? 'Longer bars are better.' : 'Shorter bars are better.' }} The badge : how many times API Maker leads{{ race.names.length > 2 ? ', against the closest product and the farthest.' : '.' }}</span>
+                    </p>
+
+                    <!-- Every group is in the page, for search engines and AI assistants : those of another database are hidden -->
+                    @for (group of race.groups; track group) {
+                        <div class="tp-race__group" [hidden]="!!group.set && group.set !== race.sets?.[setOf(si)]?.label">
+                            <h3 class="tp-race__group-title">{{ group.title }}</h3>
+                            @if (group.text) {
+                                <p class="tp-race__group-text">{{ group.text }}</p>
+                            }
+                            <ul class="tp-race__rows">
+                                @for (row of group.rows; track row.label) {
+                                    <li class="tp-race__row">
+                                        <span class="tp-race__label">{{ row.label }}</span>
+                                        <span class="tp-race__bars">
+                                            @for (side of row.sides; track i; let i = $index) {
+                                                <span class="tp-race__bar" [class.tp-race__bar--us]="i === 0" [class.tp-race__bar--them]="i === 1" [class.tp-race__bar--also]="i > 1">
+                                                    <span class="tp-sr">{{ side.name }} :</span>
+                                                    @if (side.bars; as bars) {
+                                                        <span class="tp-race__fill" aria-hidden="true" [style.--w]="bars[metricOf(si)].pct / 100"></span>
+                                                        <span class="tp-race__value">{{ bars[metricOf(si)].text }}</span>
+                                                    } @else {
+                                                        <span class="tp-race__none">{{ side.missing }}</span>
+                                                    }
+                                                </span>
+                                            }
+                                        </span>
+                                        <span class="tp-race__factor">
+                                            @if (row.factor; as factor) {
+                                                <span class="tp-lead tp-lead--small"><span class="tp-sr">API Maker leads</span> {{ factor[metricOf(si)] }}</span>
+                                            }
+                                        </span>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </figure>
+            }
+
+            <!-- Tries : the settings another product tried, its bars on one scale, the kept one marked ; API Maker beside them -->
+            @if (section.tries; as tries) {
+                <div class="tp-tries">
+                    <ul class="tp-race__legend tp-tries__legend">
+                        @for (measure of tries.measures; track measure.label; let m = $index) {
+                            <li><span class="tp-key" [class.tp-key--them]="m === 0" [class.tp-key--also]="m > 0" aria-hidden="true"></span> {{ measure.label }}</li>
+                        }
+                    </ul>
+                    <ol class="tp-tries__list">
+                        @for (row of tries.rows; track row.label; let i = $index) {
+                            <li class="tp-try" [class.tp-try--kept]="row.kept">
+                                <span class="tp-try__num" aria-hidden="true">{{ i + 1 }}</span>
+                                <div class="tp-try__body">
+                                    <h3 class="tp-try__label">
+                                        <span>{{ row.label }}</span>
+                                        @if (row.kept) {
+                                            <span class="tp-lead tp-lead--small"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Kept for every test</span>
+                                        }
+                                    </h3>
+                                    <ul class="tp-try__chips" aria-label="Settings">
+                                        @for (chip of row.chips; track chip) {
+                                            <li><code>{{ chip }}</code></li>
+                                        }
+                                    </ul>
+                                    <span class="tp-try__bars">
+                                        @for (bar of row.bars; track bar) {
+                                            <span class="tp-try__bar" [class.tp-try__bar--second]="!$first">
+                                                <span class="tp-sr">{{ tries.measures[$index].label }} :</span>
+                                                <span class="tp-race__fill" aria-hidden="true" [style.--w]="bar.pct / 100"></span>
+                                                <span class="tp-race__value">{{ bar.text }}</span>
+                                            </span>
+                                        }
+                                    </span>
+                                    @if (row.text) {
+                                        <p class="tp-try__text"><i class="fa-solid fa-microchip" aria-hidden="true"></i> {{ row.text }}</p>
+                                    }
+                                </div>
+                            </li>
+                        }
+                    </ol>
+                    <aside class="tp-tries__us" aria-label="API Maker on the same server">
+                        <img class="tp-tries__us-logo" src="assets/images/logo-icon.svg" alt="" width="40" height="40">
+                        <div class="tp-tries__us-body">
+                            <p class="tp-tries__us-label">{{ tries.us.label }}</p>
+                            <p class="tp-tries__us-values">
+                                @for (value of tries.us.values; track $index) {
+                                    <span class="tp-tries__us-value"><strong>{{ value }}</strong><span>{{ tries.measures[$index].label }}</span></span>
+                                }
+                            </p>
+                        </div>
+                        <span class="tp-lead"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ tries.us.text }}</span>
+                    </aside>
+                </div>
+            }
+
+            <!-- Paths : the parts a request goes through, from the app to the database -->
+            @if (section.paths; as paths) {
+                <div class="tp-paths">
+                    @for (path of paths; track path.name; let first = $first) {
+                        <article class="tp-path" [class.tp-path--us]="first">
+                            <header class="tp-path__head">
+                                <h3 class="tp-path__name">
+                                    @if (first) {
+                                        <img src="assets/images/logo-icon.svg" alt="" width="22" height="22">
+                                    } @else {
+                                        <span class="tp-mark" aria-hidden="true">{{ path.name.charAt(0) }}</span>
+                                    }
+                                    {{ path.name }}
+                                    <span class="tp-path__count">{{ path.hops.length - 1 }} steps to the data</span>
+                                </h3>
+                                <p class="tp-path__cost"><strong>{{ path.cost }}</strong> {{ path.costLabel }}</p>
+                            </header>
+                            <ol class="tp-path__hops">
+                                @for (hop of path.hops; track hop.name) {
+                                    <li class="tp-hop" [class.tp-hop--box]="hop.box">
+                                        <span class="tp-hop__icon" aria-hidden="true">
+                                            @if (hop.src) {
+                                                <img [src]="hop.src" alt="" width="22" height="22">
+                                            } @else {
+                                                <i class="fa-solid {{ hop.icon }}"></i>
+                                            }
+                                        </span>
+                                        <span class="tp-hop__name">{{ hop.name }}</span>
+                                        <span class="tp-hop__text">{{ hop.text }}</span>
+                                        @if (hop.cpu || hop.box) {
+                                            <span class="tp-hop__tags">
+                                                @if (hop.cpu) {
+                                                    <span class="tp-hop__tag"><i class="fa-solid fa-microchip" aria-hidden="true"></i> {{ hop.cpu }}</span>
+                                                }
+                                                @if (hop.box) {
+                                                    <span class="tp-hop__tag tp-hop__tag--box"><i class="fa-solid fa-box" aria-hidden="true"></i> Container</span>
+                                                }
+                                            </span>
+                                        }
+                                    </li>
+                                }
+                            </ol>
+                        </article>
+                    }
+                </div>
+            }
+
+            <!-- Blocks : memory in squares, a color a part -->
+            @if (section.blocks; as blocks) {
+                <div class="tp-blocks">
+                    <p class="tp-blocks__key"><span class="tp-square tp-square--key" aria-hidden="true"></span> = {{ blocks.unit }} MB</p>
+                    @for (side of blocks.sides; track side.name) {
+                        <article class="tp-blocks__side" [class.tp-blocks__side--us]="side.us">
+                            <header class="tp-blocks__head">
+                                <h3 class="tp-blocks__name">
+                                    @if (side.us) {
+                                        <img src="assets/images/logo-icon.svg" alt="" width="22" height="22">
+                                    } @else {
+                                        <span class="tp-mark" aria-hidden="true">{{ side.name.charAt(0) }}</span>
+                                    }
+                                    {{ side.name }}
+                                </h3>
+                                <p class="tp-blocks__total">{{ side.total }}</p>
+                            </header>
+                            <div class="tp-squares" role="img" [attr.aria-label]="side.label">
+                                @for (tone of side.squares; track $index) {
+                                    <span class="tp-square" [attr.data-tone]="tone"></span>
+                                }
+                            </div>
+                            <ul class="tp-blocks__legend">
+                                @for (part of side.parts; track part.name) {
+                                    <li>
+                                        <span class="tp-square" [attr.data-tone]="part.tone" aria-hidden="true"></span>
+                                        <span class="tp-blocks__part"><b>{{ part.name }}</b> <span>{{ part.role }}</span></span>
+                                        <span class="tp-blocks__mb">{{ part.mbText }}</span>
+                                    </li>
+                                }
+                            </ul>
+                        </article>
+                    }
+                </div>
+            }
+
+            <!-- Specs : what was the same, then each step -->
+            @if (section.specs; as specs) {
+                <dl class="tp-specs">
+                    @for (spec of specs.items; track spec.label) {
+                        <div class="tp-spec">
+                            <dt><span class="tp-spec__icon" aria-hidden="true"><i class="fa-solid {{ spec.icon }}"></i></span> {{ spec.label }}</dt>
+                            <dd>{{ spec.value }}</dd>
+                        </div>
+                    }
+                </dl>
+                @if (specs.steps; as steps) {
+                    <ol class="tp-method">
+                        @for (step of steps; track step.title; let i = $index) {
+                            <li class="tp-method__step">
+                                <span class="tp-method__num" aria-hidden="true">{{ i + 1 }}</span>
+                                <h3 class="tp-method__title">{{ step.title }}</h3>
+                                <p class="tp-method__text">{{ step.text }}</p>
+                            </li>
+                        }
+                    </ol>
+                }
+            }
+
+            @if (section.sides) {
+                <div class="tp-choose">
+                    @for (side of section.sides; track side.name) {
+                        <article class="tp-choose__side">
+                            <h3 class="tp-choose__name">{{ side.name }}</h3>
+                            <ul>
+                                @for (item of side.items; track item) {
+                                    <li><i class="fa-solid {{ side.icon }}" aria-hidden="true"></i> <span>{{ item }}</span></li>
+                                }
+                            </ul>
+                        </article>
+                    }
+                </div>
+            }
+
+            @if (section.steps) {
+                <ol class="fx-steps">
+                    @for (step of section.steps; track step.title; let i = $index) {
+                        <li class="fx-step">
+                            <span class="fx-step__num" aria-hidden="true">{{ i + 1 }}</span>
+                            <div class="fx-step__body">
+                                <h3 class="fx-step__title">{{ step.title }}</h3>
+                                <p class="fx-step__text">{{ step.text }}</p>
+                            </div>
+                        </li>
+                    }
+                </ol>
+            }
+
+            @if (section.cards) {
+                <div class="fx-cards">
+                    @for (card of section.cards; track card.title) {
+                        @if (card.path) {
+                            <a class="fx-card tp-card" [routerLink]="card.path" (click)="scrollToTop()">
+                                @if (card.mark) {
+                                    <span class="tp-card__vs" aria-hidden="true">
+                                        <img src="assets/images/logo-icon.svg" alt="" width="26" height="26">
+                                        <span class="tp-card__vs-word">vs</span>
+                                        <span class="tp-mark tp-mark--big">{{ card.mark }}</span>
+                                    </span>
+                                } @else {
+                                    <span class="fx-card__icon" aria-hidden="true"><i class="{{ ic(card.icon) }}"></i></span>
+                                }
+                                <span class="fx-card__title tp-card__title">{{ card.title }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                                <span class="fx-card__text tp-card__text">{{ card.text }}</span>
+                                @if (card.leads?.length) {
+                                    <span class="tp-card__leads">
+                                        @for (lead of card.leads; track lead) {
+                                            <span class="tp-lead tp-lead--small"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ lead }}</span>
+                                        }
+                                    </span>
+                                }
+                            </a>
+                        } @else if (card.url) {
+                            <a class="fx-card tp-card" [href]="card.url" target="_blank" rel="noopener">
+                                <span class="fx-card__icon" aria-hidden="true"><i class="{{ ic(card.icon) }}"></i></span>
+                                <span class="fx-card__title tp-card__title">{{ card.title }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                <span class="fx-card__text tp-card__text">{{ card.text }}</span>
+                            </a>
+                        } @else {
+                            <article class="fx-card">
+                                <span class="fx-card__icon" aria-hidden="true"><i class="{{ ic(card.icon) }}"></i></span>
+                                <h3 class="fx-card__title">{{ card.title }}</h3>
+                                <p class="fx-card__text">{{ card.text }}</p>
+                            </article>
+                        }
+                    }
+                </div>
+            }
+
+            @if (section.snippets) {
+                @for (snippet of section.snippets; track snippet.id) {
+                    <figure class="fx-code">
+                        <figcaption class="fx-code__head">
+                            <span class="fx-code__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <span class="fx-code__title">{{ snippet.title }}</span>
+                            <span class="fx-code__file">{{ snippet.file }}</span>
+                            <button type="button" class="fx-code__copy" (click)="copy(snippet.code, snippet.id)" [attr.aria-label]="'Copy ' + snippet.title">
+                                <i class="fa-solid" [class.fa-copy]="copied !== snippet.id" [class.fa-check]="copied === snippet.id" aria-hidden="true"></i>
+                                <span>{{ copied === snippet.id ? 'Copied' : 'Copy' }}</span>
+                            </button>
+                        </figcaption>
+                        <!-- One line of the template : whitespace inside pre is kept -->
+                        <pre class="fx-code__body"><code>@for (line of snippet.lines; track $index) {<span class="fx-code__line">@for (token of line; track $index) {<span [class]="'tk tk--' + token.kind">{{ token.text }}</span>}</span>}</code></pre>
+                        @if (snippet.note) {
+                            <p class="fx-code__note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{ snippet.note }}</p>
+                        }
+                    </figure>
+                }
+            }
+
+            @if (section.items) {
+                <div class="fx-limits__box">
+                    <ul class="fx-limits__list">
+                        @for (item of section.items; track item) {
+                            <li>{{ item }}</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            @if (section.note) {
+                <p class="tp-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>{{ section.note }}</span></p>
+            }
+        </div>
+    </section>
+}
+
+<!-- Video : the player of YouTube loads on the click -->
+@if (page.video; as video) {
+    <section class="fx-section fx-videos" aria-labelledby="tp-video">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="tp-video" class="fx-head__title">Watch <span class="fx-grad">it</span></h2>
+                <p class="fx-head__sub">On the real admin panel, with real data.</p>
+            </div>
+            <div class="fx-watch fx-watch--solo">
+                <figure class="fx-watch__main">
+                    <app-video-player [video]="video" sizes="(max-width: 992px) 92vw, 720px"></app-video-player>
+                    <figcaption class="fx-watch__caption">
+                        <span class="fx-watch__title">{{ video.title }}</span>
+                        <a class="fx-watch__page" [routerLink]="videoPath(video.slug)" (click)="scrollToTop()">
+                            {{ video.chapters ? video.chapters + ' chapters and the transcript' : 'The transcript' }}
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+}
+
+@if (page.faqs?.length) {
+    <section class="fx-section fx-faq" id="questions" aria-labelledby="tp-faq">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="tp-faq" class="fx-head__title">Questions</h2>
+            </div>
+            <div class="fx-faq__list">
+                @for (faq of page.faqs; track faq.q; let first = $first) {
+                    <details class="fx-faq__item" [open]="first">
+                        <summary>{{ faq.q }}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                        <p>{{ faq.a }}</p>
+                    </details>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section class="fx-section tp-more" aria-labelledby="tp-more">
+    <div class="container">
+        <div class="fx-head">
+            <h2 id="tp-more" class="fx-head__title">Read <span class="fx-grad">next</span></h2>
+        </div>
+        <div class="fx-related tp-related">
+            @for (link of page.related; track link.path) {
+                <a class="fx-related__item" [routerLink]="link.path" (click)="scrollToTop()">
+                    <span class="fx-related__icon" aria-hidden="true"><i class="fa-solid {{ link.icon }}"></i></span>
+                    <span class="fx-related__body">
+                        <span class="fx-related__name">{{ link.label }}</span>
+                        <span class="fx-related__text">{{ link.text }}</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-right fx-related__arrow" aria-hidden="true"></i>
+                </a>
+            }
+        </div>
+
+        @if (page.sources) {
+            <div class="tp-sources">
+                <p class="tp-sources__title">Sources</p>
+                <ul>
+                    @for (source of page.sources; track source.url) {
+                        <li><a [href]="source.url" target="_blank" rel="noopener">{{ source.label }}</a></li>
+                    }
+                </ul>
+                <p class="tp-sources__note">Product names belong to their owners. API Maker is not affiliated with them.</p>
+            </div>
+        }
+
+        @if (markdownPath) {
+            <p class="tp-md">
+                <i class="fa-brands fa-markdown" aria-hidden="true"></i>
+                <span>For AI assistants : <a role="link" tabindex="0" (click)="openMarkdown()" (keydown.enter)="openMarkdown()">this page as Markdown</a>, every number included.</span>
+            </p>
+        }
+
+        <!-- The license of the numbers : also the `license` of the Dataset markup of the page -->
+        @if (page.dataLicense; as license) {
+            <p class="tp-md">
+                <i class="fa-brands fa-creative-commons" aria-hidden="true"></i>
+                <span>You may reuse these benchmark numbers under <a [href]="license.url" target="_blank" rel="license noopener">{{ license.name }}</a> : credit API Maker and link to this page.</span>
+            </p>
+        }
+    </div>
+</section>
+
+<app-footer></app-footer>

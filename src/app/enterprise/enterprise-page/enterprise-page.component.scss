@@ -1,0 +1,412 @@
+// /enterprise : the hero with what Enterprise is made of, its cards, and its bands
+
+// ── Hero : the words, and the three layers beside them ────────
+.ep-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(1.75rem, 4vw, 4rem);
+}
+
+.ep-hero__for {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.1rem;
+    margin: 1.5rem 0 0;
+    color: var(--fo-text-3);
+    font-size: 0.9rem;
+
+    span { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+    i { color: var(--fo-text-2); font-size: 1.15rem; }
+}
+
+// Open source API Maker + more features + support, read from the top down to the engine it all stands on
+.ep-stack {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ep-layer {
+    position: relative;
+    padding: 1.1rem 1.15rem 1.2rem;
+    border: 1px solid var(--fo-border);
+    border-radius: 20px;
+    background: var(--fo-surface);
+    box-shadow: var(--fo-shadow);
+
+    // The plus between two layers, on the wire which joins them
+    & + & {
+        margin-top: 2.1rem;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 100%;
+            width: 2px;
+            height: calc(2.1rem + 1px);
+            background: repeating-linear-gradient(to bottom, var(--fo-accent-2) 0 5px, transparent 5px 10px);
+            background-size: 2px 10px;
+            opacity: 0.55;
+            animation: ep-flow 0.9s linear infinite;
+        }
+    }
+}
+
+.ep-plus {
+    position: absolute;
+    left: 50%;
+    top: calc(-1.05rem - 13px);
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-left: -13px;
+    border: 1px solid var(--fo-border);
+    border-radius: 50%;
+    background: var(--fo-surface);
+    color: var(--fo-accent-2);
+    font-size: 0.7rem;
+}
+
+@keyframes ep-flow {
+    to { background-position: 0 10px; }
+}
+
+.ep-layer__name {
+    margin: 0 0 0.8rem;
+    color: var(--fo-text);
+    font-size: 0.98rem;
+    font-weight: 700;
+}
+
+// The groups of features : each one is a link to its cards
+.ep-mods {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ep-mod {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 100%;
+    padding: 0.55rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--fo-cat) 22%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--fo-cat) 7%, transparent);
+    color: var(--fo-text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+    i { flex: none; width: 1.1rem; color: var(--fo-cat); text-align: center; }
+
+    &:hover {
+        border-color: var(--fo-cat);
+        background: color-mix(in srgb, var(--fo-cat) 13%, transparent);
+        color: var(--fo-text);
+        transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fo-ring);
+        outline-offset: 2px;
+    }
+}
+
+.ep-layer--support {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.9rem;
+
+    .ep-layer__name { margin: 0; }
+    .ep-layer__text { margin: 0; color: var(--fo-text-2); font-size: 0.9rem; }
+}
+
+.ep-layer__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--fo-security) 12%, transparent);
+    color: var(--fo-security);
+}
+
+.ep-layer--engine {
+    border-color: color-mix(in srgb, var(--fo-code) 45%, transparent);
+    background: color-mix(in srgb, var(--fo-code) 5%, var(--fo-surface));
+
+    .ep-layer__name { display: flex; align-items: center; gap: 0.6rem; }
+    img { flex: none; width: 26px; height: 26px; }
+    small { color: var(--fo-code); font-size: 0.82rem; font-weight: 600; }
+}
+
+.ep-parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 0.24rem 0.7rem;
+        border: 1px solid var(--fo-border);
+        border-radius: 999px;
+        background: var(--fo-surface);
+        color: var(--fo-text-2);
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+}
+
+// ── The cards : three in a row, and no card alone on the last one ──
+// The search stands at the end of the bar of the groups, and sticks with it ; on a small screen it comes under the bar
+.ep-find {
+    width: 245px;
+    margin-left: auto;
+}
+
+@media (min-width: 992px) {
+    // It stands under the bar (68 px of the menu, 63 of the bar), and the search goes up into it
+    .ep-finder {
+        position: sticky;
+        top: 131px;
+        z-index: 21;
+        height: 0;
+        pointer-events: none;
+    }
+
+    .ep-find {
+        transform: translateY(-53px);
+        pointer-events: auto;
+    }
+}
+
+// A search brings the first group right under the menu
+.ep-list { scroll-margin-top: 68px; }
+
+.ep-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+
+    // Two in a row, and one left alone takes the whole row
+    @media (min-width: 768px) and (max-width: 1199.98px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+
+    // Three in a row. Two left share the last row ; with one left, the last four make two rows of two
+    @media (min-width: 1200px) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+
+        > * { grid-column: span 2; }
+
+        > :nth-last-child(2):nth-child(3n + 1),
+        > :nth-last-child(2):nth-child(3n + 1) ~ *,
+        > :nth-last-child(4):nth-child(3n + 1),
+        > :nth-last-child(4):nth-child(3n + 1) ~ * { grid-column: span 3; }
+
+        > :only-child { grid-column: 1 / -1; }
+    }
+}
+
+.ep-card {
+    gap: 0.55rem;
+    scroll-margin: 170px 0 60px;
+
+    // The card the address names (/enterprise#oracle)
+    &.is-target {
+        border-color: var(--fo-cat);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--fo-cat) 28%, transparent), var(--fo-shadow);
+    }
+}
+
+.ep-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.15rem;
+
+    .fo-card__icon { flex: none; }
+
+    // The logo of a database, on white in both themes
+    .ep-card__logo {
+        background: #ffffff;
+        border: 1px solid var(--fo-border);
+
+        img { width: 24px; height: 24px; }
+    }
+}
+
+.ep-card__more {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.2rem 0 0.35rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: 0.9rem minmax(0, 1fr);
+        gap: 0.5rem;
+        color: var(--fo-text-2);
+        font-size: 0.87rem;
+        line-height: 1.5;
+    }
+
+    i { margin-top: 0.3rem; color: var(--fo-cat); font-size: 0.68rem; }
+}
+
+.ep-card .fo-card__text { flex: none; margin: 0; }
+
+.ep-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 32px;
+    margin-top: auto;
+}
+
+// The main link covers the card ; the one of the video stays above it
+.ep-card__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--fo-cat);
+    font-size: 0.87rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+    &:hover { color: var(--fo-cat); }
+    &:focus-visible { outline: 0; }
+}
+
+.ep-card:has(.ep-card__go:focus-visible) {
+    outline: 2px solid var(--fo-ring);
+    outline-offset: 3px;
+}
+
+.ep-card__watch {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-left: auto;
+    padding: 0.28rem 0.7rem 0.28rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--fo-cat) 30%, transparent);
+    border-radius: 999px;
+    background: var(--fo-surface);
+    color: var(--fo-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    i { color: var(--fo-cat); font-size: 0.7rem; }
+
+    &:hover {
+        border-color: var(--fo-cat);
+        background: color-mix(in srgb, var(--fo-cat) 10%, var(--fo-surface));
+        color: var(--fo-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fo-ring);
+        outline-offset: 2px;
+    }
+}
+
+// A card with no page to open does not lift
+@media (hover: hover) {
+    .ep-card--still:hover { transform: none; }
+}
+
+// ── Compare : the two editions side by side ───────────────────
+.ep-vs { --en-tick: var(--fo-code); }
+
+.ep-vs__box {
+    border-width: 1px;
+
+    &--enterprise {
+        --en-tick: var(--fo-accent-2);
+        border-color: color-mix(in srgb, var(--fo-accent-2) 45%, transparent);
+    }
+}
+
+.ep-vs__tag { margin: 0; color: var(--fo-text-3); font-size: 0.92rem; }
+
+.ep-vs__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.25rem;
+    margin-top: 1.5rem;
+}
+
+// ── Architectures : their blueprint, drawn in the page ────────
+.ep-arch {
+    padding: 0;
+    overflow: hidden;
+
+    &__draw {
+        display: block;
+        padding: 1.1rem 1.1rem 0.4rem;
+        border-bottom: 1px solid var(--fo-border);
+        background: var(--fo-section-alt);
+    }
+
+    app-arch-blueprint { height: 210px; }
+
+    &__words { padding: 1.2rem 1.5rem 1.4rem; }
+    p { margin: 0; }
+}
+
+// ── How to get it ─────────────────────────────────────────────
+.ep-place {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+
+    > i { width: 2.2rem; color: var(--fo-text); font-size: 1.8rem; text-align: center; }
+    .en-box__name { margin: 0; font-size: 1.02rem; }
+    p { margin: 0; font-size: 0.9rem; }
+}
+
+// ── Smaller screens ───────────────────────────────────────────
+@media (max-width: 991.98px) {
+    .ep-find { width: auto; margin-top: 1.1rem; }
+    .ep-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 575.98px) {
+    .ep-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ep-arch app-arch-blueprint { height: 160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ep-layer + .ep-layer::before { animation: none; }
+    .ep-mod { transition: none; }
+    .ep-mod:hover { transform: none; }
+}

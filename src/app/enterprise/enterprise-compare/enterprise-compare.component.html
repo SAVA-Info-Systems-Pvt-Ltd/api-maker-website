@@ -1,0 +1,197 @@
+<!-- Hero : the two, side by side -->
+<section class="fo-hero" aria-labelledby="ec-title">
+    <div class="fo-hero__bg" aria-hidden="true"><span class="fo-hero__grid"></span></div>
+    <div class="container">
+        <nav class="fo-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="toTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a [routerLink]="home" (click)="toTop()">Enterprise</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Compare</span>
+        </nav>
+        <h1 id="ec-title" class="fo-hero__title">API Maker vs <span class="fo-grad">{{ name }}</span></h1>
+        <p class="fo-hero__lead">
+            The same engine, the same APIs and the same admin panel. Enterprise adds tools for larger teams, and support. Here is
+            what they share, and every difference.
+        </p>
+
+        <div class="ec-duel">
+            @for (edition of editions; track edition.id) {
+                <article class="en-box ec-side" [class.ec-side--enterprise]="edition.id === 'enterprise'">
+                    <h2 class="en-box__name"><i class="fa-solid {{ edition.icon }}" aria-hidden="true"></i> {{ edition.name }}</h2>
+                    <p class="ec-side__tag">{{ edition.tag }}</p>
+                    <dl class="ec-side__lines">
+                        @for (line of edition.lines; track line.name) {
+                            <div><dt>{{ line.name }}</dt><dd>{{ line.text }}</dd></div>
+                        }
+                    </dl>
+                    <a class="fo-btn ec-side__go" [class.fo-btn--primary]="edition.id === 'enterprise'" [routerLink]="edition.link.path"
+                       [fragment]="edition.link.fragment" (click)="toTop()">
+                        <i class="fa-solid {{ edition.link.icon }}" aria-hidden="true"></i> {{ edition.link.label }}
+                    </a>
+                </article>
+            }
+            <span class="ec-duel__vs" aria-hidden="true">vs</span>
+        </div>
+    </div>
+</section>
+
+<!-- Every row -->
+<section class="en-band ec-rows" id="rows" aria-labelledby="ec-rows-title">
+    <div class="container ec-top">
+        <h2 id="ec-rows-title" class="en-title mb-0">Row by row</h2>
+        <div class="ec-tools">
+            <label class="ec-switch">
+                <input type="checkbox" role="switch" [checked]="onlyDiffers()" (change)="onlyDiffers.set($any($event.target).checked)">
+                <span class="ec-switch__track" aria-hidden="true"></span> Only what differs
+            </label>
+            <label class="en-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <span class="visually-hidden">Find a row</span>
+                <input type="search" placeholder="Find: caching, Oracle, HTTPS…" autocomplete="off" enterkeyhint="search"
+                       [value]="query()" (input)="query.set($any($event.target).value)">
+            </label>
+        </div>
+    </div>
+
+    <app-part-bar [parts]="links" [path]="path" label="Parts of the comparison" (choose)="reset()">
+        <!-- The names of the columns stay in sight. The tables have their own, for screen readers -->
+        <div class="container" aria-hidden="true">
+            <div class="ec-cols"><span class="ec-cols__what">What</span><span>API Maker</span><span class="ec-cols__enterprise">{{ name }}</span></div>
+        </div>
+    </app-part-bar>
+
+    <div class="container" aria-live="polite">
+        @for (group of groups(); track group.id) {
+            <section class="en-part ec-group" [id]="group.id" [attr.aria-labelledby]="'ec-' + group.id">
+                <h3 class="ec-group__name" [id]="'ec-' + group.id"><i class="fa-solid {{ group.icon }}" aria-hidden="true"></i> {{ group.name }}</h3>
+                <table class="ec-table">
+                    <thead class="visually-hidden">
+                        <tr><th scope="col">What</th><th scope="col">API Maker</th><th scope="col">{{ name }}</th></tr>
+                    </thead>
+                    <tbody>
+                        @for (row of group.rows; track row.label) {
+                            <tr [class.is-more]="differs(row)">
+                                <th scope="row">
+                                    @if (row.item) {
+                                        <a [routerLink]="home" [fragment]="row.item">{{ row.label }}</a>
+                                    } @else if (row.path) {
+                                        <a [routerLink]="row.path" (click)="toTop()">{{ row.label }}</a>
+                                    } @else {
+                                        {{ row.label }}
+                                    }
+                                    @if (row.hint) { <small>{{ row.hint }}</small> }
+                                </th>
+                                @for (cell of cells(row); track cell.id) {
+                                    <td>
+                                        @if (cell.logos) {
+                                            <span class="ec-logos" aria-hidden="true">
+                                                @for (logo of cell.logos; track logo) {
+                                                    <span [title]="logos[logo].name"><img [src]="logos[logo].src" alt="" width="20" height="20" loading="lazy"></span>
+                                                }
+                                            </span>
+                                        }
+                                        @if (cell.value === true) {
+                                            <span class="ec-yes"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="visually-hidden">Yes</span></span>
+                                        } @else if (cell.value === false) {
+                                            <span class="ec-no"><i class="fa-solid fa-minus" aria-hidden="true"></i><span class="visually-hidden">No</span></span>
+                                        } @else {
+                                            {{ cell.value }}
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </section>
+        } @empty {
+            <p class="en-none">No row matches “{{ query() }}”. <button type="button" (click)="reset()">Show every row</button></p>
+        }
+    </div>
+</section>
+
+<!-- What it adds to the features both have -->
+<section class="en-band en-band--alt" id="adds" aria-labelledby="ec-adds">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="ec-adds" class="en-title">The features you know, with more</h2>
+            <p class="en-sub">What Enterprise adds to the features of the open source API Maker.</p>
+        </header>
+        <ul class="ec-adds">
+            @for (row of adds; track row.adds) {
+                <li>
+                    <span class="ec-adds__names">
+                        @for (feature of row.features; track feature.slug; let last = $last) {<a [routerLink]="'/' + feature.slug" (click)="toTop()">{{ feature.name }}</a>{{ last ? '' : ', ' }}}
+                    </span>
+                    <span class="ec-adds__text"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>{{ row.adds }}</span></span>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+<!-- Which one -->
+<section class="en-band" id="pick" aria-labelledby="ec-pick">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="ec-pick" class="en-title">Which one is for you?</h2>
+            <p class="en-sub">Start with the open source one when in doubt: your project moves with you.</p>
+        </header>
+        <div class="en-two">
+            @for (choice of choices; track choice.name; let last = $last) {
+                <div class="en-box ec-side" [class.ec-side--enterprise]="last">
+                    <h3 class="en-box__name"><i class="fa-solid {{ choice.icon }}" aria-hidden="true"></i> {{ choice.name }}</h3>
+                    <p class="ec-side__tag">{{ choice.tag }}</p>
+                    <ul class="en-ticks">
+                        @for (item of choice.items; track item) {
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ item }}</span></li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- From one to the other -->
+<section class="en-band en-band--alt" id="move" aria-labelledby="ec-move">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="ec-move" class="en-title">Start free, move later</h2>
+            <p class="en-sub">Your project goes from API Maker to Enterprise by Git. Both answer the same APIs, at the same paths.</p>
+        </header>
+        <ol class="en-steps">
+            @for (step of steps; track step.name) {
+                <li><h3>{{ step.name }}</h3><p>{{ step.text }}</p></li>
+            }
+        </ol>
+    </div>
+</section>
+
+<!-- Questions, and a person to ask -->
+<section class="en-band" aria-labelledby="ec-faq">
+    <div class="container">
+        <header class="en-head"><h2 id="ec-faq" class="en-title">Questions</h2></header>
+        <div class="en-ask">
+            <div class="en-faqs">
+                @for (faq of faqs; track faq.q; let first = $first) {
+                    <details class="en-faq" [open]="first">
+                        <summary>{{ faq.q }}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                        <p>{{ faq.a }}</p>
+                    </details>
+                }
+            </div>
+            <aside class="en-box en-person" aria-labelledby="ec-ask-title">
+                <h3 id="ec-ask-title" class="en-box__name"><i class="fa-solid fa-comments" aria-hidden="true"></i> Still between the two?</h3>
+                <p>Tell us your databases, your languages and how many customers you serve. We help you pick.</p>
+                <div class="en-actions">
+                    <a class="fo-btn fo-btn--primary" routerLink="/contact" (click)="toTop()">Talk to us</a>
+                    <a class="fo-btn" [routerLink]="home" (click)="toTop()"><i class="fa-solid fa-building" aria-hidden="true"></i> Everything Enterprise adds</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

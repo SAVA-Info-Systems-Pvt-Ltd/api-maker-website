@@ -1,0 +1,80 @@
+<div #frame class="hero-live" [class.is-full]="full" [class.is-stopped]="!playing"
+     [attr.role]="full ? 'dialog' : null" [attr.aria-modal]="full ? 'true' : null"
+     [attr.aria-label]="full ? 'Full canvas of the live diagram' : null"
+     (focusin)="onFocusIn($event)" (focusout)="onFocusOut()">
+
+    <!-- Window bar -->
+    <div class="hero-live__bar">
+        <span class="hero-live__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="hero-live__title">
+            <img src="assets/images/logo-icon.svg" alt="" width="16" height="16">
+            api-maker<span class="hero-live__title-sep">/</span>production
+        </span>
+        <span class="hero-live__live"><span class="hero-live__live-dot" aria-hidden="true"></span>Live</span>
+        @if (full) {
+            <button #closeButton type="button" class="hero-live__close" (click)="setFull(false)" title="Close (Esc)" aria-label="Close the full canvas">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        }
+    </div>
+
+    <!-- Live diagram : a double-click opens it on the full canvas, and closes it -->
+    <div class="hero-live__stage" (dblclick)="setFull(!full)">
+        <canvas #canvas class="hero-live__canvas" role="img"
+                aria-label="Live diagram of API Maker. Requests from web, mobile, IoT and partner apps reach Caddy over HTTPS and WSS, pass the secure gateway of API Maker, run by systemd, and are shared by the threads of its one process, a thread per CPU core. They are answered from the Redis cache, the sandbox of the server, which runs your code for every thread, or 8 databases: MongoDB, PostgreSQL, MySQL, SQL Server, Oracle, MariaDB, TiDB and Percona."></canvas>
+        @if (full) {
+            <p class="hero-live__hint" aria-hidden="true"><span><kbd>Esc</kbd> or double-click to close</span></p>
+        }
+        <!-- Played once : the last frame stays under a glass that replays it -->
+        <ng-container #endHost></ng-container>
+    </div>
+
+    <!-- Live numbers : updated by the diagram -->
+    <dl class="hero-live__hud">
+        <div class="hero-live__metric" [class.is-hot]="scene === 1">
+            <dt>Throughput</dt>
+            <dd><span #rps class="hero-live__value">{{ rpsAt8 }}</span><span class="hero-live__unit">req/s</span></dd>
+        </div>
+        <div class="hero-live__metric" [class.is-hot]="scene === 1">
+            <dt>Threads</dt>
+            <dd><span #threads class="hero-live__value">8</span><span class="hero-live__unit">/ 8 cores</span></dd>
+        </div>
+        <div class="hero-live__metric" [class.is-hot]="scene === 2">
+            <dt>Cache hits</dt>
+            <dd><span #cache class="hero-live__value">30%</span><span class="hero-live__unit">of reads</span></dd>
+        </div>
+        <div class="hero-live__metric" [class.is-hot]="scene === 0">
+            <dt>Databases</dt>
+            <dd><span #dbs class="hero-live__value">8</span><span class="hero-live__unit">types</span></dd>
+        </div>
+    </dl>
+
+    <!-- Guided tour : one step per scene of the diagram -->
+    <div class="hero-live__tour">
+        <div class="hero-live__steps" role="group" aria-label="What API Maker does">
+            @for (item of scenes; track item.label; let i = $index) {
+                <button #step type="button" class="hero-live__step"
+                        [class.is-active]="i === scene" [class.is-done]="i < scene"
+                        [attr.aria-pressed]="i === scene" (click)="goTo(i)">
+                    <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>
+                    <span class="hero-live__step-label">{{ item.label }}</span>
+                    <span class="hero-live__step-bar" aria-hidden="true"></span>
+                </button>
+            }
+        </div>
+        <!-- Every caption is in the page, the one of the current scene is shown -->
+        <div class="hero-live__captions">
+            @for (item of scenes; track item.label; let i = $index) {
+                <p class="hero-live__caption" [class.is-active]="i === scene" [attr.aria-hidden]="i !== scene">
+                    <strong>{{ item.title }}</strong> {{ item.text }}
+                </p>
+            }
+        </div>
+    </div>
+
+    <!-- Player bar : pause, steps, speed, settings and full canvas. It comes once the browser is idle, its place kept until then -->
+    <ng-container #controlsHost></ng-container>
+    @if (!controlsReady) {
+        <div class="hero-live__controls-slot" aria-hidden="true"></div>
+    }
+</div>

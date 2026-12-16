@@ -1,0 +1,64 @@
+<section class="hsb" aria-labelledby="hsb-title">
+    <div class="container">
+        <header class="hsb__head">
+            <span class="section-chip"><i class="fa-solid fa-right-left" aria-hidden="true"></i> Supabase alternative</span>
+            <h2 id="hsb-title" class="hsb__title">Your Supabase app, <span>on your own server</span></h2>
+            <p class="hsb__lead">API Maker answers the six APIs of Supabase on the same paths. Your tables, policies and users stay in
+                PostgreSQL, and your app keeps supabase-js.</p>
+        </header>
+
+        <div class="hsb__grid">
+            <!-- The six APIs : each one links to its page -->
+            <ul class="hsb__apis" aria-label="The APIs of Supabase which API Maker answers">
+                @for (api of apis; track api.path) {
+                    <li>
+                        <a class="hsb-api" [routerLink]="api.link" (click)="scrollToTop()">
+                            <span class="hsb-api__icon" aria-hidden="true"><i class="fa-solid" [class]="api.icon"></i></span>
+                            <span class="hsb-api__name">{{ api.name }}</span>
+                            <code class="hsb-api__path">{{ api.path }}</code>
+                            <span class="hsb-api__text">{{ api.text }}</span>
+                            <i class="fa-solid fa-arrow-right hsb-api__arrow" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+
+            <div class="hsb__side">
+                <!-- The move, and the way back -->
+                <div class="hsb-term">
+                    <p class="hsb-term__title">One command moves it, one brings it back</p>
+                    <ol class="hsb-term__lines">
+                        @for (move of moves; track move.command) {
+                            <li><span class="hsb-term__say"># {{ move.say }}</span><code>{{ move.command }}</code></li>
+                        }
+                    </ol>
+                    <p class="hsb-term__proof"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <span>A Supabase app with 143 tests gives the same answers on API Maker, with Supabase stopped.</span></p>
+                    <p class="hsb-term__hosted">Hosted on supabase.com? It moves with a dump of its data.
+                        <a routerLink="/supabase-alternative/migrate" (click)="scrollToTop()">The steps</a></p>
+                </div>
+
+                <!-- What the two servers of the benchmark used at rest -->
+                <div class="hsb-mem">
+                    <p class="hsb-mem__title">Memory used at rest</p>
+                    @for (bar of memory; track bar.who) {
+                        <div class="hsb-mem__row" [class.hsb-mem__row--us]="bar.us">
+                            <span class="hsb-mem__who">{{ bar.who }}</span>
+                            <span class="hsb-mem__track" aria-hidden="true"><span class="hsb-mem__fill" [style.width.%]="bar.share"></span></span>
+                            <strong class="hsb-mem__value">{{ bar.value }}</strong>
+                        </div>
+                    }
+                    <p class="hsb-mem__note">{{ measured }} <a routerLink="/compare/supabase" (click)="scrollToTop()">The benchmark</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hsb__actions">
+            <a routerLink="/supabase-alternative/migrate" (click)="scrollToTop()" class="hsb__cta">Move your project
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a routerLink="/supabase-alternative/compatibility" (click)="scrollToTop()" class="hsb__link">What is the same, and what is not</a>
+            <a routerLink="/supabase-alternative/self-hosted" (click)="scrollToTop()" class="hsb__link">Next to self-hosted Supabase</a>
+            <a routerLink="/supabase-alternative/lovable" (click)="scrollToTop()" class="hsb__link">For Lovable apps</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,61 @@
+{
+    "name": "api-maker-website",
+    "version": "0.0.0",
+    "description": "Source code of apimaker.dev, the website of API Maker®.",
+    "license": "Apache-2.0",
+    "homepage": "https://apimaker.dev",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-website.git"
+    },
+    "bugs": {
+        "url": "https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-website/issues"
+    },
+    "packageManager": "pnpm@11.8.0",
+    "engines": {
+        "node": ">=22.13.0"
+    },
+    "scripts": {
+        "start": "ng serve --port 5612",
+        "build": "npm run generate-llms && npm run purge-css && ng build --configuration production && npm run purge-css -- --check && npm run enterprise-door && npm run prerendered-html && npm run generate-sitemap && npm run sitemap-add-assets && npm run markdown-twins",
+        "generate-llms": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/llms.ts",
+        "purge-css": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/purge-css.ts",
+        "enterprise-door": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/enterprise-door.ts",
+        "prerendered-html": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/html.ts",
+        "precompress": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/compress.ts",
+        "markdown-twins": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/markdown.ts",
+        "generate-sitemap": "npx ngx-sitemap ./dist/api_maker_website/browser https://apimaker.dev ./public/videos",
+        "sitemap-add-assets": "ts-node -P build-work/tsconfig.json -T --prefer-ts-exts --skip-ignore build-work/sitemap.ts",
+        "indexnow": "ts-node -P build-work/tsconfig.json -T --prefer-ts-exts --skip-ignore build-work/indexnow.ts",
+        "tour-list": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/videos/tour-list.ts",
+        "generate-videos": "npm install --prefix build-work/videos --no-audit --no-fund --silent && ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/videos/generate.ts"
+    },
+    "private": true,
+    "dependencies": {
+        "@angular/animations": "17.3.12",
+        "@angular/common": "17.3.12",
+        "@angular/compiler": "17.3.12",
+        "@angular/core": "17.3.12",
+        "@angular/forms": "17.3.12",
+        "@angular/platform-browser": "17.3.12",
+        "@angular/platform-browser-dynamic": "17.3.12",
+        "@angular/platform-server": "17.3.12",
+        "@angular/router": "17.3.12",
+        "@angular/ssr": "17.3.11",
+        "express": "4.18.2",
+        "rxjs": "7.8.0",
+        "ts-node": "10.9.2",
+        "tslib": "2.3.0",
+        "xml2js": "0.6.2",
+        "zone.js": "0.14.3"
+    },
+    "devDependencies": {
+        "@angular-devkit/build-angular": "17.3.11",
+        "@angular/cli": "17.3.11",
+        "@angular/compiler-cli": "17.3.12",
+        "@types/express": "4.17.17",
+        "@types/node": "18.18.0",
+        "ngx-sitemap": "1.0.0",
+        "typescript": "5.4.2"
+    }
+}

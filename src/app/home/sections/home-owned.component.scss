@@ -1,0 +1,140 @@
+// Owned : three numbers of the smallest server, the clouds it runs on, and the way to the full benchmarks
+.own {
+    padding: 4.5rem 0;
+    background: var(--page-bg-alt);
+
+    &__head {
+        max-width: 780px;
+        margin: 0 auto 2.25rem;
+        text-align: center;
+    }
+
+    &__title {
+        margin: 0.75rem 0 0.75rem;
+        font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.4rem);
+        font-weight: 700;
+        color: var(--text-heading);
+
+        span { color: var(--clr-secondary-dark); }
+    }
+
+    &__lead {
+        margin: 0;
+        color: var(--text-medium);
+        font-size: 1.05rem;
+        line-height: 1.65;
+    }
+
+    &__kpis {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin: 0 0 0.9rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    // What the numbers were measured on
+    &__measured {
+        margin: 0 0 2.25rem;
+        color: var(--text-sub);
+        font-size: 0.85rem;
+        text-align: center;
+    }
+
+    &__clouds {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    &__clouds-label {
+        margin: 0 0 0.85rem;
+        color: var(--text-sub);
+        font-size: 0.9rem;
+    }
+
+    &__providers {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            color: var(--text-medium);
+        }
+
+        img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem 2rem;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        color: var(--clr-primary);
+        text-decoration: none;
+
+        &:hover { text-decoration: underline; }
+    }
+}
+
+.own-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--border-col);
+    border-radius: 16px;
+    background: var(--bg-white);
+    box-shadow: var(--shadow-sm);
+
+    &__value {
+        font-size: 2.1rem;
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--text-heading);
+
+        small {
+            margin-left: 0.35rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--clr-secondary-dark);
+        }
+    }
+
+    &__text {
+        color: var(--text-medium);
+        font-size: 0.95rem;
+        line-height: 1.55;
+    }
+}
+
+@media (max-width: 767px) {
+    .own { padding: 3.25rem 0; }
+    .own__kpis { grid-template-columns: minmax(0, 1fr); }
+}
+
+// Dark theme : the brand blue and green are under 4.5:1 on the dark cards and page, these lighter ones pass (WCAG AA)
+:host-context([data-theme='dark']) {
+    .own__link { color: #60a5fa; }
+    .own-kpi__value small { color: #34d399; }
+}

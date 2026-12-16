@@ -1,0 +1,586 @@
+// ── Tokens ────────────────────────────────────────────────────
+:host {
+    --hl-bg: #ffffff;
+    --hl-border: rgba(15, 23, 42, 0.1);
+    --hl-shadow: 0 32px 64px -34px rgba(15, 23, 42, 0.32), 0 14px 28px -18px rgba(15, 23, 42, 0.12);
+    --hl-chrome: #f8fafc;
+    --hl-line: rgba(15, 23, 42, 0.07);
+    --hl-stage: #fcfdff;
+    --hl-dots: rgba(15, 23, 42, 0.08);
+    --hl-text: #0f172a;
+    --hl-text-2: #475569;
+    --hl-text-3: #64748b;
+    --hl-accent: #00893f;
+    --hl-grad: linear-gradient(90deg, #00893f 0%, #0380d0 100%);
+    --hl-bad: #dc2626;
+    --hl-live-bg: rgba(16, 185, 129, 0.1);
+    --hl-live-text: #047857;
+    --hl-hot: rgba(3, 128, 208, 0.05);
+    --hl-hover: rgba(15, 23, 42, 0.04);
+    --hl-track: rgba(15, 23, 42, 0.08);
+    --hl-ring: rgba(3, 128, 208, 0.45);
+    --hl-aura-a: rgba(16, 185, 129, 0.22);
+    --hl-aura-b: rgba(3, 128, 208, 0.2);
+    --hl-float: rgba(255, 255, 255, 0.9);
+    --hl-float-border: rgba(15, 23, 42, 0.1);
+    --hl-float-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.3);
+    --hl-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+    position: relative;
+    display: block;
+
+    // Soft brand light behind the window
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 6% 3% -3%;
+        z-index: -1;
+        background:
+            radial-gradient(55% 50% at 25% 30%, var(--hl-aura-a) 0%, transparent 70%),
+            radial-gradient(55% 50% at 78% 72%, var(--hl-aura-b) 0%, transparent 70%);
+        filter: blur(34px);
+        pointer-events: none;
+    }
+}
+
+:host-context([data-theme="dark"]) {
+    --hl-bg: #081424;
+    --hl-border: rgba(148, 163, 184, 0.16);
+    --hl-shadow: 0 36px 72px -34px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    --hl-chrome: #0b182b;
+    --hl-line: rgba(148, 163, 184, 0.12);
+    --hl-stage: #050f1d;
+    --hl-dots: rgba(148, 163, 184, 0.11);
+    --hl-text: #f1f5f9;
+    --hl-text-2: #cbd5e1;
+    --hl-text-3: #94a3b8;
+    --hl-accent: #34d399;
+    --hl-grad: linear-gradient(90deg, #34d399 0%, #60a5fa 100%);
+    --hl-bad: #f87171;
+    --hl-live-bg: rgba(52, 211, 153, 0.12);
+    --hl-live-text: #6ee7b7;
+    --hl-hot: rgba(96, 165, 250, 0.07);
+    --hl-hover: rgba(255, 255, 255, 0.04);
+    --hl-track: rgba(148, 163, 184, 0.16);
+    --hl-ring: rgba(96, 165, 250, 0.6);
+    --hl-aura-a: rgba(52, 211, 153, 0.16);
+    --hl-aura-b: rgba(59, 130, 246, 0.2);
+    --hl-float: rgba(11, 24, 43, 0.9);
+    --hl-float-border: rgba(148, 163, 184, 0.22);
+    --hl-float-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.8);
+}
+
+// ── Window ────────────────────────────────────────────────────
+.hero-live {
+    container: hero-live / inline-size;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--hl-bg);
+    border: 1px solid var(--hl-border);
+    box-shadow: var(--hl-shadow);
+    text-align: left;
+}
+
+.hero-live__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.62rem 0.9rem;
+    background: var(--hl-chrome);
+    border-bottom: 1px solid var(--hl-line);
+}
+
+.hero-live__dots {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 6px;
+
+    span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff5f57;
+
+        &:nth-child(2) { background: #febc2e; }
+        &:nth-child(3) { background: #28c840; }
+    }
+}
+
+.hero-live__title {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 0;
+    color: var(--hl-text-3);
+    font-family: var(--hl-mono);
+    font-size: 0.74rem;
+    white-space: nowrap;
+
+    img {
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.hero-live__title-sep {
+    margin: 0 0.2rem;
+    opacity: 0.45;
+}
+
+.hero-live__live {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--hl-live-bg);
+    color: var(--hl-live-text);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.hero-live__live-dot {
+    position: relative;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+
+    // The ring leaving the dot : a copy that grows and fades. Scale and opacity only, so it does not paint the page
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: inherit;
+        opacity: 0;
+        animation: hl-live 1.8s ease-out infinite;
+    }
+}
+
+// Paused or played to its end : the dot holds still
+.hero-live.is-stopped .hero-live__live-dot::after { animation: none; }
+
+.hero-live__close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--hl-hover);
+    color: var(--hl-text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover { background: var(--hl-track); }
+
+    &:focus-visible {
+        outline: 2px solid var(--hl-ring);
+        outline-offset: 2px;
+    }
+}
+
+// ── Diagram ───────────────────────────────────────────────────
+// Same proportions as the layouts of the diagram : it fills the canvas without empty bands
+.hero-live__stage {
+    position: relative;
+    aspect-ratio: 540 / 300;
+    background:
+        radial-gradient(circle, var(--hl-dots) 1px, transparent 1.4px) 0 0 / 16px 16px,
+        var(--hl-stage);
+    user-select: none; // a double-click opens the full canvas, it selects nothing
+    -webkit-user-select: none;
+}
+
+.hero-live__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+// How to close the full canvas : fades out once read. At the top : the log line of the diagram is at the bottom
+.hero-live__hint {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    margin: 0;
+    pointer-events: none;
+    animation: hl-hint 6s ease 0.4s both;
+
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.65rem;
+        border: 1px solid var(--hl-float-border);
+        border-radius: 999px;
+        background: var(--hl-float);
+        color: var(--hl-text-2);
+        font-size: 0.72rem;
+        box-shadow: var(--hl-float-shadow);
+    }
+
+    kbd {
+        padding: 0.05rem 0.35rem;
+        border: 1px solid var(--hl-float-border);
+        border-radius: 4px;
+        background: var(--hl-hover);
+        color: var(--hl-text);
+        font-family: var(--hl-mono);
+        font-size: 0.66rem;
+    }
+}
+
+// ── Numbers ───────────────────────────────────────────────────
+.hero-live__hud {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    background: var(--hl-chrome);
+    border-top: 1px solid var(--hl-line);
+    border-bottom: 1px solid var(--hl-line);
+}
+
+.hero-live__metric {
+    position: relative;
+    min-width: 0;
+    padding: 0.6rem 0.85rem 0.65rem;
+    transition: background 0.4s ease;
+
+    & + & { border-left: 1px solid var(--hl-line); }
+
+    // The number of the current scene : underlined by the brand gradient
+    &::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--hl-grad);
+        transform: scaleX(0);
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &.is-hot {
+        background: var(--hl-hot);
+
+        &::before { transform: scaleX(1); }
+    }
+
+    dt {
+        margin: 0 0 0.12rem;
+        overflow: hidden;
+        color: var(--hl-text-3);
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-overflow: ellipsis;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    dd {
+        display: flex;
+        align-items: baseline;
+        gap: 0.3rem;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    &.is-down .hero-live__value { color: var(--hl-bad); }
+}
+
+.hero-live__value {
+    color: var(--hl-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.hero-live__unit {
+    overflow: hidden;
+    color: var(--hl-text-3);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+}
+
+// ── Guided tour ───────────────────────────────────────────────
+.hero-live__tour {
+    padding: 0.7rem 0.8rem 0.95rem;
+}
+
+.hero-live__steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.25rem;
+}
+
+.hero-live__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.32rem;
+    min-width: 0;
+    padding: 0.5rem 0.2rem 0.7rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--hl-text-3);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.15;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease;
+
+    i {
+        font-size: 0.95rem;
+        transition: color 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &:hover {
+        background: var(--hl-hover);
+        color: var(--hl-text);
+
+        i { transform: translateY(-1px) scale(1.08); }
+    }
+
+    &.is-active {
+        color: var(--hl-text);
+
+        i { color: var(--hl-accent); }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--hl-ring);
+        outline-offset: 1px;
+    }
+}
+
+.hero-live__step-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// Progress of the scene : full for the scenes already shown
+.hero-live__step-bar {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 0.28rem;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--hl-track);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--hl-grad);
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+}
+
+.hero-live__step.is-done .hero-live__step-bar::after { transform: scaleX(1); }
+// A layer of its own : the diagram moves it on each of its frames, without painting the page around it
+.hero-live__step.is-active .hero-live__step-bar::after {
+    transform: scaleX(var(--progress, 0));
+    will-change: transform;
+}
+
+// All captions share one cell : the box keeps the height of the longest, nothing below jumps
+.hero-live__captions {
+    display: grid;
+    margin-top: 0.5rem;
+}
+
+.hero-live__caption {
+    grid-area: 1 / 1;
+    margin: 0;
+    padding: 0 0.4rem;
+    color: var(--hl-text-2);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: opacity 0.3s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+
+    strong {
+        color: var(--hl-text);
+        font-weight: 600;
+    }
+
+    &.is-active {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.4s ease 0.12s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, visibility 0s;
+    }
+}
+
+// ── Narrow window ─────────────────────────────────────────────
+// Next to the text on small laptops : the step labels get tighter
+@container hero-live (width < 540px) {
+    .hero-live__step {
+        padding-inline: 0;
+        font-size: 0.66rem;
+    }
+
+    .hero-live__metric { padding-inline: 0.7rem; }
+}
+
+// Same width as the compact layout of the diagram (hero-live.model.ts, COMPACT_BELOW)
+@container hero-live (width < 440px) {
+    .hero-live__stage { aspect-ratio: 340 / 262; }
+
+    .hero-live__bar { padding: 0.55rem 0.75rem; }
+    .hero-live__title { font-size: 0.7rem; }
+
+    .hero-live__hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .hero-live__metric {
+        padding: 0.55rem 0.75rem;
+
+        &:nth-child(3) { border-left: 0; }
+        &:nth-child(n + 3) { border-top: 1px solid var(--hl-line); }
+    }
+
+    .hero-live__value { font-size: 1.05rem; }
+
+    // Icons only : the caption below names the scene
+    .hero-live__step {
+        padding: 0.6rem 0 0.75rem;
+
+        i { font-size: 1rem; }
+    }
+
+    .hero-live__step-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .hero-live__caption { font-size: 0.84rem; }
+}
+
+// Place of the player bar until it loads, the same height and colors : its play button, padding and border
+.hero-live__controls-slot {
+    height: calc(35px + 0.8rem);
+    background: var(--hl-chrome);
+    border-top: 1px solid var(--hl-line);
+}
+
+// ── Full canvas ───────────────────────────────────────────────
+// In the top layer (shared/top-layer.ts) : over the navbar. Its popover defaults (size, margin, border) are undone.
+.hero-live.is-full {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: inherit;
+    animation: hl-full-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .hero-live__stage {
+        flex: 1;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+
+    // The steps get tighter : the drawing keeps the room
+    .hero-live__tour { padding: 0.45rem 0.8rem 0.6rem; }
+
+    .hero-live__step {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.4rem 0.2rem 0.6rem;
+
+        i { font-size: 0.85rem; }
+    }
+
+    .hero-live__captions { margin-top: 0.3rem; }
+
+    .hero-live__caption {
+        max-width: 62rem;
+        margin-inline: auto;
+        font-size: 0.9rem;
+    }
+}
+
+// Short screens : the diagram keeps the room, the numbers and the steps go
+@media (max-height: 620px) {
+    .hero-live.is-full {
+        .hero-live__hud,
+        .hero-live__steps { display: none; }
+
+        .hero-live__captions { margin-top: 0; }
+    }
+}
+
+// 6px out of the 6px dot
+@keyframes hl-live {
+    0% { opacity: 0.55; transform: scale(1); }
+    80%, 100% { opacity: 0; transform: scale(3); }
+}
+
+@keyframes hl-hint {
+    0%, 75% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes hl-full-in {
+    from { opacity: 0; transform: scale(0.985); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-live__live-dot::after { animation: none; }
+    .hero-live.is-full { animation: none; }
+
+    // Nothing plays by itself : the steps only switch the still frame
+    .hero-live__step-bar { display: none; }
+
+    .hero-live__caption,
+    .hero-live__caption.is-active {
+        transform: none;
+        transition: opacity 0.3s ease, visibility 0s;
+    }
+}

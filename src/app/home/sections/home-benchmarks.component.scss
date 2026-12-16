@@ -1,0 +1,1064 @@
+// API Maker benchmarking : a chart of requests per second, how it was measured, and each server
+:host {
+    display: block;
+    // Series colors, checked for color blindness and contrast on both surfaces
+    --bmk-plain: #0c53a4;
+    --bmk-cached: #00893f;
+}
+
+.bmk {
+    padding: 4.5rem 0;
+    background: var(--page-bg-alt);
+}
+
+.bmk__head {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 2.25rem;
+}
+
+.bmk__title {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    margin: 0 0 0.6rem;
+}
+
+.bmk__accent { color: var(--clr-secondary); }
+
+.bmk__sub {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-medium);
+    margin: 0;
+}
+
+// ── REST APIs or WebSockets : the two halves of the section ──
+.bmk-mode {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.6rem;
+    padding: 0.35rem;
+    border-radius: 18px;
+    background: var(--bg-light-alt);
+    border: 1px solid var(--border-light);
+}
+
+.bmk-mode__tab {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 12.5rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+    i {
+        flex: none;
+        width: 2.1rem;
+        height: 2.1rem;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        color: var(--bmk-plain);
+        background: rgba(12, 83, 164, 0.08);
+    }
+
+    span { display: flex; flex-direction: column; line-height: 1.25; }
+    b { font-size: 0.98rem; font-weight: 800; color: var(--text-heading); }
+    small { font-size: 0.74rem; font-weight: 600; color: var(--text-sub); }
+
+    &:hover { background: var(--bg-white); }
+
+    &.is-active {
+        background: var(--bg-white);
+        border-color: var(--bmk-plain);
+        box-shadow: 0 8px 20px -14px rgba(12, 83, 164, 0.7);
+
+        i { color: #ffffff; background: linear-gradient(135deg, var(--bmk-cached), var(--bmk-plain)); }
+    }
+
+    &:focus-visible { outline: 2px solid #0380d0; outline-offset: 2px; }
+}
+
+// ── The servers : one tab each, grouped by kind of CPU ──────
+.bmk-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.4rem;
+    margin: 0 auto 0.6rem;
+}
+
+.bmk-tabs__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.bmk-tabs__kind {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-left: 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-sub);
+
+    i { color: var(--bmk-plain); }
+}
+
+.bmk-tabs__row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.35rem;
+    border-radius: 16px;
+    background: var(--bg-light-alt);
+    border: 1px solid var(--border-light);
+}
+
+.bmk-tab {
+    display: flex;
+    align-items: stretch;
+    gap: 0.55rem;
+    min-width: 8.2rem;
+    padding: 0.55rem 0.75rem 0.55rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover { background: var(--bg-white); }
+
+    &.is-active {
+        background: var(--bg-white);
+        border-color: var(--bmk-plain);
+        box-shadow: 0 6px 18px -12px rgba(12, 83, 164, 0.6);
+    }
+
+    &:focus-visible { outline: 2px solid #0380d0; outline-offset: 2px; }
+}
+
+// A small bar : get all on MongoDB of the server, against the fastest server
+.bmk-tab__meter {
+    position: relative;
+    flex: none;
+    width: 8px;
+    height: 46px;
+    border-radius: 4px;
+    background: rgba(12, 83, 164, 0.1);
+    overflow: hidden;
+
+    span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 4px;
+        background: linear-gradient(180deg, var(--bmk-cached), var(--bmk-plain));
+    }
+}
+
+.bmk-tab__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.05rem;
+    line-height: 1.25;
+
+    b { font-size: 0.92rem; font-weight: 800; color: var(--text-heading); }
+    small { font-size: 0.72rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; }
+    em { font-style: normal; font-size: 0.74rem; font-weight: 700; color: var(--bmk-cached); white-space: nowrap; }
+}
+
+.bmk-tabs__note {
+    margin: 0 0 1.25rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-sub);
+}
+
+.bmk__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+// ── The chart ───────────────────────────────────────────────
+.bmk-chart {
+    margin: 0;
+    overflow: hidden;
+    padding: 1.4rem 1.5rem 1.2rem;
+    border-radius: 20px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 16px 40px -26px rgba(15, 23, 42, 0.35);
+    min-width: 0;
+}
+
+.bmk-chart__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    figcaption {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+
+        strong { font-size: 1.05rem; color: var(--text-heading); }
+        span { font-size: 0.82rem; color: var(--text-sub); }
+    }
+}
+
+.bmk-seg {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: var(--bg-light-alt);
+    border: 1px solid var(--border-light);
+
+    button {
+        padding: 0.35rem 0.85rem;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-sub);
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+
+        &.is-active {
+            background: var(--bg-white);
+            color: var(--text-heading);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+        }
+
+        &:focus-visible { outline: 2px solid #0380d0; outline-offset: 2px; }
+    }
+}
+
+.bmk-legend {
+    display: flex;
+    gap: 1.1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.9rem 0 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-medium);
+
+    li { display: inline-flex; align-items: center; gap: 0.4rem; }
+}
+
+.bmk-key {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+
+    &--plain { background: var(--bmk-plain); }
+    &--cached { background: var(--bmk-cached); }
+}
+
+.bmk-plot {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    height: 260px;
+    padding-top: 26px;
+}
+
+.bmk-plot__axis {
+    position: relative;
+    height: calc(100% - 26px);
+}
+
+.bmk-plot__tick {
+    position: absolute;
+    right: 8px;
+    transform: translateY(50%);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-sub);
+}
+
+.bmk-plot__area {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: 100%;
+}
+
+// The lines share the box of the bars : the labels are under it
+.bmk-plot__lines {
+    position: absolute;
+    inset: 0 0 26px 0;
+    pointer-events: none;
+}
+
+.bmk-plot__grid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: 1px solid var(--border-light);
+
+    &.is-base { border-top-color: var(--text-sub); opacity: 0.45; }
+}
+
+.bmk-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bmk-group__bars {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    width: 100%;
+    justify-content: center;
+}
+
+.bmk-bar {
+    position: relative;
+    width: min(30%, 34px);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.45s ease, filter 0.2s ease;
+    cursor: default;
+    outline: none;
+
+    &--plain { background: var(--bmk-plain); }
+    &--cached { background: var(--bmk-cached); }
+
+    &:hover,
+    &:focus-visible {
+        filter: brightness(1.12);
+
+        .bmk-tip { opacity: 1; visibility: visible; transform: translate(-50%, -6px); }
+    }
+
+    &:focus-visible { box-shadow: 0 0 0 2px var(--bg-white), 0 0 0 4px #0380d0; }
+}
+
+// The value of a bar, over it
+.bmk-bar__value {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translate(-50%, -3px);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-medium);
+    white-space: nowrap;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.bmk-bar:hover .bmk-bar__value,
+.bmk-bar:focus-visible .bmk-bar__value { visibility: hidden; }
+
+.bmk-legend__scale {
+    margin-left: auto;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-sub);
+}
+
+.bmk-tip {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translate(-50%, 0);
+    opacity: 0;
+    visibility: hidden;
+    padding: 0.3rem 0.55rem;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 2;
+
+    b { color: #ffffff; }
+}
+
+// The tips of the last bars open to the left, inside the chart
+.bmk-group:last-child .bmk-tip { left: auto; right: 0; transform: translate(0, 0); }
+.bmk-group:last-child .bmk-bar:hover .bmk-tip,
+.bmk-group:last-child .bmk-bar:focus-visible .bmk-tip { transform: translate(0, -6px); }
+
+.bmk-group__label {
+    height: 26px;
+    display: flex;
+    align-items: flex-end;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-slate);
+}
+
+.bmk-chart__table-btn {
+    margin-top: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0380d0;
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; }
+}
+
+.bmk-table-wrap {
+    margin-top: 0.6rem;
+    overflow-x: auto;
+}
+
+.bmk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+
+    th, td {
+        padding: 0.4rem 0.5rem;
+        border-bottom: 1px solid var(--border-light);
+        text-align: right;
+        color: var(--text-dark);
+    }
+
+    th:first-child, td:first-child { text-align: left; white-space: nowrap; }
+    td small { display: block; font-size: 0.7rem; color: var(--bmk-cached); }
+    tr.is-active td { background: rgba(12, 83, 164, 0.06); font-weight: 700; }
+    th { font-size: 0.74rem; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; }
+}
+
+// ── How it was measured ─────────────────────────────────────
+.bmk-how {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.4rem 1.3rem;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #eef5ff 0%, #f4f8fd 55%, #ecf9f2 100%);
+    border: 1px solid var(--border-light);
+    color: var(--text-medium);
+    box-shadow: 0 16px 40px -26px rgba(15, 23, 42, 0.35);
+    min-width: 0;
+}
+
+.bmk-how__title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin: 0 0 1rem;
+
+    i { color: var(--bmk-cached); }
+}
+
+.bmk-how__facts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 0.6rem;
+
+    li {
+        display: flex;
+        gap: 0.65rem;
+        align-items: flex-start;
+        font-size: 0.86rem;
+        line-height: 1.45;
+    }
+
+    i {
+        width: 18px;
+        margin-top: 0.15rem;
+        text-align: center;
+        color: var(--bmk-plain);
+    }
+
+    b { color: var(--text-heading); font-weight: 600; }
+}
+
+.bmk-how__code {
+    border-radius: 12px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    margin-bottom: 1.1rem;
+
+    pre {
+        margin: 0;
+        padding: 0.65rem 0.8rem 0.75rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.74rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-break: break-all;
+        color: var(--text-slate);
+    }
+
+    code { font-family: inherit; font-size: inherit; color: inherit; }
+}
+
+.bmk-how__file {
+    display: block;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-sub);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.bmk-how__url {
+    color: var(--bmk-plain);
+    word-break: break-all;
+
+    &:hover { color: var(--clr-primary-dark); }
+}
+
+// ── The autocannon output of the tab ────────────────────────
+.bmk-out {
+    margin-top: 1rem;
+}
+
+.bmk-term {
+    margin-top: 0.6rem;
+    border-radius: 14px;
+    background: #0b1220;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow: 0 16px 40px -26px rgba(2, 8, 20, 0.7);
+    overflow: hidden;
+
+    pre {
+        margin: 0;
+        padding: 0.9rem 1rem;
+        overflow-x: auto;
+        // Box drawing characters join only in a font which has them and with no space between the lines
+        font-family: Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace;
+        font-size: 0.74rem;
+        line-height: 1.2;
+        font-variant-ligatures: none;
+        white-space: pre;
+        color: #d6deeb;
+
+        &:focus-visible { outline: 2px solid #60a5fa; outline-offset: -2px; }
+    }
+
+    code { font-family: inherit; font-size: inherit; color: inherit; }
+}
+
+.bmk-term__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.8rem;
+    background: rgba(148, 163, 184, 0.08);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+
+    i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #f87171;
+
+        &:nth-child(2) { background: #fbbf24; }
+        &:nth-child(3) { background: #34d399; }
+    }
+
+    span {
+        margin-left: 0.4rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #8193ab;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.bmk-term__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 1rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #60a5fa;
+
+    &:hover { color: #93c5fd; }
+}
+
+.bmk-c-fn { color: #1d4ed8; }
+.bmk-c-flag { color: #7e22ce; }
+.bmk-c-str { color: #a34a00; }
+
+.bmk-how__links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bmk-how__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-slate);
+    text-decoration: none;
+    border: 1px solid #cbd5e1;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover { background: rgba(12, 83, 164, 0.06); color: var(--clr-primary); transform: translateY(-1px); }
+
+    &--primary {
+        color: #ffffff;
+        border-color: transparent;
+        background: linear-gradient(135deg, #00893f, #0380d0);
+
+        &:hover { background: linear-gradient(135deg, #00893f, #0380d0); filter: brightness(1.08); }
+    }
+}
+
+// ── WebSockets : the clients a server held, and its memory with all of them connected ──
+.bmk-ws {
+    --bmk-ws-kernel: #7c3aed;
+    --bmk-ws-redis: #d9480f;
+    --bmk-ws-rest: #94a3b8;
+    display: flex;
+    flex-direction: column;
+}
+
+.bmk-ws__big {
+    margin: 1.1rem 0 0.2rem;
+    font-size: 3.1rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--bmk-plain);
+    font-variant-numeric: tabular-nums;
+
+    small {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: var(--text-sub);
+    }
+}
+
+.bmk-ws__why {
+    margin: 0.5rem 0 1.2rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--bmk-cached);
+
+    i { margin-right: 0.4rem; }
+}
+
+// One bar : the memory of the server, part by part
+.bmk-ws__bar {
+    display: flex;
+    height: 30px;
+    border-radius: 9px;
+    overflow: hidden;
+    background: rgba(12, 83, 164, 0.06);
+    border: 1px solid var(--border-light);
+}
+
+.bmk-ws__seg {
+    height: 100%;
+    min-width: 0;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+    & + & { box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.55); }
+}
+
+.bmk-ws__seg--am { background: var(--bmk-plain); }
+.bmk-ws__seg--kernel { background: var(--bmk-ws-kernel); }
+.bmk-ws__seg--redis { background: var(--bmk-ws-redis); }
+.bmk-ws__seg--rest { background: var(--bmk-ws-rest); }
+.bmk-ws__seg--free { background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(12, 83, 164, 0.1) 4px 5px); }
+
+.bmk-ws__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.7rem 0 1.1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-sub);
+
+    li { display: inline-flex; align-items: center; gap: 0.4rem; }
+    b { font-weight: 800; color: var(--text-dark); font-variant-numeric: tabular-nums; }
+}
+
+.bmk-ws__key {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+
+    &.bmk-ws__seg--free { border: 1px solid var(--border-light); }
+}
+
+// Every server on one scale : a row is a button which chooses its server
+.bmk-ws__all {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0 0 1.1rem;
+}
+
+.bmk-ws__all-title {
+    margin-bottom: 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-sub);
+}
+
+.bmk-ws__row {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr) 5.2rem;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.28rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover { background: var(--bg-light-alt); }
+    &.is-active { background: rgba(12, 83, 164, 0.06); border-color: rgba(12, 83, 164, 0.28); }
+    &:focus-visible { outline: 2px solid #0380d0; outline-offset: 1px; }
+}
+
+.bmk-ws__row-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    white-space: nowrap;
+
+    small { margin-left: 0.4rem; font-size: 0.7rem; font-weight: 600; color: var(--text-sub); }
+}
+
+.bmk-ws__row-track {
+    height: 9px;
+    border-radius: 5px;
+    background: rgba(12, 83, 164, 0.08);
+    overflow: hidden;
+
+    span {
+        display: block;
+        height: 100%;
+        min-width: 3px;
+        border-radius: 5px;
+        background: linear-gradient(90deg, var(--bmk-plain), var(--bmk-cached));
+    }
+}
+
+.bmk-ws__row-value {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-align: right;
+    color: var(--text-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.bmk-ws__facts {
+    margin: auto 0 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-light);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.5rem;
+
+    div { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+    dt { font-size: 0.82rem; font-weight: 500; color: var(--text-sub); }
+    dd { margin: 0; font-size: 0.86rem; font-weight: 800; color: var(--text-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
+}
+
+// Two terminals, one under the other
+#bmk-ws-out-term .bmk-term + .bmk-term { margin-top: 0.8rem; }
+
+// ── Each server ─────────────────────────────────────────────
+.bmk-servers {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.bmk-server {
+    padding: 1.2rem 1.25rem 1.1rem;
+    border-radius: 18px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 10px 28px -20px rgba(15, 23, 42, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 36px -20px rgba(15, 23, 42, 0.4);
+    }
+}
+
+.bmk-server__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.7rem;
+}
+
+.bmk-server__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0c53a4;
+    background: rgba(12, 83, 164, 0.08);
+}
+
+.bmk-server__plan {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-heading);
+
+    small { font-size: 0.72rem; font-weight: 600; color: var(--text-sub); margin-left: 1px; }
+}
+
+.bmk-server__value {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--bmk-plain);
+
+    small { font-size: 0.8rem; font-weight: 600; color: var(--text-sub); margin-left: 0.3rem; }
+}
+
+.bmk-server__cached {
+    margin: 0.3rem 0 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--bmk-cached);
+
+    i { margin-right: 0.3rem; }
+}
+
+.bmk-server__rows {
+    margin: 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border-light);
+    display: grid;
+    gap: 0.35rem;
+
+    div { display: flex; justify-content: space-between; gap: 0.5rem; }
+    dt { font-size: 0.8rem; font-weight: 500; color: var(--text-sub); }
+    dd { margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--text-dark); }
+}
+
+// ── Dark theme ──────────────────────────────────────────────
+:host-context([data-theme='dark']) {
+    --bmk-plain: #3b82f6;
+    --bmk-cached: #0ea572;
+
+    .bmk { background: #0b1120; }
+    .bmk__title { color: #f1f5f9; }
+
+    .bmk-chart,
+    .bmk-server {
+        background: #131c2e;
+        border-color: rgba(148, 163, 184, 0.14);
+        box-shadow: 0 16px 40px -26px rgba(0, 0, 0, 0.8);
+    }
+
+    .bmk-seg {
+        background: rgba(148, 163, 184, 0.08);
+        border-color: rgba(148, 163, 184, 0.14);
+
+        button.is-active { background: #1e293b; color: #f1f5f9; }
+    }
+
+    .bmk-tabs__row {
+        background: rgba(148, 163, 184, 0.06);
+        border-color: rgba(148, 163, 184, 0.14);
+    }
+
+    .bmk-tab {
+        &:hover,
+        &.is-active { background: #131c2e; }
+        &.is-active { border-color: #3b82f6; box-shadow: 0 6px 18px -12px rgba(0, 0, 0, 0.9); }
+    }
+
+    .bmk-tab__meter { background: rgba(96, 165, 250, 0.12); }
+    .bmk-tab__text b { color: #f1f5f9; }
+    .bmk-tab__text em { color: #34d399; }
+    .bmk-tabs__kind i { color: #60a5fa; }
+    .bmk-bar__value { color: #cbd5e1; }
+    .bmk-table tr.is-active td { background: rgba(96, 165, 250, 0.1); }
+
+    .bmk-plot__grid { border-top-color: rgba(148, 163, 184, 0.12); }
+    .bmk-bar:focus-visible { box-shadow: 0 0 0 2px #131c2e, 0 0 0 4px #60a5fa; }
+    .bmk-tip { background: #e2e8f0; color: #0f172a; b { color: #0f172a; } }
+    .bmk-chart__table-btn { color: #60a5fa; }
+
+    .bmk-server__chip { color: #93c5fd; background: rgba(96, 165, 250, 0.12); }
+    .bmk-server__value { color: #60a5fa; }
+    .bmk-server__cached { color: #34d399; }
+
+    .bmk-mode {
+        background: rgba(148, 163, 184, 0.06);
+        border-color: rgba(148, 163, 184, 0.14);
+    }
+
+    .bmk-mode__tab {
+        i { color: #93c5fd; background: rgba(96, 165, 250, 0.12); }
+        b { color: #f1f5f9; }
+
+        &:hover,
+        &.is-active { background: #131c2e; }
+        &.is-active { border-color: #3b82f6; box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.9); }
+    }
+
+    .bmk-ws {
+        --bmk-ws-kernel: #a78bfa;
+        --bmk-ws-redis: #fb923c;
+        --bmk-ws-rest: #64748b;
+    }
+
+    .bmk-ws__big { color: #60a5fa; }
+    .bmk-ws__why { color: #34d399; }
+    .bmk-ws__bar { background: rgba(148, 163, 184, 0.08); border-color: rgba(148, 163, 184, 0.14); }
+    .bmk-ws__seg + .bmk-ws__seg { box-shadow: inset 1px 0 0 rgba(11, 17, 32, 0.6); }
+    .bmk-ws__seg--free { background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(148, 163, 184, 0.16) 4px 5px); }
+    .bmk-ws__legend b,
+    .bmk-ws__row-label,
+    .bmk-ws__row-value,
+    .bmk-ws__facts dd { color: #e2e8f0; }
+    .bmk-ws__row:hover { background: rgba(148, 163, 184, 0.08); }
+    .bmk-ws__row.is-active { background: rgba(96, 165, 250, 0.1); border-color: rgba(96, 165, 250, 0.35); }
+    .bmk-ws__row-track { background: rgba(148, 163, 184, 0.12); }
+    .bmk-ws__facts { border-top-color: rgba(148, 163, 184, 0.14); }
+
+    .bmk-how {
+        background: linear-gradient(160deg, #0c2748 0%, #0b1f3a 55%, #0a2a2a 100%);
+        border-color: transparent;
+        color: #cbd5e1;
+        box-shadow: 0 16px 40px -26px rgba(12, 83, 164, 0.6);
+    }
+
+    .bmk-how__title { color: #ffffff; i { color: #34d399; } }
+    .bmk-how__facts { i { color: #60a5fa; } b { color: #ffffff; } }
+
+    .bmk-how__code {
+        background: rgba(2, 8, 20, 0.55);
+        border-color: rgba(148, 163, 184, 0.18);
+        pre { color: #d6deeb; }
+    }
+
+    .bmk-how__file { color: #8193ab; border-bottom-color: rgba(148, 163, 184, 0.14); }
+    .bmk-how__url { color: #93c5fd; &:hover { color: #ffffff; } }
+    .bmk-c-fn { color: #82aaff; }
+    .bmk-c-flag { color: #c792ea; }
+    .bmk-c-str { color: #ecc48d; }
+
+    .bmk-how__btn {
+        color: #e2e8f0;
+        border-color: rgba(148, 163, 184, 0.35);
+        &:hover { background: rgba(148, 163, 184, 0.14); color: #ffffff; }
+    }
+
+    .bmk-how__btn--primary {
+        color: #ffffff;
+        border-color: transparent;
+        &:hover { background: linear-gradient(135deg, #00893f, #0380d0); }
+    }
+}
+
+// ── Smaller screens ─────────────────────────────────────────
+@media (max-width: 1199px) {
+    .bmk__grid { grid-template-columns: minmax(0, 1fr); }
+    .bmk-servers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 991px) {
+    // One column : a line of a wrapping flexbox would be as wide as its widest tab row
+    .bmk-tabs { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+    .bmk-tabs__group { width: 100%; }
+    .bmk-tabs__row { overflow-x: auto; scrollbar-width: thin; }
+    .bmk-tab { flex: 1 0 auto; }
+}
+
+@media (max-width: 767px) {
+    .bmk-mode { width: 100%; }
+    .bmk-mode__tab { flex: 1 1 0; min-width: 0; padding: 0.55rem 0.7rem; }
+    .bmk-mode__tab small { display: none; }
+    .bmk-ws__big { font-size: 2.3rem; }
+    .bmk-ws__row { grid-template-columns: 7.2rem minmax(0, 1fr) 4.4rem; gap: 0.45rem; padding: 0.28rem 0.25rem; }
+    .bmk-ws__row-label small { display: none; }
+    .bmk-ws__facts { grid-template-columns: minmax(0, 1fr); }
+    .bmk { padding: 3rem 0; }
+    .bmk-tab { min-width: 7.2rem; }
+    .bmk-legend__scale { display: none; }
+    .bmk__title { font-size: 1.5rem; }
+    .bmk__sub { font-size: 0.9rem; }
+    .bmk-chart { padding: 1.1rem 1rem 1rem; }
+    .bmk-plot { height: 220px; }
+    .bmk-server__value { font-size: 1.6rem; }
+}
+
+@media (max-width: 480px) {
+    .bmk-servers { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bmk-bar,
+    .bmk-tip,
+    .bmk-tab,
+    .bmk-mode__tab,
+    .bmk-ws__seg,
+    .bmk-ws__row,
+    .bmk-server { transition: none; }
+}

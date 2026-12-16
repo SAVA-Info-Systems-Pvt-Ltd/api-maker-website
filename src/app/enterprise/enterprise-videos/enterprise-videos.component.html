@@ -1,0 +1,120 @@
+<span class="vx-busy" [class.is-on]="nav.busy()" aria-hidden="true"></span>
+
+<!-- Hero : the series in numbers, the way in, and the first video -->
+<section class="vx-hero ev-hero" aria-labelledby="ev-title">
+    <span class="vx-hero__grid" aria-hidden="true"></span>
+    <div class="container">
+        <nav class="vx-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="toTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a [routerLink]="home" (click)="toTop()">Enterprise</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Videos</span>
+        </nav>
+
+        <div class="vh-hero__layout">
+            <div>
+                <p class="vh-hero__eyebrow"><span class="vx-chip"><i class="fa-solid fa-building" aria-hidden="true"></i> API Maker Enterprise</span></p>
+                <h1 id="ev-title" class="vh-hero__title">Watch <span class="vx-grad">Enterprise at work</span></h1>
+                <p class="vh-hero__lead">
+                    Each video is one feature of API Maker Enterprise on the real admin panel, with chapters and a transcript. Watch
+                    the one you need.
+                </p>
+                <ul class="vh-stats ev-stats" aria-label="The series in numbers">
+                    <li><strong>{{ totals.videos }}</strong><span>videos</span></li>
+                    <li><strong>{{ totals.length }}</strong><span>to watch</span></li>
+                    <li><strong><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i></strong><span>captions and transcripts</span></li>
+                </ul>
+                <div class="vh-hero__actions">
+                    @if (next(); as up) {
+                        <a class="vx-btn vx-btn--primary" [routerLink]="videoPath(up.video.slug)" [state]="linkState">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i>
+                            @if (anyProgress()) {
+                                {{ up.resume ? 'Resume' : 'Continue' }}: {{ up.video.number }}. {{ up.video.label }}
+                            } @else {
+                                Start with the first
+                            }
+                        </a>
+                    }
+                    <a class="vx-btn vx-btn--ghost" [routerLink]="home" (click)="toTop()"><i class="fa-solid fa-building" aria-hidden="true"></i> What Enterprise adds</a>
+                </div>
+            </div>
+
+            <figure class="vh-feature">
+                <div class="vh-feature__frame">
+                    <app-video-player [video]="featured" [eager]="true" sizes="(max-width: 992px) 92vw, 620px"></app-video-player>
+                </div>
+                <figcaption class="vh-feature__caption">
+                    <span class="vh-feature__badge"><i class="fa-solid fa-film" aria-hidden="true"></i> Video {{ featured.number }} · {{ clock(featured.seconds) }}</span>
+                    <a [routerLink]="videoPath(featured.slug)" [state]="linkState">{{ featured.title }}</a>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- Every video, by part -->
+<section class="vx-section vx-section--alt ev-series" id="series" aria-label="Every video of API Maker Enterprise">
+    <app-part-bar class="ev-bar" [parts]="links" [path]="path" label="Parts of the series"></app-part-bar>
+
+    <div class="container">
+        <div class="ev-tools">
+            @if (anyProgress()) {
+                <p class="ev-watched">
+                    <span>{{ watched() }} of {{ totals.videos }} watched</span>
+                    <span class="vh-progress__bar" role="progressbar" aria-label="Videos watched" aria-valuemin="0" [attr.aria-valuemax]="totals.videos"
+                          [attr.aria-valuenow]="watched()"><span [style.width.%]="percent"></span></span>
+                </p>
+            }
+            <app-video-view-toggle class="ms-auto"></app-video-view-toggle>
+        </div>
+
+        <ol class="co" aria-label="The parts of the series">
+            @for (view of parts; track view.part.id) {
+                <li class="co-part vx-tone--{{ view.part.tone }}" [class.is-next]="anyProgress() && isNext(view)" [class.is-done]="watchedIn(view) === view.videos.length">
+                    <section class="co-part__box ev-part" [id]="view.part.id" [attr.aria-labelledby]="'ev-' + view.part.id">
+                        <div class="co-part__head">
+                            <span class="co-part__num" aria-hidden="true"><i class="fa-solid" [class]="watchedIn(view) === view.videos.length ? 'fa-check' : view.part.icon"></i></span>
+                            <span class="co-part__titles">
+                                <h2 class="co-part__name" [id]="'ev-' + view.part.id">{{ view.part.name }}</h2>
+                                <span class="co-part__meta">{{ view.part.text }}</span>
+                            </span>
+                            <span class="co-part__state">
+                                <span class="co-part__count">{{ view.videos.length }} videos · {{ minutes(view.part.seconds) }}</span>
+                                @if (watchedIn(view); as done) {
+                                    <span class="co-part__bar" aria-hidden="true"><span [style.width.%]="done / view.videos.length * 100"></span></span>
+                                }
+                            </span>
+                        </div>
+                        <div class="co-part__body">
+                            <ul class="co-videos ev-videos" [class.co-videos--list]="views.view() === 'list'">
+                                @for (video of view.videos; track video.slug) {
+                                    <li>
+                                        <app-video-card [video]="video" [list]="views.view() === 'list'" [heading]="true" [note]="note(video.slug)"></app-video-card>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </section>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+<!-- The engine under it has a course of its own -->
+<section class="vh-cta" aria-labelledby="ev-cta-title">
+    <div class="container">
+        <div class="vh-cta__box">
+            <span class="vh-cta__glow" aria-hidden="true"></span>
+            <h2 id="ev-cta-title" class="vh-cta__title">New to API Maker? Start with the course.</h2>
+            <p class="vh-cta__text">Enterprise stands on the open source API Maker. Its course goes from your first API to clusters in production: {{ course.videos }} videos, {{ course.length }}.</p>
+            <div class="vh-cta__actions">
+                <a class="vx-btn vx-btn--primary" routerLink="/videos"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Open the course</a>
+                <a class="vx-btn vx-btn--ghost" [routerLink]="home" fragment="get-it"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Get Enterprise</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

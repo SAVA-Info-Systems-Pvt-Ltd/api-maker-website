@@ -1,0 +1,55 @@
+API Maker® website
+Copyright 2026 SAVA Info Systems Private Limited
+
+The source code of this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+
+What the license does not cover
+-------------------------------
+
+The Apache License 2.0 covers the source code only: the TypeScript, HTML, SCSS, CSS, JSON, shell, Python and
+Markdown files that make the website work, and the build scripts that make it. It does not cover the files listed
+below. They are not part of the work licensed to you. All rights in them stay with their owners, and neither LICENSE,
+nor this file, nor the publication of this repository grants a license to them. Do not copy, publish, sell or reuse
+them in another website, product or document without the written permission of their owner.
+
+  1. The API Maker® name, the API Maker® logo and every other mark, logo, icon, favicon and brand image of SAVA Info
+     Systems Private Limited: public/assets/images/logo*.svg, footer_logo.svg, sava-logo.png, favicon*, og*.png,
+     scroll-icon*.svg, and the same marks inside other images.
+
+     API Maker® is a trademark of SAVA Info Systems Private Limited. The license does not grant permission to use the
+     trade names, trademarks, service marks or product names of the licensor (section 6 of the license).
+
+  2. Photographs of people: the reviewers' photographs, public/assets/images/*-review.webp and
+     public/assets/images/dipen_narola.webp.
+
+  3. Logos of customers: public/assets/images/trusted_logo/ (the logos shown as "trusted by").
+
+  4. Marks of certification: public/assets/images/iso_1.webp and iso_2.webp.
+
+  5. Logos and marks of other companies and products: public/assets/images/cloud-provider-*.webp,
+     public/assets/images/languages/, public/assets/images/local-run/databases/. Each one belongs to its owner and
+     is shown only to say that API Maker works with that product or service. SAVA Info Systems Private Limited has
+     no claim on them.
+
+  6. Screenshots, posters, thumbnails and illustrations of API Maker: public/assets/videos/, public/assets/tour/,
+     public/external/npm/, public/assets/images/about-content-banner.webp, and the other images of this repository
+     which are not named above.
+
+Unless a file says otherwise, every image file of this repository (.webp, .png, .jpg, .svg, .ico, .gif) belongs to
+one of these groups and is not licensed under the Apache License 2.0.
+
+
+This product includes software developed by third parties, each under its own license
+-------------------------------------------------------------------------------------
+
+  - Rubik, the font, under the SIL Open Font License, Version 1.1:
+      public/assets/fonts/rubik/ ; the license text is public/assets/fonts/rubik/OFL.txt
+      Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
+  - Font Awesome Free 6.5.0 (https://fontawesome.com/license/free): icons under CC BY 4.0, fonts under the SIL Open
+    Font License 1.1, code under the MIT License. The notice stays at the head of src/vendor/fontawesome.css; the
+    font files are in public/assets/fonts/fontawesome/.
+  - Bootstrap 5.2.3 (https://getbootstrap.com), under the MIT License. The notice stays at the head of
+    src/vendor/bootstrap-5.2.3.min.css.
+  - The npm packages named in pnpm-lock.yaml (and in build-work/videos/package-lock.json), each under its own
+    license.

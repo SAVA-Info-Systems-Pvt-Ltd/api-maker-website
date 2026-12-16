@@ -1,0 +1,97 @@
+<div class="ac" role="group" [attr.aria-label]="label + ' controls'">
+    <!-- Transport -->
+    <div class="ac__transport">
+        <button type="button" class="ac__btn" (click)="restart.emit()" title="Replay from the first step" aria-label="Replay from the first step">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="ac__btn" (click)="prev.emit()" title="Previous step" aria-label="Previous step">
+            <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="ac__play" (click)="playChange.emit(!playing)"
+                [title]="playTitle" [attr.aria-label]="playTitle + ' the animation'">
+            <i class="fa-solid" [class.fa-pause]="playing" [class.fa-play]="!playing" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="ac__btn" (click)="next.emit()" title="Next step" aria-label="Next step">
+            <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- Speed : one button per speed, a list when the bar is narrow -->
+    <div class="ac__speed" role="radiogroup" aria-label="Speed">
+        <i class="fa-solid fa-gauge-high ac__speed-icon" aria-hidden="true"></i>
+        @for (s of speeds; track s) {
+            <button type="button" role="radio" class="ac__chip" [class.is-on]="s === speed" [attr.aria-checked]="s === speed"
+                    (click)="speedChange.emit(s)">{{ speedLabel(s) }}</button>
+        }
+    </div>
+    <label class="ac__select">
+        <span class="visually-hidden">Speed</span>
+        <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+        <!-- selected as an attribute : in server rendering, options have no selected property -->
+        <select #speedSelect (change)="onSpeedSelect($event)">
+            @for (s of speeds; track s) {
+                <option [value]="s" [attr.selected]="s === speed ? '' : null">{{ speedLabel(s) }}</option>
+            }
+        </select>
+    </label>
+
+    <div class="ac__end">
+        <button type="button" class="ac__btn" [class.is-on]="settingsOpen" (click)="toggleSettings()"
+                title="Settings" aria-label="Animation settings" [attr.aria-expanded]="settingsOpen">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+        </button>
+        @if (canExpand) {
+            <button type="button" class="ac__btn ac__btn--text" (click)="expand.emit(!expanded)" [title]="expandTitle">
+                <i class="fa-solid" [class.fa-expand]="!expanded" [class.fa-compress]="expanded" aria-hidden="true"></i>
+                <span class="ac__btn-text">{{ expanded ? 'Exit full canvas' : 'Full canvas' }}</span>
+            </button>
+        }
+    </div>
+
+    <!-- Settings -->
+    @if (settingsOpen) {
+        <div class="ac__panel" role="group" aria-label="Animation settings">
+            <p class="ac__panel-title">Animation settings</p>
+            <div class="ac__row">
+                <span class="ac__row-text">
+                    Auto-play steps
+                    <small>When off, only the current step plays</small>
+                </span>
+                <button type="button" role="switch" class="ac__switch" [attr.aria-checked]="autoAdvance"
+                        aria-label="Auto-play steps" (click)="autoAdvanceChange.emit(!autoAdvance)"><span></span></button>
+            </div>
+            <div class="ac__row">
+                <span class="ac__row-text">
+                    Loop
+                    <small>Starts again instead of stopping</small>
+                </span>
+                <button type="button" role="switch" class="ac__switch" [attr.aria-checked]="loop"
+                        aria-label="Loop" (click)="loopChange.emit(!loop)"><span></span></button>
+            </div>
+            @if (traffic !== null) {
+                <div class="ac__row ac__row--stack">
+                    <span class="ac__row-text">Traffic</span>
+                    <div class="ac__seg" role="radiogroup" aria-label="Traffic">
+                        @for (level of trafficLevels; track level.value) {
+                            <button type="button" role="radio" [class.is-on]="level.value === traffic" [attr.aria-checked]="level.value === traffic"
+                                    (click)="trafficChange.emit(level.value)">{{ level.label }}</button>
+                        }
+                    </div>
+                </div>
+            }
+            @if (follow !== null) {
+                <div class="ac__row">
+                    <span class="ac__row-text">
+                        Camera follows steps
+                        <small>On the full canvas, zooms to each step</small>
+                    </span>
+                    <button type="button" role="switch" class="ac__switch" [attr.aria-checked]="follow"
+                            aria-label="Camera follows steps" (click)="followChange.emit(!follow)"><span></span></button>
+                </div>
+            }
+            <button type="button" class="ac__reset" (click)="reset.emit()">
+                <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Reset to defaults
+            </button>
+        </div>
+    }
+</div>

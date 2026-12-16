@@ -1,0 +1,270 @@
+<!-- Hero -->
+<section class="ap-hero">
+    <div class="ap-hero__bg" aria-hidden="true"><span class="ap-hero__grid"></span></div>
+    <div class="container">
+        <nav class="ap-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="scrollToTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            @if (enterprise) {
+                <a [routerLink]="enterprisePath" (click)="scrollToTop()">Enterprise</a>
+            } @else {
+                <a routerLink="/architectures" (click)="scrollToTop()">Architectures</a>
+            }
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">{{ info.name }}</span>
+        </nav>
+
+        <div class="ap-hero__grid-layout">
+            <div class="ap-hero__copy">
+                <p class="ap-hero__eyebrow">
+                    <span class="ap-level" [attr.data-level]="info.level"><i class="fa-solid {{ level.icon }}" aria-hidden="true"></i> Level {{ info.level }} · {{ level.name }}</span>
+                    @if (!enterprise) {
+                        <span class="ap-hero__count">Architecture {{ number }} of {{ total }}</span>
+                    }
+                </p>
+                <h1 class="ap-hero__title">{{ info.name }}</h1>
+                <p class="ap-hero__tagline">{{ info.tagline }}</p>
+                <p class="ap-hero__summary">{{ info.summary }}</p>
+                @if (info.enterprise) {
+                    <p class="ap-hero__edition"><i class="fa-solid fa-building" aria-hidden="true"></i>
+                        <span>{{ info.enterprise }} <a [routerLink]="enterprisePath" (click)="scrollToTop()">About Enterprise</a></span></p>
+                }
+                <div class="ap-hero__actions">
+                    <a [attr.href]="sectionHref('live-diagram')" (click)="jumpTo($event, 'live-diagram')" class="ap-btn ap-btn--primary"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch it live</a>
+                    <a [attr.href]="sectionHref('servers')" (click)="jumpTo($event, 'servers')" class="ap-btn ap-btn--ghost"><i class="fa-solid fa-server" aria-hidden="true"></i> Server configuration</a>
+                </div>
+            </div>
+
+            <!-- At a glance -->
+            <aside class="ap-glance" aria-label="At a glance">
+                <p class="ap-glance__title">At a glance</p>
+                <dl class="ap-glance__list">
+                    <div><dt><i class="fa-solid fa-server" aria-hidden="true"></i> Servers</dt><dd>{{ info.servers }}</dd></div>
+                    <div><dt><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Estimated capacity</dt><dd title="The requests per second one server answered in our benchmark, times the number of API servers">{{ info.capacity }}</dd></div>
+                    @if (info.clients) {
+                        <div><dt><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> WebSocket clients</dt><dd>{{ info.clients }}</dd></div>
+                    }
+                    <div>
+                        <dt><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Add servers</dt>
+                        <dd [class.is-yes]="info.traits.scaleOut">{{ info.traits.scaleOut ? 'Yes' : 'No, grow the server' }}</dd>
+                    </div>
+                    <div>
+                        <dt><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Survives a server loss</dt>
+                        <dd [class.is-yes]="info.traits.noSpof">{{ info.traits.noSpof ? 'Yes' : 'No' }}</dd>
+                    </div>
+                </dl>
+                <p class="ap-glance__label">Best for</p>
+                <ul class="ap-glance__tags">
+                    @for (item of info.bestFor; track item) {
+                        <li>{{ item }}</li>
+                    }
+                </ul>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- Live diagram -->
+<section class="ap-live" id="live-diagram" aria-labelledby="live-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="live-title" class="ap-head__title">See it <span class="ap-grad">live</span></h2>
+            <p class="ap-head__sub">
+                Every request is drawn as it travels. Slow it down, pause, go step by step, or open the full canvas and zoom in.
+            </p>
+        </div>
+        <app-arch-diagram [scene]="arch.scene"></app-arch-diagram>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="ap-how" aria-labelledby="how-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="how-title" class="ap-head__title">How it <span class="ap-grad">works</span></h2>
+            <p class="ap-head__sub">The same steps as the diagram, in more detail.</p>
+        </div>
+        <ol class="ap-steps">
+            @for (step of arch.scene.steps; track step.label; let i = $index) {
+                <li class="ap-step">
+                    <span class="ap-step__num" aria-hidden="true">{{ i + 1 }}</span>
+                    <div class="ap-step__body">
+                        <h3 class="ap-step__title"><i class="fa-solid {{ step.icon }}" aria-hidden="true"></i> {{ step.title }}</h3>
+                        <p class="ap-step__text">{{ step.detail }}</p>
+                        <button type="button" class="ap-step__show" (click)="showStep(i)">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i> Show step {{ i + 1 }} in the diagram
+                        </button>
+                    </div>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="ap-benefits" aria-labelledby="benefits-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="benefits-title" class="ap-head__title">Why choose <span class="ap-grad">this architecture</span></h2>
+        </div>
+        <div class="ap-cards">
+            @for (benefit of info.benefits; track benefit.title) {
+                <article class="ap-card">
+                    <span class="ap-card__icon" aria-hidden="true"><i class="fa-solid {{ benefit.icon }}"></i></span>
+                    <h3 class="ap-card__title">{{ benefit.title }}</h3>
+                    <p class="ap-card__text">{{ benefit.text }}</p>
+                </article>
+            }
+        </div>
+
+        <!-- On video : set up with Launchpad, or the feature at work -->
+        @if (video) {
+            <div class="ap-watch">
+                <app-video-spotlight [video]="video" [more]="moreVideos" [link]="videosLink" kicker="On video"></app-video-spotlight>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Servers and settings -->
+<section class="ap-servers" id="servers" aria-labelledby="servers-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="servers-title" class="ap-head__title">Server <span class="ap-grad">configuration</span></h2>
+            <p class="ap-head__sub">
+                Plain VPS from any provider, or your own servers, with Ubuntu 24.04 LTS or 26.04 LTS, installed by API Maker Launchpad. Sizes are a starting point: measure and adjust.
+            </p>
+        </div>
+        <div class="ap-roles">
+            @for (role of info.serverRoles; track role.role) {
+                <article class="ap-role">
+                    <header class="ap-role__head">
+                        <span class="ap-role__icon" aria-hidden="true"><i class="fa-solid {{ role.icon }}"></i></span>
+                        <h3 class="ap-role__title">{{ role.role }}</h3>
+                        <span class="ap-role__count">{{ role.count }}</span>
+                    </header>
+                    <dl class="ap-role__spec">
+                        <div><dt>CPU</dt><dd>{{ role.cpu }}</dd></div>
+                        <div><dt>Memory</dt><dd>{{ role.ram }}</dd></div>
+                        <div><dt>Storage</dt><dd>{{ role.disk }}</dd></div>
+                    </dl>
+                    <div class="ap-role__details">
+                        <div>
+                            <p class="ap-role__label">Runs</p>
+                            <ul class="ap-role__runs">
+                                @for (item of role.runs; track item) {
+                                    <li><i class="fa-solid fa-check" aria-hidden="true"></i>{{ item }}</li>
+                                }
+                            </ul>
+                        </div>
+                        @if (role.ports?.length) {
+                            <div>
+                                <p class="ap-role__label">Ports</p>
+                                <ul class="ap-role__ports">
+                                    @for (port of role.ports; track port) {
+                                        <li>{{ port }}</li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </div>
+                    @if (role.note) {
+                        <p class="ap-role__note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{ role.note }}</p>
+                    }
+                </article>
+            }
+        </div>
+
+        @for (snippet of snippets; track snippet.title; let i = $index) {
+            <figure class="ap-code">
+                <figcaption class="ap-code__head">
+                    <span class="ap-code__title">{{ snippet.title }}</span>
+                    <span class="ap-code__file">{{ snippet.file }}</span>
+                    <button type="button" class="ap-code__copy" (click)="copy(snippet.code, i)" [attr.aria-label]="'Copy ' + snippet.title">
+                        <i class="fa-solid" [class.fa-copy]="copied !== i" [class.fa-check]="copied === i" aria-hidden="true"></i>
+                        <span>{{ copied === i ? 'Copied' : 'Copy' }}</span>
+                    </button>
+                </figcaption>
+                <!-- One line of the template : whitespace inside pre is kept -->
+                <pre class="ap-code__body"><code>@for (line of snippet.lines; track $index) {<span class="ap-code__line">@for (token of line; track $index) {<span [class]="'tk tk--' + token.kind">{{ token.text }}</span>}</span>}</code></pre>
+                @if (snippet.note) {
+                    <p class="ap-code__note">{{ snippet.note }}</p>
+                }
+            </figure>
+        }
+    </div>
+</section>
+
+<!-- Good to know, and what comes next -->
+<section class="ap-limits" aria-labelledby="limits-title">
+    <div class="container">
+        <div class="ap-limits__grid">
+            <div>
+                <h2 id="limits-title" class="ap-limits__title">Good to know</h2>
+                <ul class="ap-limits__list">
+                    @for (item of info.tradeoffs; track item) {
+                        <li><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>{{ item }}</span></li>
+                    }
+                </ul>
+            </div>
+            @if (nextStep && info.next) {
+                <a class="ap-upgrade" [routerLink]="['/architectures', nextStep.info.slug]" (click)="scrollToTop()">
+                    <span class="ap-upgrade__label">When you outgrow it</span>
+                    <span class="ap-upgrade__why">{{ info.next.why }}</span>
+                    <span class="ap-upgrade__name">
+                        <i class="fa-solid {{ nextStep.info.icon }}" aria-hidden="true"></i> {{ nextStep.info.name }}
+                        <i class="fa-solid fa-arrow-right ap-upgrade__arrow" aria-hidden="true"></i>
+                    </span>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Questions -->
+@if (info.faqs.length) {
+    <section class="ap-faq" aria-labelledby="faq-title">
+        <div class="container">
+            <div class="ap-head">
+                <h2 id="faq-title" class="ap-head__title">Questions</h2>
+            </div>
+            <div class="ap-faq__list">
+                @for (faq of info.faqs; track faq.q; let first = $first) {
+                    <details class="ap-faq__item" [open]="first">
+                        <summary>{{ faq.q }}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                        <p>{{ faq.a }}</p>
+                    </details>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Previous and next architectures -->
+<nav class="ap-pager" aria-label="Other architectures">
+    <div class="container">
+        <div class="ap-pager__grid">
+            @if (prev) {
+                <a class="ap-pager__link" [routerLink]="['/architectures', prev.info.slug]" (click)="scrollToTop()">
+                    <span class="ap-pager__dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Simpler</span>
+                    <span class="ap-pager__name">{{ prev.info.name }}</span>
+                </a>
+            } @else {
+                <span></span>
+            }
+            <a class="ap-pager__all" routerLink="/architectures" (click)="scrollToTop()">
+                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> All architectures
+            </a>
+            @if (next) {
+                <a class="ap-pager__link ap-pager__link--next" [routerLink]="['/architectures', next.info.slug]" (click)="scrollToTop()">
+                    <span class="ap-pager__dir">More advanced <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="ap-pager__name">{{ next.info.name }}</span>
+                </a>
+            } @else {
+                <span></span>
+            }
+        </div>
+    </div>
+</nav>
+
+<app-footer></app-footer>

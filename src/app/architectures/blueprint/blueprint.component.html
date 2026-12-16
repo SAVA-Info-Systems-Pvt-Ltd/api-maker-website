@@ -1,0 +1,32 @@
+<svg class="bp" [attr.viewBox]="viewBox" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    @for (frame of frames; track $index) {
+        <rect [attr.class]="'bp__frame bp__frame--' + frame.kind + (frame.ghost ? ' is-ghost' : '')" [attr.x]="frame.x" [attr.y]="frame.y"
+              [attr.width]="frame.w" [attr.height]="frame.h" [attr.rx]="frame.r"
+              [style.--tone]="frame.tone ? 'var(--bp-' + frame.tone + ')' : null"></rect>
+    }
+    @for (wire of wires; track $index) {
+        <polyline [attr.class]="'bp__wire bp__wire--' + wire.style" [attr.points]="wire.points"></polyline>
+    }
+    @for (tile of tiles; track $index) {
+        <rect [attr.class]="'bp__tile bp__tile--' + tile.kind + (tile.ghost ? ' is-ghost' : '')" [attr.x]="tile.x" [attr.y]="tile.y"
+              [attr.width]="tile.w" [attr.height]="tile.h" [attr.rx]="tile.r"
+              [style.--tone]="tile.tone ? 'var(--bp-' + tile.tone + ')' : null"></rect>
+        @for (pod of tile.pods; track $index) {
+            <rect class="bp__pod" [attr.x]="pod.x" [attr.y]="pod.y" [attr.width]="pod.w" [attr.height]="pod.h" [attr.rx]="pod.r"></rect>
+        }
+        @if (tile.ghost) {
+            <!-- A place for one more : the outline only -->
+        } @else if (tile.kind === 'am') {
+            <rect class="bp__bar" [attr.x]="tile.x + 14" [attr.y]="tile.y + 12" width="64" height="8" rx="4"></rect>
+            <!-- systemd, which runs it -->
+            <rect class="bp__systemd" [attr.x]="tile.x + 6" [attr.y]="tile.y + tile.h - 18" width="50" height="12" rx="6"></rect>
+        } @else if (tile.kind !== 'client') {
+            <rect class="bp__badge" [attr.x]="tile.x + 9" [attr.y]="tile.y + tile.h / 2 - 14" width="28" height="28" rx="8"
+                  [style.--dot]="tile.dot || null"></rect>
+            <rect class="bp__line" [attr.x]="tile.x + 46" [attr.y]="tile.y + tile.h / 2 - 9" [attr.width]="tile.w * 0.42" height="7" rx="3.5"></rect>
+            <rect class="bp__line bp__line--faint" [attr.x]="tile.x + 46" [attr.y]="tile.y + tile.h / 2 + 4" [attr.width]="tile.w * 0.3" height="6" rx="3"></rect>
+        } @else {
+            <rect class="bp__line" [attr.x]="tile.x + 12" [attr.y]="tile.y + tile.h / 2 - 3.5" [attr.width]="tile.w - 24" height="7" rx="3.5"></rect>
+        }
+    }
+</svg>

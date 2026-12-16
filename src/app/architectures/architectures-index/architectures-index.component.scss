@@ -1,0 +1,1123 @@
+// ── Tokens ────────────────────────────────────────────────────
+// Links set their color on hover too : the global `a:hover` of the site turns them white.
+:host {
+    --ai-hero-bg:
+        radial-gradient(ellipse 60% 70% at 0% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 65% at 100% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 70%),
+        linear-gradient(180deg, #f4f8fe 0%, #f9fbff 60%, #ffffff 100%);
+    --ai-grid: rgba(3, 128, 208, 0.08);
+    --ai-glow-opacity: 0.2;
+    --ai-glow-blue: #60a5fa;
+    --ai-glow-green: #34d399;
+    --ai-section: #ffffff;
+    --ai-section-alt: #f8fafc;
+    --ai-surface: #ffffff;
+    --ai-surface-2: #f8fafc;
+    --ai-stage: #fbfcfe;
+    --ai-dots: rgba(15, 23, 42, 0.07);
+    --ai-border: #e5e7eb;
+    --ai-text: #0f172a;
+    --ai-text-2: #475569;
+    --ai-text-3: #64748b;
+    --ai-accent: #00893f;
+    --ai-accent-2: #0380d0;
+    --ai-grad: linear-gradient(135deg, #00893f 0%, #0380d0 100%);
+    --ai-grad-btn: linear-gradient(135deg, #007f3b 0%, #0272bd 100%);
+    --ai-grad-text: linear-gradient(110deg, #00893f 0%, #059669 22%, #0380d0 58%, #0c53a4 100%);
+    --ai-grad-soft: linear-gradient(135deg, rgba(0, 137, 63, 0.1) 0%, rgba(3, 128, 208, 0.1) 100%);
+    --ai-chip-bg: rgba(3, 128, 208, 0.06);
+    --ai-chip-border: rgba(3, 128, 208, 0.2);
+    --ai-chip-text: #0b5ea8;
+    --ai-yes: #059669;
+    --ai-no: #cbd5e1;
+    --ai-row-hover: #f5f9ff;
+    --ai-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -18px rgba(15, 23, 42, 0.18);
+    --ai-shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 28px 56px -28px rgba(15, 23, 42, 0.35);
+    --ai-ring: rgba(3, 128, 208, 0.45);
+
+    --ai-level-1: #0e9f6e;
+    --ai-level-2: #0891b2;
+    --ai-level-3: #0380d0;
+    --ai-level-4: #7c3aed;
+    --ai-level-5: #c026d3;
+
+    display: block;
+}
+
+:host-context([data-theme="dark"]) {
+    --ai-hero-bg: #07111f;
+    --ai-grid: rgba(97, 175, 239, 0.08);
+    --ai-glow-opacity: 0.5;
+    --ai-glow-blue: #1c6fd1;
+    --ai-glow-green: #00a04a;
+    --ai-section: #0a0f1e;
+    --ai-section-alt: #0d1426;
+    --ai-surface: #111a2e;
+    --ai-surface-2: #0d1528;
+    --ai-stage: #081221;
+    --ai-dots: rgba(148, 163, 184, 0.1);
+    --ai-border: rgba(255, 255, 255, 0.09);
+    --ai-text: #f1f5f9;
+    --ai-text-2: #cbd5e1;
+    --ai-text-3: #94a3b8;
+    --ai-accent: #34d399;
+    --ai-accent-2: #60a5fa;
+    --ai-grad-text: linear-gradient(110deg, #6ee7b7 0%, #34d399 25%, #60a5fa 60%, #a5d8ff 100%);
+    --ai-grad-soft: linear-gradient(135deg, rgba(52, 211, 153, 0.12) 0%, rgba(96, 165, 250, 0.12) 100%);
+    --ai-chip-bg: rgba(255, 255, 255, 0.06);
+    --ai-chip-border: rgba(255, 255, 255, 0.14);
+    --ai-chip-text: #cfe3ff;
+    --ai-yes: #34d399;
+    --ai-no: #334155;
+    --ai-row-hover: rgba(255, 255, 255, 0.03);
+    --ai-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+    --ai-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.3), 0 28px 56px -28px rgba(0, 0, 0, 0.9);
+    --ai-ring: rgba(96, 165, 250, 0.6);
+
+    --ai-level-1: #34d399;
+    --ai-level-2: #22d3ee;
+    --ai-level-3: #60a5fa;
+    --ai-level-4: #a78bfa;
+    --ai-level-5: #e879f9;
+}
+
+// Color of a level, for everything inside an element that has data-level
+[data-level] { --lv: var(--ai-level-1); }
+[data-level="2"] { --lv: var(--ai-level-2); }
+[data-level="3"] { --lv: var(--ai-level-3); }
+[data-level="4"] { --lv: var(--ai-level-4); }
+[data-level="5"] { --lv: var(--ai-level-5); }
+
+.ai-grad {
+    background: var(--ai-grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+// ── Hero ──────────────────────────────────────────────────────
+.ai-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: calc(81px + 2.25rem) 0 4rem;
+    background: var(--ai-hero-bg);
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(47, 179, 106, 0.55), rgba(3, 128, 208, 0.55), transparent);
+    }
+}
+
+.ai-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.ai-hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--ai-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ai-grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 25%, transparent 100%);
+}
+
+.ai-hero__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: var(--ai-glow-opacity);
+
+    &--blue {
+        top: -220px;
+        left: -160px;
+        width: 560px;
+        height: 560px;
+        background: var(--ai-glow-blue);
+    }
+
+    &--green {
+        right: -140px;
+        bottom: -260px;
+        width: 520px;
+        height: 520px;
+        background: var(--ai-glow-green);
+    }
+}
+
+.ai-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 2rem;
+    color: var(--ai-text-3);
+    font-size: 0.85rem;
+
+    a {
+        color: var(--ai-text-3);
+        text-decoration: none;
+
+        &:hover { color: var(--ai-accent-2); }
+
+        &:focus-visible {
+            outline: 2px solid var(--ai-ring);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+    }
+
+    i { font-size: 0.6rem; opacity: 0.7; }
+
+    span {
+        color: var(--ai-text);
+        font-weight: 500;
+    }
+}
+
+.ai-hero__inner {
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ai-hero__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.3rem;
+    padding: 0.4rem 1rem 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: var(--ai-chip-bg);
+    border: 1px solid var(--ai-chip-border);
+    color: var(--ai-chip-text);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.ai-hero__chip-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+
+    // The ring leaving the dot : a copy that grows and fades. Scale and opacity only, so it does not paint the page
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: inherit;
+        opacity: 0;
+        animation: ai-ping 2s ease-out infinite;
+    }
+}
+
+.ai-hero__title {
+    margin: 0 0 1.2rem;
+    color: var(--ai-text);
+    font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.1rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+}
+
+.ai-hero__lead {
+    max-width: 760px;
+    margin: 0 auto 1.6rem;
+    color: var(--ai-text-2);
+    font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.18rem);
+    line-height: 1.7;
+}
+
+.ai-hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.4rem;
+    margin: 0 0 2.6rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--ai-text-2);
+        font-size: 0.92rem;
+        font-weight: 500;
+    }
+
+    i { color: var(--ai-accent); }
+}
+
+// The five levels, joined by a line : from simple to complex
+.ai-scale {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 26px;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: linear-gradient(90deg, var(--ai-level-1), var(--ai-level-2), var(--ai-level-3), var(--ai-level-4), var(--ai-level-5));
+        opacity: 0.45;
+    }
+
+    a {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.2rem;
+        padding: 0 0.25rem 0.4rem;
+        border-radius: 14px;
+        color: var(--ai-text);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--ai-text);
+
+            .ai-scale__icon {
+                transform: translateY(-3px) scale(1.06);
+                box-shadow: 0 14px 26px -12px var(--lv);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--ai-ring);
+            outline-offset: 2px;
+        }
+    }
+}
+
+.ai-scale__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 0.45rem;
+    border-radius: 50%;
+    background: var(--ai-surface);
+    border: 2px solid var(--lv);
+    color: var(--lv);
+    font-size: 1.15rem;
+    box-shadow: 0 8px 20px -12px var(--lv);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.ai-scale__num {
+    color: var(--lv);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ai-scale__name {
+    color: var(--ai-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+// ── Ladder of the architectures ───────────────────────────────
+.ai-ladder {
+    padding: 4.5rem 0 2rem;
+    background: var(--ai-section);
+}
+
+.ai-level {
+    display: grid;
+    grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-bottom: 3.5rem;
+    scroll-margin-top: 90px;
+
+    & + & {
+        padding-top: 3.5rem;
+        border-top: 1px solid var(--ai-border);
+    }
+}
+
+.ai-level__head {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+}
+
+.ai-level__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 1rem;
+    border-radius: 15px;
+    background: color-mix(in srgb, var(--lv) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--lv) 35%, transparent);
+    color: var(--lv);
+    font-size: 1.2rem;
+}
+
+.ai-level__num {
+    margin: 0 0 0.2rem;
+    color: var(--lv);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.ai-level__name {
+    margin: 0 0 0.5rem;
+    color: var(--ai-text);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.ai-level__text {
+    margin: 0;
+    color: var(--ai-text-2);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.ai-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+}
+
+.ai-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--ai-border);
+    border-radius: 22px;
+    background: var(--ai-surface);
+    box-shadow: var(--ai-shadow);
+    color: var(--ai-text);
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+    // Spotlight that follows the mouse
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+        background: radial-gradient(380px circle at var(--x, -500px) var(--y, -500px), color-mix(in srgb, var(--lv) 9%, transparent), transparent 60%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+        color: var(--ai-text);
+        border-color: color-mix(in srgb, var(--lv) 45%, transparent);
+        box-shadow: var(--ai-shadow-hover);
+        transform: translateY(-4px);
+
+        &::before { opacity: 1; }
+
+        .ai-card__visual app-arch-blueprint { transform: scale(1.03); }
+        .ai-card__more i { transform: translateX(4px); }
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--ai-ring);
+        outline-offset: 3px;
+    }
+}
+
+.ai-card__visual {
+    display: block;
+    aspect-ratio: 16 / 10;
+    padding: 1.1rem 1.2rem;
+    overflow: hidden;
+    background:
+        radial-gradient(circle, var(--ai-dots) 1px, transparent 1.4px) 0 0 / 14px 14px,
+        var(--ai-stage);
+    border-bottom: 1px solid var(--ai-border);
+
+    app-arch-blueprint {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+.ai-card__body {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.15rem 1.3rem 1.3rem;
+}
+
+.ai-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.ai-card__num {
+    color: var(--lv);
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+}
+
+.ai-card__servers {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--ai-surface-2);
+    border: 1px solid var(--ai-border);
+    color: var(--ai-text-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    i { font-size: 0.7rem; opacity: 0.8; }
+}
+
+.ai-card__title {
+    color: var(--ai-text);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ai-card__text {
+    color: var(--ai-text-2);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.ai-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.15rem;
+
+    span {
+        padding: 0.18rem 0.55rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--lv) 8%, transparent);
+        color: var(--ai-text-2);
+        font-size: 0.72rem;
+        font-weight: 500;
+    }
+}
+
+.ai-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--lv);
+    font-size: 0.86rem;
+    font-weight: 600;
+
+    i {
+        font-size: 0.75rem;
+        transition: transform 0.2s ease;
+    }
+}
+
+// ── Sections ──────────────────────────────────────────────────
+.ai-compare,
+.ai-common,
+.ai-pick {
+    padding: 4.5rem 0;
+}
+
+.ai-compare { background: var(--ai-section-alt); }
+.ai-common { background: var(--ai-section); }
+.ai-pick { background: var(--ai-section-alt); }
+
+.ai-head {
+    max-width: 760px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+.ai-head__title {
+    margin: 0 0 0.6rem;
+    color: var(--ai-text);
+    font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.ai-head__sub {
+    margin: 0;
+    color: var(--ai-text-3);
+    font-size: 1.02rem;
+    line-height: 1.6;
+}
+
+// ── Comparison table ──────────────────────────────────────────
+.ai-table-wrap {
+    position: relative; // holds the screen reader texts of the cells, which would widen the page otherwise
+    overflow-x: auto;
+    border: 1px solid var(--ai-border);
+    border-radius: 20px;
+    background: var(--ai-surface);
+    box-shadow: var(--ai-shadow);
+
+    &:focus-visible {
+        outline: 3px solid var(--ai-ring);
+        outline-offset: 3px;
+    }
+}
+
+.ai-table {
+    width: 100%;
+    min-width: 980px;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+
+    th,
+    td {
+        padding: 0.8rem 0.9rem;
+        border-bottom: 1px solid var(--ai-border);
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    thead th {
+        background: var(--ai-surface-2);
+        color: var(--ai-text-3);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.35;
+        text-transform: uppercase;
+    }
+
+    thead th:first-child,
+    tbody th {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        text-align: left;
+    }
+
+    tbody th {
+        background: var(--ai-surface);
+        font-weight: 600;
+        white-space: nowrap;
+
+        a {
+            color: var(--ai-text);
+            text-decoration: none;
+
+            &:hover { color: var(--ai-accent-2); }
+
+            &:focus-visible {
+                outline: 2px solid var(--ai-ring);
+                outline-offset: 2px;
+                border-radius: 4px;
+            }
+        }
+    }
+
+    thead th:first-child { z-index: 2; }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td { border-bottom: 0; }
+
+    tbody tr:hover {
+        td,
+        th { background: var(--ai-row-hover); }
+    }
+}
+
+.ai-table__num {
+    margin-right: 0.35rem;
+    color: var(--ai-text-3);
+    font-variant-numeric: tabular-nums;
+}
+
+.ai-table__servers,
+.ai-table__capacity {
+    color: var(--ai-text-2);
+    white-space: nowrap;
+}
+
+.ai-table__yes {
+    color: var(--ai-yes);
+    font-size: 1.05rem;
+}
+
+.ai-table__no {
+    color: var(--ai-no);
+    font-size: 0.9rem;
+}
+
+.ai-footnote {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 880px;
+    margin: 1.1rem auto 0;
+    color: var(--ai-text-3);
+    font-size: 0.84rem;
+    line-height: 1.55;
+
+    i {
+        margin-top: 0.2rem;
+        color: var(--ai-accent-2);
+    }
+}
+
+// ── In common ─────────────────────────────────────────────────
+.ai-common__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.ai-common__item {
+    padding: 1.4rem 1.4rem 1.3rem;
+    border-radius: 20px;
+    background: var(--ai-surface);
+    border: 1px solid var(--ai-border);
+    box-shadow: var(--ai-shadow);
+
+    h3 {
+        margin: 0 0 0.4rem;
+        color: var(--ai-text);
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 0;
+        color: var(--ai-text-2);
+        font-size: 0.92rem;
+        line-height: 1.6;
+    }
+}
+
+.ai-common__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 0.9rem;
+    border-radius: 12px;
+    background: var(--ai-grad-soft);
+    color: var(--ai-accent-2);
+    font-size: 1rem;
+}
+
+// ── Where to start ────────────────────────────────────────────
+.ai-pick__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.ai-pick__item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+    background: var(--ai-surface);
+    border: 1px solid var(--ai-border);
+    box-shadow: var(--ai-shadow);
+    color: var(--ai-text);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+        color: var(--ai-text);
+        border-color: var(--ai-chip-border);
+        transform: translateY(-2px);
+
+        .ai-pick__arrow { transform: translateX(3px); }
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--ai-ring);
+        outline-offset: 3px;
+    }
+}
+
+.ai-pick__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--ai-grad);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.ai-pick__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.ai-pick__need {
+    color: var(--ai-text-2);
+    font-size: 0.86rem;
+    line-height: 1.35;
+}
+
+.ai-pick__arch {
+    color: var(--ai-text);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ai-pick__arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--ai-accent-2);
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+}
+
+// ── Call to action ────────────────────────────────────────────
+.ai-cta {
+    padding: 1rem 0 4.5rem;
+    background: var(--ai-section-alt);
+}
+
+.ai-cta__box {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    overflow: hidden;
+    padding: 2.4rem 2.6rem;
+    border-radius: 26px;
+    background:
+        radial-gradient(ellipse 60% 90% at 0% 0%, rgba(16, 185, 129, 0.35) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 90% at 100% 100%, rgba(59, 130, 246, 0.4) 0%, transparent 70%),
+        #07162b;
+    box-shadow: 0 30px 60px -30px rgba(3, 60, 120, 0.6);
+}
+
+.ai-cta__title {
+    margin: 0 0 0.4rem;
+    color: #ffffff;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 700;
+}
+
+.ai-cta__text {
+    max-width: 560px;
+    margin: 0;
+    color: rgba(226, 232, 240, 0.85);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.ai-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.ai-cta__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0.65rem 1.3rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s ease, background 0.2s ease;
+
+    &:hover { transform: translateY(-2px); }
+
+    &:focus-visible {
+        outline: 3px solid rgba(147, 197, 253, 0.8);
+        outline-offset: 3px;
+    }
+
+    &--primary {
+        background: var(--ai-grad-btn);
+        color: #ffffff;
+        box-shadow: 0 10px 26px -10px rgba(3, 128, 208, 0.8);
+
+        &:hover { color: #ffffff; }
+    }
+
+    &--ghost {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #e2e8f0;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+    }
+}
+
+// ── Tablet and mobile ─────────────────────────────────────────
+@media (max-width: 1199px) {
+    .ai-level { grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 2rem; }
+}
+
+@media (max-width: 991px) {
+    .ai-level {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .ai-level__head {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .ai-level__badge { margin: 0; flex-shrink: 0; }
+
+    .ai-common__grid,
+    .ai-pick__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+    .ai-hero { padding: calc(81px + 1.5rem) 0 3rem; }
+
+    .ai-scale {
+        grid-template-columns: repeat(5, minmax(56px, 1fr));
+        gap: 0.2rem;
+
+        &::before { top: 22px; }
+    }
+
+    .ai-scale__icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1rem;
+    }
+
+    .ai-scale__num { display: none; }
+    .ai-scale__name { font-size: 0.78rem; }
+
+    .ai-cards,
+    .ai-common__grid,
+    .ai-pick__grid { grid-template-columns: minmax(0, 1fr); }
+
+    .ai-level__name { font-size: 1.6rem; }
+
+    .ai-cta__box { padding: 2rem 1.5rem; }
+}
+
+
+// ── The way to the microservices page ─────────────────────────
+// Under the levels : the other family of architectures, on a page of its own. Highlighted : a gradient edge, a glow
+// that breathes, and a label that says it opens a page.
+.ai-hero__ms {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 2.4rem;
+    padding: 0.6rem 0.7rem 0.6rem 0.6rem;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    background:
+        linear-gradient(var(--ai-surface), var(--ai-surface)) padding-box,
+        var(--ai-grad) border-box;
+    box-shadow: var(--ai-shadow), 0 12px 32px -14px color-mix(in srgb, var(--ai-accent-2) 70%, transparent);
+    color: var(--ai-text-2);
+    font-size: 0.95rem;
+    text-align: left;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    // The glow around the button : a copy of its shape that fades in and out. Opacity only, so it does not paint the page
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--ai-grad);
+        filter: blur(14px);
+        opacity: 0.18;
+        animation: ai-glow 3.2s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    strong {
+        margin-right: 0.3rem;
+        color: var(--ai-text);
+        font-weight: 700;
+    }
+
+    &:hover {
+        color: var(--ai-text-2);
+        transform: translateY(-2px);
+        box-shadow: var(--ai-shadow-hover), 0 18px 40px -14px color-mix(in srgb, var(--ai-accent-2) 80%, transparent);
+
+        .ai-hero__ms-go { filter: brightness(1.08); }
+        .ai-hero__ms-go i { transform: translateX(3px); }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--ai-ring);
+        outline-offset: 3px;
+    }
+}
+
+.ai-hero__ms-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ai-grad-btn);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.ai-hero__ms-go {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    background: var(--ai-grad-btn);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    i {
+        font-size: 0.75rem;
+        transition: transform 0.2s ease;
+    }
+}
+
+@media (max-width: 767px) {
+    .ai-hero__ms {
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 20px;
+        padding: 0.8rem;
+        text-align: center;
+    }
+}
+
+@keyframes ai-glow {
+    0%, 100% { opacity: 0.14; }
+    50% { opacity: 0.38; }
+}
+
+// 7px out of the 8px dot
+@keyframes ai-ping {
+    0% { opacity: 0.55; transform: scale(1); }
+    80%, 100% { opacity: 0; transform: scale(2.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-hero__chip-dot::after,
+    .ai-hero__ms::before { animation: none; }
+
+    .ai-card,
+    .ai-pick__item,
+    .ai-hero__ms,
+    .ai-hero__ms-go i,
+    .ai-cta__btn,
+    .ai-scale a .ai-scale__icon {
+        transition: none;
+    }
+
+    .ai-card:hover,
+    .ai-pick__item:hover,
+    .ai-hero__ms:hover,
+    .ai-cta__btn:hover { transform: none; }
+
+    .ai-hero__ms:hover .ai-hero__ms-go i { transform: none; }
+
+    .ai-card:hover .ai-card__visual app-arch-blueprint { transform: none; }
+}
+
+
+// ── The way to the migration ──────────────────────────────────
+// Next to the way to the microservices : the same button, its edge from the color of the old backend to the brand
+.ai-hero__ways {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 2.4rem;
+
+    .ai-hero__ms { margin-top: 0; }
+}
+
+.ai-hero__ms--move {
+    --ai-move-grad: linear-gradient(135deg, var(--ai-old) 0%, #0380d0 100%);
+    background:
+        linear-gradient(var(--ai-surface), var(--ai-surface)) padding-box,
+        var(--ai-move-grad) border-box;
+    box-shadow: var(--ai-shadow), 0 12px 32px -14px color-mix(in srgb, var(--ai-old) 60%, transparent);
+
+    &::before { background: var(--ai-move-grad); }
+
+    .ai-hero__ms-icon,
+    .ai-hero__ms-go { background: var(--ai-move-grad); }
+
+    &:hover {
+        box-shadow: var(--ai-shadow-hover), 0 18px 40px -14px color-mix(in srgb, var(--ai-old) 70%, transparent);
+    }
+}
+
+// The color of the backend you run today, like in the diagram
+:host { --ai-old: #d97706; }
+:host-context([data-theme="dark"]) { --ai-old: #f59e0b; }

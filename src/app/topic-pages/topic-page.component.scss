@@ -1,0 +1,2350 @@
+// What the topic pages add to the look of the feature pages (feature-page.component.scss, loaded first)
+
+// Tokens of the board and the logos. Logos are drawn for light backgrounds : their tiles stay light in the dark theme.
+:host {
+    --tp-logo-bg: #ffffff;
+    --tp-logo-border: #e5e7eb;
+    --tp-us-bg: linear-gradient(135deg, rgba(0, 137, 63, 0.07) 0%, rgba(3, 128, 208, 0.08) 100%);
+    --tp-us-border: rgba(3, 128, 208, 0.32);
+    --tp-mark-bg: #e2e8f0;
+    --tp-mark-text: #334155;
+    --tp-lead-bg: rgba(0, 137, 63, 0.09);
+    --tp-lead-border: rgba(0, 137, 63, 0.28);
+    --tp-lead-text: #00703a;
+    --tp-stick: #94a3b8;
+    --tp-stick-edge: rgba(15, 23, 42, 0.16);
+    --tp-dial-track: #e2e8f0;
+    // A benchmark : the bars of the other product (and of a third one), the empty part of a bar
+    --tp-them: #a3b1c2;
+    --tp-them-2: #6f8199;
+    --tp-track: #edf1f6;
+    // The parts of a server, in the squares of memory (data-tone) : 0 is API Maker, 1 PostgreSQL, 2 Redis
+    --tp-tone-1: #336791;
+    --tp-tone-2: #d63b31;
+    --tp-tone-3: #7c3aed;
+    --tp-tone-4: #f59e0b;
+    --tp-tone-5: #8b5e3c;
+    --tp-tone-6: #db2777;
+    --tp-tone-7: #475569;
+    --tp-tone-8: #ea580c;
+    --tp-tone-9: #c026d3;
+    --tp-tone-10: #65a30d;
+    --tp-tone-11: #0891b2;
+    --tp-tone-12: #dc2626;
+    --tp-tone-13: #4f46e5;
+    --tp-tone-14: #16a34a;
+}
+
+:host-context([data-theme="dark"]) {
+    --tp-logo-bg: #f1f5f9;
+    --tp-logo-border: rgba(255, 255, 255, 0.2);
+    --tp-us-bg: linear-gradient(135deg, rgba(52, 211, 153, 0.09) 0%, rgba(96, 165, 250, 0.1) 100%);
+    --tp-us-border: rgba(96, 165, 250, 0.38);
+    --tp-mark-bg: rgba(255, 255, 255, 0.12);
+    --tp-mark-text: #e2e8f0;
+    --tp-lead-bg: rgba(52, 211, 153, 0.13);
+    --tp-lead-border: rgba(52, 211, 153, 0.38);
+    --tp-lead-text: #6ee7b7;
+    --tp-stick: #64748b;
+    --tp-stick-edge: rgba(255, 255, 255, 0.18);
+    --tp-dial-track: rgba(255, 255, 255, 0.1);
+    --tp-them: #64748b;
+    --tp-them-2: #9aabc0;
+    --tp-track: rgba(255, 255, 255, 0.07);
+    --tp-tone-1: #5b8fc7;
+    --tp-tone-2: #f0645a;
+    --tp-tone-3: #a78bfa;
+    --tp-tone-4: #fbbf24;
+    --tp-tone-5: #c08457;
+    --tp-tone-6: #f472b6;
+    --tp-tone-7: #94a3b8;
+    --tp-tone-8: #fb923c;
+    --tp-tone-9: #e879f9;
+    --tp-tone-10: #a3e635;
+    --tp-tone-11: #22d3ee;
+    --tp-tone-12: #f87171;
+    --tp-tone-13: #818cf8;
+    --tp-tone-14: #4ade80;
+}
+
+.tp-hero--solo { grid-template-columns: minmax(0, 1fr); }
+
+.tp-answer {
+    margin-bottom: 1.2rem;
+    font-size: 1.12rem;
+}
+
+// A long URL in a sentence breaks anywhere : it must not widen a phone screen
+.tp-answer,
+.tp-section .fx-head__sub,
+.fx-step__text,
+.fx-limits__list li,
+.fx-faq__item p { overflow-wrap: anywhere; }
+
+.tp-checked {
+    display: flex;
+    gap: 0.55rem;
+    max-width: 660px;
+    margin: 0 0 1.5rem;
+    color: var(--fx-text-3);
+    font-size: 0.86rem;
+    line-height: 1.55;
+
+    i {
+        margin-top: 0.2rem;
+        color: var(--fx-accent-2);
+    }
+}
+
+// ── Tables ────────────────────────────────────────────────────
+.tp-table__frame {
+    max-width: 1180px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border: 1px solid var(--fx-border);
+    border-radius: 18px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+
+    &--narrow { max-width: 820px; }
+}
+
+.tp-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    color: var(--fx-text-2);
+    font-size: 0.92rem;
+    line-height: 1.55;
+
+    th,
+    td {
+        padding: 0.85rem 1.1rem;
+        border-bottom: 1px solid var(--fx-border);
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+    }
+
+    thead th {
+        background: var(--fx-surface-2);
+        color: var(--fx-text-3);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    tbody th {
+        width: 20%;
+        color: var(--fx-text);
+        font-weight: 600;
+        overflow-wrap: normal;
+    }
+
+    tbody tr:last-child {
+        th,
+        td { border-bottom: 0; }
+    }
+}
+
+// Logos above the value of a cell : the databases or the languages it names
+.tp-cell-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+    margin-bottom: 0.45rem;
+
+    img {
+        box-sizing: content-box;
+        width: 18px;
+        height: 18px;
+        padding: 4px;
+        border: 1px solid var(--tp-logo-border);
+        border-radius: 7px;
+        background: var(--tp-logo-bg);
+        object-fit: contain;
+    }
+}
+
+// ── The board : a question a tile ─────────────────────────────
+.tp-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.tp-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.4rem 1.35rem 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--fx-border);
+    border-radius: 22px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+
+    // A thin band of the brand along the top
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 3px;
+        background: var(--fx-grad);
+    }
+}
+
+.tp-tile__head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.tp-tile__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--fx-grad);
+    box-shadow: 0 12px 22px -14px rgba(3, 128, 208, 0.8);
+    color: #ffffff;
+    font-size: 1.15rem;
+}
+
+.tp-tile__theme {
+    margin: 0 0 0.1rem;
+    color: var(--fx-accent-2);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.tp-tile__ask {
+    margin: 0;
+    color: var(--fx-text);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.tp-tile__link {
+    align-self: flex-start;
+    margin-top: auto;
+    color: var(--fx-accent-2);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    i {
+        margin-left: 0.25rem;
+        font-size: 0.78em;
+        transition: transform 0.2s ease;
+    }
+
+    &:hover {
+        color: var(--fx-accent);
+        text-decoration: none;
+
+        i { transform: translateX(3px); }
+    }
+}
+
+.tp-tile__lanes {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    // The last lane takes the rest of the height : the two tiles of a row end on the same line
+    > .tp-lane:last-child { flex: 1; }
+}
+
+// A wide tile : the whole row, its two lanes side by side
+.tp-tile--wide { grid-column: 1 / -1; }
+
+.tp-tile--wide .tp-tile__lanes--pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) auto minmax(0, 1fr);
+    align-items: stretch;
+
+    .tp-vs {
+        display: flex;
+        align-items: center;
+        margin: 0;
+
+        &::before {
+            top: 6%;
+            right: auto;
+            bottom: 6%;
+            left: 50%;
+            border-top: 0;
+            border-left: 1px dashed var(--fx-border);
+        }
+    }
+}
+
+// Two dials in a wide tile : two lanes as wide as each other
+.tp-tile--wide .tp-tile__lanes--even { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+
+// A dial alone in a wide tile : the dial beside its sentence
+.tp-tile--wide .tp-lane--dial:only-child {
+    display: grid;
+    grid-template-areas: 'name name' 'figure text';
+    grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 2.2rem;
+
+    .tp-lane__name { grid-area: name; }
+
+    .tp-dial { grid-area: figure; }
+
+    .tp-lane__text {
+        grid-area: text;
+        margin: 0;
+        font-size: 0.98rem;
+    }
+}
+
+// A lane : what one product answers
+.tp-lane {
+    padding: 0.95rem 1rem 0.9rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 16px;
+    background: var(--fx-surface-2);
+
+    &--us {
+        border-color: var(--tp-us-border);
+        background: var(--tp-us-bg);
+    }
+}
+
+.tp-lane__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    color: var(--fx-text);
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.tp-lane__logo {
+    width: 22px;
+    height: 22px;
+}
+
+.tp-lane__text {
+    margin: 0.7rem 0 0;
+    color: var(--fx-text-2);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+// The other product : the first letter of its name, never its logo
+.tp-mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--tp-mark-bg);
+    color: var(--tp-mark-text);
+    font-size: 0.74rem;
+    font-weight: 800;
+
+    &--big {
+        width: 30px;
+        height: 30px;
+        font-size: 0.92rem;
+    }
+
+    &--small {
+        width: 16px;
+        height: 16px;
+        font-size: 0.6rem;
+    }
+}
+
+// What API Maker gives more of
+.tp-lead {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    padding: 0.22rem 0.62rem;
+    border: 1px solid var(--tp-lead-border);
+    border-radius: 999px;
+    background: var(--tp-lead-bg);
+    color: var(--tp-lead-text);
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    &--small {
+        margin-left: 0;
+        padding: 0.15rem 0.5rem;
+        font-size: 0.7rem;
+    }
+}
+
+.tp-vs {
+    position: relative;
+    margin: -0.4rem 0;
+    text-align: center;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: 14%;
+        left: 14%;
+        border-top: 1px dashed var(--fx-border);
+    }
+
+    span {
+        position: relative;
+        display: inline-block;
+        padding: 0.08rem 0.62rem;
+        border: 1px solid var(--fx-border);
+        border-radius: 999px;
+        background: var(--fx-surface);
+        color: var(--fx-text-3);
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+}
+
+// Figure : logos of databases and languages
+.tp-logos + .tp-logos { margin-top: 0.65rem; }
+
+.tp-logos__label {
+    margin: 0 0 0.38rem;
+    color: var(--fx-text-3);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.tp-logos__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--tp-logo-border);
+    border-radius: 11px;
+    background: var(--tp-logo-bg);
+    box-shadow: 0 6px 14px -10px rgba(15, 23, 42, 0.45);
+    transition: transform 0.25s ease;
+
+    img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+    }
+
+    &:hover { transform: translateY(-2px) scale(1.06); }
+}
+
+.tp-logos__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 0.7rem;
+    border: 1px dashed var(--fx-text-3);
+    border-radius: 11px;
+    color: var(--fx-text-2);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+// Figure : icons with a name, links to the page of each feature
+.tp-icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 0.45rem 0.25rem 0.4rem;
+    border-radius: 12px;
+    color: var(--fx-text-2);
+    text-align: center;
+    text-decoration: none;
+
+    &--link { transition: background 0.2s ease, transform 0.2s ease; }
+
+    &--link:hover {
+        background: var(--fx-surface);
+        color: var(--fx-text);
+        text-decoration: none;
+        transform: translateY(-2px);
+    }
+
+    &--link:focus-visible {
+        outline: 2px solid var(--fx-ring);
+        outline-offset: 2px;
+    }
+}
+
+.tp-icon__glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--fx-grad-soft);
+    color: var(--fx-accent-2);
+    font-size: 0.92rem;
+}
+
+.tp-lane--us .tp-icon__glyph { color: var(--fx-accent); }
+
+.tp-icon--more .tp-icon__glyph {
+    border: 1px dashed var(--fx-text-3);
+    background: transparent;
+    color: var(--fx-text-3);
+}
+
+.tp-icon__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+// Figure : sticks of memory, one a GB. Dashed : recommended, not required.
+.tp-sticks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem 0.85rem;
+}
+
+.tp-sticks__row {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.tp-stick {
+    --fill: 1;
+    position: relative;
+    width: 16px;
+    height: 56px;
+    border: 1px solid var(--tp-stick-edge);
+    border-radius: 3px 3px 2px 2px;
+    background: linear-gradient(to top, var(--tp-stick) calc(var(--fill) * 100%), transparent 0);
+
+    // The chips of the module
+    &::before {
+        content: '';
+        position: absolute;
+        top: 6px;
+        right: 3px;
+        bottom: 12px;
+        left: 3px;
+        border-radius: 1px;
+        background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.38) 0 7px, transparent 7px 11px);
+    }
+
+    // The gold pins
+    &::after {
+        content: '';
+        position: absolute;
+        right: 1px;
+        bottom: 0;
+        left: 1px;
+        height: 5px;
+        background: repeating-linear-gradient(to right, #d4a017 0 2px, transparent 2px 3px);
+    }
+
+    &--ghost {
+        border: 1px dashed var(--fx-text-3);
+        background: transparent;
+        opacity: 0.6;
+
+        &::before,
+        &::after { display: none; }
+    }
+}
+
+.tp-lane--us .tp-stick { --tp-stick: var(--fx-accent); }
+
+.tp-sticks__caption {
+    color: var(--fx-text-2);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+// Figure : a price
+.tp-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin: 0;
+
+    i {
+        color: var(--fx-text-3);
+        font-size: 0.95rem;
+    }
+}
+
+.tp-price__value {
+    color: var(--fx-text);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.tp-lane--us .tp-price__value {
+    background: var(--fx-grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tp-price__unit {
+    color: var(--fx-text-3);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+// Figure : the dial of a speed
+.tp-dial {
+    display: grid;
+    justify-items: center;
+}
+
+.tp-dial__svg {
+    width: 100%;
+    max-width: 230px;
+    height: auto;
+    overflow: visible;
+}
+
+.tp-dial__track,
+.tp-dial__band {
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round;
+}
+
+.tp-dial__track { stroke: var(--tp-dial-track); }
+.tp-dial__band { stroke: url(#tp-dial-grad); }
+.tp-lane:not(.tp-lane--us) .tp-dial__band { stroke: var(--tp-them); }
+
+.tp-dial__tick {
+    stroke: var(--fx-text-3);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+}
+
+.tp-dial__needle {
+    stroke: var(--fx-text);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.tp-dial__hub { fill: var(--fx-text); }
+
+.tp-dial__scale {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 230px;
+    margin: 0.1rem 0 0;
+    color: var(--fx-text-3);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.tp-dial__value {
+    margin: 0.3rem 0 0;
+    text-align: center;
+
+    strong {
+        display: block;
+        color: var(--fx-text);
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+    }
+
+    span {
+        color: var(--fx-text-3);
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+}
+
+// Where the browser ties animations to the scroll : the needle sweeps up as the dial comes into view
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .tp-dial__needle {
+            transform-box: view-box;
+            transform-origin: 60px 60px;
+            animation: tp-needle linear both;
+            animation-range: entry 10% cover 40%;
+            animation-timeline: view();
+        }
+    }
+}
+
+@keyframes tp-needle {
+    from { transform: rotate(calc(var(--sweep, 160deg) * -1)); }
+    to { transform: rotate(0deg); }
+}
+
+// ── Which one to choose ───────────────────────────────────────
+.tp-choose {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.tp-choose__side {
+    padding: 1.4rem 1.45rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 20px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+
+    ul {
+        display: grid;
+        gap: 0.7rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.65rem;
+        color: var(--fx-text-2);
+        font-size: 0.95rem;
+        line-height: 1.6;
+
+        i {
+            margin-top: 0.28rem;
+            color: var(--fx-accent);
+        }
+    }
+}
+
+.tp-choose__name {
+    margin: 0 0 1rem;
+    color: var(--fx-text);
+    font-size: 1.12rem;
+    font-weight: 700;
+}
+
+// ── Cards which are links ─────────────────────────────────────
+.tp-card {
+    display: block;
+    text-decoration: none;
+
+    &:hover { text-decoration: none; }
+
+    &:focus-visible {
+        outline: 2px solid var(--fx-ring);
+        outline-offset: 2px;
+    }
+}
+
+// The global a:hover of the site turns links white : the texts keep their colors
+.tp-card__title {
+    display: block;
+    color: var(--fx-text);
+
+    i {
+        margin-left: 0.3rem;
+        color: var(--fx-accent-2);
+        font-size: 0.8em;
+    }
+}
+
+.tp-card__text {
+    display: block;
+    color: var(--fx-text-2);
+}
+
+// A card of a comparison : API Maker vs the first letter of the other, then what API Maker gives more of
+.tp-card__vs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.95rem;
+}
+
+.tp-card__vs-word {
+    color: var(--fx-text-3);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.tp-card__leads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.85rem;
+}
+
+// Code and lists keep a readable width
+.tp-section .fx-code {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+// ── Related and sources ───────────────────────────────────────
+.tp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.tp-sources {
+    max-width: 1080px;
+    margin: 2rem auto 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--fx-border);
+    color: var(--fx-text-3);
+    font-size: 0.86rem;
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.3rem;
+        margin: 0 0 0.8rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        color: var(--fx-accent-2);
+        text-decoration: underline;
+
+        &:hover { color: var(--fx-accent); }
+    }
+}
+
+.tp-sources__title {
+    margin: 0 0 0.5rem;
+    color: var(--fx-text);
+    font-weight: 700;
+}
+
+.tp-sources__note { margin: 0; }
+
+@media (max-width: 991.98px) {
+    .tp-board { grid-template-columns: minmax(0, 1fr); }
+
+    // One column : every tile shows its lanes one under the other
+    .tp-tile--wide .tp-tile__lanes--pair {
+        display: flex;
+
+        .tp-vs {
+            display: block;
+            margin: -0.4rem 0;
+
+            &::before {
+                top: 50%;
+                right: 14%;
+                bottom: auto;
+                left: 14%;
+                border-top: 1px dashed var(--fx-border);
+                border-left: 0;
+            }
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .tp-tile--wide .tp-lane--dial:only-child {
+        grid-template-areas: 'name' 'figure' 'text';
+        grid-template-columns: minmax(0, 1fr);
+
+        .tp-lane__text { margin-top: 0.7rem; }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .tp-choose,
+    .tp-related { grid-template-columns: minmax(0, 1fr); }
+
+    .tp-tile { padding: 1.2rem 1rem 1.1rem; }
+
+    .tp-lane { padding: 0.85rem 0.8rem; }
+
+    .tp-lead { margin-left: 0; }
+
+    // A row of a table becomes a block : its name, then each value under the name of its column
+    .tp-table {
+        thead { display: none; }
+
+        tbody tr {
+            display: block;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--fx-border);
+
+            &:last-child { border-bottom: 0; }
+        }
+
+        tbody th,
+        tbody td {
+            display: block;
+            width: auto;
+            padding: 0;
+            border: 0;
+        }
+
+        tbody th { margin-bottom: 0.45rem; }
+
+        tbody td {
+            margin-bottom: 0.55rem;
+
+            &::before {
+                content: attr(data-label);
+                display: block;
+                color: var(--fx-text-3);
+                font-size: 0.7rem;
+                font-weight: 700;
+                letter-spacing: 0.07em;
+                text-transform: uppercase;
+            }
+
+            &:last-child { margin-bottom: 0; }
+        }
+    }
+}
+
+// ── On this page ──────────────────────────────────────────────
+.tp-toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+    margin-top: 2.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--fx-border);
+}
+
+.tp-toc__title {
+    color: var(--fx-text-3);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.tp-toc__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-toc__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.38rem 0.85rem;
+    border: 1px solid var(--fx-chip-border);
+    border-radius: 999px;
+    background: var(--fx-surface);
+    color: var(--fx-text-2);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+    i { color: var(--fx-accent-2); }
+
+    &:hover {
+        border-color: var(--fx-accent-2);
+        color: var(--fx-text);
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fx-ring);
+        outline-offset: 2px;
+    }
+
+    &--md { border-style: dashed; }
+}
+
+// For screen readers only
+.tp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+// How to read a section, under it
+.tp-note {
+    display: flex;
+    gap: 0.6rem;
+    max-width: 920px;
+    margin: 1.5rem auto 0;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 14px;
+    background: var(--fx-surface);
+    color: var(--fx-text-2);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    i {
+        margin-top: 0.28rem;
+        color: var(--fx-accent-2);
+    }
+}
+
+// ── Duels : one measure a card ────────────────────────────────
+.tp-duels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+// Three cards : a row of their own, not four columns with a hole
+.tp-duels--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 960px;
+}
+
+.tp-duel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    padding: 1.15rem 1.15rem 1rem;
+    overflow: hidden;
+    border: 1px solid var(--fx-border);
+    border-radius: 20px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 3px;
+        background: var(--fx-grad);
+        opacity: 0.85;
+    }
+
+    &:hover {
+        box-shadow: var(--fx-shadow-hover);
+        transform: translateY(-3px);
+    }
+}
+
+.tp-duel__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+}
+
+.tp-duel__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--fx-grad-soft);
+    color: var(--fx-accent-2);
+    font-size: 0.95rem;
+}
+
+.tp-duel__label {
+    margin: 0;
+    color: var(--fx-text);
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.tp-duel__unit {
+    margin: 0.12rem 0 0;
+    color: var(--fx-text-3);
+    font-size: 0.76rem;
+    line-height: 1.35;
+}
+
+.tp-duel__sides {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+}
+
+.tp-duel__side {
+    dt {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--fx-text-3);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+
+        img {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    dd { margin: 0.15rem 0 0; }
+}
+
+.tp-duel__value {
+    display: block;
+    color: var(--fx-text-2);
+    font-size: 1.2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.tp-duel__side--us .tp-duel__value {
+    background: var(--fx-grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.8rem;
+    letter-spacing: -0.02em;
+}
+
+.tp-duel__track {
+    display: block;
+    height: 8px;
+    margin-top: 0.35rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--tp-track);
+}
+
+.tp-duel__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--tp-them);
+    transform-origin: left center;
+}
+
+.tp-duel__side--us .tp-duel__fill { background: var(--fx-grad); }
+.tp-duel__side--also .tp-duel__fill { background: var(--tp-them-2); }
+
+// A product without this number : why, in place of the number and its bar
+.tp-duel__none {
+    display: block;
+    padding-top: 0.15rem;
+    color: var(--fx-text-3);
+    font-size: 0.8rem;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.tp-duel__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin: auto 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--fx-border);
+}
+
+.tp-duel__better {
+    color: var(--fx-text-3);
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    i { font-size: 0.85em; }
+}
+
+// ── A race : a bar for each product, API by API ───────────────
+.tp-race {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.4rem 1.5rem 1.3rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 22px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+}
+
+.tp-race__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 1.2rem;
+}
+
+.tp-race__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    margin: 0;
+    padding: 0;
+    color: var(--fx-text-2);
+    font-size: 0.86rem;
+    font-weight: 700;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+}
+
+.tp-key {
+    display: inline-block;
+    width: 24px;
+    height: 10px;
+    border-radius: 999px;
+
+    &--us { background: var(--fx-grad); }
+    &--them { background: var(--tp-them); }
+    &--also { background: var(--tp-them-2); }
+}
+
+// The switch : what the bars show
+.tp-seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--fx-border);
+    border-radius: 999px;
+    background: var(--fx-surface-2);
+}
+
+.tp-seg__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.95rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fx-text-2);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+
+    i { font-size: 0.8em; }
+
+    &:hover { color: var(--fx-text); }
+
+    &.is-active {
+        background: var(--fx-grad);
+        box-shadow: 0 8px 18px -10px rgba(3, 128, 208, 0.8);
+        color: #ffffff;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fx-ring);
+        outline-offset: 2px;
+    }
+}
+
+.tp-race__hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin: 0.85rem 0 0;
+    color: var(--fx-text-3);
+    font-size: 0.8rem;
+    line-height: 1.5;
+
+    i {
+        margin-top: 0.22rem;
+        color: var(--fx-accent-2);
+    }
+}
+
+.tp-race__group {
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--fx-border);
+}
+
+.tp-race__group-title {
+    margin: 0;
+    color: var(--fx-accent-2);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tp-race__group-text {
+    margin: 0.25rem 0 0;
+    color: var(--fx-text-3);
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.tp-race__rows {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-race__row {
+    display: grid;
+    grid-template-columns: minmax(150px, 27%) minmax(0, 1fr) 74px;
+    align-items: center;
+    gap: 0.4rem 1rem;
+}
+
+.tp-race__label {
+    color: var(--fx-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.tp-race__bars {
+    display: grid;
+    gap: 4px;
+}
+
+.tp-race__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 18px;
+}
+
+// --w : 0 to 1 of the room the value leaves
+.tp-race__fill {
+    --w: 0;
+    flex: none;
+    width: calc((100% - 6rem) * var(--w));
+    height: 13px;
+    border-radius: 3px 999px 999px 3px;
+    background: var(--tp-them);
+    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tp-race__bar--also .tp-race__fill { background: var(--tp-them-2); }
+
+.tp-race__bar--us .tp-race__fill {
+    height: 16px;
+    background: var(--fx-grad);
+}
+
+.tp-race__value {
+    color: var(--fx-text-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.tp-race__bar--us .tp-race__value { color: var(--fx-text); }
+
+.tp-race__none {
+    color: var(--fx-text-3);
+    font-size: 0.76rem;
+    font-style: italic;
+}
+
+.tp-race__factor { justify-self: end; }
+
+// ── Paths : from the app to the database ──────────────────────
+.tp-paths {
+    display: grid;
+    gap: 1.2rem;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.tp-path {
+    padding: 1.2rem 1.3rem 1.35rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 22px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+
+    &--us {
+        border-color: var(--tp-us-border);
+        background: var(--tp-us-bg), var(--fx-surface);
+    }
+}
+
+.tp-path__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin-bottom: 1.05rem;
+}
+
+.tp-path__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--fx-text);
+    font-size: 1.05rem;
+    font-weight: 800;
+
+    img {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.tp-path__count {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 999px;
+    background: var(--fx-surface-2);
+    color: var(--fx-text-3);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.tp-path__cost {
+    margin: 0;
+    color: var(--fx-text-3);
+    font-size: 0.86rem;
+    font-weight: 600;
+
+    strong {
+        margin-right: 0.2rem;
+        color: var(--fx-text);
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+}
+
+.tp-path--us .tp-path__cost strong {
+    background: var(--fx-grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tp-path__hops {
+    display: flex;
+    gap: 2.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-hop {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    min-width: 0;
+    max-width: 200px;
+    padding: 0.85rem 0.85rem 0.8rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 16px;
+    background: var(--fx-surface-2);
+
+    // The wire from the step before, with a small arrow
+    & + &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -2.4rem;
+        width: 2.4rem;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, var(--fx-text-3) 0 6px, transparent 6px 10px);
+        opacity: 0.6;
+    }
+
+    & + &::after {
+        content: '';
+        position: absolute;
+        top: calc(50% - 4px);
+        left: -0.7rem;
+        border: 5px solid transparent;
+        border-left-color: var(--fx-text-3);
+        opacity: 0.75;
+    }
+}
+
+.tp-path--us .tp-hop { background: var(--fx-surface); }
+
+.tp-hop__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 0.2rem;
+    border: 1px solid var(--tp-logo-border);
+    border-radius: 11px;
+    background: var(--tp-logo-bg);
+    color: #475569;
+    font-size: 0.95rem;
+
+    img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+    }
+}
+
+.tp-hop__name {
+    color: var(--fx-text);
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.tp-hop__text {
+    color: var(--fx-text-3);
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.tp-hop__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: auto;
+    padding-top: 0.4rem;
+}
+
+.tp-hop__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.12rem 0.48rem;
+    border: 1px solid var(--fx-chip-border);
+    border-radius: 999px;
+    background: var(--fx-chip-bg);
+    color: var(--fx-chip-text);
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    &--box {
+        border-color: var(--fx-border);
+        background: var(--fx-surface);
+        color: var(--fx-text-3);
+    }
+}
+
+// The wires flow, where the reader does not ask for less motion
+@media (prefers-reduced-motion: no-preference) {
+    .tp-hop + .tp-hop::before { animation: tp-flow 0.9s linear infinite; }
+}
+
+@keyframes tp-flow {
+    to { background-position: 10px 0; }
+}
+
+// ── Blocks : memory in squares ────────────────────────────────
+.tp-blocks {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.tp-blocks__key {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--fx-text-3);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.tp-blocks__side {
+    padding: 1.2rem 1.3rem 1.15rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 22px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+
+    &--us {
+        border-color: var(--tp-us-border);
+        background: var(--tp-us-bg), var(--fx-surface);
+    }
+}
+
+.tp-blocks__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.tp-blocks__name {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--fx-text);
+    font-size: 1.05rem;
+    font-weight: 800;
+
+    img {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.tp-blocks__total {
+    margin: 0;
+    color: var(--fx-text);
+    font-size: 1.65rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+.tp-blocks__side--us .tp-blocks__total {
+    background: var(--fx-grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tp-squares {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.tp-square {
+    display: inline-block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--fx-text-3);
+
+    // API Maker : the green of the brand, plain, so that a small square still reads as it
+    &[data-tone="0"] { background: var(--fx-accent); }
+
+    &--key {
+        width: 14px;
+        height: 14px;
+        background: var(--fx-text-3);
+    }
+}
+
+@for $i from 1 through 14 {
+    .tp-square[data-tone="#{$i}"] { background: var(--tp-tone-#{$i}); }
+}
+
+.tp-blocks__legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 0.5rem 1.4rem;
+    margin: 1rem 0 0;
+    padding: 0.95rem 0 0;
+    border-top: 1px dashed var(--fx-border);
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-size: 0.84rem;
+    }
+
+    .tp-square {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+    }
+}
+
+.tp-blocks__part {
+    flex: 1;
+    min-width: 0;
+    color: var(--fx-text-3);
+
+    b {
+        color: var(--fx-text);
+        font-weight: 700;
+    }
+
+    // Angular drops the space between two tags : the role keeps its distance here
+    span { margin-left: 0.35rem; }
+}
+
+.tp-blocks__mb {
+    color: var(--fx-text-2);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+// Where the browser ties animations to the scroll : bars grow and squares pop in as they come into view
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .tp-duel__fill {
+            animation: tp-grow linear both;
+            animation-range: entry 5% cover 35%;
+            animation-timeline: view();
+        }
+
+        .tp-squares .tp-square {
+            animation: tp-pop linear both;
+            animation-range: entry 0% entry 90%;
+            animation-timeline: view();
+        }
+    }
+}
+
+@keyframes tp-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes tp-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+// ── Specs and the steps of a method ───────────────────────────
+.tp-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.tp-spec {
+    padding: 1rem 1.1rem 1.05rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 16px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+
+    dt {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-bottom: 0.5rem;
+        color: var(--fx-text-3);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+    }
+
+    dd {
+        margin: 0;
+        color: var(--fx-text-2);
+        font-size: 0.9rem;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+}
+
+.tp-spec__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--fx-grad-soft);
+    color: var(--fx-accent-2);
+    font-size: 0.82rem;
+}
+
+.tp-method {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.1rem;
+    max-width: 1180px;
+    margin: 2.2rem auto 0;
+    padding: 0;
+    list-style: none;
+
+    // The thread joining the steps
+    &::before {
+        content: '';
+        position: absolute;
+        top: 1.2rem;
+        right: 10%;
+        left: 1.2rem;
+        height: 2px;
+        background: linear-gradient(90deg, var(--fx-accent), var(--fx-accent-2));
+        opacity: 0.3;
+    }
+}
+
+.tp-method__step { position: relative; }
+
+.tp-method__num {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--fx-grad);
+    box-shadow: 0 10px 20px -10px rgba(3, 128, 208, 0.7);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.tp-method__title {
+    margin: 0.75rem 0 0.3rem;
+    color: var(--fx-text);
+    font-size: 0.96rem;
+    font-weight: 800;
+}
+
+.tp-method__text {
+    margin: 0;
+    color: var(--fx-text-2);
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+// The page as Markdown, under the sources : opened by a click (role="link", no href), so the hand of a link
+.tp-toc__link--md,
+.tp-md a[role='link'] {
+    cursor: pointer;
+}
+
+// The page as Markdown, under the sources
+.tp-md {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 1080px;
+    margin: 1rem auto 0;
+    color: var(--fx-text-3);
+    font-size: 0.86rem;
+
+    i {
+        color: var(--fx-text-2);
+        font-size: 1.1rem;
+    }
+
+    a {
+        color: var(--fx-accent-2);
+        font-weight: 700;
+        text-decoration: underline;
+
+        &:hover { color: var(--fx-accent); }
+    }
+}
+
+// ── The database of a race : a button a database, its logo on a light tile ─────
+.tp-sets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0 0 1.15rem;
+    padding: 0 0 1.1rem;
+    border-bottom: 1px solid var(--fx-border);
+}
+
+.tp-sets__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 1.05rem 0.4rem 0.45rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 14px;
+    background: var(--fx-surface-2);
+    color: var(--fx-text-2);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+        color: var(--fx-text);
+        transform: translateY(-1px);
+    }
+
+    &.is-active {
+        border-color: var(--tp-us-border);
+        background: var(--tp-us-bg), var(--fx-surface);
+        box-shadow: 0 12px 24px -18px rgba(3, 128, 208, 0.9);
+        color: var(--fx-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fx-ring);
+        outline-offset: 2px;
+    }
+}
+
+.tp-sets__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--tp-logo-border);
+    border-radius: 9px;
+    background: var(--tp-logo-bg);
+
+    img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+    }
+}
+
+// ── Tries : the settings another product tried, the kept one marked ─────────────
+.tp-tries {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 22px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+}
+
+.tp-tries__list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-try {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 0.9rem 1rem 0.85rem 0.85rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 16px;
+    background: var(--fx-surface-2);
+
+    // The settings of the measured runs : the green of a lead, as its badge
+    &--kept {
+        border-color: var(--tp-lead-border);
+        background: linear-gradient(var(--tp-lead-bg), var(--tp-lead-bg)), var(--fx-surface);
+    }
+}
+
+.tp-try__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 50%;
+    background: var(--fx-surface);
+    color: var(--fx-text-3);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.tp-try--kept .tp-try__num {
+    border-color: var(--tp-lead-border);
+    background: var(--tp-lead-bg);
+    color: var(--tp-lead-text);
+}
+
+.tp-try__body {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.tp-try__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    margin: 0.3rem 0 0;
+    color: var(--fx-text);
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.tp-try__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    code {
+        display: inline-block;
+        padding: 0.14rem 0.5rem;
+        border: 1px solid var(--fx-border);
+        border-radius: 7px;
+        background: var(--fx-surface);
+        color: var(--fx-text-2);
+        font-size: 0.74rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+}
+
+.tp-try__bars {
+    display: grid;
+    gap: 4px;
+}
+
+// The bars of a try : the first measure thick, the second thin under it
+.tp-try__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 18px;
+
+    .tp-race__fill { height: 14px; }
+
+    &--second .tp-race__fill {
+        height: 9px;
+        background: var(--tp-them-2);
+    }
+}
+
+.tp-try__text {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    color: var(--fx-text-3);
+    font-size: 0.78rem;
+
+    i {
+        color: var(--fx-accent-2);
+        font-size: 0.85em;
+    }
+}
+
+// API Maker beside them : its numbers with the defaults of its installer
+.tp-tries__us {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.2rem;
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--tp-us-border);
+    border-radius: 18px;
+    background: var(--tp-us-bg), var(--fx-surface);
+}
+
+.tp-tries__us-logo {
+    flex: none;
+    width: 40px;
+    height: 40px;
+}
+
+.tp-tries__us-body {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.tp-tries__us-label {
+    margin: 0;
+    color: var(--fx-text-3);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tp-tries__us-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.4rem;
+    margin: 0.2rem 0 0;
+}
+
+// The gap keeps the number and its words apart : Angular drops the space between two tags
+.tp-tries__us-value {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+
+    strong {
+        background: var(--fx-grad-text);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-size: 1.6rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+    }
+
+    span {
+        color: var(--fx-text-3);
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .tp-tries { padding: 1.1rem 1rem; }
+
+    .tp-try {
+        grid-template-columns: 1.8rem minmax(0, 1fr);
+        gap: 0.65rem;
+        padding: 0.85rem 0.85rem 0.8rem 0.7rem;
+    }
+
+    .tp-try__num {
+        width: 1.8rem;
+        height: 1.8rem;
+    }
+
+    .tp-sets__btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    // Three databases on one row : each logo above its name
+    .tp-sets {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        gap: 0.4rem;
+    }
+
+    .tp-sets__btn {
+        flex-direction: column;
+        gap: 0.3rem;
+        padding: 0.55rem 0.3rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    // The switch of a race : its buttons fill the width, a wrapped one starts a row of its own
+    .tp-seg {
+        display: flex;
+        width: 100%;
+        border-radius: 16px;
+    }
+
+    .tp-seg__btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .tp-duels,
+    .tp-duels--three,
+    .tp-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    // The steps of a path, one under the other, the wires down
+    .tp-path__hops {
+        flex-direction: column;
+        gap: 1.7rem;
+    }
+
+    // A step : its icon on the left, its words beside it
+    .tp-hop {
+        display: grid;
+        flex: none;
+        grid-template-columns: 38px minmax(0, 1fr);
+        align-items: start;
+        gap: 0.15rem 0.85rem;
+        max-width: none;
+
+        .tp-hop__icon {
+            grid-row: span 3;
+            margin: 0;
+        }
+
+        .tp-hop__tags {
+            grid-column: 2;
+            padding-top: 0.3rem;
+        }
+
+        // The wire comes down to the middle of the icon
+        & + &::before {
+            top: -1.7rem;
+            left: calc(0.85rem + 18px);
+            width: 2px;
+            height: 1.7rem;
+            background: repeating-linear-gradient(180deg, var(--fx-text-3) 0 6px, transparent 6px 10px);
+        }
+
+        & + &::after {
+            top: -0.65rem;
+            left: calc(0.85rem + 14px);
+            border-color: transparent;
+            border-top-color: var(--fx-text-3);
+        }
+    }
+
+    @keyframes tp-flow {
+        to { background-position: 0 10px; }
+    }
+
+    // The steps of a method, one under the other
+    .tp-method {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+
+        &::before {
+            top: 1.2rem;
+            right: auto;
+            bottom: 1.2rem;
+            left: 1.15rem;
+            width: 2px;
+            height: auto;
+            background: linear-gradient(180deg, var(--fx-accent), var(--fx-accent-2));
+        }
+    }
+
+    .tp-method__step {
+        display: grid;
+        grid-template-columns: 2.4rem minmax(0, 1fr);
+        column-gap: 1rem;
+
+        .tp-method__num { grid-row: span 2; }
+    }
+
+    .tp-method__title { margin-top: 0.4rem; }
+}
+
+@media (max-width: 767.98px) {
+    .tp-race { padding: 1.1rem 1rem 1rem; }
+
+    // A row : its name and the badge, then the bars under them
+    .tp-race__row {
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        .tp-race__label { grid-column: 1; }
+        .tp-race__factor { grid-column: 2; grid-row: 1; }
+        .tp-race__bars { grid-column: 1 / -1; }
+    }
+
+    .tp-path,
+    .tp-blocks__side { padding: 1.05rem 1rem; }
+}
+
+@media (max-width: 575.98px) {
+    .tp-duels,
+    .tp-duels--three,
+    .tp-specs { grid-template-columns: minmax(0, 1fr); }
+
+    // A card of a duel on a phone : its two products side by side, half the height
+    .tp-duel {
+        gap: 0.8rem;
+        padding: 1rem 1rem 0.9rem;
+    }
+
+    .tp-duel__sides {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1rem;
+    }
+
+    .tp-duel__side--us .tp-duel__value { font-size: 1.5rem; }
+
+    // Three products : API Maker on its own row, the two others side by side under it
+    .tp-duels--many .tp-duel__side--us { grid-column: 1 / -1; }
+
+    .tp-blocks__legend { grid-template-columns: minmax(0, 1fr); }
+
+    .tp-square {
+        width: 13px;
+        height: 13px;
+    }
+}

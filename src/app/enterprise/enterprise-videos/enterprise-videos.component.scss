@@ -1,0 +1,46 @@
+// /enterprise/videos : the look of /videos (its hub and the parts of its course), with the bar of links of Enterprise
+.ev-hero { z-index: 21; }
+
+.ev-stats {
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    max-width: 470px;
+}
+
+.ev-series { padding-top: 0; }
+
+// The band of the bar is the one of this section
+.ev-bar { --fo-section: var(--vx-section-alt); }
+
+.ev-tools {
+    display: flex;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin: 1.4rem 0 1rem;
+}
+
+.ev-watched {
+    display: flex;
+    flex: 0 1 380px;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0;
+    color: var(--vx-text-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ev-part { scroll-margin-top: 146px; }
+
+// The cards of a part fill its row
+.ev-videos:not(.co-videos--list) { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+@media (max-width: 575.98px) {
+    .ev-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        li:last-child { grid-column: 1 / -1; }
+    }
+
+    .ev-watched { flex: 1 1 auto; }
+}

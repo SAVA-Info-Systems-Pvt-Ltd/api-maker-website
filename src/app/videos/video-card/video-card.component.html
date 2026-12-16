@@ -1,0 +1,56 @@
+<a class="vc" [class.vc--row]="row" [class.vc--list]="list && !row" [class.vc--current]="current" [class.vc--opening]="opening"
+   [routerLink]="path" [state]="state" [attr.aria-current]="current ? 'page' : null" [attr.aria-busy]="opening || null"
+   (pointerdown)="warm()">
+    @if (list && !row) {
+        <!-- The number of the video in the course, as the first column of the list -->
+        <span class="vc__num vc__num--col"><span class="visually-hidden">Video </span>{{ video.number }}</span>
+    }
+    <span class="vc__thumb">
+        <!-- Low priority : the cards are never the main image of a page, they leave the line to the player's poster -->
+        <img [src]="small" [attr.srcset]="row || list ? null : srcset" [attr.sizes]="row || list ? null : sizes" alt="" width="640" height="360"
+             loading="lazy" decoding="async" fetchpriority="low">
+        <span class="vc__play" aria-hidden="true"><i class="fa-solid" [class.fa-play]="!current" [class.fa-chart-simple]="current"></i></span>
+        <!-- The length, or what is left of a video started : on every card -->
+        @if (left) {
+            <span class="vc__time vc__time--left">{{ left }}</span>
+        } @else {
+            <span class="vc__time"><span class="visually-hidden">Length </span>{{ length }}</span>
+        }
+        @if (watched) {
+            <span class="vc__watched"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="vc__watched-text"> Watched</span></span>
+        } @else if (percent > 0) {
+            <span class="vc__bar" aria-hidden="true"><span [style.width.%]="percent"></span></span>
+        }
+    </span>
+    <span class="vc__body">
+        <span class="vc__top">
+            @if (!list || row) {
+                <span class="vc__num"><span class="visually-hidden">Video </span>{{ video.number }}</span>
+            }
+            <span class="vc__label">{{ current ? 'Now playing' : video.label }}</span>
+            @if (note) {
+                <span class="vc__note">{{ note }}</span>
+            }
+        </span>
+        @if (heading) {
+            <h3 class="vc__title">{{ video.title }}</h3>
+        } @else {
+            <span class="vc__title">{{ video.title }}</span>
+        }
+        @if (hook && !list) {
+            <span class="vc__hook">{{ video.hook }}</span>
+        }
+        @if (!row) {
+            <span class="vc__meta">
+                <span><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ list ? readLength : length }}</span>
+                @if (resume) {
+                    <span class="vc__left"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Resume at {{ resume }}</span>
+                } @else if (watched) {
+                    <span class="vc__done"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Watched</span>
+                } @else if (video.chapters) {
+                    <span class="vc__chapters"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> {{ video.chapters }} chapters</span>
+                }
+            </span>
+        }
+    </span>
+</a>

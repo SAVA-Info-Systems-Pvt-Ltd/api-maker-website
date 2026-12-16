@@ -1,0 +1,229 @@
+// ── Hero : the claim, four numbers from the data files, where to check them ──
+.bhero {
+    display: block;
+    color: #fff;
+    overflow: hidden;
+    padding-top: calc(81px + 3.5rem);
+    padding-bottom: 3rem;
+
+    // a faint grid, like a chart behind the numbers
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+        pointer-events: none;
+    }
+
+    .container { position: relative; }
+}
+
+.bhero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+}
+
+.bhero__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 5px 14px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+
+    i { color: #4ade80; }
+}
+
+.bhero h1 {
+    margin: 0 0 1rem;
+    color: #fff;
+    font-size: clamp(1.9rem, 1.3rem + 2vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+}
+
+.bhero__accent {
+    white-space: nowrap;
+    background: linear-gradient(135deg, #4ade80 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bhero__sub {
+    max-width: 640px;
+    margin: 0 0 1.5rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.bhero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.bhero__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+
+    &:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+    &:focus-visible { outline: 2px solid #4ade80; outline-offset: 2px; }
+
+    i { font-size: 0.8rem; opacity: 0.85; }
+}
+
+.bhero__btn--main {
+    background: #16a34a;
+    border-color: #16a34a;
+
+    &:hover { background: #15803d; border-color: #15803d; transform: translateY(-1px); }
+}
+
+.bhero__fleet {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9rem;
+    text-decoration: none;
+
+    &:hover { color: #fff; text-decoration: underline; }
+    i { font-size: 0.75rem; }
+}
+
+// How it is tested : the right column of the hero
+.bhero__setup {
+    padding: 1.4rem 1.5rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(6px);
+
+    h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 1rem;
+        color: #86efac;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    ul { list-style: none; margin: 0; padding: 0; }
+
+    li {
+        display: flex;
+        gap: 0.85rem;
+        padding: 0.7rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+        &:first-child { border-top: 0; padding-top: 0; }
+        &:last-child { padding-bottom: 0; }
+
+        > i {
+            flex: none;
+            width: 2rem;
+            height: 2rem;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: rgba(74, 222, 128, 0.14);
+            color: #4ade80;
+            font-size: 0.85rem;
+        }
+    }
+
+    b { display: block; color: #fff; font-size: 0.95rem; font-weight: 600; }
+    span { display: block; margin-top: 0.15rem; color: rgba(255, 255, 255, 0.68); font-size: 0.85rem; line-height: 1.45; }
+}
+
+// the explorer, below the fixed site header when scrolled to
+.bpage__results { scroll-margin-top: 90px; }
+
+@media (max-width: 991px) {
+    .bhero__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+
+@media (max-width: 480px) {
+    .bhero__btn { flex: 1 1 100%; justify-content: center; }
+}
+
+.bpage__lean {
+    max-width: 1000px;
+    padding: 1rem 0 3.5rem;
+
+    h2 {
+        margin: 0 0 0.5rem;
+        text-align: center;
+        font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+        color: var(--text-heading);
+    }
+}
+
+.bpage__lean-lead {
+    max-width: 720px;
+    margin: 0 auto 1.75rem;
+    text-align: center;
+    color: var(--text-medium);
+    line-height: 1.6;
+}
+
+.bpage__lean-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.1rem 1.25rem;
+        border: 1px solid var(--border-col);
+        border-radius: 14px;
+        background: var(--bg-white);
+    }
+
+    i { color: var(--clr-primary); font-size: 1.1rem; }
+    strong { color: var(--text-heading); }
+    span { color: var(--text-medium); font-size: 0.95rem; line-height: 1.5; }
+}
+
+@media (max-width: 767px) {
+    .bpage__lean-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+// Load tested live, on video : between the results and why it stays small
+.bpage__watch {
+    padding: 4rem 0;
+}

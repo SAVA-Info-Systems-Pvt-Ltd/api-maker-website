@@ -1,0 +1,413 @@
+<section class="bmk" aria-labelledby="bmk-title">
+    <div class="container">
+        <header class="bmk__head">
+            <span class="section-chip"><i class="fa-regular fa-star" aria-hidden="true"></i> Performance</span>
+            <h2 id="bmk-title" class="bmk__title">Every server, <span class="bmk__accent">measured</span></h2>
+            @if (mode() === 'api') {
+                <p class="bmk__sub">Load tests on {{ servers.length }} Linode servers, from a {{ '$' + smallest.price }} one with {{ smallest.vcpus }} vCPU
+                    and {{ smallest.ramGB }} GB of RAM up to {{ mostVcpus }} vCPUs, shared and dedicated CPU, with MongoDB,
+                    PostgreSQL or MySQL and Redis on the same machine. You can deploy API Maker on any cloud provider.</p>
+            } @else {
+                <p class="bmk__sub">The same {{ wsServers.length }} Linode servers, filled with WebSocket clients until they held no more :
+                    {{ format(wsSmallest.clients) }} clients connected at once on {{ wsSmallest.vcpus }} vCPU and {{ wsSmallest.ramGB }} GB,
+                    {{ format(wsLargest.clients) }} on {{ wsLargest.vcpus }} vCPUs and {{ wsLargest.ramGB }} GB, each with both tokens and a subscription of its own.</p>
+            }
+        </header>
+
+        <!-- The two halves of the section -->
+        <div class="bmk-mode" role="tablist" aria-label="What was measured" (keydown)="onModeKey($event)">
+            <button type="button" role="tab" class="bmk-mode__tab" data-mode="api" id="bmk-mode-api" aria-controls="bmk-half"
+                [class.is-active]="mode() === 'api'" [attr.aria-selected]="mode() === 'api'" [attr.tabindex]="mode() === 'api' ? 0 : -1" (click)="mode.set('api')">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                <span><b>REST APIs</b><small>requests per second</small></span>
+            </button>
+            <button type="button" role="tab" class="bmk-mode__tab" data-mode="ws" id="bmk-mode-ws" aria-controls="bmk-half"
+                [class.is-active]="mode() === 'ws'" [attr.aria-selected]="mode() === 'ws'" [attr.tabindex]="mode() === 'ws' ? 0 : -1" (click)="mode.set('ws')">
+                <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
+                <span><b>WebSockets</b><small>clients connected at once</small></span>
+            </button>
+        </div>
+
+        <div id="bmk-half" role="tabpanel" [attr.aria-labelledby]="'bmk-mode-' + mode()">
+        @if (mode() === 'api') {
+            <!-- One tab per server : the bar is get all on MongoDB, public -->
+            <div class="bmk-tabs" role="tablist" aria-label="Server measured" (keydown)="onTabKey($event)">
+                @for (k of kinds; track k.kind) {
+                    <div class="bmk-tabs__group" role="presentation">
+                        <span class="bmk-tabs__kind" aria-hidden="true">
+                            <i class="fa-solid" [class.fa-users]="k.kind === 'shared'" [class.fa-microchip]="k.kind === 'dedicated'"></i>{{ k.label }}
+                        </span>
+                        <div class="bmk-tabs__row" role="presentation">
+                            @for (item of serversOf(k.kind); track item.server.slug) {
+                                <button type="button" role="tab" class="bmk-tab" [attr.data-index]="item.index"
+                                    [class.is-active]="selected() === item.index" [attr.aria-selected]="selected() === item.index"
+                                    [attr.tabindex]="selected() === item.index ? 0 : -1" aria-controls="bmk-panel" [id]="'bmk-tab-' + item.index"
+                                    [attr.aria-label]="item.server.vcpus + ' vCPU, ' + item.server.ramGB + ' GB, ' + k.label + ', ' + format(item.server.databases[0].getAll) + ' requests per second for get all on MongoDB'"
+                                    (click)="select(item.index)">
+                                    <span class="bmk-tab__meter" aria-hidden="true"><span [style.height.%]="item.h"></span></span>
+                                    <span class="bmk-tab__text">
+                                        <b>{{ item.server.vcpus }} vCPU</b>
+                                        <small>{{ item.server.ramGB }} GB · {{ '$' + item.server.price }}/mo</small>
+                                        <em>{{ compact(item.server.databases[0].getAll) }} req/s</em>
+                                    </span>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            <p class="bmk-tabs__note">Each tab : get all on MongoDB, public, requests per second. Choose a server to see every database.</p>
+
+            <div class="bmk__panel" id="bmk-panel" role="tabpanel" [attr.aria-labelledby]="'bmk-tab-' + selected()">
+                <div class="bmk__grid">
+                    <!-- Requests per second by database -->
+                    <figure class="bmk-chart">
+                        <div class="bmk-chart__top">
+                            <figcaption>
+                                <strong>Requests per second</strong>
+                                <span>{{ apiLabel() }}</span>
+                            </figcaption>
+                            <div class="bmk-seg" role="group" aria-label="API measured">
+                                <button type="button" [class.is-active]="api() === 'getAll'" [attr.aria-pressed]="api() === 'getAll'" (click)="setApi('getAll')">Get all</button>
+                                <button type="button" [class.is-active]="api() === 'getById'" [attr.aria-pressed]="api() === 'getById'" (click)="setApi('getById')">Get by id</button>
+                            </div>
+                        </div>
+
+                        <ul class="bmk-legend">
+                            <li><i class="bmk-key bmk-key--plain" aria-hidden="true"></i>No cache</li>
+                            <li><i class="bmk-key bmk-key--cached" aria-hidden="true"></i>With Redis cache</li>
+                            <li class="bmk-legend__scale">One scale for every server</li>
+                        </ul>
+
+                        <div class="bmk-plot" role="img" [attr.aria-label]="'Requests per second, ' + apiLabel() + ', by database, without and with cache'">
+                            <div class="bmk-plot__axis" aria-hidden="true">
+                                @for (tick of ticks; track tick) {
+                                    <span class="bmk-plot__tick" [style.bottom.%]="(tick / max) * 100">{{ thousands(tick) }}</span>
+                                }
+                            </div>
+                            <div class="bmk-plot__area">
+                                <div class="bmk-plot__lines" aria-hidden="true">
+                                    @for (tick of ticks; track tick) {
+                                        <span class="bmk-plot__grid" [class.is-base]="tick === 0" [style.bottom.%]="(tick / max) * 100"></span>
+                                    }
+                                </div>
+                                @for (bar of bars(); track bar.db.key) {
+                                    <div class="bmk-group">
+                                        <div class="bmk-group__bars">
+                                            <span class="bmk-bar bmk-bar--plain" tabindex="0" [style.height.%]="bar.plainH"
+                                                [attr.aria-label]="bar.db.name + ', no cache: ' + format(bar.plain) + ' requests per second'">
+                                                <span class="bmk-bar__value" aria-hidden="true">{{ compact(bar.plain) }}</span>
+                                                <span class="bmk-tip" aria-hidden="true"><b>{{ format(bar.plain) }}</b> req/s · no cache</span>
+                                            </span>
+                                            <span class="bmk-bar bmk-bar--cached" tabindex="0" [style.height.%]="bar.cachedH"
+                                                [attr.aria-label]="bar.db.name + ', with Redis cache: ' + format(bar.cached) + ' requests per second'">
+                                                <span class="bmk-bar__value" aria-hidden="true">{{ compact(bar.cached) }}</span>
+                                                <span class="bmk-tip" aria-hidden="true"><b>{{ format(bar.cached) }}</b> req/s · Redis cache</span>
+                                            </span>
+                                        </div>
+                                        <span class="bmk-group__label">{{ bar.db.name }}</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <button type="button" class="bmk-chart__table-btn" (click)="showTable.set(!showTable())" [attr.aria-expanded]="showTable()">
+                            <i class="fa-solid fa-table" aria-hidden="true"></i>{{ showTable() ? 'Hide the numbers' : 'Show the numbers' }}
+                        </button>
+                        @if (showTable()) {
+                            <div class="bmk-table-wrap">
+                                <table class="bmk-table">
+                                    <thead>
+                                        <tr><th>Server</th>@for (d of servers[0].databases; track d.key) {<th>{{ d.name }}</th>}</tr>
+                                    </thead>
+                                    <tbody>
+                                        @for (s of servers; track s.slug; let i = $index) {
+                                            <tr [class.is-active]="i === selected()">
+                                                <td>{{ s.vcpus }} vCPU {{ s.kind }} · {{ s.ramGB }} GB</td>
+                                                @for (d of s.databases; track d.key) {
+                                                    <td>{{ format(api() === 'getAll' ? d.getAll : d.getById) }}<small>{{ format(api() === 'getAll' ? d.getAllCached : d.getByIdCached) }} cached</small></td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </figure>
+
+                    <!-- How it was measured -->
+                    <aside class="bmk-how">
+                        <h3 class="bmk-how__title"><i class="fa-solid fa-flask" aria-hidden="true"></i> How it was measured</h3>
+                        <ul class="bmk-how__facts">
+                            <li><i class="fa-solid fa-table-cells" aria-hidden="true"></i><span><b>10 rows × 10 columns</b> read by each call</span></li>
+                            <li><i class="fa-solid fa-database" aria-hidden="true"></i><span><b>MongoDB 8, PostgreSQL 18, MySQL 8.4</b> and Redis, on the same server</span></li>
+                            <li><i class="fa-solid fa-cloud" aria-hidden="true"></i><span><b>{{ server().plan }}</b>, {{ server().vcpus }} {{ server().kind }} vCPU{{ server().vcpus > 1 ? 's' : '' }}, {{ server().cpu }}, Mumbai</span></li>
+                            <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><b>{{ date }}</b>, {{ run.rounds }} rounds of {{ run.duration }} seconds per API, the {{ run.kept }}</span></li>
+                            <li><i class="fa-solid fa-link" aria-hidden="true"></i><span>Dataset : <a class="bmk-how__url" [href]="run.dataset" target="_blank" rel="noopener">{{ run.dataset }}</a></span></li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><b>{{ short(totalRequests) }} requests</b> on {{ servers.length }} servers, {{ format(totalErrors) }} errors</span></li>
+                        </ul>
+                        <div class="bmk-how__code">
+                            <span class="bmk-how__file">autocannon · {{ run.connections }} connections · from a second server</span>
+                            <pre><code><span class="bmk-c-fn">autocannon</span> <span class="bmk-c-flag">-c</span> {{ run.connections }} <span class="bmk-c-flag">-d</span> {{ run.duration }} <span class="bmk-c-str">"http://&lt;server&gt;:38246/api/schema/bench/mongodb/am_bench/customers_public"</span></code></pre>
+                        </div>
+                        <div class="bmk-how__links">
+                            <a href="/json/benchmark_dataset.json" target="_blank" rel="noopener" class="bmk-how__btn bmk-how__btn--primary" download="benchmark_dataset.json">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i> Dataset
+                            </a>
+                            <a [href]="report()" target="_blank" rel="noopener" class="bmk-how__btn">
+                                <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Report of this server
+                            </a>
+                            <a [href]="docs + '/summary.html'" target="_blank" rel="noopener" class="bmk-how__btn">
+                                <i class="fa-solid fa-chart-column" aria-hidden="true"></i> All results
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- What autocannon printed for the bar of the tab : get all, MongoDB, public -->
+                <div class="bmk-out">
+                    <button type="button" class="bmk-chart__table-btn" (click)="showOutput.set(!showOutput())" [attr.aria-expanded]="showOutput()" aria-controls="bmk-out-term">
+                        <i class="fa-solid fa-terminal" aria-hidden="true"></i>{{ showOutput() ? 'Hide' : 'Show' }} the autocannon output · get all, MongoDB, {{ server().vcpus }} {{ server().kind }} vCPU{{ server().vcpus > 1 ? 's' : '' }}
+                    </button>
+                    @if (showOutput()) {
+                        <div class="bmk-term" id="bmk-out-term">
+                            <div class="bmk-term__bar" aria-hidden="true"><i></i><i></i><i></i><span>autocannon · {{ server().plan }} · get all, public · MongoDB</span></div>
+                            <pre tabindex="0"><code>{{ server().getAllOutput }}</code></pre>
+                            <a class="bmk-term__more" [href]="report() + '#get-all'" target="_blank" rel="noopener">Every API of this server, with its full output <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    }
+                </div>
+
+                <!-- Each database, and the server -->
+                <ul class="bmk-servers">
+                    @for (db of server().databases; track db.key) {
+                        <li class="bmk-server">
+                            <div class="bmk-server__head">
+                                <span class="bmk-server__chip"><i class="fa-solid fa-database" aria-hidden="true"></i>{{ db.name }}</span>
+                                <span class="bmk-server__plan">{{ server().vcpus }} vCPU</span>
+                            </div>
+                            <p class="bmk-server__value">{{ format(db.getAll) }}<small>req/s</small></p>
+                            <p class="bmk-server__cached"><i class="fa-solid fa-bolt" aria-hidden="true"></i>{{ format(db.getAllCached) }} req/s with Redis cache</p>
+                            <dl class="bmk-server__rows">
+                                <div><dt>Get by id</dt><dd>{{ format(db.getById) }} req/s</dd></div>
+                                <div><dt>Both tokens</dt><dd>{{ format(db.getAllTokens) }} req/s</dd></div>
+                                <div><dt>Custom API</dt><dd>{{ format(db.custom) }} req/s</dd></div>
+                                <div><dt>Custom API, sandbox</dt><dd>{{ format(db.customSandbox) }} req/s</dd></div>
+                                <div><dt>Pre hook, both tokens</dt><dd>{{ format(db.preHook) }} req/s</dd></div>
+                                <div><dt>Stream</dt><dd>{{ format(db.stream) }} req/s</dd></div>
+                                <div><dt>Get all in {{ run.duration }} s</dt><dd>{{ short(db.getAllRequests) }} requests</dd></div>
+                            </dl>
+                        </li>
+                    }
+                    <li class="bmk-server">
+                        <div class="bmk-server__head">
+                            <span class="bmk-server__chip"><i class="fa-solid fa-microchip" aria-hidden="true"></i>{{ server().vcpus }} vCPU · {{ server().ramGB }} GB</span>
+                            <span class="bmk-server__plan">{{ '$' + server().price }}<small>/mo</small></span>
+                        </div>
+                        <p class="bmk-server__value">{{ server().apiMakerMB }}<small>MB</small></p>
+                        <p class="bmk-server__cached"><i class="fa-solid fa-memory" aria-hidden="true"></i>API Maker at rest, its sandboxes beside it</p>
+                        <dl class="bmk-server__rows">
+                            <div><dt>Under load</dt><dd>{{ server().apiMakerPeakMB }} MB at most</dd></div>
+                            <div><dt>CPU</dt><dd>{{ server().kind === 'shared' ? 'Shared' : 'Dedicated' }}</dd></div>
+                            <div><dt>Requests</dt><dd>{{ short(server().requests) }}</dd></div>
+                            <div><dt>Errors</dt><dd>{{ format(server().errors) }}</dd></div>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+        } @else {
+            <!-- One tab per server : the bar is the clients it held at once -->
+            <div class="bmk-tabs" role="tablist" aria-label="Server measured" (keydown)="onWsTabKey($event)">
+                @for (k of wsKinds; track k.kind) {
+                    <div class="bmk-tabs__group" role="presentation">
+                        <span class="bmk-tabs__kind" aria-hidden="true">
+                            <i class="fa-solid" [class.fa-users]="k.kind === 'shared'" [class.fa-microchip]="k.kind === 'dedicated'"></i>{{ k.label }}
+                        </span>
+                        <div class="bmk-tabs__row" role="presentation">
+                            @for (item of wsServersOf(k.kind); track item.server.slug) {
+                                <button type="button" role="tab" class="bmk-tab" [attr.data-index]="item.index"
+                                    [class.is-active]="wsSelected() === item.index" [attr.aria-selected]="wsSelected() === item.index"
+                                    [attr.tabindex]="wsSelected() === item.index ? 0 : -1" aria-controls="bmk-ws-panel" [id]="'bmk-ws-tab-' + item.index"
+                                    [attr.aria-label]="item.server.vcpus + ' vCPU, ' + item.server.ramGB + ' GB, ' + k.label + ', ' + format(item.server.clients) + ' WebSocket clients connected at once'"
+                                    (click)="wsSelected.set(item.index)">
+                                    <span class="bmk-tab__meter" aria-hidden="true"><span [style.height.%]="item.h"></span></span>
+                                    <span class="bmk-tab__text">
+                                        <b>{{ item.server.vcpus }} vCPU</b>
+                                        <small>{{ item.server.ramGB }} GB · {{ '$' + item.server.price }}/mo</small>
+                                        <em>{{ clients(item.server.clients) }} clients</em>
+                                    </span>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            <p class="bmk-tabs__note">Each tab : WebSocket clients connected at once, each with both tokens and a subscription. Choose a server.</p>
+
+            <div class="bmk__panel" id="bmk-ws-panel" role="tabpanel" [attr.aria-labelledby]="'bmk-ws-tab-' + wsSelected()">
+                <div class="bmk__grid">
+                    <!-- The clients the server held, and its memory with all of them connected -->
+                    <figure class="bmk-chart bmk-ws">
+                        <div class="bmk-chart__top">
+                            <figcaption>
+                                <strong>WebSocket clients connected at once</strong>
+                                <span>{{ ws().vcpus }} {{ ws().kind }} vCPU{{ ws().vcpus > 1 ? 's' : '' }}, {{ ws().ramGB }} GB · MongoDB and Redis on the same server</span>
+                            </figcaption>
+                        </div>
+                        <p class="bmk-ws__big">{{ format(ws().clients) }}<small>clients, each with both tokens and a subscription</small></p>
+                        <p class="bmk-ws__why"><i class="fa-solid fa-memory" aria-hidden="true"></i>{{ wsLimit() }}</p>
+
+                        <div class="bmk-ws__bar" role="img"
+                            [attr.aria-label]="'Memory of the server with ' + format(ws().clients) + ' clients connected : ' + format(ws().usedFullMB) + ' MB of ' + format(ws().ramUsableMB) + ' MB used, ' + format(ws().apiMakerFullMB) + ' MB of it by API Maker'">
+                            @for (part of wsMemory(); track part.key) {
+                                <span class="bmk-ws__seg" [class]="'bmk-ws__seg bmk-ws__seg--' + part.key" [style.width.%]="part.pct" [attr.title]="part.label + ' : ' + format(part.mb) + ' MB'"></span>
+                            }
+                        </div>
+                        <ul class="bmk-ws__legend">
+                            @for (part of wsMemory(); track part.key) {
+                                <li><i [class]="'bmk-ws__key bmk-ws__seg--' + part.key" aria-hidden="true"></i>{{ part.label }}<b>{{ format(part.mb) }} MB</b></li>
+                            }
+                        </ul>
+
+                        <!-- Every server on one scale : a row chooses its server -->
+                        <div class="bmk-ws__all" role="group" aria-label="WebSocket clients connected at once, every server on one scale">
+                            <span class="bmk-ws__all-title">Every server, on one scale</span>
+                            @for (row of wsBars; track row.server.slug) {
+                                <button type="button" class="bmk-ws__row" [class.is-active]="row.index === wsSelected()" [attr.aria-pressed]="row.index === wsSelected()"
+                                    [attr.aria-label]="row.server.vcpus + ' vCPU, ' + row.server.ramGB + ' GB, ' + row.server.kind + ' CPU : ' + format(row.server.clients) + ' clients'"
+                                    (click)="wsSelected.set(row.index)">
+                                    <span class="bmk-ws__row-label">{{ row.server.vcpus }} vCPU · {{ row.server.ramGB }} GB<small>{{ row.server.kind }}</small></span>
+                                    <span class="bmk-ws__row-track" aria-hidden="true"><span [style.width.%]="row.pct"></span></span>
+                                    <span class="bmk-ws__row-value">{{ format(row.server.clients) }}</span>
+                                </button>
+                            }
+                        </div>
+
+                        <dl class="bmk-ws__facts">
+                            <div><dt>Memory per client</dt><dd>{{ ws().perClientKB }} KB</dd></div>
+                            <div><dt>… API Maker · Linux kernel · Redis</dt><dd>{{ ws().apiMakerKB }} · {{ ws().kernelKB }} · {{ ws().redisKB }} KB</dd></div>
+                            <div><dt>Clients per GB of memory</dt><dd>{{ format(perGb(ws().perClientKB)) }}</dd></div>
+                            <div><dt>API Maker, no client → every client</dt><dd>{{ format(ws().apiMakerRestMB) }} MB → {{ format(ws().apiMakerFullMB) }} MB</dd></div>
+                        </dl>
+                    </figure>
+
+                    <!-- How it was measured -->
+                    <aside class="bmk-how">
+                        <h3 class="bmk-how__title"><i class="fa-solid fa-flask" aria-hidden="true"></i> How it was measured</h3>
+                        <ul class="bmk-how__facts">
+                            <li><i class="fa-solid fa-key" aria-hidden="true"></i><span><b>Both tokens</b> checked for every client : x-am-authorization and x-am-user-authorization</span></li>
+                            <li><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i><span><b>One subscription each</b>, with a condition of its own : a notification for one person</span></li>
+                            <li><i class="fa-solid fa-cloud" aria-hidden="true"></i><span><b>{{ ws().plan }}</b>, {{ ws().vcpus }} {{ ws().kind }} vCPU{{ ws().vcpus > 1 ? 's' : '' }}, {{ ws().cpu }}, Mumbai</span></li>
+                            <li><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><b>{{ wsDate }}</b>, {{ wsRun.duration }} seconds a run, clients added until the server is full</span></li>
+                            <li><i class="fa-solid fa-link" aria-hidden="true"></i><span>Dataset : <a class="bmk-how__url" [href]="wsRun.dataset" target="_blank" rel="noopener">{{ wsRun.dataset }}</a></span></li>
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><b>{{ short(wsClientsLetIn) }} clients</b> let in, <b>{{ short(wsNotifications) }} notifications</b> delivered</span></li>
+                        </ul>
+                        <div class="bmk-how__code">
+                            <span class="bmk-how__file">autocannon · the calls which notify the clients · from a second server</span>
+                            <pre><code><span class="bmk-c-fn">autocannon</span> <span class="bmk-c-flag">-c</span> 100 <span class="bmk-c-flag">-d</span> {{ wsRun.duration }} <span class="bmk-c-flag">-m</span> POST <span class="bmk-c-str">"http://&lt;server&gt;:38246/api/system-api/bench/emit-event-ws"</span></code></pre>
+                        </div>
+                        <div class="bmk-how__links">
+                            <a href="/json/benchmark_dataset.json" target="_blank" rel="noopener" class="bmk-how__btn bmk-how__btn--primary" download="benchmark_dataset.json">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i> Dataset
+                            </a>
+                            <a [href]="wsReport()" target="_blank" rel="noopener" class="bmk-how__btn">
+                                <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Report of this server
+                            </a>
+                            <a [href]="wsDocs + '/scaling.html'" target="_blank" rel="noopener" class="bmk-how__btn">
+                                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Scale to N users
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- What the programs printed for the tab -->
+                <div class="bmk-out">
+                    <button type="button" class="bmk-chart__table-btn" (click)="wsShowOutput.set(!wsShowOutput())" [attr.aria-expanded]="wsShowOutput()" aria-controls="bmk-ws-out-term">
+                        <i class="fa-solid fa-terminal" aria-hidden="true"></i>{{ wsShowOutput() ? 'Hide' : 'Show' }} the outputs · new clients a second, and the emit event API, {{ ws().vcpus }} {{ ws().kind }} vCPU{{ ws().vcpus > 1 ? 's' : '' }}
+                    </button>
+                    @if (wsShowOutput()) {
+                        <div id="bmk-ws-out-term">
+                            <div class="bmk-term">
+                                <div class="bmk-term__bar" aria-hidden="true"><i></i><i></i><i></i><span>WebSocket clients · {{ ws().plan }} · connect with both tokens, subscribe, leave</span></div>
+                                <pre tabindex="0"><code>{{ ws().subscribeOutput }}</code></pre>
+                            </div>
+                            <div class="bmk-term">
+                                <div class="bmk-term__bar" aria-hidden="true"><i></i><i></i><i></i><span>autocannon · {{ ws().plan }} · emit event WS, both tokens : a notification for one person</span></div>
+                                <pre tabindex="0"><code>{{ ws().emitOutput }}</code></pre>
+                                <a class="bmk-term__more" [href]="wsReport() + '#notifications'" target="_blank" rel="noopener">Every run of this server, with its full output <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- New clients, notifications, a full server, several servers -->
+                <ul class="bmk-servers">
+                    <li class="bmk-server">
+                        <div class="bmk-server__head">
+                            <span class="bmk-server__chip"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>New clients</span>
+                            <span class="bmk-server__plan">{{ ws().vcpus }} vCPU</span>
+                        </div>
+                        <p class="bmk-server__value">{{ format(ws().subscribe) }}<small>clients/s</small></p>
+                        <p class="bmk-server__cached"><i class="fa-solid fa-bolt" aria-hidden="true"></i>connect with both tokens and subscribe</p>
+                        <dl class="bmk-server__rows">
+                            <div><dt>Connect only</dt><dd>{{ format(ws().connect) }} clients/s</dd></div>
+                            <div><dt>Can user connect code</dt><dd>{{ format(ws().checked) }} clients/s</dd></div>
+                            <div><dt>… which reads the database</dt><dd>{{ format(ws().checkedDb) }} clients/s</dd></div>
+                            <div><dt>… run in the sandbox</dt><dd>{{ format(ws().checkedSandbox) }} clients/s</dd></div>
+                        </dl>
+                    </li>
+                    <li class="bmk-server">
+                        <div class="bmk-server__head">
+                            <span class="bmk-server__chip"><i class="fa-solid fa-bell" aria-hidden="true"></i>Notifications</span>
+                            <span class="bmk-server__plan">p50</span>
+                        </div>
+                        <p class="bmk-server__value">{{ ws().deliveryP50 }}<small>ms</small></p>
+                        <p class="bmk-server__cached"><i class="fa-solid fa-bolt" aria-hidden="true"></i>from the HTTP call to the client, {{ format(wsRun.pace) }} a second</p>
+                        <dl class="bmk-server__rows">
+                            <div><dt>p99</dt><dd>{{ ws().deliveryP99 }} ms</dd></div>
+                            <div><dt>For one person</dt><dd>{{ format(ws().onePerSecond) }} /s</dd></div>
+                            <div><dt>Broadcast, {{ format(wsRun.broadcastClients) }} clients</dt><dd>{{ format(ws().broadcastPerSecond) }} /s</dd></div>
+                            <div><dt>Inserts, {{ wsRun.tableClients }} clients</dt><dd>{{ format(ws().insertPerSecond) }} /s</dd></div>
+                        </dl>
+                    </li>
+                    <li class="bmk-server">
+                        <div class="bmk-server__head">
+                            <span class="bmk-server__chip"><i class="fa-solid fa-server" aria-hidden="true"></i>A full server</span>
+                            <span class="bmk-server__plan">{{ clients(ws().clients) }}</span>
+                        </div>
+                        <p class="bmk-server__value">{{ format(ws().getAllFull) }}<small>req/s</small></p>
+                        <p class="bmk-server__cached"><i class="fa-solid fa-bolt" aria-hidden="true"></i>get all with both tokens, every client connected</p>
+                        <dl class="bmk-server__rows">
+                            <div><dt>With no client</dt><dd>{{ format(ws().getAll) }} req/s</dd></div>
+                            @if (ws().restartClients > 0) {
+                                <div><dt>API Maker restarts</dt><dd>{{ clients(ws().restartClients) }} clients</dd></div>
+                                <div><dt>… all back after</dt><dd>{{ ws().restartSeconds >= 0 ? ws().restartSeconds + ' s' : 'not in 25 min' }}</dd></div>
+                            }
+                            <div><dt>Failures</dt><dd>{{ format(ws().failures) }}</dd></div>
+                        </dl>
+                    </li>
+                    <li class="bmk-server">
+                        <div class="bmk-server__head">
+                            <span class="bmk-server__chip"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>Several servers</span>
+                            <span class="bmk-server__plan">8 vCPU<small> in all</small></span>
+                        </div>
+                        @if (wsClusters.length) {
+                            <p class="bmk-server__value">{{ clients(wsClusters[wsClusters.length - 1].clients) }}<small>clients</small></p>
+                            <p class="bmk-server__cached"><i class="fa-solid fa-bolt" aria-hidden="true"></i>on {{ wsClusters[wsClusters.length - 1].servers }} servers which share one Redis</p>
+                            <dl class="bmk-server__rows">
+                                @for (c of wsClusters; track c.slug) {
+                                    <div><dt>{{ c.servers }} × {{ c.vcpus }} vCPU · {{ c.ramGB }} GB</dt><dd>{{ clients(c.clients) }} clients</dd></div>
+                                }
+                                <div><dt>One of {{ wsClusters[wsClusters.length - 1].servers }} stops</dt><dd>back in {{ wsClusters[wsClusters.length - 1].backSeconds }} s</dd></div>
+                            </dl>
+                        } @else {
+                            <p class="bmk-server__value">N<small>users</small></p>
+                            <p class="bmk-server__cached"><i class="fa-solid fa-bolt" aria-hidden="true"></i>more servers, one Redis they share</p>
+                        }
+                    </li>
+                </ul>
+            </div>
+        }
+        </div>
+    </div>
+</section>

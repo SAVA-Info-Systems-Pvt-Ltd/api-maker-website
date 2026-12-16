@@ -1,0 +1,401 @@
+<!-- Hero : what it is, and its key facts -->
+<section class="fx-hero">
+    <div class="fx-hero__bg" aria-hidden="true"><span class="fx-hero__grid"></span></div>
+    <div class="container">
+        <nav class="fx-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="scrollToTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a [routerLink]="home.path" (click)="scrollToTop()">{{ home.name }}</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">{{ feature.name }}</span>
+        </nav>
+
+        <div class="fx-hero__layout">
+            <div class="fx-hero__copy">
+                <p class="fx-hero__eyebrow">
+                    <span class="fx-chip"><i class="{{ ic(category.icon) }}" aria-hidden="true"></i> {{ category.name }}</span>
+                    <!-- The edition which has it : open source, or API Maker Enterprise alone (src/app/shared/editions.ts) -->
+                    @if (enterpriseOnly) {
+                        <a class="fx-chip fx-chip--enterprise" [routerLink]="enterprisePath" (click)="scrollToTop()" title="Part of API Maker Enterprise">
+                            <i class="fa-solid fa-building" aria-hidden="true"></i> Enterprise
+                        </a>
+                    } @else {
+                        <a class="fx-chip fx-chip--open" routerLink="/open-source" (click)="scrollToTop()" [title]="'Free and open source, ' + openLicense">
+                            <i class="fa-solid fa-code-fork" aria-hidden="true"></i> Open source
+                        </a>
+                    }
+                </p>
+                <h1 class="fx-hero__title">{{ feature.name }}</h1>
+                <p class="fx-hero__tagline">{{ feature.tagline }}</p>
+                <p class="fx-hero__summary">{{ feature.summary }}</p>
+                @if (enterpriseOnly) {
+                    <p class="fx-edition-line">
+                        <i class="fa-solid fa-building" aria-hidden="true"></i>
+                        <span>{{ enterpriseLine }} <a [routerLink]="enterprisePath" (click)="scrollToTop()">About Enterprise</a></span>
+                    </p>
+                }
+                <div class="fx-hero__actions">
+                    @if (feature.scene) {
+                        <a [attr.href]="sectionHref('live')" (click)="jumpTo($event, 'live')" class="fx-btn fx-btn--primary">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i> See it live
+                        </a>
+                    } @else {
+                        <a [attr.href]="sectionHref('how')" (click)="jumpTo($event, 'how')" class="fx-btn fx-btn--primary">
+                            <i class="fa-solid fa-list-ol" aria-hidden="true"></i> How it works
+                        </a>
+                    }
+                    @if (video) {
+                        <a [attr.href]="sectionHref('watch')" (click)="jumpTo($event, 'watch')" class="fx-btn fx-btn--ghost">
+                            <i class="fa-solid fa-circle-play" aria-hidden="true"></i> Watch the video <span class="fx-btn__note">{{ clock(video.seconds) }}</span>
+                        </a>
+                    }
+                    @if (feature.docs.length) {
+                        <a [href]="feature.docs[0].url" target="_blank" rel="noopener" class="fx-btn fx-btn--ghost">
+                            <i class="fa-solid fa-book" aria-hidden="true"></i> Read the docs
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <aside class="fx-glance" aria-label="At a glance">
+                <p class="fx-glance__title">At a glance</p>
+                <dl class="fx-glance__list">
+                    @for (fact of feature.facts; track fact.label) {
+                        <div>
+                            <dt><i class="{{ ic(fact.icon) }}" aria-hidden="true"></i> {{ fact.label }}</dt>
+                            <dd>{{ fact.value }}</dd>
+                        </div>
+                    }
+                </dl>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- Live diagram -->
+@if (feature.scene) {
+    <section class="fx-section fx-live" id="live" aria-labelledby="live-title">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="live-title" class="fx-head__title">See it <span class="fx-grad">live</span></h2>
+                <p class="fx-head__sub">Step through it, slow it down, or open the full canvas.</p>
+            </div>
+            <div class="fx-live__frame">
+                <app-feature-diagram [scene]="feature.scene"></app-feature-diagram>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- How it works -->
+@if (steps.length) {
+    <section class="fx-section fx-how" id="how" aria-labelledby="how-title">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="how-title" class="fx-head__title">How it <span class="fx-grad">works</span></h2>
+            </div>
+            <ol class="fx-steps">
+                @for (step of steps; track step.title; let i = $index) {
+                    <li class="fx-step">
+                        <span class="fx-step__num" aria-hidden="true">{{ i + 1 }}</span>
+                        <div class="fx-step__body">
+                            <h3 class="fx-step__title"><i class="{{ ic(step.icon) }}" aria-hidden="true"></i> {{ step.title }}</h3>
+                            <p class="fx-step__text">{{ step.text }}</p>
+                            @if (feature.scene) {
+                                <button type="button" class="fx-step__show" (click)="showStep(i)">
+                                    <i class="fa-solid fa-play" aria-hidden="true"></i> Show in the diagram
+                                </button>
+                            }
+                        </div>
+                    </li>
+                }
+            </ol>
+        </div>
+    </section>
+}
+
+<!-- What you get -->
+<section class="fx-section fx-points" aria-labelledby="points-title">
+    <div class="container">
+        <div class="fx-head">
+            <h2 id="points-title" class="fx-head__title">What you <span class="fx-grad">get</span></h2>
+        </div>
+        <div class="fx-cards">
+            @for (point of feature.points; track point.title) {
+                <article class="fx-card">
+                    <span class="fx-card__icon" aria-hidden="true"><i class="{{ ic(point.icon) }}"></i></span>
+                    <h3 class="fx-card__title">{{ point.title }}</h3>
+                    <p class="fx-card__text">{{ point.text }}</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- APIs : one row per API, what it does and a request to copy -->
+@if (feature.apiTable; as table) {
+    <section class="fx-section fx-apis" id="apis" aria-labelledby="apis-title">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="apis-title" class="fx-head__title">{{ table.title }} <span class="fx-grad">{{ table.accent }}</span></h2>
+                <p class="fx-head__sub">{{ table.intro }}</p>
+            </div>
+            <p class="fx-apis__base">
+                <span class="fx-apis__base-label"><i class="fa-solid fa-route" aria-hidden="true"></i> Base path</span>
+                <code>{{ table.base }}</code>
+            </p>
+            <div class="fx-apis__frame">
+                <table class="fx-apis__table">
+                    <thead>
+                        <tr>
+                            <th scope="col">API</th>
+                            <th scope="col">Method and path</th>
+                            <th scope="col">What it does</th>
+                            @if (apiExamples) {
+                                <th scope="col">Example</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (api of apis; track api.name; let i = $index) {
+                            <tr>
+                                <th scope="row" class="fx-apis__name">
+                                    <span>{{ api.name }}</span>
+                                    @if (api.only) {
+                                        <span class="fx-apis__only">{{ api.only }} only</span>
+                                    }
+                                </th>
+                                <td class="fx-apis__req" data-label="Method and path">
+                                    <span class="fx-method fx-method--{{ api.method.toLowerCase() }}">{{ api.method }}</span>
+                                    <code>{{ api.path }}</code>
+                                </td>
+                                <td class="fx-apis__text" data-label="What it does">{{ api.text }}</td>
+                                @if (apiExamples) {
+                                    <td class="fx-apis__example" data-label="Example">
+                                        <div class="fx-apis__code">
+                                            <pre><code>@for (line of api.lines; track $index) {<span class="fx-code__line">@for (token of line; track $index) {<span [class]="'tk tk--' + token.kind">{{ token.text }}</span>}</span>}</code></pre>
+                                            <button type="button" class="fx-apis__copy" (click)="copy(api.example ?? '', 100 + i)" [attr.aria-label]="'Copy the example of ' + api.name">
+                                                <i class="fa-solid" [class.fa-copy]="copied !== 100 + i" [class.fa-check]="copied === 100 + i" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Example -->
+@if (snippets.length || feature.useCase) {
+    <section class="fx-section fx-example" id="example" aria-labelledby="example-title">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="example-title" class="fx-head__title">{{ feature.exampleTitle?.title ?? 'An' }} <span class="fx-grad">{{ feature.exampleTitle?.accent ?? 'example' }}</span></h2>
+            </div>
+            @if (feature.useCase) {
+                <div class="fx-usecase">
+                    <span class="fx-usecase__icon" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
+                    <div>
+                        <h3 class="fx-usecase__title">{{ feature.useCase.title }}</h3>
+                        <p class="fx-usecase__text">{{ feature.useCase.text }}</p>
+                    </div>
+                </div>
+            }
+            @for (snippet of snippets; track snippet.title; let i = $index) {
+                <figure class="fx-code">
+                    <figcaption class="fx-code__head">
+                        <span class="fx-code__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="fx-code__title">{{ snippet.title }}</span>
+                        <span class="fx-code__file">{{ snippet.file }}</span>
+                        <button type="button" class="fx-code__copy" (click)="copy(snippet.code, i)" [attr.aria-label]="'Copy ' + snippet.title">
+                            <i class="fa-solid" [class.fa-copy]="copied !== i" [class.fa-check]="copied === i" aria-hidden="true"></i>
+                            <span>{{ copied === i ? 'Copied' : 'Copy' }}</span>
+                        </button>
+                    </figcaption>
+                    <!-- One line of the template : whitespace inside pre is kept -->
+                    <pre class="fx-code__body"><code>@for (line of snippet.lines; track $index) {<span class="fx-code__line">@for (token of line; track $index) {<span [class]="'tk tk--' + token.kind">{{ token.text }}</span>}</span>}</code></pre>
+                    @if (snippet.note) {
+                        <p class="fx-code__note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{ snippet.note }}</p>
+                    }
+                </figure>
+            }
+        </div>
+    </section>
+}
+
+<!-- Videos : the first one plays here (the player of YouTube loads on the click), the others open their own page -->
+@if (video) {
+    <section class="fx-section fx-videos" id="watch" aria-labelledby="videos-title">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="videos-title" class="fx-head__title">Watch <span class="fx-grad">it</span></h2>
+                <p class="fx-head__sub">On the real admin panel, with real data.</p>
+            </div>
+            <div class="fx-watch" [class.fx-watch--solo]="!moreVideos.length">
+                <figure class="fx-watch__main">
+                    <app-video-player [video]="video" sizes="(max-width: 992px) 92vw, 720px"></app-video-player>
+                    <figcaption class="fx-watch__caption">
+                        <span class="fx-watch__title">{{ video.title }}</span>
+                        <a class="fx-watch__page" [routerLink]="videoPath(video.slug)" (click)="scrollToTop()">
+                            {{ video.chapters ? video.chapters + ' chapters and the transcript' : 'The transcript' }}
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </figcaption>
+                </figure>
+                @if (moreVideos.length) {
+                    <div class="fx-watch__more">
+                        <p class="fx-watch__label">More on this</p>
+                        <ul class="fx-watch__list">
+                            @for (item of moreVideos; track item.slug) {
+                                <li><app-video-card [video]="item" [row]="true"></app-video-card></li>
+                            }
+                        </ul>
+                        <a class="fx-watch__all" [routerLink]="home.videos" (click)="scrollToTop()">
+                            <i class="fa-solid fa-photo-film" aria-hidden="true"></i> {{ home.videosLabel }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Good to know -->
+@if (feature.limits?.length) {
+    <section class="fx-section fx-limits" aria-labelledby="limits-title">
+        <div class="container">
+            <div class="fx-limits__box">
+                <h2 id="limits-title" class="fx-limits__title"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Good to know</h2>
+                <ul class="fx-limits__list">
+                    @for (item of feature.limits; track item) {
+                        <li>{{ item }}</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Coming from Supabase : the same need on Supabase, and the page of the move -->
+@if (feature.supabase; as supabase) {
+    <section class="fx-section fx-supabase" aria-labelledby="supabase-title">
+        <div class="container">
+            <div class="fx-usecase fx-usecase--supabase">
+                <span class="fx-usecase__icon" aria-hidden="true"><i class="fa-solid fa-right-left"></i></span>
+                <div>
+                    <h2 id="supabase-title" class="fx-usecase__title">Coming from Supabase?</h2>
+                    <p class="fx-usecase__text">{{ supabase.text }}</p>
+                    <a class="fx-supabase__link" [routerLink]="supabase.path" (click)="scrollToTop()">{{ supabase.label }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Questions -->
+@if (feature.faqs.length) {
+    <section class="fx-section fx-faq" aria-labelledby="faq-title">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="faq-title" class="fx-head__title">Questions</h2>
+            </div>
+            <div class="fx-faq__list">
+                @for (faq of feature.faqs; track faq.q; let first = $first) {
+                    <details class="fx-faq__item" [open]="first">
+                        <summary>{{ faq.q }}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                        <p>{{ faq.a }}</p>
+                    </details>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Docs and related features -->
+<section class="fx-section fx-more" aria-labelledby="more-title">
+    <div class="container">
+        <div class="fx-head">
+            <h2 id="more-title" class="fx-head__title">Learn <span class="fx-grad">more</span></h2>
+        </div>
+        <div class="fx-more__grid">
+            <div class="fx-more__docs">
+                <p class="fx-more__label"><i class="fa-solid fa-book" aria-hidden="true"></i> Documentation</p>
+                <ul class="fx-docs">
+                    @for (doc of feature.docs; track doc.url) {
+                        <li>
+                            <a [href]="doc.url" target="_blank" rel="noopener">
+                                <span>{{ doc.label }}</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="fx-more__related">
+                <p class="fx-more__label"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Works well with</p>
+                <div class="fx-related">
+                    @for (item of related; track item.slug) {
+                        <a class="fx-related__item" [routerLink]="['/', item.slug]" (click)="scrollToTop()">
+                            <span class="fx-related__icon" aria-hidden="true"><i class="{{ ic(item.icon) }}"></i></span>
+                            <span class="fx-related__body">
+                                <span class="fx-related__name">{{ item.name }}</span>
+                                <span class="fx-related__text">{{ item.short }}</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-right fx-related__arrow" aria-hidden="true"></i>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Every feature of its family : open source, or API Maker Enterprise -->
+<nav class="fx-section fx-all" aria-labelledby="all-title">
+    <div class="container">
+        <div class="fx-all__head">
+            <h2 id="all-title" class="fx-all__title">{{ home.all }}</h2>
+            <a class="fx-all__index" [routerLink]="home.path" (click)="scrollToTop()">Overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="fx-all__grid">
+            @for (group of groups; track group.category.id) {
+                <div class="fx-all__group">
+                    <p class="fx-all__category"><i class="{{ ic(group.category.icon) }}" aria-hidden="true"></i> {{ group.category.name }}</p>
+                    <ul>
+                        @for (item of group.features; track item.slug) {
+                            <li>
+                                <a [routerLink]="['/', item.slug]" [class.is-current]="item.slug === feature.slug"
+                                   [attr.aria-current]="item.slug === feature.slug ? 'page' : null" (click)="scrollToTop()">{{ item.name }}</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+
+        <div class="fx-pager">
+            @if (prev) {
+                <a class="fx-pager__link" [routerLink]="['/', prev.slug]" (click)="scrollToTop()">
+                    <span class="fx-pager__dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span>
+                    <span class="fx-pager__name">{{ prev.name }}</span>
+                </a>
+            } @else {
+                <span></span>
+            }
+            @if (next) {
+                <a class="fx-pager__link fx-pager__link--next" [routerLink]="['/', next.slug]" (click)="scrollToTop()">
+                    <span class="fx-pager__dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="fx-pager__name">{{ next.name }}</span>
+                </a>
+            } @else {
+                <span></span>
+            }
+        </div>
+    </div>
+</nav>
+
+<app-footer></app-footer>

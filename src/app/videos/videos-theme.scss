@@ -1,0 +1,324 @@
+// Colours of the video pages and of the video components (player, card), in the look of the feature pages.
+// src/styles.scss sets them once for the whole site : `tokens` on :root, `dark-tokens` on [data-theme="dark"].
+
+@mixin tokens {
+    --vx-hero-bg:
+        radial-gradient(ellipse 60% 70% at 0% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 65% at 100% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 70%),
+        linear-gradient(180deg, #f4f8fe 0%, #f9fbff 60%, #ffffff 100%);
+    --vx-grid: rgba(3, 128, 208, 0.08);
+    --vx-section: #ffffff;
+    --vx-section-alt: #f8fafc;
+    --vx-surface: #ffffff;
+    --vx-surface-2: #f1f5f9;
+    --vx-border: #e5e7eb;
+    --vx-text: #0f172a;
+    --vx-text-2: #475569;
+    --vx-text-3: #64748b;
+    --vx-accent: #00893f;
+    --vx-accent-2: #0380d0;
+    --vx-grad: linear-gradient(135deg, #00893f 0%, #0380d0 100%);
+    --vx-grad-btn: linear-gradient(135deg, #007f3b 0%, #0272bd 100%);
+    --vx-grad-text: linear-gradient(110deg, #00893f 0%, #0380d0 60%, #0c53a4 100%);
+    --vx-chip-bg: rgba(3, 128, 208, 0.06);
+    --vx-chip-border: rgba(3, 128, 208, 0.2);
+    --vx-chip-text: #0b5ea8;
+    --vx-current: rgba(3, 128, 208, 0.08);
+    --vx-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -18px rgba(15, 23, 42, 0.18);
+    --vx-shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 28px 56px -28px rgba(15, 23, 42, 0.35);
+    --vx-ring: rgba(3, 128, 208, 0.45);
+    --vx-screen: #0b1220;
+    --vx-blue: #0c53a4;
+    --vx-green: #00893f;
+    --vx-cyan: #0e7490;
+    --vx-violet: #6d28d9;
+    --vx-rose: #be123c;
+    --vx-amber: #b45309;
+    --vx-teal: #0f766e;
+    --vx-brand: #0272bd;
+    // Progress of the visitor in a video (video-progress.ts) : the red line of YouTube, and the check of a watched one
+    --vx-progress: #ff2d2d;
+    --vx-left: #b91c1c;
+    --vx-watched: #00893f;
+}
+
+@mixin dark-tokens {
+    --vx-hero-bg:
+        radial-gradient(ellipse 60% 70% at 0% 0%, rgba(28, 111, 209, 0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 65% at 100% 100%, rgba(0, 160, 74, 0.18) 0%, transparent 70%),
+        #07111f;
+    --vx-grid: rgba(97, 175, 239, 0.08);
+    --vx-section: #0a0f1e;
+    --vx-section-alt: #0d1426;
+    --vx-surface: #111a2e;
+    --vx-surface-2: #0d1528;
+    --vx-border: rgba(255, 255, 255, 0.09);
+    --vx-text: #f1f5f9;
+    --vx-text-2: #cbd5e1;
+    --vx-text-3: #94a3b8;
+    --vx-accent: #34d399;
+    --vx-accent-2: #60a5fa;
+    --vx-grad-text: linear-gradient(110deg, #6ee7b7 0%, #34d399 30%, #60a5fa 70%, #a5d8ff 100%);
+    --vx-chip-bg: rgba(255, 255, 255, 0.06);
+    --vx-chip-border: rgba(255, 255, 255, 0.14);
+    --vx-chip-text: #cfe3ff;
+    --vx-current: rgba(96, 165, 250, 0.12);
+    --vx-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+    --vx-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.3), 0 28px 56px -28px rgba(0, 0, 0, 0.9);
+    --vx-ring: rgba(96, 165, 250, 0.6);
+    --vx-screen: #020617;
+    --vx-blue: #60a5fa;
+    --vx-green: #34d399;
+    --vx-cyan: #22d3ee;
+    --vx-violet: #a78bfa;
+    --vx-rose: #fb7185;
+    --vx-amber: #fbbf24;
+    --vx-teal: #2dd4bf;
+    --vx-brand: #60a5fa;
+    --vx-watched: #34d399;
+}
+
+// `.vx-tone--<tone>` sets --tone, the colour of a playlist (VideoTone of videos.types.ts)
+@mixin tones {
+    @each $tone in ("blue", "green", "cyan", "violet", "rose", "amber", "teal", "brand") {
+        .vx-tone--#{$tone} { --tone: var(--vx-#{$tone}); }
+    }
+}
+
+// Text in the brand gradient
+@mixin grad-text {
+    background: var(--vx-grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+@mixin focus-ring($offset: 3px) {
+    &:focus-visible {
+        outline: 3px solid var(--vx-ring);
+        outline-offset: $offset;
+    }
+}
+
+// ── What the three video pages share : hero, breadcrumb, chips, buttons, section heads ──
+@mixin page-base {
+    :host {
+        display: block;
+    }
+
+    @include tones;
+
+    .vx-grad { @include grad-text; }
+
+    .vx-hero {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        padding: calc(81px + 2rem) 0 3rem;
+        background: var(--vx-hero-bg);
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(47, 179, 106, 0.55), rgba(3, 128, 208, 0.55), transparent);
+        }
+    }
+
+    .vx-hero__grid {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            linear-gradient(var(--vx-grid) 1px, transparent 1px),
+            linear-gradient(90deg, var(--vx-grid) 1px, transparent 1px);
+        background-size: 48px 48px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 25%, transparent 100%);
+        mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 25%, transparent 100%);
+    }
+
+    .vx-crumbs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 1.5rem;
+        color: var(--vx-text-3);
+        font-size: 0.85rem;
+
+        a {
+            color: var(--vx-text-3);
+            text-decoration: none;
+
+            &:hover { color: var(--vx-accent-2); }
+
+            @include focus-ring(2px);
+        }
+
+        i { font-size: 0.6rem; opacity: 0.7; }
+
+        span {
+            color: var(--vx-text);
+            font-weight: 500;
+        }
+    }
+
+    .vx-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.34rem 0.85rem 0.34rem 0.72rem;
+        border-radius: 999px;
+        background: var(--vx-chip-bg);
+        border: 1px solid var(--vx-chip-border);
+        color: var(--vx-chip-text);
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .vx-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-height: 46px;
+        padding: 0.6rem 1.25rem;
+        border: 0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+        i { font-size: 0.85em; }
+
+        @include focus-ring(3px);
+
+        &--primary {
+            background: var(--vx-grad-btn);
+            color: #ffffff;
+            box-shadow: 0 10px 26px -10px rgba(3, 128, 208, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+            &:hover {
+                color: #ffffff;
+                transform: translateY(-2px);
+                box-shadow: 0 16px 32px -12px rgba(3, 128, 208, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            }
+        }
+
+        &--ghost {
+            background: var(--vx-surface);
+            border: 1px solid var(--vx-border);
+            color: var(--vx-text);
+
+            &:hover {
+                color: var(--vx-text);
+                border-color: var(--vx-chip-border);
+                transform: translateY(-2px);
+            }
+        }
+    }
+
+    .vx-section {
+        padding: 4rem 0;
+        background: var(--vx-section);
+        scroll-margin-top: 80px;
+
+        &--alt { background: var(--vx-section-alt); }
+    }
+
+    .vx-head {
+        max-width: 780px;
+        margin: 0 auto 2.25rem;
+        text-align: center;
+    }
+
+    .vx-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 0.6rem;
+        color: var(--vx-accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .vx-head__title {
+        margin: 0 0 0.55rem;
+        color: var(--vx-text);
+        font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    .vx-head__sub {
+        margin: 0;
+        color: var(--vx-text-3);
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    // A video page is loading (video-nav.ts) : a line at the top of the screen, after a short wait (a page that opens at
+    // once shows nothing)
+    .vx-busy {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 2000;
+        height: 3px;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: 0;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 40%;
+            background: var(--vx-grad);
+            animation: vx-busy 1.1s ease-in-out infinite;
+        }
+
+        &.is-on {
+            opacity: 1;
+            transition: opacity 0.2s ease 0.15s;
+        }
+    }
+
+    @keyframes vx-busy {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(250%); }
+    }
+
+    .vx-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--vx-accent-2);
+        font-weight: 600;
+        text-decoration: none;
+
+        i { transition: transform 0.2s ease; }
+
+        &:hover {
+            color: var(--vx-accent-2);
+
+            i { transform: translateX(3px); }
+        }
+
+        @include focus-ring(3px);
+    }
+}

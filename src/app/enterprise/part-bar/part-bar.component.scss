@@ -1,0 +1,84 @@
+// The bar sticks under the menu of the site. The menu floats on the page, so a band of its height above the bar hides what
+// scrolls behind it ; the hero, which comes before, covers that band until the bar sticks (.fo-hero in ../enterprise.scss).
+:host {
+    position: sticky;
+    top: 68px;
+    z-index: 20;
+    display: block;
+    border-bottom: 1px solid var(--fo-border);
+    background: var(--fo-section);
+
+    &::before {
+        content: '';
+        position: absolute;
+        right: 0;
+        bottom: 100%;
+        left: 0;
+        height: 68px;
+        background: var(--fo-section);
+    }
+}
+
+.pb-row { padding-block: 0.6rem; }
+
+.pb-links {
+    display: flex;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 3px 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+}
+
+.pb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--fo-text-2);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+    i { color: var(--tone, var(--fo-accent-2)); font-size: 0.85em; }
+
+    &:hover {
+        background: color-mix(in srgb, var(--tone, var(--fo-accent-2)) 8%, transparent);
+        color: var(--fo-text);
+    }
+
+    &.is-on {
+        background: color-mix(in srgb, var(--tone, var(--fo-accent-2)) 12%, transparent);
+        border-color: color-mix(in srgb, var(--tone, var(--fo-accent-2)) 35%, transparent);
+        color: var(--fo-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fo-ring);
+        outline-offset: 2px;
+    }
+}
+
+// Room for what the page shows at the end of the bar (the search of /enterprise)
+@media (min-width: 992px) {
+    :host(.has-end) .pb-links { margin-right: 260px; }
+}
+
+// The links go on past the edge : a fade says so
+@media (max-width: 1199.98px) {
+    .pb-links {
+        padding-right: 2rem;
+        mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pb-link { transition: none; }
+}

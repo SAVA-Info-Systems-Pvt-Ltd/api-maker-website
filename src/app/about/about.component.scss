@@ -1,0 +1,453 @@
+// About : the company, the road so far, what we care about, and the next step
+:host { display: block; }
+
+.abt-h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--clr-primary);
+    margin: 0 0 1rem;
+
+    span { color: var(--clr-secondary); }
+}
+
+// ── The company ─────────────────────────────────────────────
+.abt-intro {
+    padding: 4.5rem 0 4rem;
+    background: var(--page-bg);
+}
+
+.abt-intro__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.abt-intro__copy {
+    p {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: var(--text-medium);
+        margin: 0 0 1.1rem;
+    }
+
+    a {
+        font-weight: 700;
+        color: #0380d0;
+
+        &:hover { color: #0380d0; text-decoration: underline; }
+    }
+}
+
+.abt-lead {
+    font-size: 1.12rem !important;
+    color: var(--text-dark) !important;
+}
+
+.abt-quote {
+    position: relative;
+    margin: 1.6rem 0 0;
+    padding: 1.4rem 1.5rem 1.2rem 3.4rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(0, 137, 63, 0.07), rgba(3, 128, 208, 0.07));
+    border: 1px solid rgba(3, 128, 208, 0.16);
+
+    > i {
+        position: absolute;
+        left: 1.25rem;
+        top: 1.35rem;
+        font-size: 1.3rem;
+        color: #00893f;
+    }
+
+    p {
+        font-size: 0.98rem !important;
+        font-style: italic;
+        color: var(--text-dark) !important;
+        margin: 0 0 0.6rem !important;
+    }
+
+    footer {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-sub);
+    }
+}
+
+.abt-intro__visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.abt-photo {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(12, 83, 164, 0.5);
+
+    // Brand frame
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+        background: linear-gradient(180deg, transparent 55%, rgba(7, 22, 44, 0.35));
+        pointer-events: none;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 550 / 366;
+        object-fit: cover;
+    }
+}
+
+.abt-company {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: -2.75rem 1.25rem 0;
+    position: relative;
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 16px 36px -18px rgba(15, 23, 42, 0.35);
+    text-decoration: none;
+    transition: transform 0.25s ease;
+
+    &:hover { transform: translateY(-2px); }
+}
+
+.abt-company__logo {
+    flex: none;
+    padding: 0.55rem 0.65rem;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+
+    img { display: block; width: 120px; height: auto; }
+}
+
+.abt-company__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+
+    strong { font-size: 0.92rem; color: var(--text-heading); }
+    small { font-size: 0.78rem; color: var(--text-sub); }
+    i { color: #00893f; margin-right: 0.2rem; }
+}
+
+.abt-company__iso {
+    margin-left: auto;
+    flex: none;
+
+    img { display: block; width: 46px; height: auto; }
+}
+
+// ── The road so far ─────────────────────────────────────────
+.abt-road {
+    padding: 4rem 0;
+    background: var(--page-bg-alt);
+}
+
+.abt-road__head,
+.abt-values__head {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.abt-values__lead {
+    max-width: 760px;
+    margin: -0.25rem auto 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--text-medium);
+}
+
+.abt-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    position: relative;
+
+    // The line joining the milestones
+    &::before {
+        content: '';
+        position: absolute;
+        top: 23px;
+        left: 12%;
+        right: 12%;
+        height: 2px;
+        background: linear-gradient(90deg, #00893f, #0380d0);
+        opacity: 0.35;
+    }
+}
+
+.abt-milestone {
+    position: relative;
+    text-align: center;
+    padding: 0 0.75rem;
+
+    h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin: 0.35rem 0 0.45rem;
+    }
+
+    p {
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: var(--text-medium);
+        margin: 0 auto;
+        max-width: 320px;
+    }
+}
+
+.abt-milestone__dot {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #00893f, #0380d0);
+    box-shadow: 0 0 0 6px var(--page-bg-alt), 0 10px 22px -8px rgba(3, 128, 208, 0.6);
+    margin-bottom: 0.85rem;
+}
+
+.abt-milestone__when {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0380d0;
+}
+
+// ── What we care about ──────────────────────────────────────
+.abt-values {
+    padding: 4rem 0;
+    background: var(--page-bg);
+}
+
+.abt-values__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.abt-value {
+    padding: 1.5rem 1.35rem;
+    border-radius: 18px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 10px 28px -20px rgba(15, 23, 42, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.35);
+    }
+
+    h3 {
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin: 0 0 0.45rem;
+    }
+
+    p {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: var(--text-medium);
+        margin: 0;
+    }
+}
+
+.abt-value__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #00893f;
+    background: rgba(0, 137, 63, 0.1);
+    margin-bottom: 1rem;
+}
+
+// ── Next step ───────────────────────────────────────────────
+// Same background as "Why we build" above it : the padding of that section is the gap
+.abt-cta {
+    padding: 0 0 4.5rem;
+    background: var(--page-bg);
+}
+
+.abt-cta__panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.25rem 2.5rem;
+    border-radius: 24px;
+    color: #cbd5e1;
+    background:
+        radial-gradient(600px 260px at 0% 0%, rgba(0, 137, 63, 0.35), transparent 65%),
+        radial-gradient(600px 300px at 100% 100%, rgba(3, 128, 208, 0.4), transparent 65%),
+        linear-gradient(135deg, #07162c, #0a1f3d);
+    box-shadow: 0 26px 60px -32px rgba(7, 22, 44, 0.8);
+
+    h2 {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 0.4rem;
+    }
+
+    p { margin: 0; font-size: 0.98rem; color: #aab8cc; }
+}
+
+.abt-cta__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    flex: none;
+}
+
+.abt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.3rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); }
+
+    &--light {
+        color: #0b1f3a;
+        background: #ffffff;
+        border-color: #ffffff;
+
+        &:hover { color: #0b1f3a; background: #ffffff; }
+    }
+}
+
+// ── Dark theme ──────────────────────────────────────────────
+:host-context([data-theme='dark']) {
+    .abt-h2 { color: #f1f5f9; }
+
+    .abt-intro__copy a,
+    .abt-intro__copy a:hover { color: #60a5fa; }
+
+    .abt-quote {
+        background: linear-gradient(135deg, rgba(52, 211, 153, 0.07), rgba(96, 165, 250, 0.07));
+        border-color: rgba(96, 165, 250, 0.2);
+
+        > i { color: #34d399; }
+    }
+
+    .abt-company {
+        background: #111c2f;
+        border-color: rgba(148, 163, 184, 0.16);
+    }
+
+    .abt-road { background: #0b1120; }
+    .abt-milestone__dot { box-shadow: 0 0 0 6px #0b1120, 0 10px 22px -8px rgba(0, 0, 0, 0.7); }
+    .abt-milestone__when { color: #60a5fa; }
+
+    .abt-value {
+        background: #111c2f;
+        border-color: rgba(148, 163, 184, 0.14);
+    }
+
+    .abt-value__icon {
+        color: #34d399;
+        background: rgba(52, 211, 153, 0.12);
+    }
+}
+
+// ── Smaller screens ─────────────────────────────────────────
+@media (max-width: 1199px) {
+    .abt-values__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 991px) {
+    .abt-intro__grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    .abt-intro__visual { max-width: 560px; margin: 0 auto; width: 100%; }
+    .abt-cta__panel { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 767px) {
+    .abt-h2 { font-size: 1.5rem; }
+    .abt-intro { padding: 3rem 0; }
+    .abt-road,
+    .abt-values { padding: 3rem 0; }
+    .abt-timeline { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .abt-timeline::before { top: 24px; bottom: 24px; left: 23px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, #00893f, #0380d0); }
+    .abt-milestone { text-align: left; padding: 0 0 0 64px; }
+    .abt-milestone__dot { position: absolute; left: 0; top: 0; }
+    .abt-milestone p { margin: 0; }
+    .abt-values__grid { grid-template-columns: minmax(0, 1fr); }
+    .abt-company { margin: -2rem 0.6rem 0; }
+    .abt-company__logo img { width: 92px; }
+    .abt-cta { padding: 0 0 3rem; }
+    .abt-cta__panel { padding: 1.75rem 1.25rem; }
+    .abt-cta__panel h2 { font-size: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .abt-value,
+    .abt-company,
+    .abt-btn { transition: none; }
+}
+
+@media (max-width: 480px) {
+    .abt-company__logo { display: none; }
+}
+
+// What a buyer can check : the company, the years, the tests, the benchmarks
+.abt-trust {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: var(--text-medium);
+        font-size: 0.98rem;
+    }
+
+    i {
+        width: 1.1rem;
+        color: var(--clr-secondary-dark);
+        text-align: center;
+    }
+}

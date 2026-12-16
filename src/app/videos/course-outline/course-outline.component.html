@@ -1,0 +1,80 @@
+@if (collapsible) {
+    <p class="co-tools">
+        <button type="button" class="co-tools__all" (click)="openAll(!allOpen)" [attr.aria-label]="allOpen ? 'Close every part' : 'Open every part'">
+            <i class="fa-solid" [class.fa-angles-up]="allOpen" [class.fa-angles-down]="!allOpen" aria-hidden="true"></i>
+            {{ allOpen ? 'Close all parts' : 'Open all parts' }}
+        </button>
+    </p>
+}
+
+<ol class="co" aria-label="The parts of the course">
+    @for (part of parts; track part.list.slug) {
+        <li class="co-part vx-tone--{{ part.list.tone }}" [class.is-next]="isNext(part)" [class.is-done]="watchedIn(part) === part.videos.length">
+            @if (collapsible) {
+                <details class="co-part__box" [open]="isOpen(part.index)" (toggle)="toggled(part.index, $event)">
+                    <summary class="co-part__head">
+                        <ng-container *ngTemplateOutlet="head; context: { $implicit: part }"></ng-container>
+                        <i class="fa-solid fa-chevron-down co-part__chevron" aria-hidden="true"></i>
+                    </summary>
+                    <ng-container *ngTemplateOutlet="body; context: { $implicit: part }"></ng-container>
+                </details>
+            } @else {
+                <section class="co-part__box" [attr.aria-labelledby]="'part-' + (part.index + 1)">
+                    <div class="co-part__head">
+                        <ng-container *ngTemplateOutlet="head; context: { $implicit: part }"></ng-container>
+                    </div>
+                    <ng-container *ngTemplateOutlet="body; context: { $implicit: part }"></ng-container>
+                </section>
+            }
+        </li>
+    }
+</ol>
+
+<!-- The header of a part : its number, its name, the numbers of its videos, the progress of the visitor -->
+<ng-template #head let-part>
+    <span class="co-part__num" aria-hidden="true">
+        @if (watchedIn(part) === part.videos.length) {
+            <i class="fa-solid fa-check"></i>
+        } @else {
+            {{ part.index + 1 }}
+        }
+    </span>
+    <span class="co-part__titles">
+        <span class="co-part__kicker">Part {{ part.index + 1 }} · videos {{ part.first }} to {{ part.last }}</span>
+        @if (level === 2) {
+            <h2 class="co-part__name" [id]="'part-' + (part.index + 1)">{{ part.list.name }}</h2>
+        } @else {
+            <h3 class="co-part__name" [id]="'part-' + (part.index + 1)">{{ part.list.name }}</h3>
+        }
+        <span class="co-part__meta">
+            <i class="fa-solid {{ part.list.icon }}" aria-hidden="true"></i>
+            {{ part.videos.length }} videos · {{ minutes(part.part.seconds) }}
+        </span>
+    </span>
+    <span class="co-part__state">
+        @if (isNext(part)) {
+            <span class="co-part__next"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> You are here</span>
+        }
+        @if (watchedIn(part)) {
+            <span class="co-part__count">{{ watchedIn(part) }} of {{ part.videos.length }} watched</span>
+            <span class="co-part__bar" aria-hidden="true"><span [style.width.%]="percentIn(part)"></span></span>
+        }
+    </span>
+</ng-template>
+
+<!-- The videos of a part -->
+<ng-template #body let-part>
+    <div class="co-part__body">
+        <ul class="co-videos" [class.co-videos--list]="views.view() === 'list'">
+            @for (video of part.videos; track video.slug) {
+                <li>
+                    <app-video-card [video]="video" [list]="views.view() === 'list'" [heading]="level === 2" [from]="from"
+                                    [note]="next()?.video?.slug === video.slug ? (next()?.resume ? 'Resume here' : 'Up next') : ''"></app-video-card>
+                </li>
+            }
+        </ul>
+        <a class="co-part__page" [routerLink]="playlistPath(part.list.slug)">
+            Part {{ part.index + 1 }} on its own page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+</ng-template>

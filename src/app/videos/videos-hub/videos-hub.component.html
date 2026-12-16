@@ -1,0 +1,212 @@
+<span class="vx-busy" [class.is-on]="nav.busy()" aria-hidden="true"></span>
+
+<!-- Hero : the library in numbers, the way in, and the trailer -->
+<section class="vx-hero vh-hero" aria-labelledby="vh-title">
+    <span class="vx-hero__grid" aria-hidden="true"></span>
+    <div class="container">
+        <nav class="vx-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Videos</span>
+        </nav>
+
+        <div class="vh-hero__layout">
+            <div class="vh-hero__copy">
+                <p class="vh-hero__eyebrow"><span class="vx-chip"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Video course · API Maker v4</span></p>
+                <h1 id="vh-title" class="vh-hero__title">Learn API Maker <span class="vx-grad">by watching it work</span></h1>
+                <p class="vh-hero__lead">
+                    One course, from your first API to clusters in production: every feature on the real admin panel, with real
+                    data. Each video has one number, a few minutes, chapters and a transcript.
+                </p>
+                <ul class="vh-stats" aria-label="The course in numbers">
+                    <li><strong>{{ totals.videos }}</strong><span>videos</span></li>
+                    <li><strong>{{ totals.parts }}</strong><span>parts</span></li>
+                    <li><strong>{{ totals.length }}</strong><span>to watch</span></li>
+                    <li><strong><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i></strong><span>captions and transcripts</span></li>
+                </ul>
+                <div class="vh-hero__actions">
+                    @if (next(); as up) {
+                        <a class="vx-btn vx-btn--primary" [routerLink]="videoPath(up.video.slug)" [state]="linkState()">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i>
+                            @if (anyProgress()) {
+                                {{ up.resume ? 'Resume' : 'Continue' }}: {{ up.video.number }}. {{ up.video.label }}
+                            } @else {
+                                Start the course
+                            }
+                        </a>
+                    }
+                    <a class="vx-btn vx-btn--ghost" href="/videos#course" (click)="jumpTo($event, 'course')">
+                        <i class="fa-solid fa-list-ol" aria-hidden="true"></i> See all {{ totals.parts }} parts
+                    </a>
+                </div>
+            </div>
+
+            <figure class="vh-feature">
+                <div class="vh-feature__frame">
+                    <app-video-player [video]="featured" [eager]="true" sizes="(max-width: 992px) 92vw, 620px"></app-video-player>
+                </div>
+                <figcaption class="vh-feature__caption">
+                    <span class="vh-feature__badge"><i class="fa-solid fa-film" aria-hidden="true"></i> Video {{ featured.number }} · {{ clock(featured.seconds) }}</span>
+                    <a [routerLink]="videoPath(featured.slug)" [state]="linkState()">{{ featured.title }}</a>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- The progress of this visitor : how much is watched, what comes next, what was left half-way (kept in this browser) -->
+@if (anyProgress()) {
+    <section class="vx-section vh-progress" id="progress" aria-labelledby="progress-title">
+        <div class="container">
+            <div class="vh-progress__box">
+                <div class="vh-progress__top">
+                    <div class="vh-progress__titles">
+                        <p class="vx-kicker"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Your progress</p>
+                        <h2 id="progress-title" class="vh-progress__title">{{ watchedCount() }} of {{ totals.videos }} videos watched</h2>
+                    </div>
+                    <div class="vh-progress__meter">
+                        <span class="vh-progress__bar" role="progressbar" aria-label="Videos watched" aria-valuemin="0" [attr.aria-valuemax]="totals.videos"
+                              [attr.aria-valuenow]="watchedCount()"><span [style.width.%]="watchedPercent"></span></span>
+                        <span class="vh-progress__percent">{{ roundPercent }}%</span>
+                    </div>
+                </div>
+
+                <div class="vh-progress__grid" [class.vh-progress__grid--one]="!started().length">
+                    <div class="vh-progress__col">
+                        @if (next(); as up) {
+                            <p class="vh-progress__label"><i class="fa-solid fa-forward-step" aria-hidden="true"></i> {{ up.resume ? 'Resume where you stopped' : 'Up next' }}</p>
+                            <app-video-card [video]="up.video" [list]="true" [from]="from" [note]="partName(up.video)"></app-video-card>
+                        } @else {
+                            <p class="vh-progress__all"><i class="fa-solid fa-trophy" aria-hidden="true"></i> You have watched the whole course.</p>
+                        }
+                    </div>
+                    @if (started().length) {
+                        <div class="vh-progress__col">
+                            <p class="vh-progress__label"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Started, not finished</p>
+                            <ul class="vh-progress__list">
+                                @for (video of started(); track video.slug) {
+                                    <li><app-video-card [video]="video" [row]="true" [from]="from"></app-video-card></li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </div>
+
+                <p class="vh-progress__foot">
+                    <span>Kept in this browser only. Nothing is sent anywhere.</span>
+                    <button type="button" class="vh-progress__forget" (click)="forgetProgress()">Clear my progress</button>
+                </p>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- The course : every video once, in parts, numbered. A search, and cards or a list. -->
+<section class="vx-section vx-section--alt vh-course" id="course" aria-labelledby="course-title">
+    <div class="container">
+        <div class="vx-head">
+            <p class="vx-kicker"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> {{ totals.parts }} parts · {{ totals.videos }} videos · {{ totals.length }}</p>
+            <h2 id="course-title" class="vx-head__title">The course, <span class="vx-grad">in order</span></h2>
+            <p class="vx-head__sub">
+                Every video has one number, the same on every page. Watch them in order, or open the part you need: what you
+                watched is ticked off, and the part to go on with is marked.
+            </p>
+        </div>
+
+        <div class="vh-tools">
+            <label class="vh-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <span class="visually-hidden">Search the videos</span>
+                <input type="search" [value]="query" (input)="search($any($event.target).value)" autocomplete="off" enterkeyhint="search"
+                       placeholder="Search: caching, hooks, WebSockets, 41…">
+                @if (query) {
+                    <button type="button" class="vh-search__clear" (click)="search('')" aria-label="Clear the search">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                }
+            </label>
+            <app-video-view-toggle></app-video-view-toggle>
+        </div>
+
+        @if (query) {
+            <p class="vh-count" aria-live="polite">
+                {{ shown.length }} of {{ totals.videos }} videos
+                <button type="button" class="vh-count__reset" (click)="search('')">Back to the course</button>
+                @if (enterpriseHits) {
+                    <span class="vh-count__more">{{ enterpriseHits === 1 ? '1 more video' : enterpriseHits + ' more videos' }} on
+                        <a [routerLink]="enterprisePath">API Maker Enterprise</a></span>
+                }
+            </p>
+            @if (shown.length) {
+                <ul class="vh-results" [class.vh-results--list]="views.view() === 'list'">
+                    @for (video of shown; track video.slug) {
+                        <li><app-video-card [video]="video" [list]="views.view() === 'list'" [from]="from" [note]="partName(video)"></app-video-card></li>
+                    }
+                </ul>
+            } @else {
+                <div class="vh-empty">
+                    <i class="fa-solid fa-film" aria-hidden="true"></i>
+                    <p>No video matches “{{ query }}”.</p>
+                    <button type="button" class="vx-btn vx-btn--ghost" (click)="search('')">Back to the course</button>
+                </div>
+            }
+        } @else {
+            <app-course-outline [collapsible]="true" [from]="from" [level]="3"></app-course-outline>
+            <!-- What a viewer sees on screen which their own panel does not have -->
+            <p class="vh-recorded"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <span>Recorded on API Maker Enterprise, whose panel has a few pages more. <a [routerLink]="enterprisePath">What they are</a></span></p>
+        }
+    </div>
+</section>
+
+<!-- The Short, and the way from API Maker 3 -->
+<section class="vx-section vh-extra" aria-label="More to watch">
+    <div class="container">
+        <div class="vh-extra__grid">
+            @if (short) {
+                <div class="vh-short">
+                    <div class="vh-short__player">
+                        <app-video-player slug="intro-short" [youtubeId]="short.youtubeId" [title]="short.title" [seconds]="short.seconds"
+                                          [poster]="short.poster" [vertical]="true"></app-video-player>
+                    </div>
+                    <div class="vh-short__copy">
+                        <p class="vx-kicker"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Short · {{ clock(short.seconds) }}</p>
+                        <h2 class="vh-extra__title">{{ short.title }}</h2>
+                        <p class="vh-extra__text">{{ short.hook }}</p>
+                        <a class="vx-more" [routerLink]="videoPath('what-is-api-maker')" [state]="linkState()">The same intro, in 16:9 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            }
+            @if (upgrade) {
+                <div class="vh-upgrade">
+                    <span class="vh-upgrade__icon" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-dots"></i></span>
+                    <h2 class="vh-extra__title">Running API Maker 3?</h2>
+                    <p class="vh-extra__text">{{ upgrade.description }}</p>
+                    <ul class="vh-upgrade__list">
+                        @for (video of upgradeVideos; track video.slug) {
+                            <li><app-video-card [video]="video" [row]="true" [from]="upgradeFrom"></app-video-card></li>
+                        }
+                    </ul>
+                    <a class="vx-more" [routerLink]="playlistPath(upgrade.slug)">The upgrade playlist <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Try it -->
+<section class="vh-cta" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="vh-cta__box">
+            <span class="vh-cta__glow" aria-hidden="true"></span>
+            <h2 id="cta-title" class="vh-cta__title">Seen enough? Try it on your computer.</h2>
+            <p class="vh-cta__text">API Maker Launchpad installs API Maker and its databases in Docker, free, on macOS, Windows and Linux.</p>
+            <div class="vh-cta__actions">
+                <a class="vx-btn vx-btn--primary" routerLink="/download"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Start free</a>
+                <a class="vx-btn vx-btn--ghost" href="https://docs.apimaker.dev" target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> Read the docs</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

@@ -1,0 +1,257 @@
+<!-- Hero -->
+<section class="ai-hero" aria-labelledby="ms-page-title">
+    <div class="ai-hero__bg" aria-hidden="true">
+        <span class="ai-hero__grid"></span>
+        <span class="ai-hero__glow ai-hero__glow--blue"></span>
+        <span class="ai-hero__glow ai-hero__glow--green"></span>
+    </div>
+    <div class="container">
+        <nav class="ai-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="scrollToTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a routerLink="/architectures" (click)="scrollToTop()">Architectures</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Microservices</span>
+        </nav>
+        <div class="ai-hero__inner">
+            <p class="ai-hero__chip"><span class="ai-hero__chip-dot" aria-hidden="true"></span>Microservices</p>
+            <h1 id="ms-page-title" class="ai-hero__title"><span class="ai-grad">Microservices</span> on one installation</h1>
+            <p class="ai-hero__lead">
+                One installation of API Maker holds many admin accounts. Give each service of your backend an account of its own:
+                its own APIs, data, code, secrets and Git. The services share the servers, so you run one installation, not
+                a stack per service.
+            </p>
+            <ul class="ai-hero__facts">
+                <li><i class="fa-solid fa-cubes" aria-hidden="true"></i> Many services, 1 installation</li>
+                <li><i class="fa-solid fa-user-gear" aria-hidden="true"></i> A service per admin account</li>
+                <li><i class="fa-solid fa-code" aria-hidden="true"></i> Code in TypeScript</li>
+                <li><i class="fa-solid fa-key" aria-hidden="true"></i> One sign-in for all</li>
+            </ul>
+
+            <!-- The kinds of patterns, when there are several -->
+            @if (msGroups.length > 1) {
+                <ol class="ai-scale ai-scale--ms" aria-label="Kinds of patterns">
+                    @for (group of msGroups; track group.kind) {
+                        <li class="ai-scale__item" [attr.data-level]="group.level">
+                            <a [href]="'/architectures/microservices#ms-' + group.kind" (click)="scrollTo($event, 'ms-' + group.kind)">
+                                <span class="ai-scale__icon" aria-hidden="true"><i class="fa-solid {{ group.icon }}"></i></span>
+                                <span class="ai-scale__num">{{ group.items.length }} {{ group.items.length === 1 ? 'pattern' : 'patterns' }}</span>
+                                <span class="ai-scale__name">{{ group.name }}</span>
+                            </a>
+                        </li>
+                    }
+                </ol>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- What a service is, and how services talk -->
+<section class="ai-ms" id="services" aria-labelledby="ms-title">
+    <div class="container">
+        <div class="ai-head">
+            <h2 id="ms-title" class="ai-head__title">One installation, <span class="ai-grad">many services</span></h2>
+            <p class="ai-head__sub">
+                A shop split into six services. Each one is an admin account, with its own API path, code and database.
+                They all run on the same servers.
+            </p>
+        </div>
+
+        <!-- One installation and its services -->
+        <figure class="mi-install">
+            <div class="mi-install__bar">
+                <span class="mi-install__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="mi-install__url"><i class="fa-solid fa-lock" aria-hidden="true"></i> api.example.com</span>
+                <span class="mi-install__tag">1 installation</span>
+            </div>
+            <ul class="mi-install__grid" aria-label="Services of one installation">
+                <li class="mi-svc" data-tone="write" style="--i: 0">
+                    <span class="mi-svc__icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+                    <span class="mi-svc__name">Identity</span>
+                    <code class="mi-svc__path">/identity</code>
+                    <span class="mi-svc__meta">TypeScript · PostgreSQL</span>
+                </li>
+                <li class="mi-svc" data-tone="a" style="--i: 1">
+                    <span class="mi-svc__icon" aria-hidden="true"><i class="fa-solid fa-tag"></i></span>
+                    <span class="mi-svc__name">Catalog</span>
+                    <code class="mi-svc__path">/catalog</code>
+                    <span class="mi-svc__meta">TypeScript · MongoDB</span>
+                </li>
+                <li class="mi-svc" data-tone="b" style="--i: 2">
+                    <span class="mi-svc__icon" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span>
+                    <span class="mi-svc__name">Orders</span>
+                    <code class="mi-svc__path">/orders</code>
+                    <span class="mi-svc__meta">TypeScript · PostgreSQL</span>
+                </li>
+                <li class="mi-svc" data-tone="c" style="--i: 3">
+                    <span class="mi-svc__icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+                    <span class="mi-svc__name">Payments</span>
+                    <code class="mi-svc__path">/payments</code>
+                    <span class="mi-svc__meta">TypeScript · MariaDB</span>
+                </li>
+                <li class="mi-svc" data-tone="d" style="--i: 4">
+                    <span class="mi-svc__icon" aria-hidden="true"><i class="fa-solid fa-truck"></i></span>
+                    <span class="mi-svc__name">Shipping</span>
+                    <code class="mi-svc__path">/shipping</code>
+                    <span class="mi-svc__meta">TypeScript · MySQL</span>
+                </li>
+                <li class="mi-svc" data-tone="event" style="--i: 5">
+                    <span class="mi-svc__icon" aria-hidden="true"><i class="fa-solid fa-bell"></i></span>
+                    <span class="mi-svc__name">Notifications</span>
+                    <code class="mi-svc__path">/notify</code>
+                    <span class="mi-svc__meta">TypeScript · MongoDB</span>
+                </li>
+            </ul>
+            <figcaption class="mi-install__shared">
+                <span><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Shared by every service</span>
+                <span class="mi-install__chips">
+                    <span><i class="fa-solid fa-server" aria-hidden="true"></i> Servers</span>
+                    <span><i class="fa-solid fa-lock" aria-hidden="true"></i> Caddy</span>
+                    <span><i class="fa-solid fa-leaf" aria-hidden="true"></i> API Maker DB</span>
+                    <span><i class="fa-solid fa-bolt" aria-hidden="true"></i> Redis</span>
+                </span>
+            </figcaption>
+        </figure>
+
+        <!-- A service is an admin account : what it owns, what the installation shares -->
+        <h3 class="ai-ms__title"><i class="fa-solid fa-cube" aria-hidden="true"></i> A service is an admin account</h3>
+        <div class="mi-anatomy__grid">
+            <div class="mi-anatomy__col">
+                <p class="mi-anatomy__label"><i class="fa-solid fa-cube" aria-hidden="true"></i> Each service owns</p>
+                <ul class="mi-anatomy__list">
+                    @for (item of owns; track item.title) {
+                        <li>
+                            <span class="mi-anatomy__icon" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>
+                            <span><strong>{{ item.title }}</strong> {{ item.text }}</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="mi-anatomy__col mi-anatomy__col--shared">
+                <p class="mi-anatomy__label"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> The installation shares</p>
+                <ul class="mi-anatomy__list">
+                    @for (item of shares; track item.title) {
+                        <li>
+                            <span class="mi-anatomy__icon" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>
+                            <span><strong>{{ item.title }}</strong> {{ item.text }}</span>
+                        </li>
+                    }
+                </ul>
+                <p class="mi-anatomy__note">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    Sandboxes keep faulty code apart, not hostile code. Put services of one company, written by teams you trust, on one installation.
+                </p>
+            </div>
+        </div>
+
+        <!-- How services talk -->
+        <h3 class="ai-ms__title"><i class="fa-solid fa-right-left" aria-hidden="true"></i> How services talk</h3>
+        <div class="mi-talk__grid">
+            @for (talk of talks; track talk.title) {
+                <article class="mi-talk__card" [attr.data-tone]="talk.tone">
+                    <span class="mi-talk__icon" aria-hidden="true"><i class="fa-solid {{ talk.icon }}"></i></span>
+                    <h4 class="mi-talk__title">{{ talk.title }}</h4>
+                    <p class="mi-talk__text">{{ talk.text }}</p>
+                    <code class="mi-talk__code">{{ talk.code }}</code>
+                    @if (findMs(talk.slug); as ms) {
+                        <a class="mi-talk__link" [routerLink]="['/architectures/microservices', ms.info.slug]" (click)="scrollToTop()">
+                            {{ ms.info.name }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    }
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Every microservices pattern, by kind -->
+<section class="ai-ladder ai-ladder--ms" aria-labelledby="ms-patterns-title">
+    <div class="container">
+        <div class="ai-head">
+            <h2 id="ms-patterns-title" class="ai-head__title">See it <span class="ai-grad">live</span></h2>
+            <p class="ai-head__sub">A live diagram, the services it is made of, and the code to set it up.</p>
+        </div>
+        @for (group of msGroups; track group.kind) {
+            <div class="ai-level" [id]="'ms-' + group.kind" [attr.data-level]="group.level">
+                <header class="ai-level__head">
+                    <span class="ai-level__badge" aria-hidden="true"><i class="fa-solid {{ group.icon }}"></i></span>
+                    <div>
+                        <p class="ai-level__num">{{ group.items.length }} {{ group.items.length === 1 ? 'pattern' : 'patterns' }}</p>
+                        <h3 class="ai-level__name">{{ group.name }}</h3>
+                        <p class="ai-level__text">{{ group.text }}</p>
+                    </div>
+                </header>
+                <div class="ai-cards">
+                    @for (ms of group.items; track ms.info.slug) {
+                        <a class="ai-card" [routerLink]="['/architectures/microservices', ms.info.slug]" (click)="scrollToTop()"
+                           (mousemove)="onCardMouseMove($event)">
+                            <span class="ai-card__visual">
+                                <app-arch-blueprint [scene]="ms.scene"></app-arch-blueprint>
+                            </span>
+                            <span class="ai-card__body">
+                                <span class="ai-card__meta">
+                                    <span class="ai-card__num">{{ msNumber(ms) }}</span>
+                                    <span class="ai-card__servers"><i class="fa-solid fa-cubes" aria-hidden="true"></i> {{ ms.info.services.length }} services</span>
+                                </span>
+                                <span class="ai-card__title">{{ ms.info.name }}</span>
+                                <span class="ai-card__text">{{ ms.info.tagline }}</span>
+                                <span class="ai-card__tags">
+                                    @for (tag of ms.info.bestFor.slice(0, 2); track tag) {
+                                        <span>{{ tag }}</span>
+                                    }
+                                </span>
+                                <span class="ai-card__more">See it live <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </span>
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- What there is less to build -->
+        <div class="mi-stack">
+            <h3 id="stack-title" class="ai-ms__title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Less to build and run</h3>
+            <p class="mi-stack__sub">What microservices usually ask of a team, and what one installation of API Maker gives instead.</p>
+            <div class="mi-stack__list" role="list">
+                <div class="mi-stack__row mi-stack__row--head" aria-hidden="true">
+                    <span></span>
+                    <span><i class="fa-solid fa-layer-group"></i> Usually</span>
+                    <span><i class="fa-solid fa-cubes"></i> With API Maker accounts</span>
+                </div>
+                @for (row of stack; track row.need) {
+                    <div class="mi-stack__row" role="listitem">
+                        <span class="mi-stack__need">{{ row.need }}</span>
+                        <span class="mi-stack__usual"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span><span class="visually-hidden">Usually: </span>{{ row.usual }}</span></span>
+                        <span class="mi-stack__here"><i class="fa-solid fa-check" aria-hidden="true"></i><span><span class="visually-hidden">With API Maker: </span>{{ row.here }}</span></span>
+                    </div>
+                }
+            </div>
+            <p class="ai-footnote">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                Need a message broker for heavy streams, like Kafka or RabbitMQ? The code of a service can use its client package, like any other package of its sandbox.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Call to action -->
+<section class="ai-cta" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="ai-cta__box">
+            <div class="ai-cta__copy">
+                <h2 id="cta-title" class="ai-cta__title">Splitting a backend into services?</h2>
+                <p class="ai-cta__text">Tell us about your services, your teams and your data. We will help you map them to admin accounts.</p>
+            </div>
+            <div class="ai-cta__actions">
+                <a href="https://calendly.com/apimaker/api_maker_demo" target="_blank" rel="noopener" class="ai-cta__btn ai-cta__btn--primary">
+                    <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book a demo
+                </a>
+                <a routerLink="/architectures" (click)="scrollToTop()" class="ai-cta__btn ai-cta__btn--ghost">
+                    <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> All deployment architectures
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

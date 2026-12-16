@@ -1,0 +1,103 @@
+<section class="gs" aria-labelledby="gs-title">
+    <div class="container">
+        <div class="gs__panel">
+            <header class="gs__head">
+                <span class="gs__chip"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Get started</span>
+                <h2 id="gs-title" class="gs__title">From an empty server to live APIs, <span>today</span></h2>
+                <p class="gs__sub">API Maker is free and open source. Launchpad installs it for you, on your computer or on your own
+                    server. Then connect the database you already have, or move your Supabase project.</p>
+            </header>
+
+            <ol class="gs__steps">
+                <!-- Step 1 is the large card : Launchpad is the way to install API Maker, locally and in the cloud -->
+                <li class="gs-step gs-step--launch">
+                    <div class="gs-launch__top">
+                        <span class="gs-step__n">1</span>
+                        <span class="gs-launch__badge"><i class="fa-solid fa-star" aria-hidden="true"></i> Best way to install</span>
+                    </div>
+
+                    <div class="gs-launch__brand">
+                        <img class="gs-launch__icon" src="assets/images/local-run/app-icon.svg" alt="" width="58" height="58" loading="lazy">
+                        <div>
+                            <h3 class="gs-step__title">Install with API Maker Launchpad</h3>
+                            <p class="gs-step__text">One free desktop app installs API Maker and everything around it, then keeps it
+                                running. No command to type.</p>
+                        </div>
+                    </div>
+
+                    <ul class="gs-launch__modes">
+                        <li class="gs-mode">
+                            <span class="gs-mode__icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>
+                            <div>
+                                <h4 class="gs-mode__title">On your computer</h4>
+                                <p class="gs-mode__text">API Maker with everything it needs to run, and PostgreSQL, MySQL, MariaDB or
+                                    MongoDB in a few clicks.</p>
+                            </div>
+                        </li>
+                        <li class="gs-mode">
+                            <span class="gs-mode__icon" aria-hidden="true"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                            <div>
+                                <h4 class="gs-mode__title">On your own server</h4>
+                                <p class="gs-mode__text">Launchpad installs it over SSH on any Ubuntu server, with HTTPS certificates that
+                                    renew by themselves.</p>
+                            </div>
+                        </li>
+                        <li class="gs-mode">
+                            <span class="gs-mode__icon" aria-hidden="true"><i class="fa-solid fa-circle-nodes"></i></span>
+                            <div>
+                                <h4 class="gs-mode__title">Single or clustered databases</h4>
+                                <p class="gs-mode__text">One node, or a cluster over several servers: MongoDB replica sets, PostgreSQL
+                                    and MySQL replicas, MariaDB Galera.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="gs-launch__cta">
+                        <a routerLink="/download" (click)="scrollToTop()" class="gs-step__download" title="Download API Maker Launchpad for macOS, Windows and Linux">
+                            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Download Launchpad
+                            <span class="gs-step__os" aria-label="for macOS, Windows and Linux"><i class="fa-brands fa-apple"></i><i class="fa-brands fa-windows"></i><i class="fa-brands fa-linux"></i></span>
+                        </a>
+                        <a routerLink="/open-source" (click)="scrollToTop()" class="gs-launch__free">Free and open source. Also with npm or Docker</a>
+                    </div>
+                </li>
+                <li class="gs-step">
+                    <span class="gs-step__n">2</span>
+                    <h3 class="gs-step__title">Connect your database</h3>
+                    <p class="gs-step__text">Add an instance for PostgreSQL, MySQL, MariaDB, MongoDB or
+                        <a routerLink="/rest-api/tidb" (click)="scrollToTop()">TiDB</a>. Every table has its APIs at once.
+                        SQL Server and Oracle come with <a routerLink="/enterprise" (click)="scrollToTop()">Enterprise</a>.</p>
+                    <ul class="gs-step__logos">
+                        <li><a routerLink="/rest-api/postgresql" (click)="scrollToTop()" title="REST API for PostgreSQL"><img src="assets/images/local-run/databases/postgresql.svg" alt="REST API for PostgreSQL" width="22" height="22" loading="lazy"></a></li>
+                        <li><a routerLink="/rest-api/mysql" (click)="scrollToTop()" title="REST API for MySQL"><img src="assets/images/local-run/databases/mysql.svg" alt="REST API for MySQL" width="22" height="22" loading="lazy"></a></li>
+                        <li><a routerLink="/rest-api/mariadb" (click)="scrollToTop()" title="REST API for MariaDB"><img src="assets/images/local-run/databases/mariadb.svg" alt="REST API for MariaDB" width="22" height="22" loading="lazy"></a></li>
+                        <li><a routerLink="/rest-api/mongodb" (click)="scrollToTop()" title="REST API for MongoDB"><img src="assets/images/local-run/databases/mongodb.svg" alt="REST API for MongoDB" width="22" height="22" loading="lazy"></a></li>
+                    </ul>
+                </li>
+                <li class="gs-step">
+                    <span class="gs-step__n">3</span>
+                    <h3 class="gs-step__title">Build your product</h3>
+                    <p class="gs-step__text">Call the APIs from your apps, add custom APIs, hooks and schedulers in TypeScript or
+                        JavaScript, and deploy with a Git pull.</p>
+                    <ul class="gs-step__links">
+                        <li><a routerLink="/custom-api"><i class="fa-solid fa-code" aria-hidden="true"></i> Custom APIs</a></li>
+                        <li><a routerLink="/hooks"><i class="fa-solid fa-link" aria-hidden="true"></i> Hooks</a></li>
+                        <li><a routerLink="/git-deployment"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Git deployment</a></li>
+                        <li><a routerLink="/supabase-alternative/migrate" (click)="scrollToTop()"><i class="fa-solid fa-right-left" aria-hidden="true"></i> Move from Supabase</a></li>
+                    </ul>
+                </li>
+            </ol>
+
+            <div class="gs__cta">
+                <a href="https://calendly.com/apimaker/api_maker_demo" target="_blank" rel="noopener" class="gs__btn gs__btn--primary" title="Book a demo of API Maker">
+                    <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book a Demo
+                </a>
+                <a href="https://docs.apimaker.dev" target="_blank" rel="noopener" class="gs__btn">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i> Read the docs
+                </a>
+                <a routerLink="/architectures" (click)="scrollToTop()" class="gs__btn">
+                    <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Deployment architectures
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

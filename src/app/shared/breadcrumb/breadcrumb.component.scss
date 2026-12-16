@@ -1,0 +1,48 @@
+.feature-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--text-muted, #9ca3af);
+    margin-bottom: 0.75rem;
+
+    a {
+        color: var(--text-muted, #9ca3af);
+        text-decoration: none;
+        transition: color 0.18s ease;
+
+        &:hover {
+            color: var(--clr-primary);
+        }
+    }
+
+    .bc-sep {
+        font-size: 0.6rem;
+        color: var(--text-muted, #9ca3af);
+        display: flex;
+        align-items: center;
+    }
+
+    .bc-current {
+        color: var(--text-dark);
+        font-weight: 500;
+    }
+}
+
+// Dark banner header context
+:host-context(.inner-banner-left) {
+    .feature-breadcrumb {
+        margin-bottom: 0.6rem;
+        margin-top: 0.5rem;
+
+        a {
+            color: rgba(255, 255, 255, 0.6);
+            &:hover { color: #fff; }
+        }
+
+        .bc-sep { color: rgba(255, 255, 255, 0.4); }
+
+        .bc-current { color: rgba(255, 255, 255, 0.9); }
+    }
+}

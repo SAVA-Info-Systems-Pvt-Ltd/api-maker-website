@@ -1,0 +1,264 @@
+<!-- Hero -->
+<section class="ai-hero" aria-labelledby="ai-title">
+    <div class="ai-hero__bg" aria-hidden="true">
+        <span class="ai-hero__grid"></span>
+        <span class="ai-hero__glow ai-hero__glow--blue"></span>
+        <span class="ai-hero__glow ai-hero__glow--green"></span>
+    </div>
+    <div class="container">
+        <nav class="ai-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="scrollToTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Architectures</span>
+        </nav>
+        <div class="ai-hero__inner">
+            <p class="ai-hero__chip"><span class="ai-hero__chip-dot" aria-hidden="true"></span>Deployment architectures</p>
+            <h1 id="ai-title" class="ai-hero__title">From one VPS to a <span class="ai-grad">global fleet</span></h1>
+            <p class="ai-hero__lead">
+                {{ all.length }} ways to run API Maker, from the simplest to the most dynamic. Each one uses only API Maker,
+                run by systemd behind Caddy, your databases, MongoDB and Redis, on plain VPS from any provider or on your own servers.
+                No managed cloud services, no lock-in.
+            </p>
+            <ul class="ai-hero__facts">
+                <li><i class="fa-solid fa-server" aria-hidden="true"></i> From 1 server to as many as you need</li>
+                <li><i class="fa-solid fa-cloud" aria-hidden="true"></i> Any VPS provider</li>
+                <li><i class="fa-solid fa-code-fork" aria-hidden="true"></i> Open source, with no limit on servers</li>
+                <li><i class="fa-solid fa-circle-play" aria-hidden="true"></i> A live diagram for each</li>
+            </ul>
+
+            <!-- The levels, from simple to complex -->
+            <ol class="ai-scale" aria-label="Levels">
+                @for (group of groups; track group.level) {
+                    <li class="ai-scale__item" [attr.data-level]="group.level">
+                        <a [href]="'#level-' + group.level" (click)="scrollTo($event, 'level-' + group.level)">
+                            <span class="ai-scale__icon" aria-hidden="true"><i class="fa-solid {{ group.icon }}"></i></span>
+                            <span class="ai-scale__num">Level {{ group.level }}</span>
+                            <span class="ai-scale__name">{{ group.name }}</span>
+                        </a>
+                    </li>
+                }
+            </ol>
+
+            <div class="ai-hero__ways">
+                <!-- The other family of architectures : many services on one installation, on a page of its own -->
+                <a class="ai-hero__ms" routerLink="/architectures/microservices" (click)="scrollToTop()">
+                    <span class="ai-hero__ms-icon" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span>
+                    <span class="ai-hero__ms-text"><strong>Microservices</strong> each service an admin account of one installation</span>
+                    <span class="ai-hero__ms-go">See them <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+
+                <!-- The move from the backend you run today : on a page of its own too -->
+                <a class="ai-hero__ms ai-hero__ms--move" routerLink="/architectures/migration" (click)="scrollToTop()">
+                    <span class="ai-hero__ms-icon" aria-hidden="true"><i class="fa-solid fa-right-left"></i></span>
+                    <span class="ai-hero__ms-text"><strong>Already have a backend?</strong> move to API Maker one API at a time</span>
+                    <span class="ai-hero__ms-go">Show me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Every architecture, by level -->
+<section class="ai-ladder" aria-label="Architectures">
+    <div class="container">
+        @for (group of groups; track group.level) {
+            <div class="ai-level" [id]="'level-' + group.level" [attr.data-level]="group.level">
+                <header class="ai-level__head">
+                    <span class="ai-level__badge" aria-hidden="true"><i class="fa-solid {{ group.icon }}"></i></span>
+                    <div>
+                        <p class="ai-level__num">Level {{ group.level }}</p>
+                        <h2 class="ai-level__name">{{ group.name }}</h2>
+                        <p class="ai-level__text">{{ group.text }}</p>
+                    </div>
+                </header>
+                <div class="ai-cards">
+                    @for (arch of group.items; track arch.info.slug) {
+                        <a class="ai-card" [routerLink]="['/architectures', arch.info.slug]" (click)="scrollToTop()"
+                           (mousemove)="onCardMouseMove($event)">
+                            <span class="ai-card__visual">
+                                <app-arch-blueprint [scene]="arch.scene"></app-arch-blueprint>
+                            </span>
+                            <span class="ai-card__body">
+                                <span class="ai-card__meta">
+                                    <span class="ai-card__num">{{ number(arch) }}</span>
+                                    <span class="ai-card__servers"><i class="fa-solid fa-server" aria-hidden="true"></i> {{ arch.info.servers }}</span>
+                                </span>
+                                <span class="ai-card__title">{{ arch.info.name }}</span>
+                                <span class="ai-card__text">{{ arch.info.tagline }}</span>
+                                <span class="ai-card__tags">
+                                    @for (tag of arch.info.bestFor.slice(0, 2); track tag) {
+                                        <span>{{ tag }}</span>
+                                    }
+                                </span>
+                                <span class="ai-card__more">See it live <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </span>
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Side by side -->
+<section class="ai-compare" aria-labelledby="compare-title">
+    <div class="container">
+        <div class="ai-head">
+            <h2 id="compare-title" class="ai-head__title">Compare them <span class="ai-grad">side by side</span></h2>
+            <p class="ai-head__sub">What each architecture gives you. They combine too: a platform of many projects can also be highly available and near its users.</p>
+        </div>
+        <div class="ai-table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
+            <table class="ai-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Architecture</th>
+                        <th scope="col">Servers</th>
+                        @for (trait of traits; track trait.key) {
+                            <th scope="col">{{ trait.label }}</th>
+                        }
+                        <th scope="col">Estimated capacity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (arch of all; track arch.info.slug) {
+                        <tr>
+                            <th scope="row">
+                                <a [routerLink]="['/architectures', arch.info.slug]" (click)="scrollToTop()">
+                                    <span class="ai-table__num">{{ number(arch) }}</span> {{ arch.info.name }}
+                                </a>
+                            </th>
+                            <td class="ai-table__servers">{{ arch.info.servers }}</td>
+                            @for (trait of traits; track trait.key) {
+                                <td>
+                                    @if (arch.info.traits[trait.key]) {
+                                        <i class="fa-solid fa-circle-check ai-table__yes" aria-hidden="true"></i><span class="visually-hidden">Yes</span>
+                                    } @else {
+                                        <i class="fa-solid fa-minus ai-table__no" aria-hidden="true"></i><span class="visually-hidden">No</span>
+                                    }
+                                </td>
+                            }
+                            <td class="ai-table__capacity">{{ arch.info.capacity }}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="ai-footnote">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            Capacity is estimated from our benchmark on Linode servers with shared CPU (get all on MongoDB, 10 rows of 10 columns,
+            the database on the same server): {{ rps1 }} req/s on 1 core and {{ rps8 }} req/s on 8 cores. With several API servers it
+            is the result of one server times their number, which assumes the data tier keeps up: clusters were not load tested
+            this way. Your numbers depend on your APIs, your data and your databases.
+        </p>
+    </div>
+</section>
+
+<!-- In common -->
+<section class="ai-common" aria-labelledby="common-title">
+    <div class="container">
+        <div class="ai-head">
+            <h2 id="common-title" class="ai-head__title">What every architecture <span class="ai-grad">has in common</span></h2>
+            <p class="ai-head__sub">Moving from one to the next is a matter of servers and connection strings, never of rewriting APIs.</p>
+        </div>
+        <div class="ai-common__grid">
+            <div class="ai-common__item">
+                <span class="ai-common__icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span>
+                <h3>Installed by API Maker Launchpad</h3>
+                <p>Draw the architecture and Launchpad installs every server over SSH, on a plain Ubuntu VPS: API Maker under systemd, Caddy in front.</p>
+            </div>
+            <div class="ai-common__item">
+                <span class="ai-common__icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+                <h3>HTTPS and WSS by Caddy</h3>
+                <p>Caddy receives every request first. It gets the certificates from Let's Encrypt and passes plain HTTP and WebSocket to API Maker, which has no TLS of its own.</p>
+            </div>
+            <div class="ai-common__item">
+                <span class="ai-common__icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>
+                <h3>systemd keeps it running</h3>
+                <p>systemd runs API Maker, starts it at every boot and again if it stops. API Maker is one process, which uses every CPU core.</p>
+            </div>
+            <div class="ai-common__item">
+                <span class="ai-common__icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                <h3>Apps reach Caddy only</h3>
+                <p>Ports 80 and 443 of Caddy are all the apps reach. API Maker, MongoDB, Redis and your databases stay on the server or the private network.</p>
+            </div>
+            <div class="ai-common__item">
+                <span class="ai-common__icon" aria-hidden="true"><i class="fa-solid fa-arrows-rotate"></i></span>
+                <h3>The same APIs everywhere</h3>
+                <p>APIs, schemas and settings live in API Maker's MongoDB, so every server serves all of them.</p>
+            </div>
+            <div class="ai-common__item">
+                <span class="ai-common__icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+                <h3>Redis ties the servers together</h3>
+                <p>Cache, WebSocket subscriptions, events between servers and the keys of the schedulers go through Redis.</p>
+            </div>
+            <div class="ai-common__item">
+                <span class="ai-common__icon" aria-hidden="true"><i class="fa-solid fa-code-branch"></i></span>
+                <h3>Git pull is deployment</h3>
+                <p>Pull on one server and every server of the environment serves the new version as soon as the pull commits.</p>
+            </div>
+            <div class="ai-common__item">
+                <span class="ai-common__icon" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
+                <h3>Shared secrets</h3>
+                <p>passJWT, passDBEncryptDecrypt and passCommunication are the same on every server of a project.</p>
+            </div>
+            <div class="ai-common__item">
+                <span class="ai-common__icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+                <h3>One panel for the fleet</h3>
+                <p>The version, the settings and the connections of every server on one page, and the logged calls of all of them in the Log Explorer.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Where to start -->
+<section class="ai-pick" aria-labelledby="pick-title">
+    <div class="container">
+        <div class="ai-head">
+            <h2 id="pick-title" class="ai-head__title">Where should <span class="ai-grad">I start?</span></h2>
+            <p class="ai-head__sub">Pick the situation that sounds like yours.</p>
+        </div>
+        <div class="ai-pick__grid">
+            @for (pick of picks; track pick.slug) {
+                <a class="ai-pick__item" [routerLink]="pick.link" (click)="scrollToTop()">
+                    <span class="ai-pick__icon" aria-hidden="true"><i class="fa-solid {{ pick.icon }}"></i></span>
+                    <span class="ai-pick__text">
+                        <span class="ai-pick__need">{{ pick.need }}</span>
+                        <span class="ai-pick__arch">{{ pick.name }}</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-right ai-pick__arrow" aria-hidden="true"></i>
+                </a>
+            }
+            <!-- The move from a backend you run today : its page -->
+            <a class="ai-pick__item" routerLink="/architectures/migration" (click)="scrollToTop()">
+                <span class="ai-pick__icon" aria-hidden="true"><i class="fa-solid fa-right-left"></i></span>
+                <span class="ai-pick__text">
+                    <span class="ai-pick__need">A backend of your own runs the business today</span>
+                    <span class="ai-pick__arch">Move to API Maker, one API at a time</span>
+                </span>
+                <i class="fa-solid fa-arrow-right ai-pick__arrow" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to action -->
+<section class="ai-cta" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="ai-cta__box">
+            <div class="ai-cta__copy">
+                <h2 id="cta-title" class="ai-cta__title">Not sure which one fits?</h2>
+                <p class="ai-cta__text">Tell us about your traffic, your users and your data. We will help you pick and size your architecture.</p>
+            </div>
+            <div class="ai-cta__actions">
+                <a href="https://calendly.com/apimaker/api_maker_demo" target="_blank" rel="noopener" class="ai-cta__btn ai-cta__btn--primary">
+                    <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book a demo
+                </a>
+                <a routerLink="/download" (click)="scrollToTop()" class="ai-cta__btn ai-cta__btn--ghost">
+                    <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Try it on your computer
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

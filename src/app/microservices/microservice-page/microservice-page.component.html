@@ -1,0 +1,204 @@
+<!-- Hero -->
+<section class="ap-hero">
+    <div class="ap-hero__bg" aria-hidden="true"><span class="ap-hero__grid"></span></div>
+    <div class="container">
+        <nav class="ap-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="scrollToTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a routerLink="/architectures" (click)="scrollToTop()">Architectures</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a routerLink="/architectures/microservices" (click)="scrollToTop()">Microservices</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">{{ info.name }}</span>
+        </nav>
+
+        <div class="ap-hero__grid-layout">
+            <div class="ap-hero__copy">
+                <p class="ap-hero__eyebrow">
+                    <span class="ms-kind" [attr.data-kind]="info.kind"><i class="fa-solid {{ kind.icon }}" aria-hidden="true"></i> {{ kind.name }}</span>
+                    @if (total > 1) {
+                        <span class="ap-hero__count">Pattern {{ number }} of {{ total }}</span>
+                    }
+                </p>
+                <h1 class="ap-hero__title">{{ info.name }}</h1>
+                <p class="ap-hero__tagline">{{ info.tagline }}</p>
+                <p class="ap-hero__summary">{{ info.summary }}</p>
+                <div class="ap-hero__actions">
+                    <a [attr.href]="sectionHref('live-diagram')" (click)="jumpTo($event, 'live-diagram')" class="ap-btn ap-btn--primary"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch it live</a>
+                    <a [attr.href]="sectionHref('services')" (click)="jumpTo($event, 'services')" class="ap-btn ap-btn--ghost"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Meet the services</a>
+                </div>
+            </div>
+
+            <!-- At a glance -->
+            <aside class="ap-glance" aria-label="At a glance">
+                <p class="ap-glance__title">At a glance</p>
+                <dl class="ap-glance__list">
+                    @for (item of info.glance; track item.label) {
+                        <div><dt><i class="fa-solid {{ item.icon }}" aria-hidden="true"></i> {{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+                    }
+                </dl>
+                <p class="ap-glance__label">Best for</p>
+                <ul class="ap-glance__tags">
+                    @for (item of info.bestFor; track item) {
+                        <li>{{ item }}</li>
+                    }
+                </ul>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- Live diagram -->
+<section class="ap-live" id="live-diagram" aria-labelledby="live-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="live-title" class="ap-head__title">See it <span class="ap-grad">live</span></h2>
+            <p class="ap-head__sub">
+                Every call is drawn as it travels, in the color of its service. Slow it down, pause, go step by step, or open the full canvas and zoom in.
+            </p>
+        </div>
+        <app-arch-diagram [scene]="ms.scene" section="architectures/microservices"></app-arch-diagram>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="ap-how" aria-labelledby="how-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="how-title" class="ap-head__title">How it <span class="ap-grad">works</span></h2>
+            <p class="ap-head__sub">The same steps as the diagram, in more detail.</p>
+        </div>
+        <ol class="ap-steps">
+            @for (step of ms.scene.steps; track step.label; let i = $index) {
+                <li class="ap-step">
+                    <span class="ap-step__num" aria-hidden="true">{{ i + 1 }}</span>
+                    <div class="ap-step__body">
+                        <h3 class="ap-step__title"><i class="fa-solid {{ step.icon }}" aria-hidden="true"></i> {{ step.title }}</h3>
+                        <p class="ap-step__text">{{ step.detail }}</p>
+                        <button type="button" class="ap-step__show" (click)="showStep(i)">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i> Show step {{ i + 1 }} in the diagram
+                        </button>
+                    </div>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+<!-- The services, and how they talk -->
+<section class="ms-services" id="services" aria-labelledby="services-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="services-title" class="ap-head__title">The <span class="ap-grad">services</span></h2>
+            <p class="ap-head__sub">Each one is an admin account of the same installation, with its own path, language and database.</p>
+        </div>
+        <div class="ms-svcs">
+            @for (svc of info.services; track svc.path) {
+                <article class="ms-svc" [attr.data-tone]="svc.tone">
+                    <header class="ms-svc__head">
+                        <span class="ms-svc__icon" aria-hidden="true"><i class="fa-solid {{ svc.icon }}"></i></span>
+                        <div class="ms-svc__names">
+                            <h3 class="ms-svc__name">{{ svc.name }}</h3>
+                            <code class="ms-svc__path">/{{ svc.path }}</code>
+                        </div>
+                    </header>
+                    <p class="ms-svc__role">{{ svc.role }}</p>
+                    <dl class="ms-svc__stack">
+                        <div><dt><i class="fa-solid fa-code" aria-hidden="true"></i> Code</dt><dd>{{ svc.language }}</dd></div>
+                        <div><dt><i class="fa-solid fa-database" aria-hidden="true"></i> Data</dt><dd>{{ svc.database }}</dd></div>
+                    </dl>
+                    <ul class="ms-svc__offers">
+                        @for (offer of svc.offers; track offer) {
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>{{ offer }}</li>
+                        }
+                    </ul>
+                </article>
+            }
+        </div>
+
+        <h3 class="ms-talks__title"><i class="fa-solid fa-right-left" aria-hidden="true"></i> How they talk</h3>
+        <ul class="ms-talks">
+            @for (talk of info.talks; track $index) {
+                <li class="ms-talk" [attr.data-kind]="talk.kind">
+                    <span class="ms-talk__kind"><i class="fa-solid {{ talkKinds[talk.kind].icon }}" aria-hidden="true"></i> {{ talkKinds[talk.kind].name }}</span>
+                    <span class="ms-talk__ends">{{ talk.from }} <i class="fa-solid fa-arrow-right" aria-label="to"></i> {{ talk.to }}</span>
+                    <code class="ms-talk__what">{{ talk.what }}</code>
+                    <span class="ms-talk__text">{{ talk.text }}</span>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="ap-benefits" aria-labelledby="benefits-title">
+    <div class="container">
+        <div class="ap-head">
+            <h2 id="benefits-title" class="ap-head__title">Why choose <span class="ap-grad">this pattern</span></h2>
+        </div>
+        <div class="ap-cards">
+            @for (benefit of info.benefits; track benefit.title) {
+                <article class="ap-card">
+                    <span class="ap-card__icon" aria-hidden="true"><i class="fa-solid {{ benefit.icon }}"></i></span>
+                    <h3 class="ap-card__title">{{ benefit.title }}</h3>
+                    <p class="ap-card__text">{{ benefit.text }}</p>
+                </article>
+            }
+        </div>
+
+        <!-- On video : the features the pattern is made of -->
+        @if (video) {
+            <div class="ap-watch">
+                <app-video-spotlight [video]="video" [more]="moreVideos" [link]="videosLink" kicker="On video"></app-video-spotlight>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Questions -->
+@if (info.faqs.length) {
+    <section class="ap-faq" aria-labelledby="faq-title">
+        <div class="container">
+            <div class="ap-head">
+                <h2 id="faq-title" class="ap-head__title">Questions</h2>
+            </div>
+            <div class="ap-faq__list">
+                @for (faq of info.faqs; track faq.q; let first = $first) {
+                    <details class="ap-faq__item" [open]="first">
+                        <summary>{{ faq.q }}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                        <p>{{ faq.a }}</p>
+                    </details>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Previous and next patterns -->
+<nav class="ap-pager" aria-label="Other microservices patterns">
+    <div class="container">
+        <div class="ap-pager__grid">
+            @if (prev) {
+                <a class="ap-pager__link" [routerLink]="['/architectures/microservices', prev.info.slug]" (click)="scrollToTop()">
+                    <span class="ap-pager__dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span>
+                    <span class="ap-pager__name">{{ prev.info.name }}</span>
+                </a>
+            } @else {
+                <span></span>
+            }
+            <a class="ap-pager__all" routerLink="/architectures/microservices" (click)="scrollToTop()">
+                <i class="fa-solid fa-cubes" aria-hidden="true"></i> All microservices
+            </a>
+            @if (next) {
+                <a class="ap-pager__link ap-pager__link--next" [routerLink]="['/architectures/microservices', next.info.slug]" (click)="scrollToTop()">
+                    <span class="ap-pager__dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="ap-pager__name">{{ next.info.name }}</span>
+                </a>
+            } @else {
+                <span></span>
+            }
+        </div>
+    </div>
+</nav>
+
+<app-footer></app-footer>

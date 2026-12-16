@@ -1,0 +1,253 @@
+<span class="vx-busy" [class.is-on]="nav.busy()" aria-hidden="true"></span>
+
+<!-- The player, what the video is about, and the other videos of its part -->
+<section class="vx-hero wx-stage" aria-labelledby="wx-title">
+    <span class="vx-hero__grid" aria-hidden="true"></span>
+    <div class="container">
+        <!-- The page the person came from ; from another site, the part of the video. A video of API Maker Enterprise starts from
+             /enterprise -->
+        <nav class="vx-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            @if (enterprise) {
+                <a [routerLink]="enterprisePath">Enterprise</a>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                <a [routerLink]="enterpriseVideosPath">Videos</a>
+            } @else {
+                <a routerLink="/videos">Videos</a>
+                @if (origin(); as came) {
+                    @if (came !== 'hub') {
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        <a [routerLink]="playlistPath(came.slug)">{{ came.name }}</a>
+                    }
+                } @else if (part) {
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    <a [routerLink]="playlistPath(part.list.slug)">{{ part.list.name }}</a>
+                }
+            }
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">{{ video.number }}. {{ video.label }}</span>
+        </nav>
+
+        <div class="wx-layout">
+            <div class="wx-main">
+                <div class="wx-player" id="player">
+                    <app-video-player [video]="video" [eager]="true" sizes="(max-width: 1199px) 94vw, 820px"></app-video-player>
+                </div>
+
+                <div class="wx-head">
+                    <p class="wx-facts">
+                        <span class="wx-facts__num">Video {{ video.number }} of {{ total }}</span>
+                        @if (part) {
+                            <a class="wx-facts__part" [routerLink]="playlistPath(part.list.slug)">Part {{ part.index + 1 }} · {{ part.list.name }}</a>
+                        }
+                        @if (enterprise) {
+                            <a class="wx-facts__part" [routerLink]="enterprisePath" [title]="enterpriseLine">{{ enterpriseName }}</a>
+                        }
+                        <span><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ clock(video.seconds) }}</span>
+                        @if (details.chapters.length) {
+                            <span><i class="fa-solid fa-list-ul" aria-hidden="true"></i> {{ details.chapters.length }} chapters</span>
+                        }
+                        <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ uploaded }}</span>
+                    </p>
+                    <h1 id="wx-title" class="wx-title">{{ video.title }}</h1>
+                    <p class="wx-hook">{{ video.hook }}</p>
+                    @for (note of notes; track note.text) {
+                        <p class="wx-since"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            <span>{{ note.text }} <a [routerLink]="note.path">{{ note.label }}</a></span></p>
+                    }
+
+                    <div class="wx-actions">
+                        @if (around().next; as next) {
+                            <a class="vx-btn vx-btn--primary" [routerLink]="videoPath(next.slug)" [state]="linkState()">
+                                Next: {{ next.number }}. {{ next.label }} <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+                            </a>
+                        }
+                        @if (video.docs) {
+                            <a class="vx-btn vx-btn--ghost" [href]="video.docs.url" target="_blank" rel="noopener" [title]="'Docs: ' + video.docs.label">
+                                <i class="fa-solid fa-book" aria-hidden="true"></i> Read the docs
+                            </a>
+                        }
+                        @if (video.site) {
+                            <a class="vx-btn vx-btn--ghost" [routerLink]="sitePath" [fragment]="siteFragment">
+                                <i class="fa-solid fa-cube" aria-hidden="true"></i> {{ video.site.label }}
+                            </a>
+                        }
+                        <button type="button" class="vx-btn vx-btn--ghost" (click)="copyLink()">
+                            <i class="fa-solid" [class.fa-link]="!copied" [class.fa-check]="copied" aria-hidden="true"></i>
+                            {{ copied ? 'Link copied' : 'Copy link' }}
+                        </button>
+                        <button type="button" class="vx-btn vx-btn--ghost wx-watched" [class.is-on]="watched" (click)="toggleWatched()"
+                                [attr.aria-pressed]="watched" [title]="watched ? 'Mark as not watched' : 'Mark as watched'">
+                            <i class="fa-solid" [class.fa-circle-check]="watched" [class.fa-check]="!watched" aria-hidden="true"></i>
+                            {{ watched ? 'Watched' : 'Mark as watched' }}
+                        </button>
+                    </div>
+
+                    @if (memberships.length) {
+                        <p class="wx-lists">
+                            <span class="wx-lists__label">In the playlists</span>
+                            @for (item of memberships; track item.slug) {
+                                <a class="wx-lists__chip vx-tone--{{ item.tone }}" [routerLink]="playlistPath(item.slug)">
+                                    <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i> {{ item.name }}
+                                </a>
+                            }
+                        </p>
+                    }
+                </div>
+            </div>
+
+            @if (sideVideos().length) {
+                <aside class="wx-aside" aria-labelledby="wx-list-title">
+                    <div class="wx-panel vx-tone--{{ path()?.tone ?? part?.list?.tone ?? 'brand' }}">
+                        <div class="wx-panel__head">
+                            <span class="wx-panel__icon" aria-hidden="true"><i class="fa-solid {{ path()?.icon ?? part?.list?.icon ?? 'fa-building' }}"></i></span>
+                            <span class="wx-panel__titles">
+                                <span class="wx-panel__kicker">
+                                    @if (enterprise) {
+                                        Enterprise · {{ position() }} of {{ sideVideos().length }}
+                                    } @else if (path()) {
+                                        Playlist · {{ position() }} of {{ sideVideos().length }}
+                                    } @else if (part) {
+                                        Part {{ part.index + 1 }} of {{ partCount }} · {{ position() }} of {{ sideVideos().length }}
+                                    }
+                                    @if (sideWatched) { · {{ sideWatched }} watched}
+                                </span>
+                                <h2 id="wx-list-title" class="wx-panel__title">
+                                    @if (enterprise) {
+                                        <a [routerLink]="enterpriseVideosPath">Enterprise videos</a>
+                                    } @else {
+                                        <a [routerLink]="playlistPath(sideSlug)">{{ path()?.name ?? part?.list?.name }}</a>
+                                    }
+                                </h2>
+                            </span>
+                        </div>
+                        <ol class="wx-panel__list">
+                            @for (item of sideVideos(); track item.slug) {
+                                <li><app-video-card [video]="item" [row]="true" [current]="item.slug === video.slug" [from]="cardFrom"></app-video-card></li>
+                            }
+                        </ol>
+                        <p class="wx-panel__foot">
+                            <span>{{ sideVideos().length }} videos · {{ minutes(sideSeconds) }}</span>
+                            @if (enterprise) {
+                                <a [routerLink]="enterprisePath">What Enterprise adds <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            } @else if (!path() && nextPart) {
+                                <a [routerLink]="playlistPath(nextPart.list.slug)">Next part: {{ nextPart.list.name }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            }
+                        </p>
+                    </div>
+                </aside>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Chapters, what you will learn, transcript -->
+@if (details.chapters.length || details.learn.length || details.transcript.length) {
+    <section class="vx-section wx-body" aria-label="About this video">
+        <div class="container">
+            <div class="wx-body__grid" [class.wx-body__grid--one]="!details.chapters.length || !details.learn.length">
+                @if (details.chapters.length) {
+                    <section class="wx-card" aria-labelledby="wx-chapters-title">
+                        <h2 id="wx-chapters-title" class="wx-card__title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Chapters</h2>
+                        <ol class="wx-chapters">
+                            @for (chapter of details.chapters; track chapter.t) {
+                                <li>
+                                    <button type="button" class="wx-chapter" (click)="seek(chapter.t)" [attr.aria-label]="'Play from ' + clock(chapter.t) + ': ' + chapter.title">
+                                        <span class="wx-chapter__time">{{ clock(chapter.t) }}</span>
+                                        <span class="wx-chapter__name">{{ chapter.title }}</span>
+                                        <i class="fa-solid fa-play wx-chapter__go" aria-hidden="true"></i>
+                                    </button>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+                }
+                @if (details.learn.length) {
+                    <section class="wx-card wx-card--learn" aria-labelledby="wx-learn-title">
+                        <h2 id="wx-learn-title" class="wx-card__title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> What you will learn</h2>
+                        <ul class="wx-learn">
+                            @for (item of details.learn; track item) {
+                                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ item }}</span></li>
+                            }
+                        </ul>
+                        @if (video.docs) {
+                            <a class="wx-docs" [href]="video.docs.url" target="_blank" rel="noopener">
+                                <span class="wx-docs__icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+                                <span class="wx-docs__body">
+                                    <span class="wx-docs__kicker">In the docs</span>
+                                    <span class="wx-docs__name">{{ video.docs.label }}</span>
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        }
+                    </section>
+                }
+            </div>
+
+            @if (details.transcript.length) {
+                <details class="wx-transcript">
+                    <summary>
+                        <span class="wx-transcript__title"><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i> Transcript</span>
+                        <span class="wx-transcript__hint">{{ words }} words · click a time to play from there</span>
+                        <i class="fa-solid fa-chevron-down wx-transcript__chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="wx-transcript__body">
+                        @for (part of details.transcript; track $index) {
+                            @if (part.title) {
+                                <h3 class="wx-transcript__heading">{{ part.title }}</h3>
+                            }
+                            <p class="wx-transcript__part">
+                                <button type="button" class="wx-transcript__time" (click)="seek(part.t)" [attr.aria-label]="'Play from ' + clock(part.t)">{{ clock(part.t) }}</button>
+                                {{ part.text }}
+                            </p>
+                        }
+                    </div>
+                </details>
+            }
+        </div>
+    </section>
+}
+
+<!-- Worth a look next, the video before and after, and where this is in the course -->
+<section class="vx-section vx-section--alt wx-more" aria-labelledby="wx-more-title">
+    <div class="container">
+        <nav class="wx-pager" aria-label="Previous and next video">
+            @if (around().prev; as prev) {
+                <a class="wx-pager__link" [routerLink]="videoPath(prev.slug)" [state]="linkState()">
+                    <span class="wx-pager__dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous · {{ prev.number }}</span>
+                    <span class="wx-pager__name">{{ prev.title }}</span>
+                </a>
+            } @else {
+                <span></span>
+            }
+            <a class="wx-pager__all" [routerLink]="enterprise ? enterpriseVideosPath : '/videos'"><i class="fa-solid fa-list-ol" aria-hidden="true"></i>
+                {{ enterprise ? 'Enterprise videos' : 'All videos' }}</a>
+            @if (around().next; as next) {
+                <a class="wx-pager__link wx-pager__link--next" [routerLink]="videoPath(next.slug)" [state]="linkState()">
+                    <span class="wx-pager__dir">Next · {{ next.number }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="wx-pager__name">{{ next.title }}</span>
+                </a>
+            } @else {
+                <span></span>
+            }
+        </nav>
+
+        <div class="vx-head wx-more__head">
+            <h2 id="wx-more-title" class="vx-head__title">Worth a <span class="vx-grad">look</span></h2>
+        </div>
+        <div class="wx-more__grid">
+            @for (item of related; track item.slug) {
+                <app-video-card [video]="item" [heading]="true" [from]="cardFrom" [note]="item.playlist !== video.playlist ? partName(item) : ''"></app-video-card>
+            }
+        </div>
+
+        @if (!enterprise) {
+            <div class="wx-map">
+                <app-course-map [current]="part?.list?.slug ?? ''"></app-course-map>
+            </div>
+        }
+    </div>
+</section>
+
+<app-footer></app-footer>

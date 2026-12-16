@@ -1,0 +1,338 @@
+// /enterprise/compare : the two editions at the top, then the rows under names of columns which stay in sight
+:host {
+    // The columns : what, API Maker, API Maker Enterprise. The names over the tables and the tables use the same
+    --ec-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.15fr);
+    --ec-tint: color-mix(in srgb, var(--fo-accent-2) 6%, transparent);
+}
+
+// ── The two editions ──────────────────────────────────────────
+.ec-duel {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+    margin-top: 0.5rem;
+}
+
+.ec-duel__vs {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--fo-border);
+    border-radius: 50%;
+    background: var(--fo-surface);
+    box-shadow: var(--fo-shadow);
+    color: var(--fo-text-2);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transform: translate(-50%, -50%);
+}
+
+.ec-side {
+    --en-tick: var(--fo-code);
+
+    &--enterprise {
+        --en-tick: var(--fo-accent-2);
+        border-color: color-mix(in srgb, var(--fo-accent-2) 45%, transparent);
+    }
+}
+
+.ec-side__tag { margin: 0; color: var(--fo-text-3); font-size: 0.94rem; }
+
+.ec-side__lines {
+    display: grid;
+    margin: 1rem 0 1.3rem;
+
+    > div {
+        display: grid;
+        grid-template-columns: 6.2rem minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 0.55rem 0;
+        border-top: 1px solid var(--fo-border);
+    }
+
+    dt { color: var(--fo-text-3); font-size: 0.88rem; font-weight: 500; }
+    dd { margin: 0; color: var(--fo-text); font-size: 0.94rem; font-weight: 500; line-height: 1.5; }
+}
+
+.ec-side__go { align-self: flex-start; margin-top: auto; }
+
+// ── The rows ──────────────────────────────────────────────────
+.ec-rows { padding-bottom: clamp(3rem, 2.2rem + 2.6vw, 4.5rem); }
+
+// Over the band of the bar of links, until that one sticks (../part-bar)
+.ec-top {
+    position: relative;
+    z-index: 21;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.1rem;
+}
+
+.ec-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+
+    .en-search { width: 290px; }
+}
+
+.ec-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 42px;
+    color: var(--fo-text);
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+    &__track {
+        position: relative;
+        width: 38px;
+        height: 22px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--fo-text-3) 45%, transparent);
+        transition: background 0.2s ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ffffff;
+            transition: transform 0.2s ease;
+        }
+    }
+
+    input:checked + &__track {
+        background: var(--fo-accent-2);
+
+        &::after { transform: translateX(16px); }
+    }
+
+    input:focus-visible + &__track {
+        outline: 2px solid var(--fo-ring);
+        outline-offset: 3px;
+    }
+}
+
+// The names of the columns, in the bar which stays in sight
+.ec-cols {
+    display: grid;
+    grid-template-columns: var(--ec-columns);
+    color: var(--fo-text);
+    font-size: 0.92rem;
+    font-weight: 700;
+
+    span { padding: 0.6rem 1.1rem; }
+
+    &__what { padding-left: 0 !important; color: var(--fo-text-3); font-weight: 600; }
+
+    &__enterprise {
+        border-radius: 12px 12px 0 0;
+        background: var(--ec-tint);
+        color: var(--fo-accent-2);
+    }
+}
+
+.ec-group { scroll-margin-top: 184px; }
+
+.ec-group__name {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 2.2rem 0 0.8rem;
+    color: var(--fo-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    i { width: 1.3rem; color: var(--fo-accent-2); font-size: 1rem; text-align: center; }
+}
+
+.ec-table {
+    display: block;
+    width: 100%;
+
+    tbody { display: block; }
+
+    tr {
+        display: grid;
+        grid-template-columns: var(--ec-columns);
+        border-top: 1px solid var(--fo-border);
+
+        &:last-child { border-bottom: 1px solid var(--fo-border); }
+        &:hover { background: color-mix(in srgb, var(--fo-text-3) 5%, transparent); }
+    }
+
+    th,
+    td {
+        padding: 0.72rem 1.1rem;
+        color: var(--fo-text-2);
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.5;
+        text-align: left;
+    }
+
+    th {
+        padding-left: 0;
+        color: var(--fo-text);
+        font-weight: 500;
+    }
+
+    small {
+        display: block;
+        margin-top: 0.1rem;
+        color: var(--fo-text-3);
+        font-size: 0.84rem;
+        font-weight: 400;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--fo-text-3) 45%, transparent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+
+        &:hover { color: var(--fo-accent-2); text-decoration-color: currentColor; }
+
+        &:focus-visible {
+            outline: 2px solid var(--fo-ring);
+            outline-offset: 2px;
+        }
+    }
+
+    td:last-child { background: var(--ec-tint); }
+
+    // What Enterprise has more of reads first
+    .is-more td:last-child { color: var(--fo-text); font-weight: 500; }
+}
+
+.ec-yes,
+.ec-no {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.72rem;
+}
+
+.ec-yes { background: color-mix(in srgb, var(--fo-code) 14%, transparent); color: var(--fo-code); }
+.ec-no { color: var(--fo-text-3); }
+.is-more td:last-child .ec-yes { background: var(--fo-accent-2); color: #ffffff; }
+
+:host-context([data-theme="dark"]) .is-more td:last-child .ec-yes { color: #0a0f1e; }
+
+.ec-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0.1rem 0 0.45rem;
+
+    span {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border: 1px solid var(--fo-border);
+        border-radius: 8px;
+        background: #ffffff;
+    }
+
+    img { width: 20px; height: 20px; object-fit: contain; }
+}
+
+// ── What it adds to the features of both ──────────────────────
+.ec-adds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 1rem 0;
+        border-top: 1px solid var(--fo-border);
+    }
+
+    &__names {
+        display: block;
+        margin-bottom: 0.3rem;
+        color: var(--fo-text-3);
+        font-weight: 600;
+        line-height: 1.5;
+
+        a {
+            color: var(--fo-text);
+            text-decoration: none;
+
+            &:hover { color: var(--fo-accent-2); text-decoration: underline; text-underline-offset: 3px; }
+
+            &:focus-visible {
+                outline: 2px solid var(--fo-ring);
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    &__text {
+        display: grid;
+        grid-template-columns: 0.9rem minmax(0, 1fr);
+        gap: 0.55rem;
+        color: var(--fo-text-2);
+        font-size: 0.95rem;
+        line-height: 1.55;
+
+        i { margin-top: 0.36rem; color: var(--fo-accent-2); font-size: 0.72rem; }
+    }
+}
+
+// ── Smaller screens : a row is its name, then its two cells under the names of the columns ──
+@media (max-width: 767.98px) {
+    :host { --ec-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+    .ec-duel { grid-template-columns: minmax(0, 1fr); }
+    .ec-duel__vs { top: auto; display: none; }
+    .ec-adds { grid-template-columns: minmax(0, 1fr); }
+
+    .ec-tools {
+        width: 100%;
+
+        .en-search { width: 100%; }
+    }
+
+    .ec-cols__what { display: none; }
+    .ec-cols span { padding: 0.5rem 0.8rem; }
+
+    .ec-table {
+        th { grid-column: 1 / -1; padding: 0.8rem 0 0.2rem; }
+        td { padding: 0.35rem 0.8rem 0.8rem; font-size: 0.9rem; }
+        td:first-of-type { padding-left: 0; }
+    }
+
+    .ec-cols span:nth-child(2) { padding-left: 0; }
+    .ec-group { scroll-margin-top: 176px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ec-switch__track,
+    .ec-switch__track::after { transition: none; }
+}

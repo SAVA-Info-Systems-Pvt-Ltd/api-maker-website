@@ -1,0 +1,776 @@
+// ── Tokens ────────────────────────────────────────────────────
+// Same window as the live diagram of the home hero
+:host {
+    --dg-bg: #ffffff;
+    --dg-border: rgba(15, 23, 42, 0.1);
+    --dg-shadow: 0 32px 64px -34px rgba(15, 23, 42, 0.32), 0 14px 28px -18px rgba(15, 23, 42, 0.12);
+    --dg-chrome: #f8fafc;
+    --dg-line: rgba(15, 23, 42, 0.07);
+    --dg-stage: #fcfdff;
+    --dg-dots: rgba(15, 23, 42, 0.08);
+    --dg-text: #0f172a;
+    --dg-text-2: #475569;
+    --dg-text-3: #64748b;
+    --dg-accent: #00893f;
+    --dg-grad: linear-gradient(90deg, #00893f 0%, #0380d0 100%);
+    --dg-live-bg: rgba(16, 185, 129, 0.1);
+    --dg-live-text: #047857;
+    --dg-hover: rgba(15, 23, 42, 0.04);
+    --dg-track: rgba(15, 23, 42, 0.08);
+    --dg-ring: rgba(3, 128, 208, 0.45);
+    --dg-float: rgba(255, 255, 255, 0.9);
+    --dg-float-border: rgba(15, 23, 42, 0.1);
+    --dg-float-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.3);
+    --dg-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+    // Colors of the requests : same as the canvas
+    --dg-req: #0380d0;
+    --dg-res: #00893f;
+    --dg-cache: #d97706;
+    --dg-write: #7c3aed;
+    --dg-event: #db2777;
+    --dg-sync: #0891b2;
+    --dg-ok: #059669;
+    --dg-bad: #dc2626;
+    --dg-warn: #d97706;
+    --dg-info: #0380d0;
+    --dg-a: #0284c7;
+    --dg-b: #c026d3;
+    --dg-c: #ea580c;
+    --dg-d: #0d9488;
+
+    display: block;
+}
+
+:host-context([data-theme="dark"]) {
+    --dg-bg: #081424;
+    --dg-border: rgba(148, 163, 184, 0.16);
+    --dg-shadow: 0 36px 72px -34px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    --dg-chrome: #0b182b;
+    --dg-line: rgba(148, 163, 184, 0.12);
+    --dg-stage: #050f1d;
+    --dg-dots: rgba(148, 163, 184, 0.11);
+    --dg-text: #f1f5f9;
+    --dg-text-2: #cbd5e1;
+    --dg-text-3: #94a3b8;
+    --dg-accent: #34d399;
+    --dg-grad: linear-gradient(90deg, #34d399 0%, #60a5fa 100%);
+    --dg-live-bg: rgba(52, 211, 153, 0.12);
+    --dg-live-text: #6ee7b7;
+    --dg-hover: rgba(255, 255, 255, 0.04);
+    --dg-track: rgba(148, 163, 184, 0.16);
+    --dg-ring: rgba(96, 165, 250, 0.6);
+    --dg-float: rgba(11, 24, 43, 0.9);
+    --dg-float-border: rgba(148, 163, 184, 0.22);
+    --dg-float-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.8);
+
+    --dg-req: #60a5fa;
+    --dg-res: #34d399;
+    --dg-cache: #fbbf24;
+    --dg-write: #a78bfa;
+    --dg-event: #f472b6;
+    --dg-sync: #22d3ee;
+    --dg-ok: #34d399;
+    --dg-bad: #f87171;
+    --dg-warn: #fbbf24;
+    --dg-info: #60a5fa;
+    --dg-a: #38bdf8;
+    --dg-b: #e879f9;
+    --dg-c: #fb923c;
+    --dg-d: #2dd4bf;
+}
+
+// ── Window ────────────────────────────────────────────────────
+// Never drawn bigger than 1.3 times its design width : a small architecture sits in a narrower window
+.dg {
+    container: dg / inline-size;
+    max-width: calc(var(--dg-w, 1100) * 1.3px + 2px);
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--dg-bg);
+    border: 1px solid var(--dg-border);
+    box-shadow: var(--dg-shadow);
+    text-align: left;
+}
+
+.dg__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.55rem 0.9rem;
+    background: var(--dg-chrome);
+    border-bottom: 1px solid var(--dg-line);
+}
+
+.dg__dots {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 6px;
+
+    span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff5f57;
+
+        &:nth-child(2) { background: #febc2e; }
+        &:nth-child(3) { background: #28c840; }
+    }
+}
+
+.dg__title {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 0;
+    color: var(--dg-text-3);
+    font-family: var(--dg-mono);
+    font-size: 0.74rem;
+
+    img {
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.dg__path {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dg__sep {
+    margin: 0 0.2rem;
+    opacity: 0.45;
+}
+
+.dg__live {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--dg-live-bg);
+    color: var(--dg-live-text);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.dg__live-dot {
+    position: relative;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+
+    // The ring leaving the dot : a copy that grows and fades. Scale and opacity only, so it does not paint the page
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: inherit;
+        opacity: 0;
+        animation: dg-live 1.8s ease-out infinite;
+    }
+}
+
+// Paused or played to its end : the dot holds still
+.dg.is-stopped .dg__live-dot::after { animation: none; }
+
+.dg__close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--dg-hover);
+    color: var(--dg-text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover { background: var(--dg-track); }
+
+    &:focus-visible {
+        outline: 2px solid var(--dg-ring);
+        outline-offset: 2px;
+    }
+}
+
+// ── Diagram ───────────────────────────────────────────────────
+// Same proportions as the layout drawn : the canvas is filled without empty bands. On a short screen
+// the height is capped and the drawing is centered.
+.dg__stage {
+    position: relative;
+    aspect-ratio: var(--ar-wide);
+    max-height: 74vh;
+    background:
+        radial-gradient(circle, var(--dg-dots) 1px, transparent 1.4px) 0 0 / 18px 18px,
+        var(--dg-stage);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.dg__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+// Opens the full canvas : in the bar, never over the drawing
+.dg__bar-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.24rem 0.65rem;
+    border: 1px solid var(--dg-line);
+    border-radius: 999px;
+    background: var(--dg-bg);
+    color: var(--dg-text-2);
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+        color: var(--dg-text);
+        border-color: var(--dg-ring);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--dg-ring);
+        outline-offset: 2px;
+    }
+}
+
+.dg__zoom {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.25rem;
+    border: 1px solid var(--dg-float-border);
+    border-radius: 12px;
+    background: var(--dg-float);
+    box-shadow: var(--dg-float-shadow);
+    backdrop-filter: blur(6px);
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--dg-text-2);
+        font-size: 0.8rem;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--dg-hover);
+            color: var(--dg-text);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--dg-ring);
+            outline-offset: 1px;
+        }
+    }
+}
+
+.dg__zoom-value {
+    min-width: 3.2rem;
+    color: var(--dg-text);
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.dg__zoom-sep {
+    width: 1px;
+    height: 18px;
+    margin: 0 0.2rem;
+    background: var(--dg-line);
+}
+
+// How to move around : fades out once read
+.dg__hint {
+    position: absolute;
+    left: 0.9rem;
+    bottom: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    max-width: calc(100% - 15rem);
+    margin: 0;
+    pointer-events: none;
+    animation: dg-hint 6s ease 0.4s both;
+
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.65rem;
+        border: 1px solid var(--dg-float-border);
+        border-radius: 999px;
+        background: var(--dg-float);
+        color: var(--dg-text-2);
+        font-size: 0.72rem;
+        box-shadow: var(--dg-float-shadow);
+    }
+
+    kbd {
+        padding: 0.05rem 0.35rem;
+        border: 1px solid var(--dg-float-border);
+        border-radius: 4px;
+        background: var(--dg-hover);
+        color: var(--dg-text);
+        font-family: var(--dg-mono);
+        font-size: 0.66rem;
+    }
+}
+
+// ── Legend and last event ─────────────────────────────────────
+.dg__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.55rem 0.9rem;
+    background: var(--dg-chrome);
+    border-top: 1px solid var(--dg-line);
+}
+
+.dg__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--dg-text-3);
+        font-size: 0.72rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+}
+
+.dg__swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tone);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 18%, transparent);
+}
+
+// The seals of the wires from the apps to Caddy
+.dg__seal {
+    color: var(--dg-ok);
+    font-size: 0.64rem;
+}
+
+.dg__log {
+    display: flex;
+    flex: 1 1 16rem;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    color: var(--dg-text-2);
+    font-family: var(--dg-mono);
+    font-size: 0.72rem;
+
+    &.is-new .dg__log-text { animation: dg-log-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+.dg__log-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tone, var(--dg-info));
+}
+
+.dg__log-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:empty::before {
+        content: 'waiting for events…';
+        opacity: 0.6;
+    }
+}
+
+// ── Numbers ───────────────────────────────────────────────────
+.dg__hud {
+    display: grid;
+    grid-template-columns: repeat(var(--metrics, 4), minmax(0, 1fr));
+    margin: 0;
+    background: var(--dg-chrome);
+    border-top: 1px solid var(--dg-line);
+    border-bottom: 1px solid var(--dg-line);
+}
+
+.dg__metric {
+    min-width: 0;
+    padding: 0.6rem 0.9rem 0.65rem;
+
+    & + & { border-left: 1px solid var(--dg-line); }
+
+    dt {
+        margin: 0 0 0.12rem;
+        overflow: hidden;
+        color: var(--dg-text-3);
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-overflow: ellipsis;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    dd {
+        display: flex;
+        align-items: baseline;
+        gap: 0.3rem;
+        margin: 0;
+        white-space: nowrap;
+    }
+}
+
+.dg__value {
+    color: var(--dg-text);
+    font-size: 1.12rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.dg__unit {
+    overflow: hidden;
+    color: var(--dg-text-3);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+}
+
+// ── Guided tour ───────────────────────────────────────────────
+.dg__tour {
+    padding: 0.7rem 0.8rem 0.95rem;
+}
+
+.dg__steps {
+    display: grid;
+    grid-template-columns: repeat(var(--steps, 6), minmax(0, 1fr));
+    gap: 0.25rem;
+}
+
+.dg__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.32rem;
+    min-width: 0;
+    padding: 0.5rem 0.2rem 0.7rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--dg-text-3);
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.15;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease;
+
+    i {
+        font-size: 0.95rem;
+        transition: color 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &:hover {
+        background: var(--dg-hover);
+        color: var(--dg-text);
+
+        i { transform: translateY(-1px) scale(1.08); }
+    }
+
+    &.is-active {
+        color: var(--dg-text);
+
+        i { color: var(--dg-accent); }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--dg-ring);
+        outline-offset: 1px;
+    }
+}
+
+.dg__step-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dg__step-num {
+    opacity: 0.55;
+    font-variant-numeric: tabular-nums;
+}
+
+.dg__step-bar {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 0.28rem;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--dg-track);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--dg-grad);
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+}
+
+.dg__step.is-done .dg__step-bar::after { transform: scaleX(1); }
+// A layer of its own : the diagram moves it on each of its frames, without painting the page around it
+.dg__step.is-active .dg__step-bar::after {
+    transform: scaleX(var(--progress, 0));
+    will-change: transform;
+}
+
+// All captions share one cell : the box keeps the height of the longest, nothing below jumps
+.dg__captions {
+    display: grid;
+    margin-top: 0.5rem;
+}
+
+.dg__caption {
+    grid-area: 1 / 1;
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 0 0.4rem;
+    color: var(--dg-text-2);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    text-align: center;
+    text-wrap: balance;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: opacity 0.3s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+
+    strong {
+        color: var(--dg-text);
+        font-weight: 600;
+    }
+
+    &.is-active {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.4s ease 0.12s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, visibility 0s;
+    }
+}
+
+// ── Full canvas ───────────────────────────────────────────────
+.dg.is-full {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    animation: dg-full-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .dg__stage {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: auto;
+        cursor: grab;
+        touch-action: none;
+
+        &.is-dragging { cursor: grabbing; }
+    }
+
+    // The numbers float over the drawing, the steps get tighter : the drawing keeps the room
+    .dg__hud {
+        position: absolute;
+        top: calc(44px + 0.8rem);
+        left: 0.8rem;
+        z-index: 2;
+        grid-template-columns: repeat(var(--metrics, 4), auto);
+        overflow: hidden;
+        border: 1px solid var(--dg-float-border);
+        border-radius: 12px;
+        background: var(--dg-float);
+        box-shadow: var(--dg-float-shadow);
+        backdrop-filter: blur(6px);
+        pointer-events: none;
+    }
+
+    .dg__metric { padding: 0.45rem 0.8rem 0.5rem; }
+    .dg__value { font-size: 0.98rem; }
+
+    .dg__tour { padding: 0.45rem 0.8rem 0.6rem; }
+
+    .dg__step {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.4rem 0.2rem 0.6rem;
+
+        i { font-size: 0.85rem; }
+    }
+
+    .dg__captions { margin-top: 0.3rem; }
+    .dg__caption { font-size: 0.9rem; }
+}
+
+// Short screens : the diagram keeps the room, the numbers go
+@media (max-height: 620px) {
+    .dg.is-full {
+        .dg__hud,
+        .dg__meta { display: none; }
+
+        .dg__steps { display: none; }
+
+        .dg__captions { margin-top: 0; }
+    }
+}
+
+// ── Narrow window ─────────────────────────────────────────────
+@container dg (width < 760px) {
+    .dg__step {
+        padding-inline: 0;
+        font-size: 0.68rem;
+    }
+
+    .dg__step-num { display: none; }
+
+    .dg__metric { padding-inline: 0.7rem; }
+}
+
+// Same width as the tall layout of the diagram (diagram.engine.ts, TALL_BELOW)
+@container dg (width < 620px) {
+    .dg__stage {
+        aspect-ratio: var(--ar-tall);
+        max-height: none;
+    }
+
+    .dg__bar { padding: 0.5rem 0.75rem; }
+    .dg__title { font-size: 0.7rem; }
+    .dg__path-root { display: none; } // the name of the architecture only
+
+    .dg__hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .dg__metric {
+        padding: 0.55rem 0.75rem;
+
+        &:nth-child(odd) { border-left: 0; }
+        &:nth-child(n + 3) { border-top: 1px solid var(--dg-line); }
+    }
+
+    .dg__value { font-size: 1.02rem; }
+
+    .dg__log { justify-content: flex-start; }
+
+    // Icons only : the caption below names the step
+    .dg__step {
+        padding: 0.6rem 0 0.75rem;
+
+        i { font-size: 1rem; }
+    }
+
+    .dg__step-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .dg__caption { font-size: 0.86rem; }
+
+    .dg__bar-btn span { display: none; }
+
+    .dg__hint { display: none; }
+
+    // A phone on the full canvas : all the room for the drawing
+    .dg.is-full .dg__hud { display: none; }
+}
+
+// 6px out of the 6px dot
+@keyframes dg-live {
+    0% { opacity: 0.55; transform: scale(1); }
+    80%, 100% { opacity: 0; transform: scale(3); }
+}
+
+@keyframes dg-log-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes dg-hint {
+    0%, 75% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes dg-full-in {
+    from { opacity: 0; transform: scale(0.985); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dg__live-dot::after { animation: none; }
+    .dg.is-full { animation: none; }
+    .dg__log.is-new .dg__log-text { animation: none; }
+
+    .dg__caption,
+    .dg__caption.is-active {
+        transform: none;
+        transition: opacity 0.3s ease, visibility 0s;
+    }
+}

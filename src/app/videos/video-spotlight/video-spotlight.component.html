@@ -1,0 +1,20 @@
+<div class="vs">
+    <div class="vs__player">
+        <app-video-player [video]="video" sizes="(max-width: 992px) 92vw, 680px"></app-video-player>
+    </div>
+    <div class="vs__copy">
+        <p class="vs__kicker"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> {{ kicker }}</p>
+        <h2 class="vs__title">{{ heading || video.title }}</h2>
+        <p class="vs__text">{{ text || video.hook }}</p>
+        @if (more.length) {
+            <ul class="vs__list">
+                @for (item of more; track item.slug) {
+                    <li><app-video-card [video]="item" [row]="true"></app-video-card></li>
+                }
+            </ul>
+        }
+        @if (link) {
+            <a class="vs__link" [routerLink]="link.path">{{ link.label }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        }
+    </div>
+</div>

@@ -1,0 +1,9 @@
+# Settings of pnpm for this repository (it is not a workspace of many packages).
+
+# Install scripts of dependencies. All off: the site builds without them, and pnpm install stops with
+# ERR_PNPM_IGNORED_BUILDS when a package with a script is not named here.
+#   - esbuild: its script only swaps a JavaScript wrapper for the binary, which the Angular build finds without it.
+#   - nice-napi: an optional native module of a build tool.
+allowBuilds:
+  esbuild: false
+  nice-napi: false

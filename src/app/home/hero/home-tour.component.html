@@ -1,0 +1,95 @@
+<!-- The tour : the poster first (the board of the 30 tools), then the video goes on from that picture -->
+<div #frame class="tour" [attr.data-state]="state()" [class.tour--live]="live()" [class.tour--controls]="controls() || !playing()"
+     [class.tour--muted]="muted()" [class.tour--full]="fullscreen()"
+     role="region" [attr.aria-label]="'A tour of the ' + tour.tools.length + ' tools of API Maker on the real admin panel, ' + length" tabindex="-1"
+     (pointermove)="poke()" (keydown)="onKey($event)">
+
+    <!-- No source until it plays : nothing of it loads before -->
+    <video #video class="tour__video" muted playsinline preload="none" disablepictureinpicture
+           [attr.width]="tour.width" [attr.height]="tour.height" aria-hidden="true"></video>
+
+    <!-- Only a tablet or a computer loads the poster : on a phone the hero shows the list instead -->
+    <picture class="tour__poster" aria-hidden="true">
+        <source media="(min-width: 768px)" type="image/webp" [attr.srcset]="tour.posterSrcset"
+                sizes="(min-width: 1400px) 1250px, (min-width: 1200px) 1072px, (min-width: 992px) 896px, 660px">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1920" height="1080" fetchpriority="high">
+    </picture>
+
+    <!-- A click on the picture plays or pauses it -->
+    <button type="button" class="tour__hit" (click)="toggle()" [attr.aria-label]="playing() ? 'Pause the tour' : 'Play the tour'"></button>
+
+    <!-- The big play button : on the poster, and when the visitor paused it -->
+    <button type="button" class="tour__play" (click)="toggle()" [attr.aria-label]="'Play the tour, ' + length">
+        <span class="tour__play-disc">
+            <svg class="tour__play-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" /></svg>
+            <svg class="tour__play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+        </span>
+        <span class="tour__play-text">
+            @if (state() === 'paused') { Go on } @else { Watch the tour }
+            <small>{{ length }} · {{ tour.tools.length }} tools</small>
+        </span>
+    </button>
+
+    <!-- Muted while it plays by itself : one press for its music -->
+    <button type="button" class="tour__sound" (click)="toggleSound()" [attr.aria-label]="muted() ? 'Turn the sound on' : 'Turn the sound off'">
+        @if (muted()) {
+            <svg class="tour__line" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="m22 9-6 6M16 9l6 6" /></svg>
+            Sound on
+        } @else {
+            <svg class="tour__line" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+            Sound off
+        }
+    </button>
+
+    <!-- The controls : the bar of the bands, then play, sound, time, the tool on screen, the list, full screen -->
+    <div class="tour__bar">
+        <div #track class="tour__track" role="slider" tabindex="0" aria-label="Where in the tour"
+             [attr.aria-valuemin]="0" [attr.aria-valuemax]="tour.seconds" [attr.aria-valuenow]="time()"
+             [attr.aria-valuetext]="clock(time()) + ', ' + now().name"
+             (pointerdown)="onTrackDown($event)" (pointermove)="onTrackHover($event)" (pointerleave)="hint.set(null)">
+            @for (band of tour.bands; track band.key) {
+                <span class="tour__band" [attr.data-band]="band.key" [style.left.%]="pct(band.start)" [style.width.%]="pct(band.end - band.start)"
+                      [attr.title]="band.name"></span>
+            }
+            <span class="tour__fill"></span>
+            <span class="tour__knob"></span>
+            @if (hint(); as h) {
+                <span class="tour__hint" [style.left.%]="h.left">{{ h.text }}</span>
+            }
+        </div>
+        <div class="tour__row">
+            <button type="button" class="tour__btn" (click)="toggle()" [attr.aria-label]="playing() ? 'Pause' : 'Play'">
+                @if (playing()) {
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+                } @else {
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                }
+            </button>
+            <button type="button" class="tour__btn" (click)="toggleSound()" [attr.aria-label]="muted() ? 'Sound on' : 'Sound off'">
+                @if (muted()) {
+                    <svg class="tour__line" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="m22 9-6 6M16 9l6 6" /></svg>
+                } @else {
+                    <svg class="tour__line" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+                }
+            </button>
+            <span class="tour__time">{{ clock(time()) }} <span>/ {{ length }}</span></span>
+            <span class="tour__now">
+                @if (now().bandName) {
+                    <span class="tour__now-band" [attr.data-band]="now().band">{{ now().bandName }}</span>
+                }
+                <span class="tour__now-name">{{ now().name }}</span>
+            </span>
+            <button type="button" class="tour__btn tour__btn--text" (click)="list()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg>
+                All {{ toolCount || tour.tools.length }} tools
+            </button>
+            <button type="button" class="tour__btn" (click)="toggleFullscreen()" [attr.aria-label]="fullscreen() ? 'Leave full screen' : 'Full screen'">
+                @if (fullscreen()) {
+                    <svg class="tour__line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /></svg>
+                } @else {
+                    <svg class="tour__line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                }
+            </button>
+        </div>
+    </div>
+</div>

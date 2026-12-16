@@ -1,0 +1,447 @@
+@use '../videos-theme' as vx;
+
+:host {
+    display: block;
+    min-width: 0;
+}
+
+.vc {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 18px;
+    background: var(--vx-surface);
+    border: 1px solid var(--vx-border);
+    box-shadow: var(--vx-shadow);
+    color: var(--vx-text);
+    text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+
+    &:hover {
+        color: var(--vx-text);
+        transform: translateY(-4px);
+        border-color: var(--vx-chip-border);
+        box-shadow: var(--vx-shadow-hover);
+
+        .vc__thumb img { transform: scale(1.04); }
+        .vc__play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .vc__title { color: var(--vx-accent-2); }
+    }
+
+    @include vx.focus-ring(3px);
+}
+
+.vc__thumb {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin: 6px 6px 0;
+    border-radius: 13px;
+    background: var(--vx-screen);
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+}
+
+.vc__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--vx-grad-btn);
+    color: #ffffff;
+    font-size: 1.05rem;
+    box-shadow: 0 12px 30px -8px rgba(3, 128, 208, 0.7);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    .fa-play { margin-left: 0.15em; }
+}
+
+.vc__time {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 0.16rem 0.45rem;
+    border-radius: 6px;
+    background: rgba(2, 6, 23, 0.8);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+// Watched to its end : a check in the corner
+.vc__watched {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(2, 6, 23, 0.82);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+
+    i { color: #4ade80; }
+}
+
+// Started, not finished : how much of it was watched
+.vc__bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.35);
+
+    span {
+        display: block;
+        height: 100%;
+        background: var(--vx-progress);
+    }
+}
+
+.vc__left {
+    color: var(--vx-text-2);
+    font-weight: 600;
+}
+
+.vc__done {
+    color: var(--vx-watched);
+    font-weight: 600;
+}
+
+// What is left : above the red line, in a darker red (white text stays readable)
+.vc__time--left {
+    bottom: 10px;
+    background: var(--vx-left);
+}
+
+.vc__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem 1rem;
+}
+
+// The number of the video in the course, its topic, and a word more
+.vc__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.55rem;
+    min-width: 0;
+}
+
+.vc__num {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-width: 1.7rem;
+    height: 1.35rem;
+    padding: 0 0.4rem;
+    border-radius: 7px;
+    background: var(--vx-chip-bg);
+    border: 1px solid var(--vx-chip-border);
+    color: var(--vx-chip-text);
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc__label {
+    color: var(--vx-accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.vc__note {
+    color: var(--vx-text-3);
+    font-size: 0.74rem;
+    font-weight: 600;
+
+    &::before {
+        content: '·';
+        margin-right: 0.55rem;
+    }
+}
+
+.vc__title {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--vx-text);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.38;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    transition: color 0.2s ease;
+}
+
+.vc__hook {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--vx-text-2);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.vc__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+    color: var(--vx-text-3);
+    font-size: 0.8rem;
+
+    i { margin-right: 0.2rem; opacity: 0.8; }
+}
+
+// ── In a line : lists of a page ──
+.vc--row {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.45rem;
+    border-radius: 14px;
+    box-shadow: none;
+    border-color: transparent;
+    background: transparent;
+
+    &:hover {
+        transform: none;
+        background: var(--vx-surface);
+        border-color: var(--vx-border);
+        box-shadow: var(--vx-shadow);
+    }
+
+    .vc__thumb {
+        flex: none;
+        width: 136px;
+        margin: 0;
+        border-radius: 10px;
+    }
+
+    .vc__play {
+        width: 34px;
+        font-size: 0.75rem;
+    }
+
+    .vc__time {
+        right: 5px;
+        bottom: 5px;
+        font-size: 0.68rem;
+    }
+
+    .vc__time--left { bottom: 7px; }
+
+    .vc__watched {
+        top: 5px;
+        right: 5px;
+        padding: 0.18rem 0.32rem;
+        font-size: 0.66rem;
+    }
+
+    // The check alone : the word stays for screen readers
+    .vc__watched-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .vc__bar { height: 3px; }
+
+    .vc__body {
+        gap: 0.2rem;
+        padding: 0;
+    }
+
+    .vc__label { font-size: 0.66rem; }
+
+    .vc__top { gap: 0.2rem 0.4rem; }
+
+    .vc__num {
+        min-width: 1.45rem;
+        height: 1.2rem;
+        padding: 0 0.3rem;
+        border-radius: 6px;
+        font-size: 0.66rem;
+    }
+
+    .vc__note { font-size: 0.66rem; }
+
+    .vc__title {
+        font-size: 0.88rem;
+        line-height: 1.35;
+    }
+}
+
+// ── A line of the "List" view : the number, a small picture, the title and its length ──
+.vc--list {
+    display: grid;
+    grid-template-columns: 2.75rem 136px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.95rem;
+    padding: 0.5rem 1rem 0.5rem 0.35rem;
+    border-radius: 14px;
+
+    &:hover { transform: translateY(-2px); }
+
+    .vc__num--col {
+        justify-self: center;
+        min-width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+
+    .vc__thumb {
+        width: 136px;
+        margin: 0;
+        border-radius: 10px;
+    }
+
+    .vc__play {
+        width: 34px;
+        font-size: 0.75rem;
+    }
+
+    .vc__time {
+        right: 5px;
+        bottom: 5px;
+        font-size: 0.68rem;
+    }
+
+    .vc__time--left { bottom: 7px; }
+
+    .vc__watched {
+        top: 5px;
+        right: 5px;
+        padding: 0.18rem 0.32rem;
+        font-size: 0.66rem;
+    }
+
+    .vc__watched-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .vc__bar { height: 3px; }
+
+    .vc__body {
+        gap: 0.25rem;
+        padding: 0;
+    }
+
+    .vc__title {
+        font-size: 0.98rem;
+        -webkit-line-clamp: 1;
+    }
+
+    .vc__meta {
+        margin-top: 0;
+        padding-top: 0;
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .vc--list {
+        grid-template-columns: 2rem 104px minmax(0, 1fr);
+        gap: 0.65rem;
+        padding: 0.45rem 0.6rem 0.45rem 0.2rem;
+
+        .vc__num--col {
+            min-width: 1.8rem;
+            height: 1.8rem;
+            font-size: 0.78rem;
+        }
+
+        .vc__thumb { width: 104px; }
+
+        .vc__title {
+            font-size: 0.9rem;
+            -webkit-line-clamp: 2;
+        }
+
+        .vc__label { display: none; }
+
+        // No topic before it : no dot either
+        .vc__note::before { content: none; }
+
+        .vc__chapters { display: none; }
+    }
+}
+
+// The page of the video is loading : the play button turns
+.vc--opening {
+    .vc__play {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+
+        i { display: none; }
+
+        &::after {
+            content: '';
+            width: 46%;
+            aspect-ratio: 1;
+            border: 3px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: vc-turn 0.7s linear infinite;
+        }
+    }
+}
+
+@keyframes vc-turn {
+    to { transform: rotate(360deg); }
+}
+
+.vc--current {
+    background: var(--vx-current);
+    border-color: var(--vx-chip-border);
+
+    .vc__play {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .vc__label { color: var(--vx-accent-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vc,
+    .vc__thumb img,
+    .vc__play { transition: none; }
+}
