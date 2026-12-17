@@ -146,6 +146,13 @@ const COMPARE_LINK: TopicLink = {
     text: 'The benchmark on the same server, and every feature side by side',
     icon: 'fa-scale-balanced',
 };
+// A real Supabase app on API Maker, with its own tests : supabase-compatible-projects.content.ts
+const MIDDAY_LINK: TopicLink = {
+    label: 'Midday, Supabase compatible',
+    path: '/supabase-compatible-projects/midday',
+    text: 'A real open source app on API Maker : its own tests passed, both measured',
+    icon: 'fa-plug',
+};
 
 // The benchmark of 8 Dec 2026, as the pages of the move quote it : what was measured, said first
 const BENCH_WORDS = `On ${NUM.date}, on two identical servers of ${NUM.vcpus} vCPUs, API Maker's own REST APIs answered ${NUM.readsTimes} times `
@@ -316,7 +323,7 @@ const PILLAR_PAGE: TopicPage = {
         },
     ],
     sources: [SUPABASE_SOURCE.github, SUPABASE_SOURCE.pricing, SUPABASE_SOURCE.selfHosting, SUPABASE_SOURCE.docker],
-    related: [part('migrate'), part('compatibility'), COMPARE_LINK, part('self-hosted')],
+    related: [part('migrate'), MIDDAY_LINK, COMPARE_LINK, part('self-hosted')],
     markdown: true,
 };
 
@@ -551,7 +558,7 @@ const MIGRATE: TopicPage = {
         },
     ],
     sources: [SUPABASE_SOURCE.restore],
-    related: [part('compatibility'), part('lovable'), part('self-hosted'), PILLAR_LINK],
+    related: [MIDDAY_LINK, part('compatibility'), part('lovable'), PILLAR_LINK],
 };
 
 // ── Pricing ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -1805,7 +1812,7 @@ const COMPATIBILITY: TopicPage = {
         { q: 'Which versions of Supabase were checked?', a: 'Supabase CLI 3.6.0 with supabase-js 2.120.0, Postgres 17.12, GoTrue 2.199, PostgREST 16.7, Realtime 2.190 and Storage 1.106.' },
     ],
     sources: [SUPABASE_SOURCE.github],
-    related: [part('migrate'), part('rest-api'), part('auth'), PILLAR_LINK],
+    related: [MIDDAY_LINK, part('migrate'), part('auth'), PILLAR_LINK],
 };
 
 // ── Lovable ────────────────────────────────────────────────────────────────────────────────────────────────────

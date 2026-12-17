@@ -418,7 +418,7 @@ export class TopicPageComponent {
             path: page.path,
             // A shared link shows the import which changes on a page about Supabase, the video of the page on the others (API
             // Maker vs Hasura...) ; the general video gets the card of the site
-            image: /^\/(supabase-alternative|compare\/supabase-)/.test(page.path) ? SUPABASE_IMAGE
+            image: /^\/(supabase-alternative|supabase-compatible-projects|compare\/supabase-)/.test(page.path) ? SUPABASE_IMAGE
                 : page.video && page.video !== V_WHAT_IS_API_MAKER ? shareImage(page.video) : undefined,
             crumbs,
             faqs: page.faqs,

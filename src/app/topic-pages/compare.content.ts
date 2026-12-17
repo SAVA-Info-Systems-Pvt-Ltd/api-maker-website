@@ -705,7 +705,7 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             { label: 'Supabase alternative', path: '/supabase-alternative', text: 'The open source, drop-in replacement : every part', icon: 'fa-right-left' },
             { label: 'Move from Supabase', path: '/supabase-alternative/migrate', text: 'One command each way, a restore point first', icon: 'fa-right-left' },
             { label: 'Benchmarks', path: '/benchmarks', text: 'API Maker alone on servers of 1 to 8 vCPUs, with the raw output', icon: 'fa-gauge-high' },
-            compare('postgrest'),
+            { label: 'Midday, Supabase compatible', path: '/supabase-compatible-projects/midday', text: 'A real Supabase app on API Maker : its own tests, measured on a small machine', icon: 'fa-plug' },
         ],
         markdown: true,
         jsonLd: [{ ...SUPABASE_BENCH_DATASET, license: BENCH_LICENSE.url }],

@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { SiteSearchComponent } from '../site-search/site-search.component';
+import { GITHUB } from '../shared/editions';
 
 @Component({
     selector: 'app-navbar',
@@ -16,6 +17,7 @@ export class NavbarComponent implements OnInit {
     scrolled  = false;
     isDark    = false;
     private open = false;
+    readonly githubUrl: string = GITHUB.org;
     private readonly platformId = inject(PLATFORM_ID);
     private readonly router = inject(Router);
 
@@ -23,6 +25,7 @@ export class NavbarComponent implements OnInit {
     // choice, 16 Dec 2026), and so is Enterprise : /enterprise is the one door to everything about API Maker Enterprise
     readonly whyItems = [
         { link: '/supabase-alternative', icon: 'fa-right-left',     title: 'Supabase alternative', desc: 'Keep your app, change one import' },
+        { link: '/supabase-compatible-projects', icon: 'fa-plug',           title: 'Supabase Compatible Projects', desc: 'Real apps, tested and measured' },
         { link: '/open-source',         icon: 'fa-code-fork',       title: 'Open source',   desc: 'Free, Apache License 2.0' },
         { link: '/api-security-report', icon: 'fa-shield-halved',   title: 'Security',      desc: 'Every API checked, with fixes' },
         { link: '/benchmarks',          icon: 'fa-gauge-high',      title: 'Benchmarks',    desc: 'Speed measured under real load' },

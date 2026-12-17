@@ -306,6 +306,183 @@
     }
 }
 
+// ── Open source on GitHub ─────────────────────────────────────
+.sf-oss {
+    --sf-oss-bg: #ffffff;
+    --sf-oss-mark: #0f172a;
+    --sf-oss-mark-fg: #ffffff;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) auto;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+    margin-top: 2.25rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--sf-line);
+    border-radius: 18px;
+    background: var(--sf-oss-bg);
+    box-shadow: 0 14px 34px -26px rgba(3, 128, 208, 0.5);
+
+    :host-context([data-theme="dark"]) & {
+        --sf-oss-bg: rgba(255, 255, 255, 0.04);
+        --sf-oss-mark: #f1f5f9;
+        --sf-oss-mark-fg: #0f172a;
+        box-shadow: none;
+    }
+
+    @media (max-width: 1199px) {
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        .sf-oss__repos { grid-column: 1 / -1; grid-row: 2; }
+    }
+
+    @media (max-width: 767px) {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.1rem;
+
+        .sf-oss__repos { grid-row: auto; }
+        .sf-oss__star { justify-self: stretch; justify-content: center; }
+    }
+}
+
+.sf-oss__intro {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.sf-oss__mark {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sf-oss-mark);
+    color: var(--sf-oss-mark-fg);
+    font-size: 1.5rem;
+}
+
+.sf-oss__title {
+    margin: 0;
+    color: var(--text-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.sf-oss__text {
+    margin: 0.2rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.sf-oss__repos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+
+    @media (max-width: 991px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+// `.sf-oss` raises specificity above `.site-footer a { border-bottom: none }`, which otherwise removes the bottom border
+.sf-oss .sf-oss__repo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--sf-line);
+    border-radius: 12px;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        border-color: var(--sf-link-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px -16px rgba(0, 137, 63, 0.6);
+
+        .sf-oss__repo-name { color: var(--sf-link-hover); }
+        .sf-oss__repo-ext { opacity: 1; }
+    }
+}
+
+.sf-oss__repo-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 137, 63, 0.1);
+    color: #00893f;
+    font-size: 0.85rem;
+
+    :host-context([data-theme="dark"]) & {
+        background: rgba(16, 185, 129, 0.12);
+        color: #10b981;
+    }
+}
+
+.sf-oss__repo-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.sf-oss__repo-name {
+    color: var(--text-heading);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: color 0.2s;
+}
+
+.sf-oss__repo-desc {
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    line-height: 1.35;
+}
+
+.sf-oss__repo-ext {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    opacity: 0.45;
+    transition: opacity 0.2s;
+}
+
+.sf-oss .sf-oss__star {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00893f, #0380d0);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(3, 128, 208, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    i { color: #fbbf24; }
+
+    &:hover {
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(3, 128, 208, 0.35);
+    }
+}
+
 // ── Bottom bar ────────────────────────────────────────────────
 .sf-bottom {
     display: flex;

@@ -14,9 +14,7 @@
                     <a href="https://docs.apimaker.dev" target="_blank" rel="noopener" class="sf-btn sf-btn-ghost"><i class="fa-solid fa-book"></i> Read the docs</a>
                 </div>
                 <div class="sf-socials">
-                    @if (github) {
-                        <a [href]="github" aria-label="API Maker on GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
-                    }
+                    <a [href]="github" aria-label="API Maker on GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
                     <a href="https://x.com/api_maker" aria-label="API Maker on X" title="X" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
                     <a href="https://www.youtube.com/@api_maker" aria-label="API Maker on YouTube" title="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
                     <a href="https://www.linkedin.com/company/api-maker/" aria-label="API Maker on LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -46,6 +44,7 @@
                 <ul class="sf-links">
                     <li><a href="https://docs.apimaker.dev" target="_blank" rel="noopener">Docs <i class="fa-solid fa-arrow-up-right-from-square sf-ext"></i></a></li>
                     <li><a routerLink="/videos" (click)="scrollToTop()">Videos</a></li>
+                    <li><a [href]="github" target="_blank" rel="noopener">Source on GitHub <i class="fa-solid fa-arrow-up-right-from-square sf-ext"></i></a></li>
                     <li><a routerLink="/download" (click)="scrollToTop()">Download</a></li>
                     <li><a routerLink="/api-maker-one-click-install-options" (click)="scrollToTop()">Install options</a></li>
                     @if (namesEnterprise) {
@@ -162,8 +161,36 @@
             </nav>
         </div>
 
+        <!-- Open source : the organization and its three repositories, on every page -->
+        <section class="sf-oss" aria-labelledby="sf-oss-title">
+            <div class="sf-oss__intro">
+                <span class="sf-oss__mark" aria-hidden="true"><i class="fa-brands fa-github"></i></span>
+                <div>
+                    <h2 id="sf-oss-title" class="sf-oss__title">Open source, on GitHub</h2>
+                    <p class="sf-oss__text">{{ licenseName }}. Read the code, fix a page, send a pull request.</p>
+                </div>
+            </div>
+            <ul class="sf-oss__repos">
+                @for (repo of repos; track repo.key) {
+                    <li>
+                        <a class="sf-oss__repo" [href]="repo.url" target="_blank" rel="noopener" [attr.title]="repo.text">
+                            <span class="sf-oss__repo-icon" aria-hidden="true"><i class="fa-solid" [class]="repo.icon"></i></span>
+                            <span class="sf-oss__repo-text">
+                                <span class="sf-oss__repo-name">{{ repo.name }}</span>
+                                <span class="sf-oss__repo-desc">{{ repo.text }}</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square sf-oss__repo-ext" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+            <a class="sf-oss__star" [href]="github" target="_blank" rel="noopener" title="API Maker on GitHub : give it a star">
+                <i class="fa-solid fa-star" aria-hidden="true"></i> Star on GitHub
+            </a>
+        </section>
+
         <div class="sf-bottom">
-            <span>API Maker® &copy; {{ year }}. <a routerLink="/open-source" (click)="scrollToTop()">Open source</a>, {{ licenseName }}.</span>
+            <span>API Maker® &copy; {{ year }}. <a routerLink="/open-source" (click)="scrollToTop()">Open source</a>, {{ licenseName }}. <a [href]="github" target="_blank" rel="noopener">GitHub</a>.</span>
             <span>Developed by <a href="https://savainfosystems.com" target="_blank" rel="noopener">SAVA Info Systems</a></span>
         </div>
     </div>

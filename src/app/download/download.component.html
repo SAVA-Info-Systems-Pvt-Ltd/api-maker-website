@@ -34,7 +34,7 @@
                 <span class="dl-hero__chip"><span class="dl-hero__chip-dot"></span> Version {{ release.version }} · Desktop app</span>
                 <h1 class="dl-hero__title">Download <span class="dl-hero__title-grad">API Maker Launchpad</span></h1>
                 <p class="dl-hero__lead">
-                    Run the open source API Maker and your databases on your own computer, or install it on your own server.
+                    Run the <a class="dl-hero__src" [href]="githubUrl" target="_blank" rel="noopener" title="The source code on GitHub">open source</a> API Maker and your databases on your own computer, or install it on your own server.
                     Pick a folder, press Start, and the app does the rest. Free, with no account to make.
                 </p>
 
@@ -52,6 +52,7 @@
 
                 <ul class="dl-hero__facts">
                     <li><i class="fa-solid fa-gift"></i> Free</li>
+                    <li><a class="dl-hero__src" [href]="githubUrl" target="_blank" rel="noopener" title="API Maker on GitHub (opens in a new tab)"><i class="fa-brands fa-github"></i> Open source on GitHub</a></li>
                     <li><i class="fa-regular fa-calendar"></i> Released {{ release.date | date: 'd MMM y' }}</li>
                     <li><i class="fa-brands fa-docker"></i> Runs on Docker</li>
                     <li><i class="fa-solid fa-memory"></i> 4 GB free RAM</li>

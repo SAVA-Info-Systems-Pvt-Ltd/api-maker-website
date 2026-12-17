@@ -1,5 +1,5 @@
 import type { TopicCard, TopicPage } from './topic-page.types';
-import { OPEN_SOURCE, PACKAGES, PUBLISHED, listWords } from '../shared/editions';
+import { GITHUB, OPEN_SOURCE, PACKAGES, PUBLISHED, listWords } from '../shared/editions';
 
 /*
  * /open-source : API Maker, free and open source. What it has comes from its code : the list is in
@@ -64,9 +64,15 @@ const serversSnippet = {
     note: 'Copy the .env of the first server to the next one, give it a name of its own in am__serverName, and start it. It joins the others by itself.',
 };
 
-// The source on GitHub, once it is published
+// The source on GitHub : the three repositories of the organization (the organization itself is linked from the navbar, the footer and /about)
+const sourceCards: TopicCard[] = [
+    { icon: 'fa-brands fa-github', title: 'api-maker', text: 'The engine, the admin panel and the clients. Read it, change it, send a pull request.', url: GITHUB.engine },
+    { icon: 'fa-book', title: 'api-maker-docs', text: 'Every page of docs.apimaker.dev. Fix a typo or add an example.', url: GITHUB.docs },
+    { icon: 'fa-globe', title: 'api-maker-website', text: 'The source of this website, apimaker.dev.', url: GITHUB.website },
+];
+
 const contributeCards: TopicCard[] = [
-    ...(PUBLISHED.github ? [{ icon: 'fa-brands fa-github', title: 'Read the code', text: 'API Maker on GitHub : read it, change it, send a pull request.', url: PUBLISHED.github }] : []),
+    { icon: 'fa-brands fa-github', title: 'Read the code', text: 'API Maker on GitHub : read it, change it, send a pull request. A star helps others find it.', url: PUBLISHED.github },
     { icon: 'fa-book', title: 'Read the docs', text: 'Every API, every setting and an example for each call.', url: 'https://docs.apimaker.dev' },
     { icon: 'fa-bug', title: 'Report a problem', text: 'On the issues of API Maker Planning, on GitHub.', url: 'https://github.com/APIMaker-dev/API-Maker-Planning/issues' },
 ];
@@ -94,7 +100,7 @@ export const OPEN_SOURCE_PAGE: TopicPage = {
     actions: [
         { label: 'Download Launchpad', icon: 'fa-download', path: '/download' },
         { label: 'Read the docs', icon: 'fa-book', url: 'https://docs.apimaker.dev' },
-        ...(PUBLISHED.github ? [{ label: 'Source on GitHub', icon: 'fa-code-fork', url: PUBLISHED.github }] : []),
+        { label: 'Source on GitHub', icon: 'fa-brands fa-github', url: PUBLISHED.github },
     ],
     sections: [
         {
@@ -104,6 +110,15 @@ export const OPEN_SOURCE_PAGE: TopicPage = {
             title: 'A whole backend,',
             accent: 'open source',
             cards: OPEN_CARDS,
+        },
+        {
+            kind: 'cards',
+            id: 'source',
+            nav: { label: 'Source code', icon: 'fa-code-fork' },
+            title: 'Read the',
+            accent: 'source code',
+            intro: `Everything is public on GitHub, under the ${OPEN_SOURCE.licenseName}. Open an issue, fork it, or send a pull request.`,
+            cards: sourceCards,
         },
         {
             kind: 'code',
@@ -153,7 +168,8 @@ export const OPEN_SOURCE_PAGE: TopicPage = {
         },
     ],
     faqs: [
-        { q: 'Is API Maker open source?', a: `Yes, under the ${OPEN_SOURCE.licenseName} : the backend, the frontend and the clients of every language. The website, the docs and Launchpad will be open source too.` },
+        { q: 'Is API Maker open source?', a: `Yes, under the ${OPEN_SOURCE.licenseName} : the backend, the frontend and the clients of every language. The website and the docs are open source too, on GitHub.` },
+        { q: 'Where is the source code of API Maker?', a: `On GitHub : ${GITHUB.engine} holds the engine, the admin panel and the clients. The docs are in ${GITHUB.docs}, this website in ${GITHUB.website}, and ${GITHUB.org} lists them all.` },
         { q: 'Can I use it for commercial work?', a: `Yes. The ${OPEN_SOURCE.licenseName} lets you use it, change it and ship it in commercial products, with its notice kept.` },
         { q: 'How far does it scale?', a: 'As far as you add servers. They share one MongoDB and one Redis, and a load balancer spreads the requests. API Maker sets no limit on users, requests, APIs or servers.' },
         { q: 'Is there a hosted version?', a: 'No. API Maker runs on your own computer or servers, in any cloud or your own data centre.' },

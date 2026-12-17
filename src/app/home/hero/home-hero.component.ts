@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
 import { RouterLink } from '@angular/router';
 // import { AnalyticsService } from '../../shared/analytics.service';
 // import { ENTERPRISE, ENTERPRISE_LINE, OPEN_SOURCE, PACKAGES, listWords } from '../../shared/editions';
-import { OPEN_SOURCE, PACKAGES } from '../../shared/editions';
+import { GITHUB, OPEN_SOURCE, PACKAGES } from '../../shared/editions';
 import { prefersReducedMotion } from '../../shared/canvas-loop';
 // import { VideoNavService, videoLinkState, warmVideo } from '../../videos/video-nav';
 // import type { VideoEntry } from '../../videos/videos.types';
@@ -376,6 +376,7 @@ export class HomeHeroComponent {
 
     // readonly toolCount = BANDS.reduce((sum, band) => sum + band.tools.length, 0);
     // readonly enterpriseLine = ENTERPRISE_LINE;
+    readonly githubUrl: string = GITHUB.engine;
     readonly license = OPEN_SOURCE.license;
     readonly licenseName = OPEN_SOURCE.licenseName;
     // The line that changes in an app which came from Supabase

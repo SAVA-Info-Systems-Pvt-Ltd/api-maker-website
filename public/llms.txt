@@ -3,6 +3,7 @@
 > The backend engine for the AI era. API Maker is a free, open source (Apache-2.0), self-hosted backend engine. It connects to your databases (PostgreSQL, MySQL, MariaDB, MongoDB) and gives every table secure REST APIs at once. It also answers the APIs of Supabase (REST, Auth, Storage, Realtime, Edge Functions, GraphQL), so a Supabase app keeps supabase-js and moves to your own server with one import. You, or your AI assistant, add only the business logic in TypeScript or JavaScript: custom APIs, pre and post hooks, schedulers and events. API Maker builds, guards and runs the rest: caching, access control, a check of your code for data leaks, logs and Git deployment, from one admin panel on your own servers.
 
 - Open source, under the Apache License 2.0, and free. One server or as many as you need, which share their data. More: https://apimaker.dev/open-source
+- Source code on GitHub, under the Apache License 2.0: https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker (the engine, the admin panel and the clients), https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-docs (the docs) and https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-website (this website). All repositories: https://github.com/SAVA-Info-Systems-Pvt-Ltd
 - Drop-in replacement for Supabase: npx api-maker supabase import moves a Supabase project with a restore point first, and npx api-maker supabase restore brings it back. Users keep their passwords. Edge Functions run in Deno, as they are. The mails and SMS of Auth go out through your own provider: npx api-maker hook new send-email writes the function. Checked by 143 tests whose answers were recorded on Supabase itself. Supabase's APIs run on PostgreSQL. More: https://apimaker.dev/supabase-alternative. Every command of the move, the APIs and the error codes in one text file: https://docs.apimaker.dev/llms-supabase.txt
 - Built in Rust: one program, one process per server which uses every CPU core.
 - Security: every API needs a token unless you make it public, groups decide down to the field, and the APIs Security Report & Actions checks your code for data leaks, with fixes in one click for many findings.
@@ -38,8 +39,13 @@ Every page of this site is also written in Markdown, at its address with .md add
 - [Supabase Studio, and much more](https://apimaker.dev/supabase-alternative/studio): The admin panel of API Maker has a Supabase section : Auth, Storage, Edge Functions, Realtime, Policies, Mail, Queues, GraphQL, and the import report.
 - [Local development, with npx api-maker in front](https://apimaker.dev/supabase-alternative/local-development): Put npx api-maker in front of a Supabase command : status, gen types, migrations, functions and secrets, with one engine in place of a stack of containers.
 - [Your Supabase SDK, unchanged](https://apimaker.dev/supabase-alternative/client-libraries): supabase-js and the Supabase SDKs of other languages talk to API Maker unchanged. api-maker-client starts the engine next to the app, in 8 languages.
-- [Compatible with Supabase, and the proof](https://apimaker.dev/supabase-alternative/compatibility): What of Supabase API Maker answers today, checked by 143 tests whose answers were recorded on Supabase itself. And what is not done yet.
+- [Compatible with Supabase, and the proof](https://apimaker.dev/supabase-alternative/compatibility): What of Supabase API Maker answers today, checked by 191 tests which ran on Supabase itself first. And what is not done yet.
 - [Your Lovable app, on a backend of your own](https://apimaker.dev/supabase-alternative/lovable): A Lovable app talks to Supabase. Run its backend on your own server with API Maker : the same supabase-js code, your migrations, functions and users.
+
+## Supabase Compatible Projects
+
+- [Supabase Compatible Projects With API Maker](https://apimaker.dev/supabase-compatible-projects): Open source apps built on Supabase, running on API Maker with their own code : their own tests passed, their calls to Supabase checked, both measured. The whole page as Markdown, every number included: https://apimaker.dev/supabase-compatible-projects.md
+- [Midday, a Supabase compatible project with API Maker](https://apimaker.dev/supabase-compatible-projects/midday): Midday, the open source finance app built on Supabase, runs on API Maker with 1 line changed : 1,389 tests pass, every call is faster, 501 MB less memory. The whole page as Markdown, every number included: https://apimaker.dev/supabase-compatible-projects/midday.md
 
 ## Open source and install
 
@@ -182,6 +188,7 @@ Every feature on video, on the real admin panel with real data, each with chapte
 ## Get started
 
 - [Documentation](https://docs.apimaker.dev): installation, every API, query parameters, settings and examples
+- [Source code on GitHub](https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker): the open source engine, admin panel and clients, under the Apache License 2.0
 - [Download API Maker Launchpad](https://apimaker.dev/download): the desktop app that runs API Maker and its databases in Docker
 - [Install API Maker](https://apimaker.dev/api-maker-one-click-install-options): with the desktop app on your computer or your server, with npm, or with the Docker image savainfosystems/api-maker
 - [Install with Docker](https://docs.apimaker.dev/v4/docs/getting-started/install-with-docker.html): the official image savainfosystems/api-maker on Docker Hub, Docker Compose, upgrades by pulling the new image
@@ -228,5 +235,6 @@ API Maker Enterprise is the open source API Maker with more features and support
 
 - [FAQ](https://apimaker.dev/faq): common questions
 - [Open source](https://apimaker.dev/open-source): what API Maker does, its license, how to install it, how it scales to many servers
+- [API Maker on GitHub](https://github.com/SAVA-Info-Systems-Pvt-Ltd): the organization, with the repositories of the engine, the docs and this website
 - [Platform tree](https://apimaker.dev/platform-tree): the structure of the generated REST APIs
 - [About](https://apimaker.dev/about) and [Contact](https://apimaker.dev/contact)

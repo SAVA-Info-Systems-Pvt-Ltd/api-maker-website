@@ -55,6 +55,11 @@
                 <span class="float-nav__search-label">Search</span>
                 <kbd class="float-nav__search-keys" aria-hidden="true">{{ searchKeys }}</kbd>
             </button>
+            <!-- The source : the whole project is open source (the organization on GitHub) -->
+            <a [href]="githubUrl" target="_blank" rel="noopener" class="float-nav__icon-btn float-nav__github"
+               aria-label="API Maker on GitHub (opens in a new tab)" title="Open source on GitHub (opens in a new tab)">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
             <button type="button" class="float-nav__icon-btn float-nav__theme" (click)="toggleTheme()"
                     [title]="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
                     [attr.aria-label]="isDark ? 'Switch to light theme' : 'Switch to dark theme'">
@@ -145,6 +150,10 @@
         <a href="https://docs.apimaker.dev" target="_blank" rel="noopener" (click)="closeMenu()">
             <span class="nav-drawer__icon"><i class="fas fa-book"></i></span>
             Docs <i class="fa-solid fa-arrow-up-right-from-square nav-drawer__ext" aria-hidden="true"></i>
+        </a>
+        <a [href]="githubUrl" target="_blank" rel="noopener" (click)="closeMenu()">
+            <span class="nav-drawer__icon"><i class="fa-brands fa-github"></i></span>
+            Open source on GitHub <i class="fa-solid fa-arrow-up-right-from-square nav-drawer__ext" aria-hidden="true"></i>
         </a>
     </nav>
 

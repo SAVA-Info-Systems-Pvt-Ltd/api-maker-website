@@ -39,6 +39,7 @@ const TOPIC_SLUGS: Record<string, string[]> = {
         'edge-functions', 'graphql', 'cron', 'queues', 'vector', 'studio', 'local-development', 'client-libraries', 'compatibility',
         'lovable',
     ],
+    'supabase-compatible-projects': ['midday'],
     'compare': [
         'supabase', 'supabase-alternatives', 'supabase-vs-firebase', 'supabase-vs-appwrite', 'supabase-vs-pocketbase',
         'hasura', 'postgrest', 'dreamfactory', 'directus', 'xano', 'firebase',
@@ -414,6 +415,8 @@ export const TOPIC_PAGE_FILES = {
     'https://apimaker.dev/supabase-alternative/client-libraries': 'src/app/topic-pages/supabase-alternative.content.ts',
     'https://apimaker.dev/supabase-alternative/compatibility': 'src/app/topic-pages/supabase-alternative.content.ts',
     'https://apimaker.dev/supabase-alternative/lovable': 'src/app/topic-pages/supabase-alternative.content.ts',
+    'https://apimaker.dev/supabase-compatible-projects': 'src/app/topic-pages/supabase-compatible-projects.content.ts | src/app/shared/midday-data.ts',
+    'https://apimaker.dev/supabase-compatible-projects/midday': 'src/app/topic-pages/supabase-compatible-projects.content.ts | src/app/shared/midday-data.ts',
     'https://apimaker.dev/open-source': 'src/app/topic-pages/open-source.content.ts | src/app/shared/editions.ts',
     'https://apimaker.dev/api-maker-one-click-install-options': 'src/app/topic-pages/install.content.ts | public/v4/docker-compose.yml',
     'https://apimaker.dev/compare': 'src/app/topic-pages/compare.content.ts',
@@ -501,6 +504,7 @@ function resolveTopicPage(route: ActivatedRouteSnapshot) {
     const family = route.data['family'] as string;
     switch (family) {
         case 'supabase-alternative': return import('./topic-pages/supabase-alternative.content').then(m => m.SUPABASE_PAGES[slug]);
+        case 'supabase-compatible-projects': return import('./topic-pages/supabase-compatible-projects.content').then(m => m.COMPATIBLE_PAGES[slug]);
         case 'compare': return import('./topic-pages/compare.content').then(m => m.COMPARE_PAGES[slug]);
         case 'rest-api': return import('./topic-pages/rest-api.content').then(m => m.REST_API_PAGES[slug]);
         case 'open-source': return import('./topic-pages/open-source.content').then(m => m.OPEN_SOURCE_PAGE);

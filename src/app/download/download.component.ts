@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, PLATFORM_ID, inject } from '@angul
 import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FooterComponent } from '../footer/footer.component';
+import { GITHUB } from '../shared/editions';
 import { SeoService } from '../shared/seo.service';
 import { V_LAUNCHPAD_CLOUD_MODE } from '../videos/data/videos/launchpad-cloud-mode';
 import { V_LAUNCHPAD_DATABASES } from '../videos/data/videos/launchpad-databases';
@@ -52,6 +53,7 @@ export class DownloadComponent implements AfterViewInit, OnDestroy {
     private readonly platformId = inject(PLATFORM_ID);
     private readonly document = inject(DOCUMENT);
 
+    readonly githubUrl: string = GITHUB.engine;
     readonly release = LOCAL_RUN_RELEASE;
     readonly files: DownloadFile[] = LOCAL_RUN_RELEASE.files.map(file => ({
         ...file,

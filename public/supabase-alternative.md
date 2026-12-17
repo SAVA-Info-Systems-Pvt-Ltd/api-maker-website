@@ -13,7 +13,7 @@ API Maker answers the APIs of Supabase : REST, Auth, Storage, Realtime, Edge Fun
 
 - Supabase APIs: REST, Auth, Storage, Realtime, Edge Functions, GraphQL
 - Your app: supabase-js, one import changed
-- Checked: 143 tests, answers recorded on Supabase
+- Checked: 191 tests, run on Supabase first
 - License: Open source, Apache-2.0
 - Runs on: Your computer or your server
 - Back to Supabase: One command
@@ -141,7 +141,7 @@ Yes. API Maker is free and open source under the Apache License 2.0. It answers 
 
 **Is it a drop-in replacement for Supabase?**
 
-For an app which uses Supabase's APIs, yes : the app keeps supabase-js, changes one import (or none) and keeps its .env. A Supabase app which uses most of Supabase passes its 143 tests on API Maker with the answers Supabase gave.
+For an app which uses Supabase's APIs, yes : the app keeps supabase-js, changes one import (or none) and keeps its .env. A Supabase app which uses most of Supabase passes its 191 tests on API Maker with the answers Supabase gave.
 
 **Do my users have to sign up again?**
 
@@ -185,7 +185,7 @@ API Maker vs Supabase: Same Server, Same Data, Real Benchmark: https://apimaker.
 ## Read next
 
 - [Move, and go back](https://apimaker.dev/supabase-alternative/migrate): One command each way, a restore point first
-- [Compatibility](https://apimaker.dev/supabase-alternative/compatibility): What is done, what is not yet, and the proof
+- [Midday, Supabase compatible](https://apimaker.dev/supabase-compatible-projects/midday): A real open source app on API Maker : its own tests passed, both measured
 - [API Maker vs Supabase](https://apimaker.dev/compare/supabase): The benchmark on the same server, and every feature side by side
 - [Self-hosted](https://apimaker.dev/supabase-alternative/self-hosted): One program, with PostgreSQL and Redis, on your server
 
@@ -194,6 +194,7 @@ API Maker vs Supabase: Same Server, Same Data, Real Benchmark: https://apimaker.
 > The backend engine for the AI era. API Maker is a free, open source (Apache-2.0), self-hosted backend engine. It connects to your databases (PostgreSQL, MySQL, MariaDB, MongoDB) and gives every table secure REST APIs at once. It also answers the APIs of Supabase (REST, Auth, Storage, Realtime, Edge Functions, GraphQL), so a Supabase app keeps supabase-js and moves to your own server with one import. You, or your AI assistant, add only the business logic in TypeScript or JavaScript: custom APIs, pre and post hooks, schedulers and events. API Maker builds, guards and runs the rest: caching, access control, a check of your code for data leaks, logs and Git deployment, from one admin panel on your own servers.
 
 - Open source, under the Apache License 2.0, and free. One server or as many as you need, which share their data. More: https://apimaker.dev/open-source
+- Source code on GitHub, under the Apache License 2.0: https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker (the engine, the admin panel and the clients), https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-docs (the docs) and https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-website (this website). All repositories: https://github.com/SAVA-Info-Systems-Pvt-Ltd
 - Drop-in replacement for Supabase: npx api-maker supabase import moves a Supabase project with a restore point first, and npx api-maker supabase restore brings it back. Users keep their passwords. Edge Functions run in Deno, as they are. The mails and SMS of Auth go out through your own provider: npx api-maker hook new send-email writes the function. Checked by 143 tests whose answers were recorded on Supabase itself. Supabase's APIs run on PostgreSQL. More: https://apimaker.dev/supabase-alternative. Every command of the move, the APIs and the error codes in one text file: https://docs.apimaker.dev/llms-supabase.txt
 - Built in Rust: one program, one process per server which uses every CPU core.
 - Security: every API needs a token unless you make it public, groups decide down to the field, and the APIs Security Report & Actions checks your code for data leaks, with fixes in one click for many findings.

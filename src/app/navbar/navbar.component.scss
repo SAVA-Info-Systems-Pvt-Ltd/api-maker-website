@@ -357,6 +357,21 @@
         }
     }
 
+    // GitHub : a round button like the theme one, left out where the bar is narrow (the drawer has the link)
+    &__github {
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 1.05rem;
+    }
+
+    &__github:hover i { transform: scale(1.12); }
+
+    &__github i { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    @media (max-width: 991px) {
+        &__github { display: none; }
+    }
+
     &__theme i {
         font-size: 0.9rem;
         transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);

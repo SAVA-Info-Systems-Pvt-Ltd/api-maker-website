@@ -90,6 +90,11 @@
                     <a routerLink="/open-source" (click)="scrollToTop()" class="ph__license" [attr.title]="'API Maker is free and open source, under the ' + licenseName">
                         <i class="fa-solid fa-code-fork" aria-hidden="true"></i><span><strong>Open source</strong> · {{ license }}</span>
                     </a>
+                    <!-- The source on GitHub : a reader sees at once that the code is open -->
+                    <a [href]="githubUrl" target="_blank" rel="noopener" class="ph__github" title="API Maker on GitHub : read the code, give it a star (opens in a new tab)">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i><span>Star on GitHub</span>
+                        <i class="fa-solid fa-star ph__github-star" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
         </div>

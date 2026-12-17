@@ -12,6 +12,8 @@ import * as path from 'path';
 
 const SITE = 'https://apimaker.dev';
 const DOCS = 'https://docs.apimaker.dev';
+// The public repositories (src/app/shared/editions.ts : GITHUB)
+const GITHUB_ORG = 'https://github.com/SAVA-Info-Systems-Pvt-Ltd';
 const TAGLINE = 'The backend engine for the AI era';
 const ROOT = path.join(__dirname, '..');
 const APP = path.join(ROOT, 'src', 'app');
@@ -55,6 +57,7 @@ function load() {
     // The move from Supabase, the editions, the comparisons, the page of each database and the guides : the list page of
     // a family comes first
     const { SUPABASE_PAGES } = require(path.join(APP, 'topic-pages', 'supabase-alternative.content'));
+    const { COMPATIBLE_PAGES } = require(path.join(APP, 'topic-pages', 'supabase-compatible-projects.content'));
     const { OPEN_SOURCE_PAGE } = require(path.join(APP, 'topic-pages', 'open-source.content'));
     const { INSTALL_PAGE } = require(path.join(APP, 'topic-pages', 'install.content'));
     const { COMPARE_PAGES } = require(path.join(APP, 'topic-pages', 'compare.content'));
@@ -69,6 +72,7 @@ function load() {
     return {
         topics: <{ name: string; pages: any[] }[]>[
             { name: 'Supabase alternative', pages: Object.values(SUPABASE_PAGES) },
+            { name: 'Supabase Compatible Projects', pages: Object.values(COMPATIBLE_PAGES) },
             { name: 'Open source and install', pages: [OPEN_SOURCE_PAGE, INSTALL_PAGE] },
             { name: 'REST API by database', pages: Object.values(REST_API_PAGES).filter(page => !ofEnterprise(page)) },
             { name: 'Guides', pages: Object.values(GUIDE_PAGES) },
@@ -120,6 +124,8 @@ const INTRO = [
     + 'code for data leaks, logs and Git deployment, from one admin panel on your own servers.',
     '',
     `- Open source, under the Apache License 2.0, and free. One server or as many as you need, which share their data. More: ${SITE}/open-source`,
+    `- Source code on GitHub, under the Apache License 2.0: ${GITHUB_ORG}/api-maker (the engine, the admin panel and the clients), `
+    + `${GITHUB_ORG}/api-maker-docs (the docs) and ${GITHUB_ORG}/api-maker-website (this website). All repositories: ${GITHUB_ORG}`,
     `- Drop-in replacement for Supabase: npx api-maker supabase import moves a Supabase project with a restore point first, and `
     + `npx api-maker supabase restore brings it back. Users keep their passwords. Edge Functions run in Deno, as they are. The mails `
     + `and SMS of Auth go out through your own provider: npx api-maker hook new send-email writes the function. Checked by 143 `
@@ -187,6 +193,7 @@ function llmsTxt(data: ReturnType<typeof load>): string {
     lines.push('');
     lines.push('## Get started', '');
     lines.push(`- [Documentation](${DOCS}): installation, every API, query parameters, settings and examples`);
+    lines.push(`- [Source code on GitHub](${GITHUB_ORG}/api-maker): the open source engine, admin panel and clients, under the Apache License 2.0`);
     lines.push(`- [Download API Maker Launchpad](${SITE}/download): the desktop app that runs API Maker and its databases in Docker`);
     lines.push(`- [Install API Maker](${SITE}/api-maker-one-click-install-options): with the desktop app on your computer or your server, with npm, `
         + 'or with the Docker image savainfosystems/api-maker');
@@ -198,6 +205,7 @@ function llmsTxt(data: ReturnType<typeof load>): string {
     lines.push('## Optional', '');
     lines.push(`- [FAQ](${SITE}/faq): common questions`);
     lines.push(`- [Open source](${SITE}/open-source): what API Maker does, its license, how to install it, how it scales to many servers`);
+    lines.push(`- [API Maker on GitHub](${GITHUB_ORG}): the organization, with the repositories of the engine, the docs and this website`);
     lines.push(`- [Platform tree](${SITE}/platform-tree): the structure of the generated REST APIs`);
     lines.push(`- [About](${SITE}/about) and [Contact](${SITE}/contact)`);
     lines.push('');

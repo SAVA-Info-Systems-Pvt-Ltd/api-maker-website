@@ -42,13 +42,30 @@ export const ENTERPRISE = {
 // Where the open source edition is published. Empty : not published yet, so no page links it (fill in the URL then).
 export const PUBLISHED = {
     // The source of the engine and of the admin panel
-    github: '',
+    github: 'https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker',
     // npm : the engine and the client of a project which came from Supabase
     npmEngine: '',      // https://www.npmjs.com/package/@sava-info-systems/api-maker (the 4.x release)
     npmClient: '',      // https://www.npmjs.com/package/@sava-info-systems/api-maker-client
     // The image of the open source edition
     dockerHub: '',      // https://hub.docker.com/r/savainfosystems/api-maker
 } as const;
+
+// The three public repositories, all under one GitHub organization. Each page links the one that fits what it says : the
+// organization (the whole project, for the footer, the "sameAs" of the site and the About page), the engine and panel (the
+// code), the website and the docs (for who wants to fix a page).
+export const GITHUB = {
+    org: 'https://github.com/SAVA-Info-Systems-Pvt-Ltd',
+    engine: 'https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker',
+    website: 'https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-website',
+    docs: 'https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-docs',
+} as const;
+
+// The same, as cards : the footer and the /open-source page draw them from this list
+export const GITHUB_REPOS = [
+    { key: 'engine', icon: 'fa-gears', name: 'api-maker', text: 'The engine and the admin panel, in Rust and Angular.', url: GITHUB.engine },
+    { key: 'docs', icon: 'fa-book', name: 'api-maker-docs', text: 'Every page of docs.apimaker.dev.', url: GITHUB.docs },
+    { key: 'website', icon: 'fa-globe', name: 'api-maker-website', text: 'The source of apimaker.dev.', url: GITHUB.website },
+] as const;
 
 // The names a reader types : the same before and after the packages are published
 export const PACKAGES = {

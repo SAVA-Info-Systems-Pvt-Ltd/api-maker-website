@@ -370,6 +370,17 @@
         i { color: var(--dlh-facts-icon); }
     }
 
+    // The link to the source on GitHub, in the lead and beside the facts
+    &__src {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: var(--dlh-facts-icon);
+        text-underline-offset: 3px;
+        transition: color 0.2s;
+
+        &:hover { color: var(--dlh-facts-icon); }
+    }
+
     // "All platforms" : follows the theme, the one of the final call to action stays on dark
     .dl-ghost {
         background: var(--dlh-ghost-bg);

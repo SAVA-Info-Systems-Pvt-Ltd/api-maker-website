@@ -451,3 +451,14 @@
         text-align: center;
     }
 }
+
+// The link to the organization on GitHub, in the list of reasons to trust API Maker
+.abt-trust__link {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 3px;
+
+    &:hover { color: #0380d0; }
+}
