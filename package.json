@@ -55,7 +55,7 @@
         "@angular/cli": "17.3.11",
         "@angular/compiler-cli": "17.3.12",
         "@types/express": "4.17.17",
-        "@types/node": "18.18.0",
+        "@types/node": "26.6.12",
         "ngx-sitemap": "1.0.0",
         "typescript": "5.4.2"
     }
