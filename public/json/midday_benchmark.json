@@ -1,0 +1,371 @@
+{
+  "name": "Midday on API Maker and on Supabase : requests a second, latency and memory",
+  "page": "https://apimaker.dev/supabase-compatible-projects/midday",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "date": "2026-12-17",
+  "machine": {
+    "vcpus": 2,
+    "memoryMb": 4096,
+    "os": "Ubuntu 24.04.5 LTS",
+    "hypervisor": "QEMU 11.1 with Apple Hypervisor.framework (HVF)"
+  },
+  "settings": {
+    "secondsPerRound": 30,
+    "rounds": 3,
+    "warmupSeconds": 5,
+    "tool": "autocannon"
+  },
+  "midday": {
+    "repository": "https://github.com/midday-ai/midday",
+    "commit": "51587319f26a0ffaa9dfccab1920373cb65689b7",
+    "license": "AGPL-3.0"
+  },
+  "calls": [
+    {
+      "system": "API Maker",
+      "call": "rest-profile",
+      "description": "A person and the person's team (getUserQuery : row level security, an embedded relation)",
+      "connections": 50,
+      "requestsPerSecond": 7527,
+      "p50Ms": 6,
+      "p99Ms": 23,
+      "notSuccess": 0,
+      "connectionErrors": 25,
+      "cpuBusyPercent": 99.9,
+      "roundsRequestsPerSecond": [
+        7527,
+        7354,
+        7597
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "rest-transactions",
+      "description": "The 50 newest transactions of the team (row level security over 25,000 rows)",
+      "connections": 50,
+      "requestsPerSecond": 5508,
+      "p50Ms": 10,
+      "p99Ms": 29,
+      "notSuccess": 0,
+      "connectionErrors": 25,
+      "cpuBusyPercent": 100,
+      "roundsRequestsPerSecond": [
+        6098,
+        5508,
+        5195
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "rest-bank-sync",
+      "description": "The bank sync's accounts with their connection (secret key)",
+      "connections": 50,
+      "requestsPerSecond": 14145,
+      "p50Ms": 3,
+      "p99Ms": 11,
+      "notSuccess": 0,
+      "connectionErrors": 21,
+      "cpuBusyPercent": 99.5,
+      "roundsRequestsPerSecond": [
+        13871,
+        14185,
+        14145
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "rest-upsert",
+      "description": "New transactions of a bank, upserted by the jobs (secret key)",
+      "connections": 20,
+      "requestsPerSecond": 5766,
+      "p50Ms": 3,
+      "p99Ms": 12,
+      "notSuccess": 0,
+      "connectionErrors": 4,
+      "cpuBusyPercent": 90.7,
+      "roundsRequestsPerSecond": [
+        6673,
+        5489,
+        5766
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "auth-user",
+      "description": "Who is signed in (getUser)",
+      "connections": 50,
+      "requestsPerSecond": 3598,
+      "p50Ms": 12,
+      "p99Ms": 88,
+      "notSuccess": 0,
+      "connectionErrors": 28,
+      "cpuBusyPercent": 99.7,
+      "roundsRequestsPerSecond": [
+        3504,
+        3598,
+        3615
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "auth-sign-in",
+      "description": "A sign-in with a password (bcrypt)",
+      "connections": 10,
+      "requestsPerSecond": 42,
+      "p50Ms": 236,
+      "p99Ms": 393,
+      "notSuccess": 0,
+      "connectionErrors": 0,
+      "cpuBusyPercent": 100.3,
+      "roundsRequestsPerSecond": [
+        41,
+        42,
+        42
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "storage-sign",
+      "description": "A signed link to a file of the Vault (createSignedUrl, as the person)",
+      "connections": 50,
+      "requestsPerSecond": 2515,
+      "p50Ms": 21,
+      "p99Ms": 59,
+      "notSuccess": 0,
+      "connectionErrors": 23,
+      "cpuBusyPercent": 100,
+      "roundsRequestsPerSecond": [
+        2676,
+        2515,
+        2146
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "storage-download",
+      "description": "The 50 KB contract through its signed link",
+      "connections": 50,
+      "requestsPerSecond": 5281,
+      "p50Ms": 7,
+      "p99Ms": 56,
+      "notSuccess": 0,
+      "connectionErrors": 33,
+      "cpuBusyPercent": 97.1,
+      "roundsRequestsPerSecond": [
+        5310,
+        5164,
+        5281
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "storage-upload",
+      "description": "An upload of 20 KB to the Vault (as the person : row level security, the documents trigger)",
+      "connections": 20,
+      "requestsPerSecond": 1391,
+      "p50Ms": 13,
+      "p99Ms": 40,
+      "notSuccess": 0,
+      "connectionErrors": 4,
+      "cpuBusyPercent": 94.3,
+      "roundsRequestsPerSecond": [
+        1056,
+        1391,
+        1505
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "rest-profile",
+      "description": "A person and the person's team (getUserQuery : row level security, an embedded relation)",
+      "connections": 50,
+      "requestsPerSecond": 3519,
+      "p50Ms": 14,
+      "p99Ms": 36,
+      "notSuccess": 0,
+      "connectionErrors": 26,
+      "cpuBusyPercent": 87.3,
+      "roundsRequestsPerSecond": [
+        3519,
+        3474,
+        3531
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "rest-transactions",
+      "description": "The 50 newest transactions of the team (row level security over 25,000 rows)",
+      "connections": 50,
+      "requestsPerSecond": 2399,
+      "p50Ms": 20,
+      "p99Ms": 63,
+      "notSuccess": 0,
+      "connectionErrors": 28,
+      "cpuBusyPercent": 82.7,
+      "roundsRequestsPerSecond": [
+        2410,
+        2334,
+        2399
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "rest-bank-sync",
+      "description": "The bank sync's accounts with their connection (secret key)",
+      "connections": 50,
+      "requestsPerSecond": 2131,
+      "p50Ms": 22,
+      "p99Ms": 63,
+      "notSuccess": 0,
+      "connectionErrors": 26,
+      "cpuBusyPercent": 73.1,
+      "roundsRequestsPerSecond": [
+        2145,
+        2119,
+        2131
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "rest-upsert",
+      "description": "New transactions of a bank, upserted by the jobs (secret key)",
+      "connections": 20,
+      "requestsPerSecond": 3428,
+      "p50Ms": 5,
+      "p99Ms": 14,
+      "notSuccess": 0,
+      "connectionErrors": 4,
+      "cpuBusyPercent": 86.2,
+      "roundsRequestsPerSecond": [
+        3461,
+        3428,
+        3302
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "auth-user",
+      "description": "Who is signed in (getUser)",
+      "connections": 50,
+      "requestsPerSecond": 2969,
+      "p50Ms": 16,
+      "p99Ms": 60,
+      "notSuccess": 0,
+      "connectionErrors": 26,
+      "cpuBusyPercent": 94.9,
+      "roundsRequestsPerSecond": [
+        2827,
+        2969,
+        3059
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "auth-sign-in",
+      "description": "A sign-in with a password (bcrypt)",
+      "connections": 10,
+      "requestsPerSecond": 37,
+      "p50Ms": 254,
+      "p99Ms": 740,
+      "notSuccess": 0,
+      "connectionErrors": 0,
+      "cpuBusyPercent": 99.5,
+      "roundsRequestsPerSecond": [
+        37,
+        37,
+        37
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "storage-sign",
+      "description": "A signed link to a file of the Vault (createSignedUrl, as the person)",
+      "connections": 50,
+      "requestsPerSecond": 1629,
+      "p50Ms": 30,
+      "p99Ms": 106,
+      "notSuccess": 0,
+      "connectionErrors": 27,
+      "cpuBusyPercent": 99.6,
+      "roundsRequestsPerSecond": [
+        1629,
+        1641,
+        1625
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "storage-download",
+      "description": "The 50 KB contract through its signed link",
+      "connections": 50,
+      "requestsPerSecond": 1358,
+      "p50Ms": 39,
+      "p99Ms": 105,
+      "notSuccess": 0,
+      "connectionErrors": 28,
+      "cpuBusyPercent": 90,
+      "roundsRequestsPerSecond": [
+        1281,
+        1358,
+        1414
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "storage-upload",
+      "description": "An upload of 20 KB to the Vault (as the person : row level security, the documents trigger)",
+      "connections": 20,
+      "requestsPerSecond": 443,
+      "p50Ms": 44,
+      "p99Ms": 111,
+      "notSuccess": 0,
+      "connectionErrors": 2,
+      "cpuBusyPercent": 97.9,
+      "roundsRequestsPerSecond": [
+        443,
+        453,
+        441
+      ]
+    }
+  ],
+  "atRest": [
+    {
+      "system": "API Maker",
+      "startSeconds": 0.442746491,
+      "memoryUsedMb": 464,
+      "cpuBusyPercent": 2.1,
+      "processes": 2
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "startSeconds": 10.264979296,
+      "memoryUsedMb": 965,
+      "cpuBusyPercent": 4.2,
+      "processes": 7
+    }
+  ],
+  "realtime": [
+    {
+      "system": "API Maker",
+      "subscribers": 50,
+      "rowsInserted": 100,
+      "expectedNotifications": 5000,
+      "deliveredNotifications": 5000,
+      "latencyP50Ms": 79,
+      "latencyP99Ms": 158
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "subscribers": 50,
+      "rowsInserted": 100,
+      "expectedNotifications": 5000,
+      "deliveredNotifications": 3000,
+      "latencyP50Ms": 293,
+      "latencyP99Ms": 531
+    }
+  ]
+}

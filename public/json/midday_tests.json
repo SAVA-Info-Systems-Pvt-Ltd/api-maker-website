@@ -1,0 +1,248 @@
+{
+  "name": "Midday on API Maker and on Supabase : tests passed",
+  "page": "https://apimaker.dev/supabase-compatible-projects/midday",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "date": "2026-12-17",
+  "midday": {
+    "repository": "https://github.com/midday-ai/midday",
+    "commit": "51587319f26a0ffaa9dfccab1920373cb65689b7",
+    "license": "AGPL-3.0"
+  },
+  "codeChanged": {
+    "files": 1,
+    "linesAdded": 1,
+    "linesRemoved": 1
+  },
+  "suites": [
+    {
+      "system": "API Maker",
+      "suite": "Midday's own tests",
+      "passed": 1252,
+      "failed": 0,
+      "skipped": 1
+    },
+    {
+      "system": "API Maker",
+      "suite": "Midday API's end-to-end tests (REST)",
+      "passed": 78,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Midday files end-to-end tests",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase (recorded answers)",
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Midday's own tests",
+      "passed": 1252,
+      "failed": 0,
+      "skipped": 1
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Midday API's end-to-end tests (REST)",
+      "passed": 78,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Midday files end-to-end tests",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase (recorded answers)",
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "middayPackages": [
+    {
+      "system": "API Maker",
+      "package": "@midday/api",
+      "passed": 425,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/db",
+      "passed": 366,
+      "failed": 0,
+      "skipped": 1
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/invoice",
+      "passed": 168,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/banking",
+      "passed": 118,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/accounting",
+      "passed": 101,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/import",
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/jobs",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/dashboard",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/mcp-apps",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/encryption",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/inbox",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "package": "@midday/documents",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/api",
+      "passed": 425,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/db",
+      "passed": 366,
+      "failed": 0,
+      "skipped": 1
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/invoice",
+      "passed": 168,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/banking",
+      "passed": 118,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/accounting",
+      "passed": 101,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/import",
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/jobs",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/dashboard",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/mcp-apps",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/encryption",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/inbox",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "package": "@midday/documents",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  ]
+}

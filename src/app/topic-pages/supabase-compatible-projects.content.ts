@@ -407,7 +407,29 @@ const MIDDAY_DATASET: Record<string, unknown> = {
     measurementTechnique: `autocannon, ${BENCH.settings.rounds} rounds of ${BENCH.settings.duration} s, QEMU virtual machine (HVF)`,
     variableMeasured: ['Requests per second', 'p99 latency', 'Memory at rest', 'Start time', 'Realtime delivery'],
     license: BENCH_LICENSE.url,
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${MIDDAY_PAGE}.md` }],
+    distribution: [
+        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://apimaker.dev/json/midday_benchmark.json' },
+        { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${MIDDAY_PAGE}.md` },
+    ],
+};
+
+// The tests as data : the file is written by build-work/datasets.ts from the same data
+const MIDDAY_TESTS_DATASET: Record<string, unknown> = {
+    '@type': 'Dataset',
+    '@id': `${MIDDAY_PAGE}#tests`,
+    name: `Midday on API Maker and on Supabase : tests passed, ${DATE}`,
+    description: `The tests of Midday (an open source finance app built on Supabase) run on API Maker and on self-hosted Supabase : `
+        + `its own ${n(MIDDAY_RUN)} tests, the ${n(E2E)} end-to-end tests of its API, ${n(FILES)} of its files and ${n(CALLS)} calls to Supabase checked `
+        + `against ${n(T.conformance.goldens)} recorded answers. Passed, failed and skipped, per suite and per package of Midday.`,
+    url: `${MIDDAY_PAGE}#tests`,
+    datePublished: RUN.checked,
+    creator: { '@id': 'https://apimaker.dev/#organization' },
+    isAccessibleForFree: true,
+    keywords: ['Midday', 'API Maker', 'Supabase', 'tests', 'compatibility', 'supabase-js', 'end-to-end'],
+    measurementTechnique: "Midday's own test runner, end-to-end tests over REST, and the recorded answers of Supabase",
+    variableMeasured: ['Tests passed', 'Tests failed', 'Tests skipped'],
+    license: BENCH_LICENSE.url,
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://apimaker.dev/json/midday_tests.json' }],
 };
 
 export const MIDDAY_ARTICLE: Record<string, unknown> = {
@@ -462,7 +484,7 @@ const MIDDAY: TopicPage = {
         { label: 'Open source', path: '/open-source', text: 'API Maker is free and open source, under the Apache License 2.0.', icon: 'fa-code-fork' },
     ],
     markdown: true,
-    jsonLd: [MIDDAY_DATASET, MIDDAY_ARTICLE],
+    jsonLd: [MIDDAY_DATASET, MIDDAY_TESTS_DATASET, MIDDAY_ARTICLE],
     dataLicense: BENCH_LICENSE,
 };
 

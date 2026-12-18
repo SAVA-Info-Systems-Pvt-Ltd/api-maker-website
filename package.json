@@ -17,7 +17,8 @@
     },
     "scripts": {
         "start": "ng serve --port 5612",
-        "build": "npm run generate-llms && npm run purge-css && ng build --configuration production && npm run purge-css -- --check && npm run enterprise-door && npm run prerendered-html && npm run generate-sitemap && npm run sitemap-add-assets && npm run markdown-twins",
+        "build": "npm run generate-datasets && npm run generate-llms && npm run purge-css && ng build --configuration production && npm run purge-css -- --check && npm run enterprise-door && npm run prerendered-html && npm run generate-sitemap && npm run sitemap-add-assets && npm run markdown-twins",
+        "generate-datasets": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/datasets.ts",
         "generate-llms": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/llms.ts",
         "purge-css": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/purge-css.ts",
         "enterprise-door": "ts-node -P build-work/tsconfig.llms.json -T --prefer-ts-exts --skip-ignore build-work/enterprise-door.ts",

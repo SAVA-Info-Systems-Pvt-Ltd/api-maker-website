@@ -1,0 +1,154 @@
+/**
+ * Writes the numbers of the benchmark pages as data files, public/json/*.json, from the same data files the pages read
+ * (src/app/shared/*-data.ts, which the benchmark runs write : never type a number here). The Dataset markup of a page
+ * points at its file with a DataDownload, so search engines (Google Dataset Search) and AI assistants get the rows, not
+ * only the page. License of the numbers : CC BY 4.0 (owner's choice, 10 Dec 2026).
+ *
+ * - midday_benchmark.json   : /supabase-compatible-projects/midday, API Maker and Supabase answering the calls of Midday
+ * - midday_tests.json       : the same page, the tests which passed on both
+ * - rest_benchmark.json     : /benchmarks, requests a second of every API on every Linode server
+ * - websocket_benchmark.json : /benchmarks, WebSocket clients, notifications and memory on every Linode server
+ *
+ * Runs first in `pnpm run build` (npm run generate-datasets) : the files are committed, like llms.txt.
+ */
+import * as fs from 'fs';
+import * as path from 'path';
+import { MIDDAY } from '../src/app/shared/midday-data';
+import { BENCH_RUN, BENCH_SERVERS } from '../src/app/shared/benchmark-data';
+import { WS_BENCH_CLUSTERS, WS_BENCH_RUN, WS_BENCH_SERVERS } from '../src/app/shared/websocket-benchmark-data';
+
+const OUT = path.join(__dirname, '..', 'public', 'json');
+const LICENSE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
+const CREDIT = 'Credit API Maker (https://apimaker.dev) when you use these numbers.';
+
+function write(file: string, data: unknown): void {
+    fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(path.join(OUT, file), JSON.stringify(data, null, 2) + '\n', { encoding: 'utf8' });
+    console.log(`datasets: public/json/${file}`);
+}
+
+// ── Midday : the speed ──
+
+const B = MIDDAY.benchmark as any;
+if (!B) throw new Error('datasets.ts : midday-data.ts has no benchmark');
+const SIDES: { system: string; key: 'apiMaker' | 'supabase' }[] = [
+    { system: 'API Maker', key: 'apiMaker' },
+    { system: 'Supabase (self-hosted)', key: 'supabase' },
+];
+
+write('midday_benchmark.json', {
+    name: 'Midday on API Maker and on Supabase : requests a second, latency and memory',
+    page: 'https://apimaker.dev/supabase-compatible-projects/midday',
+    license: LICENSE,
+    credit: CREDIT,
+    date: B.apiMaker.at.slice(0, 10),
+    machine: { vcpus: B.machine.given.cpus, memoryMb: B.machine.given.memoryMb, os: B.machine.os, hypervisor: B.machine.hypervisor },
+    settings: { secondsPerRound: B.settings.duration, rounds: B.settings.rounds, warmupSeconds: B.settings.warmup, tool: 'autocannon' },
+    midday: { repository: MIDDAY.midday.repository, commit: MIDDAY.midday.commit, license: MIDDAY.midday.license },
+    calls: SIDES.flatMap(({ system, key }) => Object.entries(B[key].scenarios).map(([call, s]: [string, any]) => ({
+        system,
+        call,
+        description: s.title,
+        connections: s.connections,
+        requestsPerSecond: s.rps,
+        p50Ms: s.p50,
+        p99Ms: s.p99,
+        notSuccess: s.non2xx,
+        connectionErrors: s.errors,
+        cpuBusyPercent: s.cpuBusyPercent,
+        roundsRequestsPerSecond: s.rounds,
+    }))),
+    atRest: SIDES.map(({ system, key }) => ({
+        system,
+        startSeconds: B[key].startedSeconds,
+        memoryUsedMb: B[key].rest.usedMb,
+        cpuBusyPercent: B[key].rest.cpuBusyPercent,
+        processes: B[key].rest.containers.length,
+    })),
+    realtime: SIDES.map(({ system, key }) => ({
+        system,
+        subscribers: B[key].realtime.subscribers,
+        rowsInserted: B[key].realtime.rows,
+        expectedNotifications: B[key].realtime.expected,
+        deliveredNotifications: B[key].realtime.delivered,
+        latencyP50Ms: B[key].realtime.latencyMs.p50,
+        latencyP99Ms: B[key].realtime.latencyMs.p99,
+    })),
+});
+
+// ── Midday : the tests ──
+
+const T = MIDDAY.tests as any;
+const tests = (system: string, key: 'apiMaker' | 'supabase') => [
+    { system, suite: "Midday's own tests", passed: T.midday[key].passed, failed: T.midday[key].failed, skipped: T.midday[key].skipped },
+    { system, suite: "Midday API's end-to-end tests (REST)", passed: T.e2e[key].rest.passed, failed: T.e2e[key].rest.failed, skipped: 0 },
+    { system, suite: 'Midday files end-to-end tests', passed: T.e2e[key].files.passed, failed: T.e2e[key].files.failed, skipped: 0 },
+    { system, suite: 'Calls to Supabase (recorded answers)', passed: T.conformance[key].passed, failed: T.conformance[key].failed, skipped: 0 },
+];
+
+write('midday_tests.json', {
+    name: 'Midday on API Maker and on Supabase : tests passed',
+    page: 'https://apimaker.dev/supabase-compatible-projects/midday',
+    license: LICENSE,
+    credit: CREDIT,
+    date: MIDDAY.checked,
+    midday: { repository: MIDDAY.midday.repository, commit: MIDDAY.midday.commit, license: MIDDAY.midday.license },
+    codeChanged: { files: MIDDAY.change.files, linesAdded: MIDDAY.change.linesAdded, linesRemoved: MIDDAY.change.linesRemoved },
+    suites: [...tests('API Maker', 'apiMaker'), ...tests('Supabase (self-hosted)', 'supabase')],
+    middayPackages: SIDES.flatMap(({ system, key }) => T.midday[key].packages.map((p: any) => ({ system, package: p.name, passed: p.pass, failed: p.fail, skipped: p.skip }))),
+});
+
+// ── /benchmarks : requests a second ──
+
+write('rest_benchmark.json', {
+    name: 'API Maker benchmark : requests a second on Linode servers',
+    page: 'https://apimaker.dev/benchmarks',
+    license: LICENSE,
+    credit: CREDIT,
+    date: BENCH_SERVERS.map(s => s.date).sort().at(-1),
+    method: {
+        tool: 'autocannon 8 from a second server', connections: BENCH_RUN.connections, secondsPerRound: BENCH_RUN.duration,
+        rounds: BENCH_RUN.rounds, kept: BENCH_RUN.kept, table: '10 rows x 10 columns', tableData: BENCH_RUN.dataset,
+    },
+    servers: BENCH_SERVERS.map(s => ({
+        slug: s.slug, plan: s.plan, kind: s.kind, vcpus: s.vcpus, ramGB: s.ramGB, priceUsdPerMonth: s.price, cpu: s.cpu, date: s.date,
+        apiMakerMemoryAtRestMb: s.apiMakerMB, apiMakerMemoryPeakMb: s.apiMakerPeakMB, requests: s.requests, errors: s.errors,
+        customApiNoDatabaseRequestsPerSecond: s.noDbCustom, customApiNoDatabaseSandboxRequestsPerSecond: s.noDbSandbox,
+        report: `https://docs.apimaker.dev/v4/docs/benchmarks/${s.slug}.html`,
+    })),
+    results: BENCH_SERVERS.flatMap(s => s.databases.map(d => ({
+        server: s.slug, vcpus: s.vcpus, ramGB: s.ramGB, database: d.name,
+        getAll: d.getAll, getAllBothTokens: d.getAllTokens, getAllCached: d.getAllCached,
+        getById: d.getById, getByIdCached: d.getByIdCached, getByIdBothTokens: d.getByIdTokens,
+        getAllByStream: d.stream, getAllByStreamBothTokens: d.streamTokens,
+        customApi: d.custom, customApiSandbox: d.customSandbox, customApiBothTokens: d.customTokens,
+        getAllWithPreHook: d.preHook, insert: d.insert, getAllP99Ms: d.getAllP99,
+    }))),
+});
+
+// ── /benchmarks : WebSockets ──
+
+write('websocket_benchmark.json', {
+    name: 'API Maker WebSocket benchmark : clients and notifications on Linode servers',
+    page: 'https://apimaker.dev/benchmarks',
+    license: LICENSE,
+    credit: CREDIT,
+    date: WS_BENCH_RUN.date,
+    version: WS_BENCH_RUN.version,
+    method: { secondsPerRun: WS_BENCH_RUN.duration, lanes: WS_BENCH_RUN.lanes, broadcastClients: WS_BENCH_RUN.broadcastClients, tableClients: WS_BENCH_RUN.tableClients },
+    servers: WS_BENCH_SERVERS.map(s => ({
+        slug: s.slug, plan: s.plan, kind: s.kind, vcpus: s.vcpus, ramGB: s.ramGB, priceUsdPerMonth: s.price, cpu: s.cpu, date: s.date, endedBy: s.limit,
+        clientsConnected: s.clients, memoryPerClientKb: s.perClientKB, apiMakerKbPerClient: s.apiMakerKB, kernelKbPerClient: s.kernelKB, redisKbPerClient: s.redisKB,
+        connectPerSecond: s.connect, subscribePerSecond: s.subscribe, checkedPerSecond: s.checked, checkedDatabasePerSecond: s.checkedDb, checkedSandboxPerSecond: s.checkedSandbox,
+        deliveryP50Ms: s.deliveryP50, deliveryP99Ms: s.deliveryP99, notificationsPerSecond: s.onePerSecond, broadcastNotificationsPerSecond: s.broadcastPerSecond,
+        broadcastP50Ms: s.broadcastP50, insertNotificationsPerSecond: s.insertPerSecond, notificationsReceived: s.notifications, failures: s.failures,
+        apiMakerMemoryNoClientMb: s.apiMakerRestMB, apiMakerMemoryFullMb: s.apiMakerFullMB, serverMemoryUsedFullMb: s.usedFullMB,
+        getAllBothTokensPerSecond: s.getAll, getAllBothTokensFullPerSecond: s.getAllFull, restartClients: s.restartClients, restartSeconds: s.restartSeconds,
+        report: `https://docs.apimaker.dev/v4/docs/benchmarks/websockets/${s.slug}.html`,
+    })),
+    clusters: WS_BENCH_CLUSTERS.map(c => ({
+        servers: c.servers, vcpusEach: c.vcpus, ramGBEach: c.ramGB, priceUsdPerMonth: c.price, clientsConnected: c.clients,
+        memoryPerClientKb: c.perClientKB, notificationsPerSecond: c.onePerSecond, broadcastNotificationsPerSecond: c.broadcastPerSecond,
+        clientsDroppedWhenOneServerStopped: c.dropped, of: c.droppedOf, backAfterSeconds: c.backSeconds, redisMb: c.redisMB, failures: c.failures,
+    })),
+});
