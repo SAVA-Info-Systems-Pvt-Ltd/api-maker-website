@@ -29,6 +29,7 @@
     <a href="https://apimaker.dev/supabase-alternative">Supabase alternative</a> ·
     <a href="https://docs.apimaker.dev">Documentation</a> ·
     <a href="https://apimaker.dev/videos">Videos</a> ·
+    <a href="https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker">Source code, in Rust</a> ·
     <a href="CONTRIBUTING.md">Contributing</a>
   </p>
 </div>
@@ -36,7 +37,8 @@
 ---
 
 This repository is the source of [apimaker.dev](https://apimaker.dev), the website of **API Maker®**: a free, open source,
-**drop-in replacement for the backend of a Supabase app**. It holds the product and feature pages, the pages of the move
+**drop-in replacement for the backend of a Supabase app**, [written in Rust](https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker#written-in-rust).
+The engine itself is in [github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker](https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker). This repository holds the product and feature pages, the pages of the move
 from Supabase, guides, architectures, benchmarks, comparisons, the video course and the installer script.
 
 <table>
