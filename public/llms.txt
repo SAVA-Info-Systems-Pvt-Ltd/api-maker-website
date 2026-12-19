@@ -50,6 +50,7 @@ Every page of this site is also written in Markdown, at its address with .md add
 ## Open source and install
 
 - [API Maker is open source](https://apimaker.dev/open-source): Free, open source backend (Apache-2.0) : REST APIs for PostgreSQL, MySQL, MariaDB and MongoDB, Supabase's APIs, on one server or many.
+- [The Supabase alternative written in Rust](https://apimaker.dev/supabase-alternative-in-rust): API Maker is an open source Supabase alternative written in Rust : one self-hosted program answers REST, Auth, Storage, Realtime, functions and GraphQL.
 - [Install API Maker, your way](https://apimaker.dev/api-maker-one-click-install-options): Install the open source API Maker on your computer or your server: a desktop app, a few npm commands, or Docker Compose. Free, with no account to make.
 
 ## REST API by database

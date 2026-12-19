@@ -44,10 +44,10 @@ export const PUBLISHED = {
     // The source of the engine and of the admin panel
     github: 'https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker',
     // npm : the engine and the client of a project which came from Supabase
-    npmEngine: '',      // https://www.npmjs.com/package/@sava-info-systems/api-maker (the 4.x release)
-    npmClient: '',      // https://www.npmjs.com/package/@sava-info-systems/api-maker-client
+    npmEngine: 'https://www.npmjs.com/package/@sava-info-systems/api-maker',          // 4.8.0 live, read 19 Dec 2026
+    npmClient: 'https://www.npmjs.com/package/@sava-info-systems/api-maker-client',   // 4.8.0 live, read 19 Dec 2026
     // The image of the open source edition
-    dockerHub: '',      // https://hub.docker.com/r/savainfosystems/api-maker
+    dockerHub: 'https://hub.docker.com/r/savainfosystems/api-maker',                 // live, read 19 Dec 2026
 } as const;
 
 // The three public repositories, all under one GitHub organization. Each page links the one that fits what it says : the

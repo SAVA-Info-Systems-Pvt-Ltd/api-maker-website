@@ -266,7 +266,7 @@ const PILLAR_PAGE: TopicPage = {
             cards: [
                 { icon: 'fa-code-fork', title: 'Open source', text: `${OPEN_SOURCE.licenseName}, like Supabase. Read the code, run it anywhere.` },
                 { icon: 'fa-receipt', title: 'No meter', text: 'No bill per user, per request, per message or per gigabyte. You pay for your server.' },
-                { icon: 'fa-feather', title: 'One program', text: 'API Maker, PostgreSQL and Redis, where self-hosted Supabase runs a dozen containers.' },
+                { icon: 'fa-feather', title: 'One program, written in Rust', text: 'API Maker, PostgreSQL and Redis, where self-hosted Supabase runs a dozen containers.', path: '/supabase-alternative-in-rust' },
                 { icon: 'fa-users', title: 'Same users', text: 'Users stay in auth.users and sign in with their old passwords.' },
                 { icon: 'fa-rotate-left', title: 'No risk', text: 'A restore point before the move, API_MAKER=off to switch back, and Supabase\'s data only read.' },
                 { icon: 'fa-toolbox', title: 'More than Supabase', text: 'Generated APIs for every table, hooks, schedulers, WebSockets, SSR websites and a security report of your code.' },

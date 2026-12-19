@@ -177,6 +177,7 @@ export const OPEN_SOURCE_PAGE: TopicPage = {
     related: [
         { label: 'Supabase alternative', path: '/supabase-alternative', text: 'The open source, drop-in replacement for Supabase', icon: 'fa-right-left' },
         { label: 'API Maker vs Supabase', path: '/compare/supabase', text: 'Both open source, side by side, with a benchmark', icon: 'fa-scale-balanced' },
+        { label: 'Written in Rust', path: '/supabase-alternative-in-rust', text: 'What is Rust in API Maker, and what is not', icon: 'fa-gears' },
         { label: 'All features', path: '/features', text: 'Every feature, by category', icon: 'fa-rocket' },
         { label: 'Install API Maker', path: '/api-maker-one-click-install-options', text: 'The desktop app, npm or Docker', icon: 'fa-download' },
     ],

@@ -47,6 +47,7 @@ const TOPIC_SLUGS: Record<string, string[]> = {
     'rest-api': ['postgresql', 'mysql', 'mariadb', 'sql-server', 'oracle', 'mongodb', 'tidb'],
     'guides': ['how-to-auto-generate-a-rest-api', 'how-to-generate-rest-apis-from-databases', 'how-to-create-apis-from-databases-instantly'],
     'open-source': [],
+    'supabase-alternative-in-rust': [],
     'api-maker-one-click-install-options': [],
 };
 
@@ -418,6 +419,7 @@ export const TOPIC_PAGE_FILES = {
     'https://apimaker.dev/supabase-compatible-projects': 'src/app/topic-pages/supabase-compatible-projects.content.ts | src/app/shared/midday-data.ts',
     'https://apimaker.dev/supabase-compatible-projects/midday': 'src/app/topic-pages/supabase-compatible-projects.content.ts | src/app/shared/midday-data.ts',
     'https://apimaker.dev/open-source': 'src/app/topic-pages/open-source.content.ts | src/app/shared/editions.ts',
+    'https://apimaker.dev/supabase-alternative-in-rust': 'src/app/topic-pages/supabase-alternative-in-rust.content.ts | src/app/shared/editions.ts',
     'https://apimaker.dev/api-maker-one-click-install-options': 'src/app/topic-pages/install.content.ts | public/v4/docker-compose.yml',
     'https://apimaker.dev/compare': 'src/app/topic-pages/compare.content.ts',
     'https://apimaker.dev/compare/supabase': 'src/app/topic-pages/compare.content.ts | src/app/topic-pages/supabase-benchmark.content.ts | src/app/shared/supabase-benchmark-data.ts',
@@ -508,6 +510,7 @@ function resolveTopicPage(route: ActivatedRouteSnapshot) {
         case 'compare': return import('./topic-pages/compare.content').then(m => m.COMPARE_PAGES[slug]);
         case 'rest-api': return import('./topic-pages/rest-api.content').then(m => m.REST_API_PAGES[slug]);
         case 'open-source': return import('./topic-pages/open-source.content').then(m => m.OPEN_SOURCE_PAGE);
+        case 'supabase-alternative-in-rust': return import('./topic-pages/supabase-alternative-in-rust.content').then(m => m.RUST_PAGE);
         case 'api-maker-one-click-install-options': return import('./topic-pages/install.content').then(m => m.INSTALL_PAGE);
         default: return import('./topic-pages/guides.content').then(m => m.GUIDE_PAGES[slug]);
     }

@@ -59,6 +59,7 @@ function load() {
     const { SUPABASE_PAGES } = require(path.join(APP, 'topic-pages', 'supabase-alternative.content'));
     const { COMPATIBLE_PAGES } = require(path.join(APP, 'topic-pages', 'supabase-compatible-projects.content'));
     const { OPEN_SOURCE_PAGE } = require(path.join(APP, 'topic-pages', 'open-source.content'));
+    const { RUST_PAGE } = require(path.join(APP, 'topic-pages', 'supabase-alternative-in-rust.content'));
     const { INSTALL_PAGE } = require(path.join(APP, 'topic-pages', 'install.content'));
     const { COMPARE_PAGES } = require(path.join(APP, 'topic-pages', 'compare.content'));
     const { REST_API_PAGES } = require(path.join(APP, 'topic-pages', 'rest-api.content'));
@@ -73,7 +74,7 @@ function load() {
         topics: <{ name: string; pages: any[] }[]>[
             { name: 'Supabase alternative', pages: Object.values(SUPABASE_PAGES) },
             { name: 'Supabase Compatible Projects', pages: Object.values(COMPATIBLE_PAGES) },
-            { name: 'Open source and install', pages: [OPEN_SOURCE_PAGE, INSTALL_PAGE] },
+            { name: 'Open source and install', pages: [OPEN_SOURCE_PAGE, RUST_PAGE, INSTALL_PAGE] },
             { name: 'REST API by database', pages: Object.values(REST_API_PAGES).filter(page => !ofEnterprise(page)) },
             { name: 'Guides', pages: Object.values(GUIDE_PAGES) },
             { name: 'Comparisons', pages: Object.values(COMPARE_PAGES) },
@@ -702,6 +703,7 @@ function sitePages(data: ReturnType<typeof load>): SitePage[] {
         { title: 'Features', path: '/features', group: 'Pages', text: 'Every feature, by category', icon: 'fa-rocket', words: 'all features list' },
         { title: 'Download API Maker Launchpad', path: '/download', group: 'Pages', text: 'Start free : the desktop app that runs API Maker and its databases', icon: 'fa-download', words: 'start free install launchpad desktop mac windows linux docker' },
         { title: 'API Maker is open source', path: '/open-source', group: 'Pages', text: 'Apache License 2.0, on one server or many', icon: 'fa-code-fork', words: 'open source free license apache github price pricing cost self hosted scale' },
+        { title: 'Supabase alternative written in Rust', path: '/supabase-alternative-in-rust', group: 'Pages', text: 'One program in Rust answers the APIs of Supabase', icon: 'fa-gears', words: 'rust written in rust supabase alternative tokio hyper rustls cargo backend as a service self hosted' },
         { title: 'Install API Maker', path: '/api-maker-one-click-install-options', group: 'Pages', text: 'The desktop app, npm or Docker', icon: 'fa-cloud-arrow-up', words: 'install server vps docker npm ubuntu one click' },
         { title: 'Videos', path: '/videos', group: 'Pages', text: 'Every feature on video, with chapters and a transcript', icon: 'fa-circle-play', words: 'course youtube watch learn tutorial' },
         { title: 'Benchmarks', path: '/benchmarks', group: 'Pages', text: 'Speed measured under real load', icon: 'fa-gauge-high', words: 'performance speed requests latency memory' },

@@ -121,7 +121,7 @@ Said plainly, with the way around each one.
 
 - Open source: Apache License 2.0, like Supabase. Read the code, run it anywhere.
 - No meter: No bill per user, per request, per message or per gigabyte. You pay for your server.
-- One program: API Maker, PostgreSQL and Redis, where self-hosted Supabase runs a dozen containers.
+- One program, written in Rust: API Maker, PostgreSQL and Redis, where self-hosted Supabase runs a dozen containers. (https://apimaker.dev/supabase-alternative-in-rust)
 - Same users: Users stay in auth.users and sign in with their old passwords.
 - No risk: A restore point before the move, API_MAKER=off to switch back, and Supabase's data only read.
 - More than Supabase: Generated APIs for every table, hooks, schedulers, WebSockets, SSR websites and a security report of your code.

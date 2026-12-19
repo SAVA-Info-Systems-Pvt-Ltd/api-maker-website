@@ -2965,7 +2965,7 @@ Said plainly, with the way around each one.
 
 - Open source: Apache License 2.0, like Supabase. Read the code, run it anywhere.
 - No meter: No bill per user, per request, per message or per gigabyte. You pay for your server.
-- One program: API Maker, PostgreSQL and Redis, where self-hosted Supabase runs a dozen containers.
+- One program, written in Rust: API Maker, PostgreSQL and Redis, where self-hosted Supabase runs a dozen containers. (https://apimaker.dev/supabase-alternative-in-rust)
 - Same users: Users stay in auth.users and sign in with their old passwords.
 - No risk: A restore point before the move, API_MAKER=off to switch back, and Supabase's data only read.
 - More than Supabase: Generated APIs for every table, hooks, schedulers, WebSockets, SSR websites and a security report of your code.
@@ -4655,6 +4655,115 @@ As far as you add servers. They share one MongoDB and one Redis, and a load bala
 
 No. API Maker runs on your own computer or servers, in any cloud or your own data centre.
 
+## The Supabase alternative written in Rust
+
+URL: https://apimaker.dev/supabase-alternative-in-rust
+
+Edition: open source (Apache-2.0)
+
+API Maker is an open source backend written in Rust. One program answers the APIs of Supabase (REST, Auth, Storage, Realtime, Edge Functions and GraphQL) on your own server, so your app keeps supabase-js. It also gives every table of PostgreSQL, MySQL, MariaDB and MongoDB secure REST APIs. The engine is a Cargo workspace of 36 crates, under the Apache License 2.0.
+
+18 December 2026
+
+### One language for the engine, not one for each service
+
+Self-hosted Supabase is a set of services, in several languages. API Maker answers the same APIs from one program.
+
+| What answers | Self-hosted Supabase | API Maker |
+|---|---|---|
+| REST, /rest/v1 | PostgREST, in Haskell | The engine, in Rust |
+| Auth, /auth/v1 | Auth, in Go | The engine, in Rust |
+| Realtime, /realtime/v1 | Realtime, in Elixir | The engine, in Rust |
+| Storage, /storage/v1 | The Storage API, in TypeScript | The engine, in Rust |
+
+The languages are those GitHub shows for each repository of Supabase, read on 18 December 2026.
+
+### What is written in Rust, and what is not
+
+Said plainly : the engine is Rust, and the parts that face a developer are in the languages developers know.
+
+| Part | Written in | Notes |
+|---|---|---|
+| The engine | Rust | Every API, the Supabase APIs, the sandboxes, the stores, the SSR engine : a Cargo workspace of 36 crates |
+| Your custom APIs, hooks, events and schedulers | TypeScript and JavaScript | One function, live on save, in a sandbox on Node.js or Bun |
+| Your Edge Functions | TypeScript or JavaScript | Your Supabase files as they are, in Deno |
+| The admin panel | Angular | Served by the engine |
+| The client libraries | The language of each | JavaScript and TypeScript, Python, Go, Rust, C# and .NET, Kotlin and Java, and PHP |
+
+### How the engine is built
+
+1. Async I/O on Tokio. The server runs on Tokio, the asynchronous runtime of Rust.
+2. HTTP on hyper. hyper, the HTTP library of Rust, answers HTTP/1.1 and HTTP/2 for the APIs.
+3. TLS on rustls. Encrypted connections to PostgreSQL and MongoDB servers use rustls, a TLS library written in Rust.
+4. No garbage collector. Rust frees memory when a value goes out of scope, and its compiler checks the memory safety of the code.
+
+### Build it yourself
+
+The code is on GitHub. rustup reads the toolchain from rust-toolchain.toml.
+
+The engine, from source:
+
+```bash
+git clone https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker.git
+cd api-maker/api_maker_be
+cargo build --release                  # target/release/api_maker_be
+cargo build --release --bin am_tools   # target/release/am_tools, which the server starts beside itself
+```
+
+The admin panel is built with pnpm, in api_maker_fe. The README of the repository has every step.
+
+Or install the build of your system:
+
+```bash
+npm install -g @sava-info-systems/api-maker
+api-maker init --docker     # its settings, and a Redis in Docker
+api-maker                   # the APIs on port 48246, the admin panel on port 4626
+```
+
+Or with Docker : the image is savainfosystems/api-maker.
+
+
+### Where to go next
+
+- Move a Supabase project: A restore point, a copy of the database, then one import changes. Back whenever you like. (https://apimaker.dev/supabase-alternative/migrate)
+- The proof: A Supabase app with its tests ran on Supabase first, then on API Maker : the same answers. (https://apimaker.dev/supabase-alternative/compatibility)
+- API Maker vs Supabase: Side by side, with the benchmark and what each one costs. (https://apimaker.dev/compare/supabase)
+- Open source: The license, what you get, and how it scales from one server to many. (https://apimaker.dev/open-source)
+- Read the Rust: The engine on GitHub. Read it, change it, send a pull request. (https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker)
+
+### Questions
+
+**Is there a Supabase alternative written in Rust?**
+
+Yes. API Maker is an open source backend written in Rust that answers Supabase's REST, Auth, Storage, Realtime, Edge Functions and GraphQL APIs from one program. Your app keeps supabase-js.
+
+**Is API Maker written only in Rust?**
+
+The engine is. Your own code (custom APIs, hooks, events, schedulers) is TypeScript or JavaScript, your Edge Functions run in Deno, the admin panel is Angular, and each client library is written in the language it serves.
+
+**Can I write my own APIs in Rust?**
+
+Not in the open source edition : your own code is TypeScript or JavaScript. Rust is the language of API Maker itself, and a pull request in Rust is welcome.
+
+**Is API Maker a Rust backend framework, like Axum or Actix?**
+
+No. It is a finished backend you run, not a library you build one with : connect a database and every table answers secure REST APIs, then add your logic. The engine uses Tokio and hyper underneath.
+
+**Do I need to know Rust to use it?**
+
+No. You install the build for your system with npm, Docker or Launchpad, and write your APIs in TypeScript or JavaScript. You need Rust only to build the engine from source.
+
+**Is it free?**
+
+Yes. It is open source under the Apache License 2.0, with no plan and no meter. You host it, and pay for your server only.
+
+### Sources
+
+- [PostgREST on GitHub](https://github.com/PostgREST/postgrest)
+- [Supabase Auth on GitHub](https://github.com/supabase/auth)
+- [Supabase Realtime on GitHub](https://github.com/supabase/realtime)
+- [Supabase Storage on GitHub](https://github.com/supabase/storage)
+
 ## Install API Maker, your way
 
 URL: https://apimaker.dev/api-maker-one-click-install-options
@@ -4666,7 +4775,7 @@ API Maker is open source and installs in minutes. Launchpad, a desktop app for m
 ### Three ways to install it
 
 - Launchpad, no command: A desktop app which installs API Maker, its Redis and your databases, on your computer or on your Ubuntu server over SSH, with HTTPS. (https://apimaker.dev/download)
-- npm: On Linux, macOS or Windows, with Node.js and Docker. Good for a developer's computer.
+- npm: On Linux, macOS or Windows, with Node.js and Docker. Good for a developer's computer. (https://www.npmjs.com/package/@sava-info-systems/api-maker)
 - Docker Compose: One file for any Linux server : API Maker and its Redis, for amd64 and arm64. (https://docs.apimaker.dev/v4/docs/getting-started/install-with-docker.html)
 
 ### With npm

@@ -36,6 +36,14 @@ export const SITE_PAGES: SitePage[] = [
         "words": "open source free license apache github price pricing cost self hosted scale"
     },
     {
+        "title": "Supabase alternative written in Rust",
+        "path": "/supabase-alternative-in-rust",
+        "group": "Pages",
+        "text": "One program in Rust answers the APIs of Supabase",
+        "icon": "fa-gears",
+        "words": "rust written in rust supabase alternative tokio hyper rustls cargo backend as a service self hosted"
+    },
+    {
         "title": "Install API Maker",
         "path": "/api-maker-one-click-install-options",
         "group": "Pages",
