@@ -19,7 +19,7 @@
 
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0C53A4?style=flat-square" alt="License: Apache-2.0"></a>
-    <a href="https://docs.apimaker.dev/v4/docs/supabase/compatibility.html#checked"><img src="https://img.shields.io/badge/Supabase%20drop--in-143%20tests%2C%20same%20answers-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase drop-in: 143 tests, same answers"></a>
+    <a href="https://docs.apimaker.dev/v4/docs/supabase/compatibility.html#checked"><img src="https://img.shields.io/badge/Supabase%20drop--in-191%20tests%2C%20same%20answers-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase drop-in: 191 tests, same answers"></a>
     <img src="https://img.shields.io/badge/Angular-17%20SSR-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular 17 with server-side pre-rendering">
     <img src="https://img.shields.io/badge/pnpm-11.8.0-F69220?style=flat-square&logo=pnpm&logoColor=white" alt="pnpm 11.8.0">
   </p>
@@ -60,7 +60,7 @@ from Supabase, guides, architectures, benchmarks, comparisons, the video course 
 - [The move, in three commands](#the-move-in-three-commands)
 - [Supabase and API Maker, side by side](#supabase-and-api-maker-side-by-side)
 - [How it fits together](#how-it-fits-together)
-- [How close is it? 143 tests say](#how-close-is-it-143-tests-say)
+- [How close is it? 191 tests say](#how-close-is-it-191-tests-say)
 - [What is not there yet](#what-is-not-there-yet)
 - [Every page about Supabase on apimaker.dev](#every-page-about-supabase-on-apimakerdev)
 - [Questions](#questions)
@@ -161,14 +161,14 @@ flowchart LR
 PostgreSQL keeps doing its own work: Row Level Security, triggers, SQL functions, pg_cron, Vault, pgvector and pgmq run there,
 as before.
 
-## How close is it? 143 tests say
+## How close is it? 191 tests say
 
-TeamBoard is a Supabase app made to test the move. It uses most of Supabase: 12 tables, 26 SQL functions, 40 policies,
-4 triggers, 2 views, 6 Edge Functions, 2 cron jobs, a database webhook, secrets of Vault and two buckets.
+TeamBoard is a Supabase app made to test the move. It uses most of Supabase: 14 tables, 26 SQL functions, 44 policies,
+4 triggers, 2 views, 6 Edge Functions, 2 cron jobs, a database webhook, secrets of Vault and three buckets.
 
-1. Its 143 tests ran against Supabase itself (CLI 3.6.0, supabase-js 2.120.0). Each answer was kept.
+1. Its 191 tests ran against Supabase itself (CLI 3.6.0, supabase-js 2.120.0). The answers were kept.
 2. Supabase was stopped. The same tests ran on API Maker, with the same code.
-3. The answers are the same, on a Mac and on Linux. Last run: 16 December 2026.
+3. The answers are the same on a Mac, on a Linux server and on Windows 11. Last run: 16 December 2026.
 
 Every part, and how it was checked: [Compatibility](https://docs.apimaker.dev/v4/docs/supabase/compatibility.html).
 
