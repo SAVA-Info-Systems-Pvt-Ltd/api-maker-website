@@ -625,7 +625,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Guides",
         "path": "/guides",
         "group": "Guides",
-        "text": "Short guides : how to auto-generate a REST API, how to generate REST APIs from databases, and how to create APIs from a database instantly.",
+        "text": "Short guides : auto-generate a REST API, generate REST APIs from databases, create APIs from a database instantly, and draw an ER diagram of your tables.",
         "icon": "fa-book-open"
     },
     {
@@ -647,6 +647,13 @@ export const SITE_PAGES: SitePage[] = [
         "path": "/guides/how-to-create-apis-from-databases-instantly",
         "group": "Guides",
         "text": "Create REST APIs from your database in minutes : install API Maker, add the connection string, get a token and call a table. With curl and a video.",
+        "icon": "fa-book-open"
+    },
+    {
+        "title": "How to draw an ER diagram of a database",
+        "path": "/guides/how-to-draw-an-er-diagram-of-a-database",
+        "group": "Guides",
+        "text": "Draw an ER diagram of your PostgreSQL, MySQL, MariaDB or MongoDB tables and the relations between them, even across databases. Steps and a video.",
         "icon": "fa-book-open"
     },
     {

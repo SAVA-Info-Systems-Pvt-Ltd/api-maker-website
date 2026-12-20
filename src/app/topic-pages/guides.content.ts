@@ -2,6 +2,7 @@ import type { TopicAction, TopicLink, TopicPage } from './topic-page.types';
 import { V_CONNECT_DATABASES } from '../videos/data/videos/connect-databases';
 import { V_FIRST_API_QUICK_START } from '../videos/data/videos/first-api-quick-start';
 import { V_GENERATED_APIS_TOUR } from '../videos/data/videos/generated-apis-tour';
+import { V_RELATIONS_AND_ER_DIAGRAM } from '../videos/data/videos/relations-and-er-diagram';
 
 /*
  * Short answers to the questions people search for (/guides) : the answer first, then the steps, then a video.
@@ -35,6 +36,12 @@ const INSTANT: TopicLink = {
     text: 'From install to the first call, with curl',
     icon: 'fa-bolt',
 };
+const ER_GUIDE: TopicLink = {
+    label: 'How to draw an ER diagram of a database',
+    path: '/guides/how-to-draw-an-er-diagram-of-a-database',
+    text: 'Every table, its fields and the relations between them, in one picture',
+    icon: 'fa-diagram-project',
+};
 const GENERATED_APIS: TopicLink = {
     label: 'Generated REST APIs',
     path: '/auto-generated-apis-from-database',
@@ -54,17 +61,17 @@ export const GUIDE_PAGES: Record<string, TopicPage> = {
         path: '/guides',
         name: 'Guides',
         metaTitle: 'Guides : REST APIs from a Database – API Maker',
-        metaDescription: 'Short guides : how to auto-generate a REST API, how to generate REST APIs from databases, and how to create APIs from a database instantly.',
+        metaDescription: 'Short guides : auto-generate a REST API, generate REST APIs from databases, create APIs from a database instantly, and draw an ER diagram of your tables.',
         chip: CHIP,
         title: 'Guides',
-        answer: 'Short answers to the questions people ask about turning a database into a REST API, each with the steps and a video.',
+        answer: 'Short answers to the questions people ask about turning a database into a REST API and seeing how its tables link, each with the steps and a video.',
         actions: ACTIONS,
         sections: [
             {
                 kind: 'cards',
                 title: 'Pick a',
                 accent: 'question',
-                cards: [AUTO, DATABASES_GUIDE, INSTANT].map(link => ({ icon: link.icon, title: link.label, text: link.text, path: link.path })),
+                cards: [AUTO, DATABASES_GUIDE, INSTANT, ER_GUIDE].map(link => ({ icon: link.icon, title: link.label, text: link.text, path: link.path })),
             },
         ],
         related: [
@@ -317,6 +324,99 @@ export const GUIDE_PAGES: Record<string, TopicPage> = {
             DATABASES_GUIDE,
             { label: 'Access management', path: '/access-management', text: 'Give each app only what it needs', icon: 'fa-shield-halved' },
             { label: 'Install API Maker', path: '/api-maker-one-click-install-options', text: 'The desktop app, npm or Docker', icon: 'fa-cloud-arrow-up' },
+        ],
+    },
+
+    'how-to-draw-an-er-diagram-of-a-database': {
+        path: '/guides/how-to-draw-an-er-diagram-of-a-database',
+        name: 'ER diagram of a database',
+        parent: PARENT,
+        metaTitle: 'How to Draw an ER Diagram of Your Database – API Maker',
+        metaDescription: 'Draw an ER diagram of your PostgreSQL, MySQL, MariaDB or MongoDB tables and the relations between them, even across databases. Steps and a video.',
+        chip: CHIP,
+        title: 'How to draw an ER diagram of a database',
+        answer: 'Open Development → ER Diagram in the API Maker panel : it draws a box for every table, with its fields and their types, '
+            + 'grouped by database and instance, and a line for each relation your schemas declare. There is no diagram tool to install, '
+            + 'and a line can join tables of different databases.',
+        actions: [
+            { label: 'Download Launchpad', icon: 'fa-download', path: '/download' },
+            { label: 'ER diagram in the docs', icon: 'fa-book', url: `${DOCS}/logs/logs-and-dashboards.html#er-diagram` },
+        ],
+        sections: [
+            {
+                kind: 'steps',
+                title: 'The',
+                accent: 'steps',
+                steps: [
+                    { title: 'Add your database', text: 'Create an instance with the connection string and press Test Instance. PostgreSQL, MySQL, MariaDB and MongoDB work the same way.' },
+                    { title: 'Generate the schema of each table', text: 'In Instance API (DB API) pick the table and press Generate : it writes a first schema from the columns, or from the documents of a collection.' },
+                    { title: 'Say which field points where', text: 'Give a field the table and the column it points to. A virtual field draws the reverse, for example the items of an order.' },
+                    { title: 'Open the diagram', text: 'Development → ER Diagram. Expand All shows the fields of every table, Collapse All shows the table names only.' },
+                ],
+            },
+            {
+                kind: 'code',
+                title: 'A relation',
+                accent: 'in a schema',
+                snippets: [
+                    {
+                        title: 'A field which points to another table',
+                        file: 'orderItems.schema.ts',
+                        lang: 'ts',
+                        code: [
+                            '// orderItems.order_id points to orders._id',
+                            "order_id: <ISchemaProperty>{ __type: EType.objectId, validations: { required: true }, database: 'shop', collection: 'orders', column: '_id' },",
+                            '',
+                            '// a relation to a table of another instance and database',
+                            "owner_id: <ISchemaProperty>{ __type: EType.number, instance: 'mysql8', database: 'crm', table: 'owners', column: 'id' },",
+                        ].join('\n'),
+                        note: 'The line of owner_id goes from this table to the owners table of a MySQL instance.',
+                    },
+                ],
+            },
+            {
+                kind: 'table',
+                title: 'What the diagram',
+                accent: 'shows',
+                rowTitle: 'Part',
+                columns: ['What you see'],
+                rows: [
+                    { label: 'Boxes', values: ['One per table, with its fields and their types, grouped by database and instance'] },
+                    { label: 'Lines', values: ['A relation from a field to the column of another table ; virtual fields draw the reverse'] },
+                    { label: 'Marks', values: ['PK primary key · AM+ auto increment by API Maker · DB+ auto increment by the database · R required'] },
+                    { label: 'Zoom', values: ['Double click zooms in, Shift and double click zooms out, the mouse wheel does both'] },
+                ],
+            },
+            {
+                kind: 'list',
+                title: 'Good',
+                accent: 'to know',
+                items: [
+                    'A table without a schema shows without relations : generate its schema to see them.',
+                    'The same relations feed deep populate (related rows in one call), find and join across databases, and master save.',
+                ],
+            },
+        ],
+        video: V_RELATIONS_AND_ER_DIAGRAM,
+        faqs: [
+            {
+                q: 'Do I need a diagram tool or a JavaScript library?',
+                a: 'No. The ER diagram is a page of the API Maker admin panel. It reads the schemas of your tables, so it needs nothing else.',
+            },
+            {
+                q: 'Can the diagram show tables of different databases?',
+                a: 'Yes. It draws every active instance with its databases and tables, and a relation can point to a table of another database or instance.',
+            },
+            {
+                q: 'Does it work with MongoDB?',
+                a: 'Yes. Generate writes the schema of a collection from its documents, and relations are declared the same way as for an SQL table.',
+            },
+        ],
+        related: [
+            { label: 'Relations and the ER diagram', path: '/videos/relations-and-er-diagram', text: 'The video, with chapters and a transcript', icon: 'fa-circle-play' },
+            AUTO,
+            DATABASES_GUIDE,
+            { label: 'Deep populate', path: '/deep-populate', text: 'Related rows in one call', icon: 'fa-sitemap' },
         ],
     },
 };

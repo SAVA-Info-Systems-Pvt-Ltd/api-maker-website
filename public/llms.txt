@@ -64,10 +64,11 @@ Every page of this site is also written in Markdown, at its address with .md add
 
 ## Guides
 
-- [Guides](https://apimaker.dev/guides): Short guides : how to auto-generate a REST API, how to generate REST APIs from databases, and how to create APIs from a database instantly.
+- [Guides](https://apimaker.dev/guides): Short guides : auto-generate a REST API, generate REST APIs from databases, create APIs from a database instantly, and draw an ER diagram of your tables.
 - [How to auto-generate a REST API](https://apimaker.dev/guides/how-to-auto-generate-a-rest-api): An API generator turns the tables of your database into REST endpoints with no CRUD code. What is generated, what you still write, and how to do it.
 - [How to generate REST APIs from databases](https://apimaker.dev/guides/how-to-generate-rest-apis-from-databases): Generate REST APIs from PostgreSQL, MySQL, MariaDB, MongoDB or TiDB : the connection string of each one, the URL of a table and a first request.
 - [How to create APIs from a database instantly](https://apimaker.dev/guides/how-to-create-apis-from-databases-instantly): Create REST APIs from your database in minutes : install API Maker, add the connection string, get a token and call a table. With curl and a video.
+- [How to draw an ER diagram of a database](https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database): Draw an ER diagram of your PostgreSQL, MySQL, MariaDB or MongoDB tables and the relations between them, even across databases. Steps and a video.
 
 ## Comparisons
 

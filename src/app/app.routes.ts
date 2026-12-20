@@ -45,7 +45,7 @@ const TOPIC_SLUGS: Record<string, string[]> = {
         'hasura', 'postgrest', 'dreamfactory', 'directus', 'xano', 'firebase',
     ],
     'rest-api': ['postgresql', 'mysql', 'mariadb', 'sql-server', 'oracle', 'mongodb', 'tidb'],
-    'guides': ['how-to-auto-generate-a-rest-api', 'how-to-generate-rest-apis-from-databases', 'how-to-create-apis-from-databases-instantly'],
+    'guides': ['how-to-auto-generate-a-rest-api', 'how-to-generate-rest-apis-from-databases', 'how-to-create-apis-from-databases-instantly', 'how-to-draw-an-er-diagram-of-a-database'],
     'open-source': [],
     'supabase-alternative-in-rust': [],
     'api-maker-one-click-install-options': [],
@@ -445,6 +445,7 @@ export const TOPIC_PAGE_FILES = {
     'https://apimaker.dev/guides/how-to-auto-generate-a-rest-api': 'src/app/topic-pages/guides.content.ts',
     'https://apimaker.dev/guides/how-to-generate-rest-apis-from-databases': 'src/app/topic-pages/guides.content.ts',
     'https://apimaker.dev/guides/how-to-create-apis-from-databases-instantly': 'src/app/topic-pages/guides.content.ts',
+    'https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database': 'src/app/topic-pages/guides.content.ts',
 };
 
 function loadVideosHub() {

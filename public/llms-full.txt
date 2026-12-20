@@ -5334,13 +5334,14 @@ Yes. TiDB is added as a MySQL instance, with a mysql:// connection string on por
 
 URL: https://apimaker.dev/guides
 
-Short answers to the questions people ask about turning a database into a REST API, each with the steps and a video.
+Short answers to the questions people ask about turning a database into a REST API and seeing how its tables link, each with the steps and a video.
 
 ### Pick a question
 
 - How to auto-generate a REST API: What an API generator makes, and what you still write (https://apimaker.dev/guides/how-to-auto-generate-a-rest-api)
 - How to generate REST APIs from databases: The connection string and the table URL of each database (https://apimaker.dev/guides/how-to-generate-rest-apis-from-databases)
 - How to create APIs from a database instantly: From install to the first call, with curl (https://apimaker.dev/guides/how-to-create-apis-from-databases-instantly)
+- How to draw an ER diagram of a database: Every table, its fields and the relations between them, in one picture (https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database)
 
 ## How to auto-generate a REST API
 
@@ -5510,6 +5511,62 @@ The quick start video does it in about ten minutes, once API Maker is installed.
 **Is it free to try?**
 
 Yes. API Maker Launchpad runs it on your own computer free.
+
+## How to draw an ER diagram of a database
+
+URL: https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database
+
+Open Development → ER Diagram in the API Maker panel : it draws a box for every table, with its fields and their types, grouped by database and instance, and a line for each relation your schemas declare. There is no diagram tool to install, and a line can join tables of different databases.
+
+### The steps
+
+1. Add your database. Create an instance with the connection string and press Test Instance. PostgreSQL, MySQL, MariaDB and MongoDB work the same way.
+2. Generate the schema of each table. In Instance API (DB API) pick the table and press Generate : it writes a first schema from the columns, or from the documents of a collection.
+3. Say which field points where. Give a field the table and the column it points to. A virtual field draws the reverse, for example the items of an order.
+4. Open the diagram. Development → ER Diagram. Expand All shows the fields of every table, Collapse All shows the table names only.
+
+### A relation in a schema
+
+A field which points to another table:
+
+```ts
+// orderItems.order_id points to orders._id
+order_id: <ISchemaProperty>{ __type: EType.objectId, validations: { required: true }, database: 'shop', collection: 'orders', column: '_id' },
+
+// a relation to a table of another instance and database
+owner_id: <ISchemaProperty>{ __type: EType.number, instance: 'mysql8', database: 'crm', table: 'owners', column: 'id' },
+```
+
+The line of owner_id goes from this table to the owners table of a MySQL instance.
+
+
+### What the diagram shows
+
+| Part | What you see |
+|---|---|
+| Boxes | One per table, with its fields and their types, grouped by database and instance |
+| Lines | A relation from a field to the column of another table ; virtual fields draw the reverse |
+| Marks | PK primary key · AM+ auto increment by API Maker · DB+ auto increment by the database · R required |
+| Zoom | Double click zooms in, Shift and double click zooms out, the mouse wheel does both |
+
+### Good to know
+
+- A table without a schema shows without relations : generate its schema to see them.
+- The same relations feed deep populate (related rows in one call), find and join across databases, and master save.
+
+### Questions
+
+**Do I need a diagram tool or a JavaScript library?**
+
+No. The ER diagram is a page of the API Maker admin panel. It reads the schemas of your tables, so it needs nothing else.
+
+**Can the diagram show tables of different databases?**
+
+Yes. It draws every active instance with its databases and tables, and a relation can point to a table of another database or instance.
+
+**Does it work with MongoDB?**
+
+Yes. Generate writes the schema of a collection from its documents, and relations are declared the same way as for an SQL table.
 
 # Comparisons
 
