@@ -74,7 +74,7 @@ const sourceCards: TopicCard[] = [
 const contributeCards: TopicCard[] = [
     { icon: 'fa-brands fa-github', title: 'Read the code', text: 'API Maker on GitHub : read it, change it, send a pull request. A star helps others find it.', url: PUBLISHED.github },
     { icon: 'fa-book', title: 'Read the docs', text: 'Every API, every setting and an example for each call.', url: 'https://docs.apimaker.dev' },
-    { icon: 'fa-bug', title: 'Report a problem', text: 'On the issues of API Maker Planning, on GitHub.', url: 'https://github.com/APIMaker-dev/API-Maker-Planning/issues' },
+    { icon: 'fa-bug', title: 'Report a problem', text: 'On the issues of API Maker, on GitHub.', url: 'https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker/issues' },
 ];
 
 export const OPEN_SOURCE_PAGE: TopicPage = {

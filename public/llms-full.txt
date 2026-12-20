@@ -4631,7 +4631,7 @@ Copy the .env of the first server to the next one, give it a name of its own in 
 
 - Read the code: API Maker on GitHub : read it, change it, send a pull request. A star helps others find it. (https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker)
 - Read the docs: Every API, every setting and an example for each call. (https://docs.apimaker.dev)
-- Report a problem: On the issues of API Maker Planning, on GitHub. (https://github.com/APIMaker-dev/API-Maker-Planning/issues)
+- Report a problem: On the issues of API Maker, on GitHub. (https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker/issues)
 
 ### Questions
 
