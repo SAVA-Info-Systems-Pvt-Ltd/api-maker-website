@@ -189,6 +189,7 @@
     }
 
     input,
+    select,
     textarea {
         flex: 1;
         min-width: 0;
@@ -208,6 +209,13 @@
             -webkit-box-shadow: 0 0 0 1000px var(--bg-light) inset;
             transition: background-color 9999s ease-in-out 0s;
         }
+    }
+
+    // The list of a closed select is drawn by the system : its rows need their own colors for the dark theme
+    select {
+        cursor: pointer;
+
+        option { color: var(--text-dark); background: var(--bg-white); }
     }
 
     &--area {

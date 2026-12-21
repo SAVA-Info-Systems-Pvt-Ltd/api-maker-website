@@ -1,0 +1,263 @@
+{
+  "name": "Supabase alternatives : database, hosting, license and supabase-js compatibility",
+  "page": "https://apimaker.dev/compare/supabase-alternatives",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use this data.",
+  "publisher": "API Maker, one of the products in the list",
+  "date": "2026-12-21",
+  "products": [
+    {
+      "name": "API Maker",
+      "website": "https://apimaker.dev",
+      "runsSupabaseJsUnchanged": true,
+      "supabaseCode": "Yes : one import, or none",
+      "database": "PostgreSQL for Supabase's APIs ; PostgreSQL, MySQL, MariaDB and MongoDB for API Maker's own APIs",
+      "hosting": "Your computer or your own server",
+      "selfHosted": true,
+      "license": "Open source, Apache License 2.0",
+      "checked": "2026-12-21",
+      "sources": [
+        "https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase"
+    },
+    {
+      "name": "Self-hosted Supabase",
+      "website": "https://supabase.com",
+      "runsSupabaseJsUnchanged": true,
+      "supabaseCode": "Yes",
+      "database": "Postgres",
+      "hosting": "Your server, with Docker Compose",
+      "selfHosted": true,
+      "license": "Open source, Apache-2.0",
+      "checked": "2026-12-16",
+      "sources": [
+        "https://supabase.com/docs/guides/self-hosting/docker"
+      ],
+      "comparison": "https://apimaker.dev/supabase-alternative/self-hosted"
+    },
+    {
+      "name": "Firebase",
+      "website": "https://firebase.google.com",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : its own SDKs",
+      "database": "Cloud Firestore, Realtime Database, Cloud SQL for PostgreSQL",
+      "hosting": "Google Cloud",
+      "selfHosted": false,
+      "license": "Services of Google",
+      "checked": "2026-12-16",
+      "sources": [
+        "https://firebase.google.com/products-build"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-firebase"
+    },
+    {
+      "name": "Appwrite",
+      "website": "https://appwrite.io",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : its own SDKs",
+      "database": "Appwrite's databases (TablesDB by default)",
+      "hosting": "Appwrite Cloud, or your server with Docker",
+      "selfHosted": true,
+      "license": "Open source, BSD-3-Clause",
+      "checked": "2026-12-16",
+      "sources": [
+        "https://appwrite.io/docs/advanced/self-hosting",
+        "https://github.com/appwrite/appwrite/blob/main/LICENSE"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-appwrite"
+    },
+    {
+      "name": "PocketBase",
+      "website": "https://pocketbase.io",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : its own SDKs",
+      "database": "SQLite, inside it",
+      "hosting": "Your server only",
+      "selfHosted": true,
+      "license": "Open source, MIT",
+      "checked": "2026-12-16",
+      "sources": [
+        "https://pocketbase.io/docs/",
+        "https://pocketbase.io/faq/"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-pocketbase"
+    },
+    {
+      "name": "Neon",
+      "website": "https://neon.com",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : its own SDK, with a Supabase style sign-in adapter",
+      "database": "Serverless Postgres with branches",
+      "hosting": "Neon's cloud",
+      "selfHosted": false,
+      "license": "A hosted service ; its storage engine is Apache-2.0",
+      "checked": "2026-12-21",
+      "sources": [
+        "https://neon.com/docs/auth/migrate/from-supabase",
+        "https://neon.com/pricing",
+        "https://github.com/neondatabase/neon"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-neon"
+    },
+    {
+      "name": "Convex",
+      "website": "https://www.convex.dev",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : its own SDKs",
+      "database": "Convex's reactive database",
+      "hosting": "Convex Cloud, or your servers",
+      "selfHosted": true,
+      "license": "FSL-1.1-Apache-2.0 (fair source, Apache-2.0 after two years)",
+      "checked": "2026-12-21",
+      "sources": [
+        "https://docs.convex.dev/self-hosting",
+        "https://github.com/get-convex/convex-backend"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-convex"
+    },
+    {
+      "name": "Nhost",
+      "website": "https://nhost.io",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : GraphQL and its own SDK",
+      "database": "PostgreSQL",
+      "hosting": "Nhost Cloud, or your server with Docker Compose",
+      "selfHosted": true,
+      "license": "Open source, MIT",
+      "checked": "2026-12-21",
+      "sources": [
+        "https://github.com/nhost/nhost",
+        "https://nhost.io/pricing"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-nhost"
+    },
+    {
+      "name": "AWS Amplify",
+      "website": "https://aws.amazon.com/amplify/",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : a backend of AWS, with a PostgREST compatible data API",
+      "database": "PostgreSQL",
+      "hosting": "AWS",
+      "selfHosted": false,
+      "license": "A service of AWS",
+      "checked": "2026-12-21",
+      "sources": [
+        "https://aws.amazon.com/amplify/",
+        "https://aws.amazon.com/amplify/pricing/"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-amplify"
+    },
+    {
+      "name": "PlanetScale",
+      "website": "https://planetscale.com",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : a database platform",
+      "database": "Postgres, and MySQL by Vitess",
+      "hosting": "PlanetScale's cloud, or managed in yours",
+      "selfHosted": false,
+      "license": "A commercial service",
+      "checked": "2026-12-21",
+      "sources": [
+        "https://planetscale.com/docs",
+        "https://planetscale.com/pricing"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-planetscale"
+    },
+    {
+      "name": "MongoDB Atlas",
+      "website": "https://www.mongodb.com/atlas",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : a database, with drivers",
+      "database": "MongoDB",
+      "hosting": "Atlas in the cloud ; MongoDB itself on your server",
+      "selfHosted": false,
+      "license": "Atlas is a service ; the MongoDB server is under SSPL",
+      "checked": "2026-12-21",
+      "sources": [
+        "https://www.mongodb.com/docs/get-started/",
+        "https://www.mongodb.com/legal/licensing/community-edition"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-mongodb"
+    },
+    {
+      "name": "TrailBase",
+      "website": "https://trailbase.io",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : its own APIs",
+      "database": "SQLite (Postgres experimental)",
+      "hosting": "Your server",
+      "selfHosted": true,
+      "license": "Open source, OSL-3.0",
+      "checked": "2026-12-21",
+      "sources": [
+        "https://github.com/trailbaseio/trailbase"
+      ],
+      "comparison": null
+    },
+    {
+      "name": "Hasura",
+      "website": "https://hasura.io",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : GraphQL",
+      "database": "PostgreSQL and more, by connectors",
+      "hosting": "Hasura DDN, or your servers",
+      "selfHosted": true,
+      "license": "Open source engine, Apache-2.0",
+      "checked": "2026-12-08",
+      "sources": [
+        "https://hasura.io/pricing",
+        "https://github.com/hasura/graphql-engine"
+      ],
+      "comparison": "https://apimaker.dev/compare/supabase-vs-hasura"
+    },
+    {
+      "name": "PostgREST",
+      "website": "https://postgrest.org",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : the REST API of Postgres alone",
+      "database": "PostgreSQL",
+      "hosting": "Your servers",
+      "selfHosted": true,
+      "license": "Open source, MIT",
+      "checked": "2026-12-16",
+      "sources": [
+        "https://github.com/PostgREST/postgrest"
+      ],
+      "comparison": "https://apimaker.dev/compare/postgrest"
+    },
+    {
+      "name": "Directus",
+      "website": "https://directus.com",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : its own APIs",
+      "database": "SQL databases",
+      "hosting": "Your servers, on every plan",
+      "selfHosted": true,
+      "license": "MSCL, free under $5M of revenue",
+      "checked": "2026-12-16",
+      "sources": [
+        "https://directus.com/pricing"
+      ],
+      "comparison": "https://apimaker.dev/compare/directus"
+    },
+    {
+      "name": "Xano",
+      "website": "https://www.xano.com",
+      "runsSupabaseJsUnchanged": false,
+      "supabaseCode": "No : its own APIs",
+      "database": "Postgres, managed by Xano",
+      "hosting": "Hosted by Xano",
+      "selfHosted": false,
+      "license": "Commercial",
+      "checked": "2026-12-16",
+      "sources": [
+        "https://www.xano.com/pricing/"
+      ],
+      "comparison": "https://apimaker.dev/compare/xano"
+    }
+  ]
+}

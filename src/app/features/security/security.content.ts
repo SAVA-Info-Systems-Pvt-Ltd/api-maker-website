@@ -11,8 +11,8 @@ export const SECURITY_PAGE: FeatureInfo = {
         + 'sensitive fields encrypted or hashed, refuse browsers from other origins, and ask a second factor when people sign in to '
         + 'the admin panel.',
     metaTitle: 'API Security: Payload Encryption, 2FA, Origins – API Maker',
-    metaDescription: 'Encrypted request and response payloads with a replay window, encrypted fields, allowed origins, and two-factor '
-        + 'sign-in for the admin panel. Free and open source.',
+    metaDescription: 'Encrypted request and response payloads with replay protection, encrypted fields, allowed origins and two-factor '
+        + 'sign-in for the panel. Open source.',
     facts: [
         { icon: 'fa-lock', label: 'Payloads', value: 'Encrypted in and out, on request' },
         { icon: 'fa-globe', label: 'Browsers', value: 'Allowed origins list' },

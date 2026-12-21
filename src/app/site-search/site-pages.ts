@@ -506,7 +506,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Supabase alternatives, compared",
         "path": "/compare/supabase-alternatives",
         "group": "Compare",
-        "text": "Supabase alternatives compared : API Maker, self-hosted Supabase, Firebase, Appwrite, PocketBase, Hasura, PostgREST, Directus and Xano. License, database, code.",
+        "text": "Supabase alternatives compared : API Maker, self-hosted Supabase, Firebase, Appwrite, PocketBase, Neon, Convex, Nhost and more. License, database, hosting.",
         "icon": "fa-scale-balanced"
     },
     {
@@ -528,6 +528,55 @@ export const SITE_PAGES: SitePage[] = [
         "path": "/compare/supabase-vs-pocketbase",
         "group": "Compare",
         "text": "Supabase vs PocketBase : Postgres and a stack of services against one Go program on SQLite. And API Maker : Supabase's APIs as one program on your server.",
+        "icon": "fa-scale-balanced"
+    },
+    {
+        "title": "Supabase vs Neon, and a third option",
+        "path": "/compare/supabase-vs-neon",
+        "group": "Compare",
+        "text": "Supabase vs Neon : SDKs, users and passwords, self-hosting and price. And API Maker : Supabase's APIs on your own server, open source.",
+        "icon": "fa-scale-balanced"
+    },
+    {
+        "title": "Supabase vs Convex, and a third option",
+        "path": "/compare/supabase-vs-convex",
+        "group": "Compare",
+        "text": "Supabase vs Convex : Postgres and SQL against a reactive TypeScript database, licenses and self-hosting. And API Maker, a third option.",
+        "icon": "fa-scale-balanced"
+    },
+    {
+        "title": "Supabase vs Nhost, and a third option",
+        "path": "/compare/supabase-vs-nhost",
+        "group": "Compare",
+        "text": "Supabase vs Nhost : two open source Postgres platforms, REST against Hasura's GraphQL. And API Maker : Supabase's APIs as one program.",
+        "icon": "fa-scale-balanced"
+    },
+    {
+        "title": "Supabase vs Hasura, and a third option",
+        "path": "/compare/supabase-vs-hasura",
+        "group": "Compare",
+        "text": "Supabase vs Hasura : a whole backend on Postgres against a GraphQL engine. And API Maker : Supabase's APIs and REST on several databases.",
+        "icon": "fa-scale-balanced"
+    },
+    {
+        "title": "Supabase vs PlanetScale, and a third option",
+        "path": "/compare/supabase-vs-planetscale",
+        "group": "Compare",
+        "text": "Supabase vs PlanetScale : a backend platform against a database platform, plans and hosting. And API Maker : a backend on the database you pick.",
+        "icon": "fa-scale-balanced"
+    },
+    {
+        "title": "Supabase vs MongoDB, and a third option",
+        "path": "/compare/supabase-vs-mongodb",
+        "group": "Compare",
+        "text": "Supabase vs MongoDB : a Postgres backend against a document database. And API Maker : REST APIs on MongoDB and SQL, with Supabase's APIs too.",
+        "icon": "fa-scale-balanced"
+    },
+    {
+        "title": "Supabase vs AWS Amplify, and a third option",
+        "path": "/compare/supabase-vs-amplify",
+        "group": "Compare",
+        "text": "Supabase vs AWS Amplify : hosting, database, sign-in and price. And API Maker : Supabase's APIs on any server, AWS included, open source.",
         "icon": "fa-scale-balanced"
     },
     {

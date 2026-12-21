@@ -13,7 +13,7 @@ export const MONITORING_PAGE: FeatureInfo = {
     summary: 'A log profile picks the calls to log, with their request, response and console output, and the log explorer finds any '
         + 'of them: by time, by text, by field or by duration. The Servers page shows every server of the installation, its version, '
         + 'threads, sandboxes and connections, and the output of its process is there to read.',
-    metaTitle: 'API Logs and Monitoring, Built In – API Maker',
+    metaTitle: 'API Logging and Monitoring: Search Every Call – API Maker',
     metaDescription: 'Open source API logging: choose the calls to log, find them by time, text and duration, follow them live, export CSV or JSON, and see every server.',
     facts: [
         { icon: 'fa-list-check', label: 'Logs', value: 'The calls a log profile picks' },

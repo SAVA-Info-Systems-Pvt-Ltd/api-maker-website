@@ -75,6 +75,8 @@ export type LinkKind =
     | { kind: 'demo' }
     | { kind: 'docs' }
     | { kind: 'buy' }
+    | { kind: 'repo'; site: 'github' | 'docker_hub' | 'npm' }
+    | { kind: 'marketplace'; cloud: 'aws' | 'azure' | 'google' }
     | { kind: 'contact'; method: 'email' | 'phone' | 'whatsapp' }
     | { kind: 'file'; name: string; extension: string }
     | { kind: 'key_page'; path: string }
@@ -102,6 +104,16 @@ export function linkKind(href: string, siteHost: string, downloadName?: string |
 
     const file = launchpadFile(url);
     if (file) return { kind: 'launchpad', file };
+
+    // The code and the packages, but never a file of a release (that one counts as a download)
+    if (!/\/(releases\/download|raw)\//.test(url.pathname)) {
+        if (host === 'github.com') return { kind: 'repo', site: 'github' };
+        if (host === 'hub.docker.com') return { kind: 'repo', site: 'docker_hub' };
+        if (host === 'npmjs.com') return { kind: 'repo', site: 'npm' };
+    }
+    if (host === 'aws.amazon.com' && url.pathname.startsWith('/marketplace')) return { kind: 'marketplace', cloud: 'aws' };
+    if (host === 'azuremarketplace.microsoft.com' || host === 'marketplace.microsoft.com') return { kind: 'marketplace', cloud: 'azure' };
+    if (host === 'console.cloud.google.com' && url.pathname.startsWith('/marketplace')) return { kind: 'marketplace', cloud: 'google' };
 
     const name = downloadName || decodeURIComponent(url.pathname.split('/').pop() || '');
     const extension = name.includes('.') ? name.split('.').pop()!.toLowerCase() : '';

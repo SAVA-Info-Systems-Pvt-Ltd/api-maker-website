@@ -31,6 +31,13 @@ export class ContactComponent {
         ['fa-regular fa-handshake', 'Partnership'],
     ];
 
+    // "How did you hear about us ?" : what no address says (a friend, a talk, an AI answer read elsewhere). Optional.
+    readonly heardOptions = [
+        'Google or another search', 'ChatGPT, Claude or another AI assistant', 'YouTube', 'GitHub', 'LinkedIn', 'X (Twitter)',
+        'Reddit', 'A cloud marketplace', 'An ad', 'A friend or colleague', 'Somewhere else',
+    ];
+    heard = '';
+
     userData = {
         name: '',
         email: '',
@@ -73,12 +80,17 @@ export class ContactComponent {
         this.state = 'sending';
         // Google Analytics gets the topic of the message, never what the visitor typed : a subject of their own is "other"
         const topic = this.topics.some(([, name]) => name === this.userData.subject) ? this.userData.subject : 'other';
-        this.UserService.addUser(this.userData).subscribe({
+        const heard = this.heard;
+        // The team reads with the message where its writer came from
+        const about = [heard && `Heard of us : ${heard}`, this.analytics.sourceNote()].filter(Boolean).join('\n');
+        const data = { ...this.userData, message: about ? `${this.userData.message}\n\n--\n${about}` : this.userData.message };
+        this.UserService.addUser(data).subscribe({
             next: () => {
                 this.state = 'sent';
                 form.resetForm();
+                this.heard = '';
                 this.cdr.markForCheck();
-                this.analytics.event('contact_form_submit', { form_topic: topic });
+                this.analytics.event('contact_form_submit', { form_topic: topic, heard_from: heard });
             },
             error: error => {
                 console.error('Error sending the contact form:', error);

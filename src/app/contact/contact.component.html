@@ -102,6 +102,16 @@
                                 @if (subject.invalid && (subject.touched || register.submitted)) { <span class="ct-field__err">Pick a topic or write a subject.</span> }
                             </label>
                             <label class="ct-field ct-field--wide">
+                                <span class="ct-field__label">How did you hear about us? (optional)</span>
+                                <span class="ct-field__box"><i class="fa-regular fa-compass" aria-hidden="true"></i>
+                                    <select name="heard" [(ngModel)]="heard">
+                                        <option value="">Choose one</option>
+                                        @for (option of heardOptions; track option) {
+                                            <option [value]="option">{{ option }}</option>
+                                        }
+                                    </select></span>
+                            </label>
+                            <label class="ct-field ct-field--wide">
                                 <span class="ct-field__label">Message *</span>
                                 <span class="ct-field__box ct-field__box--area">
                                     <textarea name="message" [(ngModel)]="userData.message" #message="ngModel" rows="5" required

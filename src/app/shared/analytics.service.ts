@@ -5,11 +5,21 @@ import { contentGroup, copyKind, ctaLocation, ctaText, linkKind } from './analyt
 
 export type GaParams = Record<string, string | number | boolean | null | undefined>;
 
+/** One visit, as the tag of index.html read it (amAttribute) : where it came from. */
+export interface Touch {
+    source: string;                 // as utm_source : google, linkedin.com, (direct)
+    medium: string;
+    campaign: string;
+    platform: string;               // the same, named for people : Google, LinkedIn, Direct
+    kind: string;                   // paid ad, search, link, campaign, direct, product
+}
+
 /** Set by the GA4 tag of index.html : live on apimaker.dev only ; debug writes every event to the console. */
 interface AmGa {
     id: string;
     live: boolean;
     debug: boolean;
+    source?: { first: Touch & { page: string; date: string }; visit: Touch };
 }
 
 interface WebVitalsMetric {
@@ -63,6 +73,7 @@ interface Place {
  *   index.html : the attribute data-content-group of <html>)
  * - launchpad_download, book_demo_click, docs_click, buy_license_click, contact_click, cta_click, file_download : the
  *   clicks on links, read from the link itself (analytics.ts), so every page counts without code of its own
+ * - repo_click, marketplace_click : the ways out to GitHub, Docker Hub, npm and the cloud marketplaces
  * - demo_calendar_view, demo_time_selected, demo_booked : a plain click on a Calendly link loads Calendly's script then
  *   (never before) and opens the calendar over the page, whose steps reach the page ; a new tab asked for, or a Calendly
  *   script that does not load, opens calendly.com as before
@@ -200,6 +211,12 @@ export class AnalyticsService {
             case 'docs':
                 this.event('docs_click', { ...where, link_url: link.href });
                 break;
+            case 'repo':
+                this.event('repo_click', { ...where, repo_site: kind.site, link_url: link.href });
+                break;
+            case 'marketplace':
+                this.event('marketplace_click', { ...where, cloud_name: kind.cloud, link_url: link.href });
+                break;
             case 'buy':
                 this.event('buy_license_click', { ...where, link_url: link.href });
                 break;
@@ -246,7 +263,7 @@ export class AnalyticsService {
                 try {
                     calendly.initPopupWidget({
                         url,
-                        utm: { utmSource: 'apimaker.dev', utmMedium: 'website', utmCampaign: 'book_demo', utmContent: this.win.location.pathname },
+                        utm: this.calendlyUtm(),
                     });
                     popup = true;
                 } catch {
@@ -258,6 +275,27 @@ export class AnalyticsService {
             this.demoSteps.clear();
             this.event('book_demo_click', { ...where, demo_view: popup ? 'popup' : 'new_tab' });
         });
+    }
+
+    // Calendly keeps these on the booking : the team sees which platform or ad brought the person
+    private calendlyUtm(): Record<string, string> {
+        const source = this.win.amGa?.source;
+        return {
+            utmSource: source?.visit.source ?? '(direct)',
+            utmMedium: source?.visit.medium ?? '(none)',
+            utmCampaign: source?.visit.campaign || 'book_demo',
+            utmContent: this.win.location.pathname,
+            utmTerm: source ? `first:${source.first.source}/${source.first.medium}` : '',
+        };
+    }
+
+    /** Lines for a message sent to the team : where its writer came from, on the first visit and now. '' on the server. */
+    sourceNote(): string {
+        const source = this.browser ? this.win.amGa?.source : undefined;
+        if (!source) return '';
+        const say = (touch: Touch) => `${touch.platform} (${touch.kind})${touch.campaign ? `, campaign ${touch.campaign}` : ''}`;
+        const { first, visit } = source;
+        return `First visit : ${say(first)}${first.date ? `, ${first.date} on ${first.page}` : ''}\nThis visit : ${say(visit)}`;
     }
 
     // widget.css and widget.js of Calendly, added once. False when the script failed (the next click tries again) or

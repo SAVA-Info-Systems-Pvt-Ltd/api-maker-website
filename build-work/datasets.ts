@@ -8,12 +8,14 @@
  * - midday_tests.json       : the same page, the tests which passed on both
  * - rest_benchmark.json     : /benchmarks, requests a second of every API on every Linode server
  * - websocket_benchmark.json : /benchmarks, WebSocket clients, notifications and memory on every Linode server
+ * - supabase_alternatives.json and .csv : /compare/supabase-alternatives, the products people compare with Supabase
  *
  * Runs first in `pnpm run build` (npm run generate-datasets) : the files are committed, like llms.txt.
  */
 import * as fs from 'fs';
 import * as path from 'path';
 import { MIDDAY } from '../src/app/shared/midday-data';
+import { SUPABASE_ALTERNATIVES } from '../src/app/shared/supabase-alternatives-data';
 import { BENCH_RUN, BENCH_SERVERS } from '../src/app/shared/benchmark-data';
 import { WS_BENCH_CLUSTERS, WS_BENCH_RUN, WS_BENCH_SERVERS } from '../src/app/shared/websocket-benchmark-data';
 
@@ -26,6 +28,26 @@ function write(file: string, data: unknown): void {
     fs.writeFileSync(path.join(OUT, file), JSON.stringify(data, null, 2) + '\n', { encoding: 'utf8' });
     console.log(`datasets: public/json/${file}`);
 }
+
+// ── Supabase and its alternatives ──
+
+const alternatives = SUPABASE_ALTERNATIVES.map(({ page, ...rest }) => ({ ...rest, comparison: page ? `https://apimaker.dev${page}` : null }));
+
+write('supabase_alternatives.json', {
+    name: 'Supabase alternatives : database, hosting, license and supabase-js compatibility',
+    page: 'https://apimaker.dev/compare/supabase-alternatives',
+    license: LICENSE,
+    credit: 'Credit API Maker (https://apimaker.dev) when you use this data.',
+    publisher: 'API Maker, one of the products in the list',
+    date: SUPABASE_ALTERNATIVES.map(a => a.checked).sort().at(-1),
+    products: alternatives,
+});
+
+const csvCell = (value: unknown) => `"${String(Array.isArray(value) ? value.join(' ') : value ?? '').replace(/"/g, '""')}"`;
+const columns = Object.keys(alternatives[0]) as (keyof typeof alternatives[number])[];
+fs.writeFileSync(path.join(OUT, 'supabase_alternatives.csv'),
+    [columns.join(','), ...alternatives.map(row => columns.map(column => csvCell(row[column])).join(','))].join('\n') + '\n', { encoding: 'utf8' });
+console.log('datasets: public/json/supabase_alternatives.csv');
 
 // ── Midday : the speed ──
 
