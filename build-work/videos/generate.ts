@@ -508,6 +508,8 @@ async function main(): Promise<void> {
     const sharp = loadSharp();
     const published = readJson(mustExist(path.join(VIDEO_REPO, 'tools', 'youtube_publish', 'youtube_published_urls.json')));
     const config = readJson(mustExist(path.join(VIDEO_REPO, 'video_config.json')));
+    // What the video project renders : `mediaDir` of its config, which may be on another disk
+    const MEDIA_DIR = path.resolve(VIDEO_REPO, config.mediaDir);
     const channelTags = new Set<string>((config.youtube.tags as string[]).map(tag => tag.toLowerCase()));
     const { FEATURES, ENTERPRISE_FEATURES } = require(path.join(ROOT, 'src', 'app', 'features', 'features'));
     const featureName = new Map<string, string>(([...FEATURES, ...ENTERPRISE_FEATURES] as { slug: string; name: string }[]).map(f => [f.slug, f.name]));
@@ -537,7 +539,7 @@ async function main(): Promise<void> {
         if (row.video === SHORT_KEY) continue;
         const key = row.video;
         const slug = slugOf(key);
-        const pack = path.join(VIDEO_REPO, 'media', key, 'out', 'youtube');
+        const pack = path.join(MEDIA_DIR, key, 'out', 'youtube');
         const meta = readJson(mustExist(path.join(pack, 'metadata.json')));
         const source = fs.readFileSync(mustExist(path.join(VIDEO_REPO, 'videos', key, 'src', 'youtube.ts')), 'utf8');
         const text = readDescription(meta.snippet.description as string);
@@ -670,8 +672,8 @@ async function main(): Promise<void> {
     const shortRow = rows.find(row => row.video === SHORT_KEY);
     let short: any;
     if (shortRow) {
-        const meta = readJson(mustExist(path.join(VIDEO_REPO, 'media', '1_product_intro', 'out', 'youtube', 'short', 'metadata.json')));
-        const intro = readJson(mustExist(path.join(VIDEO_REPO, 'media', '1_product_intro', 'out', 'youtube', 'metadata.json')));
+        const meta = readJson(mustExist(path.join(MEDIA_DIR, '1_product_intro', 'out', 'youtube', 'short', 'metadata.json')));
+        const intro = readJson(mustExist(path.join(MEDIA_DIR, '1_product_intro', 'out', 'youtube', 'metadata.json')));
         short = {
             youtubeId: shortRow.videoId,
             title: shortRow.title.replace(/\s*#Shorts\s*$/i, ''),
@@ -687,8 +689,8 @@ async function main(): Promise<void> {
     const docsImages = fs.existsSync(DOCS_REPO);
     for (const video of videos) {
         // The website's own picture (no number of the episode), else the YouTube one (a video without a number)
-        const site = path.join(VIDEO_REPO, 'media', video.key, 'out', 'site', 'thumbnail.png');
-        const png = fs.existsSync(site) ? site : mustExist(path.join(VIDEO_REPO, 'media', video.key, 'out', 'youtube', 'thumbnail.png'));
+        const site = path.join(MEDIA_DIR, video.key, 'out', 'site', 'thumbnail.png');
+        const png = fs.existsSync(site) ? site : mustExist(path.join(MEDIA_DIR, video.key, 'out', 'youtube', 'thumbnail.png'));
         if (!fs.existsSync(site) && /^\d{2}_/.test(video.key) && !video.key.startsWith('00_')) {
             warnings.push(`${video.key} : no website thumbnail, the YouTube one shows its episode (npm run site-thumbnails in the video project)`);
         }
@@ -700,7 +702,7 @@ async function main(): Promise<void> {
         }
     }
     if (short) {
-        const mp4 = mustExist(path.join(VIDEO_REPO, 'media', '1_product_intro', 'out', '1_product_into_social.mp4'));
+        const mp4 = mustExist(path.join(MEDIA_DIR, '1_product_intro', 'out', '1_product_into_social.mp4'));
         const frame = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(SHORT_POSTER_AT), '-i', mp4, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'],
             { maxBuffer: 64 * 1024 * 1024 });
         const poster = await sharp(frame).resize({ width: 540, height: 960, fit: 'cover' }).webp({ quality: 80, effort: 6 }).toBuffer();
