@@ -5,25 +5,24 @@ const DETAILS: VideoDetails = {
     learn: [],
     chapters: [],
     tags: [
-        "API Maker trailer",
-        "backend engine",
-        "backend framework",
+        "open source backend",
+        "Supabase alternative",
+        "self-hosted backend",
+        "Rust backend",
         "REST API generator",
         "API from database",
         "instant REST API",
-        "MongoDB API",
         "PostgreSQL API",
-        "Rust backend",
-        "open source backend"
+        "MongoDB API"
     ],
     transcript: [
         {
             t: 0,
-            text: "Months of backend work. What if it took minutes? Connect PostgreSQL, MySQL, MariaDB, or MongoDB, and every table answers APIs. Design your tables, and the SQL is written for you. Your logic, in TypeScript or JavaScript, typed from your schemas. A security report finds the holes, and fixes them. Realtime, built in. Over a hundred milliseconds, from the database. Then a few, from the cache. Websites too, rendered on the server."
+            text: "Every app needs a backend. APIs, sign-in, files, live updates, scheduled jobs. What if one program did it all? Connect PostgreSQL, MySQL, MariaDB, or MongoDB, and every table answers secure REST APIs. One call brings back related data, with no code. Design a table in a few clicks, and the SQL is written for you. See how all your data connects. Your own logic, in TypeScript or JavaScript. The editor knows your database."
         },
         {
-            t: 66,
-            text: "All of it on a Rust core, free and open source, on your own server. API Maker. Build faster, spend smarter, deliver better."
+            t: 35,
+            text: "Save, and it is live. A security report finds who can read other people's rows, and fixes it. Live updates. Fast caching. Even websites. All built in. Coming from Supabase? Keep your app, change one import, and run it on your own server. One program, written in Rust. Free and open source, on your own server. API Maker. Build faster, spend smarter, deliver better."
         }
     ]
 };

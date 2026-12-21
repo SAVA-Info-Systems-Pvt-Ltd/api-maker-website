@@ -206,6 +206,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
         icon: "fa-flag-checkered",
         tone: "brand",
         videos: [
+            "trailer",
             "what-is-api-maker",
             "how-api-maker-works",
             "full-demo",
@@ -215,7 +216,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "call-apis-from-your-app",
             "admin-panel-tour"
         ],
-        seconds: 3352
+        seconds: 3429
     },
     {
         slug: "complete-course",
@@ -300,7 +301,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "launchpad-day-two",
             "move-a-v3-server-with-launchpad"
         ],
-        seconds: 29866
+        seconds: 29858
     },
     {
         slug: "databases",
@@ -524,7 +525,7 @@ export const COURSE: CoursePart[] = [
             "call-apis-from-your-app",
             "admin-panel-tour"
         ],
-        seconds: 3437
+        seconds: 3429
     },
     {
         playlist: "databases",

@@ -222,6 +222,14 @@ The whole list: [What is not done yet](https://docs.apimaker.dev/v4/docs/supabas
 - [Supabase vs Firebase, and an open source third option](https://apimaker.dev/compare/supabase-vs-firebase)
 - [Supabase vs Appwrite, and an open source third option](https://apimaker.dev/compare/supabase-vs-appwrite)
 - [Supabase vs PocketBase, and an open source third option](https://apimaker.dev/compare/supabase-vs-pocketbase)
+- [Supabase vs Neon, and an open source third option](https://apimaker.dev/compare/supabase-vs-neon)
+- [Supabase vs Convex, and an open source third option](https://apimaker.dev/compare/supabase-vs-convex)
+- [Supabase vs Nhost, and an open source third option](https://apimaker.dev/compare/supabase-vs-nhost)
+- [Supabase vs Hasura, and an open source third option](https://apimaker.dev/compare/supabase-vs-hasura)
+- [Supabase vs PlanetScale, and an open source third option](https://apimaker.dev/compare/supabase-vs-planetscale)
+- [Supabase vs MongoDB, and an open source third option](https://apimaker.dev/compare/supabase-vs-mongodb)
+- [Supabase vs AWS Amplify, and an open source third option](https://apimaker.dev/compare/supabase-vs-amplify)
+- The comparison as data, CC BY 4.0: [JSON](https://apimaker.dev/json/supabase_alternatives.json), [CSV](https://apimaker.dev/json/supabase_alternatives.csv)
 
 ## Questions
 

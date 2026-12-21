@@ -6,25 +6,24 @@
         <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/trailer.webp</video:thumbnail_loc>
-            <video:title>API Maker v4: Months of Backend Work, Done in Minutes</video:title>
-            <video:description>Months of backend work. What if it took minutes? In under a minute: connect PostgreSQL, MySQL, MariaDB or MongoDB and every table answers APIs, design tables in the panel, write your logic in TypeScript or JavaScript, and get security, realtime, caching and websites built in, on a Rust core. Free and open source, on your own server.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/_Gz9Y_jK4bs</video:player_loc>
-            <video:duration>85</video:duration>
-            <video:publication_date>2026-12-21T03:00:47+00:00</video:publication_date>
+            <video:title>API Maker: Your Whole Backend in One Program (Open Source, Rust)</video:title>
+            <video:description>Every app needs a backend. API Maker is one open source program, written in Rust: connect PostgreSQL, MySQL, MariaDB or MongoDB and every table answers secure REST APIs, design tables, write your own logic in TypeScript or JavaScript, and get security, real time, caching and server-rendered websites built in. Coming from Supabase? Keep your app, change one import and run it on your own server.</video:description>
+            <video:player_loc>https://www.youtube.com/embed/PMRay7Zb1qI</video:player_loc>
+            <video:duration>77</video:duration>
+            <video:publication_date>2026-12-21T09:01:05+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
             <video:live>no</video:live>
-            <video:tag>API Maker trailer</video:tag>
-            <video:tag>backend engine</video:tag>
-            <video:tag>backend framework</video:tag>
+            <video:tag>open source backend</video:tag>
+            <video:tag>Supabase alternative</video:tag>
+            <video:tag>self-hosted backend</video:tag>
+            <video:tag>Rust backend</video:tag>
             <video:tag>REST API generator</video:tag>
             <video:tag>API from database</video:tag>
             <video:tag>instant REST API</video:tag>
-            <video:tag>MongoDB API</video:tag>
             <video:tag>PostgreSQL API</video:tag>
-            <video:tag>Rust backend</video:tag>
-            <video:tag>open source backend</video:tag>
+            <video:tag>MongoDB API</video:tag>
         </video:video>
     </url>
     <url>

@@ -4,16 +4,18 @@ import type { VideoEntry } from '../../videos.types';
 export const V_TRAILER: VideoEntry = {
     slug: "trailer",
     key: "00_trailer",
-    youtubeId: "_Gz9Y_jK4bs",
-    title: "API Maker v4: Months of Backend Work, Done in Minutes",
+    youtubeId: "PMRay7Zb1qI",
+    title: "API Maker: Your Whole Backend in One Program (Open Source, Rust)",
     label: "Trailer",
     number: 1,
-    seconds: 85,
-    uploaded: "2026-12-21T03:00:47.234Z",
-    hook: "Months of backend work. What if it took minutes? In under a minute: connect PostgreSQL, MySQL, MariaDB or MongoDB and every table answers APIs, design tables in the panel, write your logic in TypeScript or JavaScript, and get security, realtime, caching and websites built in, on a Rust core. Free and open source, on your own server.",
+    seconds: 77,
+    uploaded: "2026-12-21T09:01:05.497Z",
+    hook: "Every app needs a backend. API Maker is one open source program, written in Rust: connect PostgreSQL, MySQL, MariaDB or MongoDB and every table answers secure REST APIs, design tables, write your own logic in TypeScript or JavaScript, and get security, real time, caching and server-rendered websites built in. Coming from Supabase? Keep your app, change one import and run it on your own server.",
     chapters: 0,
     playlist: "start-here",
-    playlists: [],
+    playlists: [
+        "start-here"
+    ],
     docs: {
         label: "How API Maker works",
         url: "https://docs.apimaker.dev/v4/docs/getting-started/how-it-works.html"
