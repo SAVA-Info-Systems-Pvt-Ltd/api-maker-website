@@ -27,19 +27,19 @@ const DETAILS: VideoDetails = {
             title: "A developer, added"
         },
         {
-            t: 102,
+            t: 101,
             title: "A workspace each"
         },
         {
-            t: 124,
+            t: 122,
             title: "The panel of a developer"
         },
         {
-            t: 156,
+            t: 144,
             title: "How work flows back"
         },
         {
-            t: 179,
+            t: 167,
             title: "Recap"
         }
     ],
@@ -73,25 +73,25 @@ const DETAILS: VideoDetails = {
         {
             t: 76,
             title: "A developer, added",
-            text: "Nisha is the admin of Calm Home. Open Dev Account, in the Security panel. There is no developer yet. Add one: Daniel Okafor, the email he signs in with, a password, and an API path. The API path is part of every URL of his APIs. Save it. His workspace is made, with its defaults and sample data, and his card is on the page."
+            text: "Nisha is the admin of Calm Home. Open Dev Account. There is no developer yet. Add one: Daniel Okafor, the email he signs in with, a password, and an API path. The API path is part of every URL of his APIs. Save it. His workspace is made, with its defaults and sample data, and his card is on the page."
         },
         {
-            t: 103,
+            t: 101,
             title: "A workspace each",
             text: "There is one API Maker server. The account of Nisha holds the project: its instances, APIs, and the Git repository. Daniel works under his own path, with his own secrets, and his own copy of each database, masked to the names of the code. A second developer gets the same, without touching either of them."
         },
         {
-            t: 124,
+            t: 123,
             title: "The panel of a developer",
-            text: "Now Daniel signs in. His dashboard looks like the dashboard of Nisha. But the Security panel has no Dev Account, and there is no Licenses page. His user menu has User Info, for his masked databases, the sync token of the local client, and Restart All Sandbox. But it has no Restart All Process. His instances show only the sample of his new workspace. The project comes to him through Git."
+            text: "Now Daniel signs in. His user menu has User Info, for his masked databases, the sync token of the local client, and Restart All Sandbox. But it has no Restart All Process. His instances show only the sample of his new workspace. The project comes to him through Git."
         },
         {
-            t: 156,
+            t: 144,
             title: "How work flows back",
             text: "Daniel pulls the branch of the team into his workspace, and works on his own branch. His schedulers never fire, so a test cannot email a customer. He commits from the Git page, and opens a pull request. It is reviewed like any other code, including code that an AI assistant wrote. When it is merged, Nisha pulls it into the account of the project."
         },
         {
-            t: 180,
+            t: 167,
             title: "Recap",
             text: "To sum up. The admin adds developers on the Dev Account page. Each one gets their own workspace on the same server. Their schedulers never run, and their databases are their own copies. Their work reaches the team through Git and pull requests. API Maker. Build faster, spend smarter, deliver better."
         }

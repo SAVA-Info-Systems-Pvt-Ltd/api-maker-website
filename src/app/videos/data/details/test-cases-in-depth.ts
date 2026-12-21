@@ -38,15 +38,15 @@ const DETAILS: VideoDetails = {
             title: "Which mock answers"
         },
         {
-            t: 222,
+            t: 223,
             title: "Functions as answers"
         },
         {
-            t: 241,
+            t: 242,
             title: "Conditions inside objects"
         },
         {
-            t: 263,
+            t: 264,
             title: "Every language"
         },
         {
@@ -54,7 +54,7 @@ const DETAILS: VideoDetails = {
             title: "A test of one language, an API of another"
         },
         {
-            t: 313,
+            t: 314,
             title: "The whole answer"
         },
         {
@@ -62,7 +62,7 @@ const DETAILS: VideoDetails = {
             title: "npm run test from the repository"
         },
         {
-            t: 371,
+            t: 372,
             title: "In CI"
         },
         {
@@ -119,7 +119,7 @@ const DETAILS: VideoDetails = {
             text: "Back on Test Cases, pick Stock Check, and Run. Three of three pass. The first test saw the database fail, then answer. It got twelve units, in two attempts, and g dot sys dot test dot calls counted two calls. Here is the coverage of the run. Every line of Stock Check ran, including the retry: the log, and the second attempt. Without a mock that fails, those lines would stay red."
         },
         {
-            t: 204,
+            t: 205,
             title: "Which mock answers",
             text: "Mocks are tried from the top. The first one that matches the call answers, as many times as it says. Then it is used up, and the next one answers. A mock written in the code of a test comes before the ones in the tab. And every test starts with them fresh."
         },
@@ -149,7 +149,7 @@ const DETAILS: VideoDetails = {
             text: "A call that asks for the whole answer gets it whole from a mock too. A mock that fails gives success false, the status, and the errors, and nothing is thrown. So the code that reads the status is tested as well."
         },
         {
-            t: 328,
+            t: 329,
             title: "npm run test from the repository",
             text: "The tests are files in the Git repository, next to the code they test. Change one in your editor, and run npm run test. It sends the changes of the folder to the server first. It waits until the server has saved them. Then the run starts, and every step prints as it happens. The code you wrote is the code that ran. When npm run start already runs in the folder, it keeps the folder in sync, and npm run test starts the run at once."
         },

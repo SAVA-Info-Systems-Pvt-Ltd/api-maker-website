@@ -24,39 +24,39 @@ const DETAILS: VideoDetails = {
             title: "The Test Cases page"
         },
         {
-            t: 81,
+            t: 78,
             title: "A test case and its mocks"
         },
         {
-            t: 145,
+            t: 142,
             title: "Four tests"
         },
         {
-            t: 180,
+            t: 177,
             title: "A run that finds a bug"
         },
         {
-            t: 217,
+            t: 215,
             title: "The fix and Run all"
         },
         {
-            t: 247,
+            t: 244,
             title: "The coverage"
         },
         {
-            t: 271,
+            t: 268,
             title: "npm run test"
         },
         {
-            t: 299,
+            t: 296,
             title: "Every language"
         },
         {
-            t: 321,
+            t: 318,
             title: "Built on standards"
         },
         {
-            t: 344,
+            t: 342,
             title: "Recap"
         }
     ],
@@ -87,66 +87,66 @@ const DETAILS: VideoDetails = {
         {
             t: 69,
             title: "The Test Cases page",
-            text: "Test Cases is on the dashboard. On the left, you see every test case of the account. In the middle, the code of one. On the right, the run. There are none yet."
+            text: "On the left, you see every test case of the account. In the middle, the code of one. On the right, the run. There are none yet."
         },
         {
-            t: 82,
+            t: 79,
             title: "A test case and its mocks",
             text: "Click New. Name the test case Cart Quote. Pick its kind, a custom API, and pick the custom API, Cart Quote. It gives the price of a cart at checkout. Cart Quote reads the prices of products from MongoDB, and coupons from MariaDB. A test should not depend on that data. The Mocks tab starts with the calls that tests fake most often. A blank mock reads like a sentence."
         },
         {
-            t: 111,
+            t: 108,
             text: "When the test calls db dot query, and only when its query is for the collection products, answer with these three products. The same mock, written as code, is right below. Here is a second one. db dot query again, this time for the coupons, answered with WELCOME5, five percent. Save it. Now the test case has its code. It is TypeScript by default, or any language of the picker."
         },
         {
-            t: 141,
+            t: 138,
             text: "Its two mocks sit next to the button that opens them."
         },
         {
-            t: 149,
+            t: 146,
             title: "Four tests",
             text: "Here are four tests. runCustomApi runs the code of Cart Quote inside the test, and its calls of g dot sys meet the mocks. A cart of exactly one hundred and fifty ships for free. A small cart pays for shipping. WELCOME5 takes five percent off, and g dot sys dot test dot calls says the mocks answered twice. The last test brings its own mock. No coupon is found, so the API must refuse."
         },
         {
-            t: 178,
+            t: 175,
             text: "Save it."
         },
         {
-            t: 181,
+            t: 179,
             title: "A run that finds a bug",
             text: "Click Run. Three tests pass, and one fails: a cart of one hundred and fifty ships for free. You see what came, next to what was expected. Shipping is nine point nine, and the total is one hundred and fifty nine point nine. The rule in Cart Quote says that shipping is free when the subtotal is more than one hundred and fifty. But the promise was: from one hundred and fifty."
         },
         {
-            t: 208,
+            t: 206,
             text: "A customer found this bug. Here, a test found it first, in a few milliseconds, without a database."
         },
         {
-            t: 218,
+            t: 216,
             title: "The fix and Run all",
             text: "Open the code of Cart Quote. Click Test API, then Code. Go to line twenty two. Change it to greater or equal. Save it. Open the menu, then Test Cases. The test case is still red, from the last run. Run all runs every test case of the account. Now four of four pass."
         },
         {
-            t: 247,
+            t: 244,
             title: "The coverage",
             text: "Here is the coverage of the run. Every line ran, in two files: Cart Quote, and its test case. Every line of Cart Quote ran. The four tests reach every branch, the coupon and the shipping rule. A line that no test reaches is red. Back in the list, the test case shows its result and its coverage, above its code."
         },
         {
-            t: 271,
+            t: 269,
             title: "npm run test",
             text: "On a laptop, the folder of the local client runs the same tests, with npm run test. The tests run on the server, and every step prints as it happens, with the coverage of each file. The exit code is zero when everything passed, one when a test failed, and two when the run did not finish. A CI job needs nothing more. And coverage slash lcov dot info marks the lines in VS Code and WebStorm."
         },
         {
-            t: 300,
+            t: 297,
             title: "Every language",
             text: "You can write a test case in TypeScript, Python, PHP, C sharp, Go, Rust, Java, or Kotlin. Each one names tests the way its own test tools do. A test in one language can run a custom API written in another, and the mocks answer it there too. And every language counts its own lines."
         },
         {
-            t: 321,
+            t: 319,
             title: "Built on standards",
             text: "Test cases are files in Git, next to the code they test. So a person or an AI assistant writes them like any other file. A mock is a plain value that anyone can read, or a function of the test. It can make a call fail, or answer only a few calls. And the same command runs on a laptop and in CI."
         },
         {
-            t: 345,
+            t: 342,
             title: "Recap",
             text: "To sum up. Tests run on the server, with the same g as the code. Every call of g dot sys can be mocked. A run shows what was expected, next to what came. Coverage marks every line that ran. And npm run test runs them from a terminal, and in CI. API Maker. Build faster, spend smarter, deliver better."
         }

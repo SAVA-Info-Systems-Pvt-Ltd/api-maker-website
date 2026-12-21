@@ -3,8 +3,7 @@ import type { VideoDetails } from '../../videos.types';
 
 const DETAILS: VideoDetails = {
     learn: [
-        "Sign in, and read the welcome dashboard",
-        "Search pages by what they do",
+        "Sign in to the admin panel",
         "The menus of the top bar, always in the same order",
         "Open any page from anywhere with Command K",
         "The user menu and the tools of the top bar",
@@ -24,39 +23,27 @@ const DETAILS: VideoDetails = {
             title: "Sign in"
         },
         {
-            t: 62,
-            title: "Welcome dashboard"
-        },
-        {
-            t: 86,
-            title: "Search"
-        },
-        {
-            t: 104,
-            title: "Menus"
-        },
-        {
-            t: 120,
+            t: 71,
             title: "Command palette"
         },
         {
-            t: 139,
+            t: 83,
             title: "User menu"
         },
         {
-            t: 163,
+            t: 107,
             title: "Tools"
         },
         {
-            t: 189,
+            t: 133,
             title: "Theme"
         },
         {
-            t: 201,
+            t: 145,
             title: "Roles"
         },
         {
-            t: 225,
+            t: 168,
             title: "Recap"
         }
     ],
@@ -82,52 +69,41 @@ const DETAILS: VideoDetails = {
         {
             t: 40,
             title: "Sign in",
-            text: "Everything starts at the login page. The server draws the captcha, and each captcha picture works for one try only. Every request of the panel, even this sign in, goes through its own encrypted channel. And when your root user turns on two step login, the second code is asked right here, for every account."
+            text: "Everything starts at the login page. The server draws the captcha, and each captcha picture works for one try only. Every request of the panel, even this sign in, goes through its own encrypted channel. And when your root user turns on two step login, the second code is asked right here, for every account. Now open any page, for example Instance API. Each menu shows the same tiles, in the same order."
         },
         {
-            t: 62,
-            title: "Welcome dashboard",
-            text: "After you sign in, you see the welcome dashboard. Every page of API Maker is in one of four panels. APIs and Logic has your APIs, events, jobs, and tests. Security has access rules, secrets, and checks. Database has schemas, indexes, and migrations. And Operations has monitoring, logs, and deployment."
+            t: 69,
+            text: "Press Escape to close it."
         },
         {
-            t: 87,
-            title: "Search",
-            text: "You do not need to remember where a page is. Just start typing on the dashboard. Pages match by what they do, not only by their names. So the word cron finds Schedulers. Press Escape to clear the search, or Enter to open the page."
-        },
-        {
-            t: 104,
-            title: "Menus",
-            text: "Now open any page, for example Instance API. The four panels are now the four menus at the top. Each menu shows the same tiles, in the same order. So what you learned on the dashboard works everywhere. Press Escape to close it."
-        },
-        {
-            t: 121,
+            t: 72,
             title: "Command palette",
-            text: "From any page, press Command K. On Windows and Linux, press Control K. Type index, and press Enter. Now you are on Index Maker. The dashboard, the menus, and this search all use one list. So a page is always in the same place."
+            text: "From any page, press Command K. On Windows and Linux, press Control K. Type index, and press Enter. Now you are on Index Maker."
         },
         {
-            t: 140,
+            t: 83,
             title: "User menu",
             text: "Your account is in the user menu, at the top right. Here you edit your profile, and set up two step login under My Security. You can also turn on breakpoint debugging for your code. And you can make the token for the local client, which syncs your code with your own editor. User Info shows your API path, your Git repository, and the database names you use on this server."
         },
         {
-            t: 167,
+            t: 111,
             title: "Tools",
             text: "The top bar also has your tools. Docs and Learning opens the docs and the video lessons. Console Logs View shows what your code prints. It updates every few seconds while you test. And when a Git pull brings database migrations that did not run yet, a red icon shows up right here. Click it to run them."
         },
         {
-            t: 189,
+            t: 133,
             title: "Theme",
             text: "Do you like a light screen? One click changes the whole panel, code editors too. One more click brings the dark theme back. This browser remembers your choice."
         },
         {
-            t: 202,
+            t: 145,
             title: "Roles",
             text: "API Maker has three kinds of users. The root user runs the whole installation. It makes the admin accounts, and sets the rules for every server. An admin owns an account, with its databases, APIs, and secrets. And each developer gets their own workspace, made by the admin. Each user sees only the menus they need."
         },
         {
-            t: 225,
+            t: 169,
             title: "Recap",
-            text: "So that is the map. Four panels, and one search. Menus that keep the same order. Command K, from any page. Your account and your tools, at the top right. API Maker. Build faster, spend smarter, deliver better."
+            text: "So that is the map. Menus that keep the same order. Command K, from any page. Your account and your tools, at the top right. API Maker. Build faster, spend smarter, deliver better."
         }
     ]
 };

@@ -95,6 +95,7 @@ import { V_LAUNCHPAD_DAY_TWO } from './videos/launchpad-day-two';
 import { V_NATIVE_LANGUAGES } from './videos/native-languages';
 import { V_UPGRADE_FROM_V3 } from './videos/upgrade-from-v3';
 import { V_MOVE_A_V3_SERVER_WITH_LAUNCHPAD } from './videos/move-a-v3-server-with-launchpad';
+import { V_MIDDAY_ON_API_MAKER } from './videos/midday-on-api-maker';
 
 // Every video, in the order of the channel
 export const VIDEOS: VideoEntry[] = [
@@ -191,6 +192,7 @@ export const VIDEOS: VideoEntry[] = [
     V_NATIVE_LANGUAGES,
     V_UPGRADE_FROM_V3,
     V_MOVE_A_V3_SERVER_WITH_LAUNCHPAD,
+    V_MIDDAY_ON_API_MAKER,
 ];
 
 // The playlists, in the order of the channel : "Start here", the complete course, then one per topic. On the website,
@@ -213,7 +215,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "call-apis-from-your-app",
             "admin-panel-tour"
         ],
-        seconds: 3447
+        seconds: 3352
     },
     {
         slug: "complete-course",
@@ -269,6 +271,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "api-maker-vs-supabase",
             "api-maker-vs-hasura",
             "api-maker-vs-directus",
+            "midday-on-api-maker",
             "scale-out",
             "api-testing",
             "test-cases",
@@ -297,7 +300,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "launchpad-day-two",
             "move-a-v3-server-with-launchpad"
         ],
-        seconds: 29714
+        seconds: 29866
     },
     {
         slug: "databases",
@@ -315,7 +318,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "relations-and-er-diagram",
             "database-migrations"
         ],
-        seconds: 3035
+        seconds: 3039
     },
     {
         slug: "generated-apis",
@@ -335,7 +338,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "request-headers",
             "call-apis-from-your-app"
         ],
-        seconds: 3162
+        seconds: 3165
     },
     {
         slug: "custom-apis",
@@ -353,7 +356,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "utility-classes-and-initializers",
             "separate-sandboxes"
         ],
-        seconds: 3017
+        seconds: 3019
     },
     {
         slug: "realtime",
@@ -385,7 +388,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "security-code-scan",
             "security-features"
         ],
-        seconds: 3252
+        seconds: 3255
     },
     {
         slug: "performance",
@@ -402,7 +405,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "api-maker-vs-directus",
             "scale-out"
         ],
-        seconds: 2900
+        seconds: 2901
     },
     {
         slug: "testing",
@@ -417,7 +420,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "test-cases-in-depth",
             "code-coverage"
         ],
-        seconds: 1614
+        seconds: 1609
     },
     {
         slug: "developer-workflow",
@@ -433,7 +436,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "developer-accounts",
             "developer-tools"
         ],
-        seconds: 1437
+        seconds: 1429
     },
     {
         slug: "production",
@@ -454,7 +457,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "scale-out",
             "upgrade-from-v3"
         ],
-        seconds: 3739
+        seconds: 3715
     },
     {
         slug: "ssr-websites",
@@ -469,7 +472,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "ssr-cache-and-seo",
             "ssr-storefront"
         ],
-        seconds: 1591
+        seconds: 1602
     },
     {
         slug: "launchpad",
@@ -487,7 +490,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "launchpad-day-two",
             "move-a-v3-server-with-launchpad"
         ],
-        seconds: 3284
+        seconds: 3255
     },
     {
         slug: "upgrade-from-v3",
@@ -521,7 +524,7 @@ export const COURSE: CoursePart[] = [
             "call-apis-from-your-app",
             "admin-panel-tour"
         ],
-        seconds: 3534
+        seconds: 3437
     },
     {
         playlist: "databases",
@@ -534,7 +537,7 @@ export const COURSE: CoursePart[] = [
             "relations-and-er-diagram",
             "database-migrations"
         ],
-        seconds: 3035
+        seconds: 3039
     },
     {
         playlist: "generated-apis",
@@ -548,7 +551,7 @@ export const COURSE: CoursePart[] = [
             "find-and-join",
             "request-headers"
         ],
-        seconds: 2673
+        seconds: 2676
     },
     {
         playlist: "custom-apis",
@@ -561,7 +564,7 @@ export const COURSE: CoursePart[] = [
             "utility-classes-and-initializers",
             "separate-sandboxes"
         ],
-        seconds: 3017
+        seconds: 3019
     },
     {
         playlist: "realtime",
@@ -583,7 +586,7 @@ export const COURSE: CoursePart[] = [
             "security-code-scan",
             "security-features"
         ],
-        seconds: 3252
+        seconds: 3255
     },
     {
         playlist: "performance",
@@ -593,9 +596,10 @@ export const COURSE: CoursePart[] = [
             "api-maker-vs-supabase",
             "api-maker-vs-hasura",
             "api-maker-vs-directus",
+            "midday-on-api-maker",
             "scale-out"
         ],
-        seconds: 2900
+        seconds: 3180
     },
     {
         playlist: "testing",
@@ -605,7 +609,7 @@ export const COURSE: CoursePart[] = [
             "test-cases-in-depth",
             "code-coverage"
         ],
-        seconds: 1614
+        seconds: 1609
     },
     {
         playlist: "developer-workflow",
@@ -616,7 +620,7 @@ export const COURSE: CoursePart[] = [
             "developer-accounts",
             "developer-tools"
         ],
-        seconds: 1437
+        seconds: 1429
     },
     {
         playlist: "production",
@@ -629,7 +633,7 @@ export const COURSE: CoursePart[] = [
             "engine-webhooks",
             "upgrade-from-v3"
         ],
-        seconds: 2528
+        seconds: 2504
     },
     {
         playlist: "ssr-websites",
@@ -639,7 +643,7 @@ export const COURSE: CoursePart[] = [
             "ssr-cache-and-seo",
             "ssr-storefront"
         ],
-        seconds: 1591
+        seconds: 1602
     },
     {
         playlist: "launchpad",
@@ -651,7 +655,7 @@ export const COURSE: CoursePart[] = [
             "launchpad-day-two",
             "move-a-v3-server-with-launchpad"
         ],
-        seconds: 2720
+        seconds: 2703
     }
 ];
 
@@ -669,7 +673,7 @@ export const ENTERPRISE_COURSE: EnterprisePart[] = [
             "ai-mcp-server",
             "health-check-ai-reporting"
         ],
-        seconds: 1850
+        seconds: 1839
     },
     {
         id: "code",
@@ -686,7 +690,7 @@ export const ENTERPRISE_COURSE: EnterprisePart[] = [
             "debugging-every-language",
             "translated-error-messages"
         ],
-        seconds: 2786
+        seconds: 2787
     },
     {
         id: "data",
@@ -713,7 +717,7 @@ export const ENTERPRISE_COURSE: EnterprisePart[] = [
             "automatic-indexes",
             "rate-limiting"
         ],
-        seconds: 1806
+        seconds: 1809
     },
     {
         id: "operations",
@@ -726,15 +730,15 @@ export const ENTERPRISE_COURSE: EnterprisePart[] = [
             "analytics-and-monitoring",
             "vulnerability-tools"
         ],
-        seconds: 2086
+        seconds: 2081
     }
 ];
 
 export const SHORT: VideoShort = {
-    youtubeId: "XDZgDiqy3Yw",
+    youtubeId: "JRW_1zXfhwk",
     title: "What is API Maker? Your whole backend in under 2 minutes",
-    hook: "Connect MongoDB, MySQL, PostgreSQL, SQL Server, Oracle or MariaDB and every table gets secure REST APIs at once. Add your logic in eight languages, with security, realtime, jobs and caching built in, on a Rust core.",
-    seconds: 111,
-    uploaded: "2026-11-11T08:51:31.404Z",
+    hook: "Connect PostgreSQL, MySQL, MariaDB or MongoDB and every table gets secure REST APIs at once. Add your logic in TypeScript or JavaScript, with security, realtime, jobs and caching built in, on a Rust core. Free and open source.",
+    seconds: 114,
+    uploaded: "2026-12-21T03:02:01.728Z",
     poster: "/assets/videos/api-maker-in-2-minutes.webp"
 };

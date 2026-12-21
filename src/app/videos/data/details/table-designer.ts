@@ -62,19 +62,19 @@ const DETAILS: VideoDetails = {
             title: "Removing, safely"
         },
         {
-            t: 594,
+            t: 598,
             title: "Renaming, schemas along"
         },
         {
-            t: 647,
+            t: 651,
             title: "Good to know"
         },
         {
-            t: 687,
+            t: 691,
             title: "Built on standards"
         },
         {
-            t: 711,
+            t: 715,
             title: "Recap"
         }
     ],
@@ -195,30 +195,30 @@ const DETAILS: VideoDetails = {
             text: "Now removing, safely. Pick public.redemptions, and Permanently Delete. The dialog says what goes: rows, indexes, and keys. It shows the statement, and it takes the API Maker schema along. You type the name to confirm. It is removed. The database loyalty_test is where a colleague tried things. Pick DROP DATABASE, with its connections closed first, on any version of PostgreSQL. Type its name, and it is gone, with its schema."
         },
         {
-            t: 595,
+            t: 599,
             title: "Renaming, schemas along",
             text: "Names change too. At the launch, the rewards are called perks, and the database takes the name of the program. Pick public.rewards, click Edit the table, and give its new name, perks. It is one statement: ALTER TABLE, RENAME TO. Click Apply changes. The table is renamed, and its schema goes with it. public.perks has its twenty eight APIs, under the new name. Now the database. Click Edit, and name it calm_rewards."
         },
         {
-            t: 629,
+            t: 633,
             text: "The schemas of its tables follow it. PostgreSQL renames a database only when nobody uses it, so the connections to it are closed first. Click Update Database. It is renamed, and two schemas moved with it. Here is calm_rewards, with members and perks."
         },
         {
-            t: 648,
+            t: 652,
             title: "Good to know",
             text: "Good to know. A table that is not made yet is kept in the browser. Open the designer again, and Restore brings it back. Before it applies, the designer reads the table again. If it changed in the meantime, it asks. PostgreSQL and SQL Server take back a failed script. MySQL, MariaDB, and Oracle run each statement by itself, and the designer says so. Scripts are split the way each client splits them: GO, the slash after a PL/SQL block, and DELIMITER."
         },
         {
-            t: 682,
+            t: 686,
             text: "And with Remember my choice, schemas follow their tables without asking."
         },
         {
-            t: 687,
+            t: 691,
             title: "Built on standards",
             text: "It is built on standards. Nothing runs before you see it, and a change that can lose data is named. Schemas stay in sync with their tables, so the APIs check what the tables really hold. A script written by an AI assistant runs statement by statement, each with its result, its line, and its error. And removing always shows the statement, and asks for the name."
         },
         {
-            t: 711,
+            t: 715,
             title: "Recap",
             text: "To sum up. You make databases from the panel, on six engines. You design tables column by column, with statements written for your engine. You run your own scripts, all or nothing. You edit tables, with the ALTER statements shown first. Schemas stay in sync with their tables, both ways, and are renamed with them. API Maker. Build faster, spend smarter, deliver better."
         }

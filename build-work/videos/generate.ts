@@ -138,6 +138,7 @@ const SLUGS: Record<string, string> = {
     '88_vs_supabase': 'api-maker-vs-supabase',
     '89_vs_hasura': 'api-maker-vs-hasura',
     '90_vs_directus': 'api-maker-vs-directus',
+    '1_midday_on_api_maker': 'midday-on-api-maker',
     '48_ssr_first_steps': 'ssr-first-steps',
     '49_ssr_data_forms_auth': 'ssr-data-forms-and-sign-in',
     '50_ssr_cache_seo_live': 'ssr-cache-and-seo',
@@ -243,6 +244,7 @@ const LABELS: Record<string, string> = {
     '58_cloud_run': 'Cloud mode',
     '59_cloud_run_clusters': 'Clusters',
     '60_cloud_run_day_two': 'Day two',
+    '1_midday_on_api_maker': 'Supabase compatible',
 };
 
 // The page of this website about the topic of a video : a feature (its name comes from features.ts) or another page. A feature of
@@ -328,6 +330,13 @@ const SITE_PAGES: Record<string, string | { path: string; label: string }> = {
     '88_vs_supabase': { path: '/compare/supabase', label: 'API Maker vs Supabase' },
     '89_vs_hasura': { path: '/compare/hasura', label: 'API Maker vs Hasura' },
     '90_vs_directus': { path: '/compare/directus', label: 'API Maker vs Directus' },
+    '1_midday_on_api_maker': { path: '/supabase-compatible-projects/midday', label: 'Midday on API Maker' },
+};
+
+// A video in no playlist of YouTube which is not a lesson for the start (a story told for YouTube) : its part of the course on
+// the website, after the video named. Without a line here a video in no playlist opens "Start here".
+const SITE_PARTS: Record<string, { playlist: string; after: string }> = {
+    '1_midday_on_api_maker': { playlist: 'performance', after: '90_vs_directus' },
 };
 
 // The page of the docs of a video, where its src/youtube.ts names a page which says less about it
@@ -534,7 +543,7 @@ async function main(): Promise<void> {
         const text = readDescription(meta.snippet.description as string);
         const learn = text.learn.length ? text.learn : tsStrings(source, 'learn');
         const ids = (meta.playlists ?? []).map((p: { id: string }) => p.id) as string[];
-        const own = ids.find(id => !MAIN_PLAYLIST_SKIP.includes(id)) ?? START_PLAYLIST;
+        const own = ids.find(id => !MAIN_PLAYLIST_SKIP.includes(id)) ?? SITE_PARTS[key]?.playlist ?? START_PLAYLIST;
         const main = MERGED_PLAYLISTS[own] ?? own;
         const docsMatch = /docs:\s*\{\s*label:\s*'((?:[^'\\]|\\.)*)',\s*path:\s*'([^']*)'/.exec(source);
         const docs = DOCS_PAGES[key] ?? (docsMatch ? { label: docsMatch[1].replace(/\\(.)/g, '$1'), path: docsMatch[2] } : undefined);
@@ -634,7 +643,12 @@ async function main(): Promise<void> {
         .map(list => {
             const own = courseVideos.filter(video => video.playlist === list.slug);
             const homeless = own.filter(video => !list.videos.includes(video.slug)).map(video => video.slug);
-            const slugs = [...homeless, ...list.videos.filter(slug => bySlug.get(slug).playlist === list.slug)];
+            const slugs = [...homeless.filter(slug => !SITE_PARTS[bySlug.get(slug).key]), ...list.videos.filter(slug => bySlug.get(slug).playlist === list.slug)];
+            // A video of SITE_PARTS goes after the video it names
+            for (const slug of homeless.filter(slug => SITE_PARTS[bySlug.get(slug).key])) {
+                const after = slugs.indexOf(slugOf(SITE_PARTS[bySlug.get(slug).key].after));
+                slugs.splice(after < 0 ? slugs.length : after + 1, 0, slug);
+            }
             return { playlist: list.slug, videos: slugs, seconds: slugs.reduce((total, slug) => total + bySlug.get(slug).seconds, 0) };
         })
         .filter(part => part.videos.length > 0);

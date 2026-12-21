@@ -31,15 +31,15 @@ const DETAILS: VideoDetails = {
             title: "The relation at work"
         },
         {
-            t: 167,
+            t: 168,
             title: "The ER diagram"
         },
         {
-            t: 216,
+            t: 217,
             title: "Good to know"
         },
         {
-            t: 234,
+            t: 235,
             title: "Built on standards"
         },
         {
@@ -80,12 +80,12 @@ const DETAILS: VideoDetails = {
             text: "We fix it to table. Click Update again. It is saved, with a warning: there is no schema for mysql, sale, orders. The database name is wrong. We fix it to sales. Click Update and Close. Now it is saved, with nothing to warn about."
         },
         {
-            t: 116,
+            t: 117,
             title: "What a relation is",
             text: "So a relation is a few keys on a column. When the table is somewhere else, you give the instance and the database. Then you give the table and its column. Any column works: an ID, a SKU, or a coupon code. Inside one SQL database, the foreign keys became relations by themselves, when the schema was made."
         },
         {
-            t: 138,
+            t: 139,
             title: "The relation at work",
             text: "Now let us see it work. Open API Testing, pick sqlserver, then warehouse, then dbo.shipments, and the API Get all. Ask for shipment one, and add deep on order_id. Send. We get the shipment from SQL Server, and inside it, its order from MySQL. One call, two databases."
         },
@@ -95,7 +95,7 @@ const DETAILS: VideoDetails = {
             text: "Now open Database, then ER Diagram. Tick the six instances: MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server, and Oracle. Click Apply Selection. You see every table of the account, and every relation, across the databases. Hide the list for more room, click Auto-Arrange, and open the legend. It shows primary keys, foreign keys, and required fields. Now click the search box, and type shipments. Pick the table, and its relations light up."
         },
         {
-            t: 204,
+            t: 205,
             text: "warehouse_id goes to the warehouses, in the same database. And there is order_id. Fit the view again, and the line of order_id reaches the orders, in MySQL."
         },
         {
@@ -109,7 +109,7 @@ const DETAILS: VideoDetails = {
             text: "The links between tables are in one place: the schema. Every API and the diagram read it. Every name is checked when you save. A key that does not exist is refused, and a table that is not there is reported. So a relation written by an AI assistant gets the same checks."
         },
         {
-            t: 254,
+            t: 255,
             title: "Recap",
             text: "To sum up. A relation is a few keys in a schema, across databases. Its names are checked when you save. Deep populate and the other APIs follow it. And the ER diagram shows the whole account. API Maker. Build faster, spend smarter, deliver better."
         }

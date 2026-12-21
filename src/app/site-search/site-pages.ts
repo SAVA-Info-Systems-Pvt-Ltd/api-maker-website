@@ -1036,7 +1036,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "API Maker v4: the complete course",
         "path": "/videos/playlists/complete-course",
         "group": "Videos",
-        "text": "73 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you…",
+        "text": "74 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you…",
         "icon": "fa-list-ul",
         "words": "playlist course videos"
     },
@@ -1140,31 +1140,31 @@ export const SITE_PAGES: SitePage[] = [
         "title": "API Maker v4: Months of Backend Work, Done in Minutes",
         "path": "/videos/trailer",
         "group": "Videos",
-        "text": "Trailer · 1:27",
+        "text": "Trailer · 1:25",
         "icon": "fa-circle-play",
-        "words": "video Months of backend work. What if it took minutes? In under a minute: connect six databases and every table answers APIs, design tables in the panel, read across engines in one call, write your logic in eight languages, and get…"
+        "words": "video Months of backend work. What if it took minutes? In under a minute: connect PostgreSQL, MySQL, MariaDB or MongoDB and every table answers APIs, design tables in the panel, write your logic in TypeScript or JavaScript, and get…"
     },
     {
-        "title": "What Is API Maker? The Backend Engine for the AI Era",
+        "title": "What Is API Maker? The Open Source Backend Engine for the AI Era",
         "path": "/videos/what-is-api-maker",
         "group": "Videos",
-        "text": "Introduction · 1:51",
+        "text": "Introduction · 1:54",
         "icon": "fa-circle-play",
-        "words": "video Building a backend still takes months: hand-written APIs, security gaps, slow and expensive servers. API Maker connects MongoDB, MySQL, PostgreSQL, SQL Server, Oracle or MariaDB and gives every table about thirty secure REST APIs at…"
+        "words": "video Building a backend still takes months: hand-written APIs, security gaps, slow and expensive servers. API Maker, free and open source, connects PostgreSQL, MySQL, MariaDB or MongoDB and gives every table about thirty secure REST APIs…"
     },
     {
         "title": "API Maker Demo: From Install to APIs Across Six Databases",
         "path": "/videos/full-demo",
         "group": "Videos",
-        "text": "Full demo · 14:52",
+        "text": "Full demo · 14:31",
         "icon": "fa-circle-play",
-        "words": "video The tour of the first API Maker demo, recorded again on API Maker v4. Install it with Launchpad, open the dashboard, connect a database and get the APIs of every table, read across six databases in one call, filter and save across…"
+        "words": "video The tour of the first API Maker demo, recorded again on API Maker v4. Install it with Launchpad, open the admin panel, connect a database and get the APIs of every table, read across six databases in one call, filter and save across…"
     },
     {
         "title": "How API Maker Works: The Life of a Request, from Your App to Your Data",
         "path": "/videos/how-api-maker-works",
         "group": "Videos",
-        "text": "Architecture · 7:23",
+        "text": "Architecture · 7:22",
         "icon": "fa-circle-play",
         "words": "video How API Maker works, in six minutes: the life of one request through Caddy, the token and groups, your hooks, the API and one envelope. Then the four families of APIs, the two tokens and their gates, where your code runs in eight…"
     },
@@ -1172,7 +1172,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Run API Maker on Your Computer with Launchpad, in One Click",
         "path": "/videos/launchpad-local-mode",
         "group": "Videos",
-        "text": "Launchpad · 9:24",
+        "text": "Launchpad · 9:12",
         "icon": "fa-circle-play",
         "words": "video API Maker Launchpad is a desktop app that runs API Maker on your computer. Pick a folder: it installs API Maker v4, its MongoDB and Redis, and your databases. One click starts everything, a watchdog stands by, and closing the app…"
     },
@@ -1188,7 +1188,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Your First API in 10 Minutes: The API Maker Quick Start",
         "path": "/videos/first-api-quick-start",
         "group": "Videos",
-        "text": "Quick start · 6:50",
+        "text": "Quick start · 6:45",
         "icon": "fa-circle-play",
         "words": "video The API Maker quick start, in ten minutes: a new account gets its first database from the Database Installer, PostgreSQL with a small shop inside. Save a category and a product through their schema, read them back with a relation, see…"
     },
@@ -1204,9 +1204,9 @@ export const SITE_PAGES: SitePage[] = [
         "title": "API Maker Admin Panel Tour: Find Any Page in Two Keystrokes",
         "path": "/videos/admin-panel-tour",
         "group": "Videos",
-        "text": "Panel tour · 4:16",
+        "text": "Panel tour · 3:17",
         "icon": "fa-circle-play",
-        "words": "video API Maker puts your whole backend in one admin panel. In under four minutes, learn where everything lives: the welcome dashboard, search, the menus of the top bar, the Command K palette, the user menu and the tools, light and dark…"
+        "words": "video API Maker puts your whole backend in one admin panel. In under four minutes, learn where everything lives: the menus of the top bar, the Command K palette, the user menu and the tools, light and dark themes, and the three kinds of…"
     },
     {
         "title": "Connect 6 Databases and Get REST APIs for Every Table",
@@ -1220,7 +1220,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Create Databases and Tables in the Panel: One Designer, Six Engines",
         "path": "/videos/table-designer",
         "group": "Videos",
-        "text": "Table designer · 12:33",
+        "text": "Table designer · 12:37",
         "icon": "fa-circle-play",
         "words": "video Make databases and tables on MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server and Oracle right in the API Maker panel. Design column by column, read the statements written for your engine before they run, run scripts of your own, edit…"
     },
@@ -1276,7 +1276,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Save, Update and Remove on Any Database with the Same API Calls",
         "path": "/videos/write-apis",
         "group": "Videos",
-        "text": "Write APIs · 4:30",
+        "text": "Write APIs · 4:33",
         "icon": "fa-circle-play",
         "words": "video Save one row or many, update and remove by a filter, push into an array or pull from it: the same calls on every engine. See a batch with one bad row refused before anything is written, the coupons of a festival updated in one call…"
     },
@@ -1324,7 +1324,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Your First Custom API: From a Function to a Live Endpoint",
         "path": "/videos/first-custom-api",
         "group": "Videos",
-        "text": "Custom APIs · 5:50",
+        "text": "Custom APIs · 5:49",
         "icon": "fa-circle-play",
         "words": "video A TypeScript function becomes a live API: no project to scaffold, no routes, no build, no deploy. Write Top Customers of Calm Home in one dialog, with every instance, database, table and column completed by the editor, save it, call…"
     },
@@ -1364,7 +1364,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Utility Classes and Process Initializers: Shared Code, Loaded Once",
         "path": "/videos/utility-classes-and-initializers",
         "group": "Videos",
-        "text": "Utility classes · 6:00",
+        "text": "Utility classes · 6:03",
         "icon": "fa-circle-play",
         "words": "video Code that many APIs share, and code that runs once when a process starts. Write a utility class of Calm Home, use it in two APIs, change it once and see both follow, then load data in a process initializer before the first request."
     },
@@ -1404,7 +1404,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "API Authorization Without Auth Code: Access Types, API Users, Groups",
         "path": "/videos/authorization-basics",
         "group": "Videos",
-        "text": "Authorization · 6:53",
+        "text": "Authorization · 6:55",
         "icon": "fa-circle-play",
         "words": "video Who may call which API, read which column and write what: set once, checked on every call, with no line of auth code. The support desk of Calm Home gets its own key: public, token or no access per API, an API user with its password in…"
     },
@@ -1412,7 +1412,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Sign-In for Your Users: DB Token Generator, Custom Tokens and SSO",
         "path": "/videos/sign-in-and-sso",
         "group": "Videos",
-        "text": "Auth providers · 8:25",
+        "text": "Auth providers · 8:23",
         "icon": "fa-circle-play",
         "words": "video Your app has people: customers, staff, partners. Auth providers let them sign in and tell every API who is calling, without one line of login code: a DB token generator over your own table with hashed passwords, signed and refreshed…"
     },
@@ -1420,7 +1420,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Role-Based Access and Row Ownership: Users See Only Their Own Data",
         "path": "/videos/roles-and-row-ownership",
         "group": "Videos",
-        "text": "Roles · 6:11",
+        "text": "Roles · 6:14",
         "icon": "fa-circle-play",
         "words": "video Groups decide which APIs a caller may use; which rows are theirs is the other half. Give the customers of Calm Home access to their own orders and nothing else: roles as groups, a pre-hook that scopes rows with $and, rules that fail…"
     },
@@ -1452,7 +1452,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Automatic API Caching with Redis: One Setting, Under a Millisecond",
         "path": "/videos/automatic-caching",
         "group": "Videos",
-        "text": "Caching · 5:33",
+        "text": "Caching · 5:34",
         "icon": "fa-circle-play",
         "words": "video Some reads make the database do the same work again and again. One setting keeps their answers in Redis, a write drops them on its own, and a read of a table of a million rows answers in under a millisecond. See the cache key, resets…"
     },
@@ -1476,7 +1476,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Test Cases with Mocks and Code Coverage for Your Custom APIs",
         "path": "/videos/test-cases",
         "group": "Videos",
-        "text": "Test cases · 6:24",
+        "text": "Test cases · 6:21",
         "icon": "fa-circle-play",
         "words": "video A custom API that works today can break tomorrow with one character. Give Cart Quote four tests with mocks instead of a database, watch one run find a real bug before a customer does, fix it, run them all, see every line the tests…"
     },
@@ -1492,7 +1492,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Code Coverage of Backend Tests in Eight Languages",
         "path": "/videos/code-coverage",
         "group": "Videos",
-        "text": "Coverage · 6:42",
+        "text": "Coverage · 6:40",
         "icon": "fa-circle-play",
         "words": "video Which lines of your backend did the tests really run? Turn on one switch and every run of the test cases counts its lines, in TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin. See the report of a run, the red lines no test…"
     },
@@ -1500,7 +1500,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Code Your Backend in VS Code: Two-Way Sync with the Local Client",
         "path": "/videos/vs-code-local-client",
         "group": "Videos",
-        "text": "Local client · 4:55",
+        "text": "Local client · 4:59",
         "icon": "fa-circle-play",
         "words": "video The panel is not the only place to write code. The local client keeps a folder on your computer and API Maker in step, both ways, in VS Code, WebStorm or any editor, with the types of your tables in it. A sync token, a clone, npm run…"
     },
@@ -1524,7 +1524,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Developer Accounts: A Workspace for Every Developer on One Server",
         "path": "/videos/developer-accounts",
         "group": "Videos",
-        "text": "Dev accounts · 3:37",
+        "text": "Dev accounts · 3:25",
         "icon": "fa-circle-play",
         "words": "video A team builds one backend together. With developer accounts, every developer gets a workspace of their own on the same API Maker server, with their own API path, secrets and masks and their schedulers paused, and their work reaches…"
     },
@@ -1532,7 +1532,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Root User, Admin Accounts and Installation Settings Explained",
         "path": "/videos/root-and-admin-accounts",
         "group": "Videos",
-        "text": "Root & admins · 6:34",
+        "text": "Root & admins · 6:15",
         "icon": "fa-circle-play",
         "words": "video One API Maker installation can serve many projects. The root user opens an admin account for each one and sets what every server of the installation runs with, from one page: Deployment Settings checked by every server first, where…"
     },
@@ -1548,7 +1548,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "API Logging and the Log Explorer: Search Any Call, Follow Them Live",
         "path": "/videos/logging",
         "group": "Videos",
-        "text": "Logging · 5:50",
+        "text": "Logging · 5:49",
         "icon": "fa-circle-play",
         "words": "video Every call of your APIs written down: who called, what was sent, what came back, and what the code printed. Choose what is logged with a log profile, search and filter, open the detail of a call, follow calls live, and clean up old…"
     },
@@ -1556,7 +1556,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Sandboxes, Runtimes and Packages: Where Your Code Runs",
         "path": "/videos/sandboxes-and-runtimes",
         "group": "Videos",
-        "text": "Sandboxes · 6:33",
+        "text": "Sandboxes · 6:32",
         "icon": "fa-circle-play",
         "words": "video Your code runs in eight languages, each in an image built with the packages it needs, apart from the server and from other accounts. Tour Sandbox Settings: Node.js or Bun, packages from PyPI, npm and NuGet, a Dockerfile of your own…"
     },
@@ -1572,7 +1572,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Upgrade API Maker on Every Server from One Page, Safely",
         "path": "/videos/upgrade-every-server",
         "group": "Videos",
-        "text": "Deploy · 5:21",
+        "text": "Deploy · 5:20",
         "icon": "fa-circle-play",
         "words": "video A new version of API Maker on every server of the installation, from one page of the panel. See how the page Upgrade/Downgrade Engine installs it from npm or from a bundle, checks its hashes and the program, goes back on its own with…"
     },
@@ -1580,7 +1580,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Upgrade or Downgrade API Maker From Your Pipeline With One Call",
         "path": "/videos/engine-webhooks",
         "group": "Videos",
-        "text": "One call · 5:51",
+        "text": "One call · 5:49",
         "icon": "fa-circle-play",
         "words": "video An engine webhook installs a version of API Maker on every server with one call from your CI: answered at once, followed with a second call, and rolled back by itself when the new version can not start. It stays on your server, out of…"
     },
@@ -1588,7 +1588,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Server-Side Rendered Websites with API Maker: First Steps in TSX",
         "path": "/videos/ssr-first-steps",
         "group": "Videos",
-        "text": "SSR websites · 6:10",
+        "text": "SSR websites · 6:19",
         "icon": "fa-circle-play",
         "words": "video API Maker serves websites too: pages written in TSX, rendered by the server right next to your data, edited and previewed in the panel. Make the first pages of the Calm Home shop from a template: files are routes, compiled at the…"
     },
@@ -1612,7 +1612,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "A Real Online Store on Four Databases, Rendered by API Maker",
         "path": "/videos/ssr-storefront",
         "group": "Videos",
-        "text": "SSR storefront · 5:30",
+        "text": "SSR storefront · 5:32",
         "icon": "fa-circle-play",
         "words": "video The Calm Home storefront: a real shop on four databases, rendered by API Maker. Walk through it as a customer, from the home page and categories to a product read from four engines, the cart, sign in and an order with its shipment…"
     },
@@ -1665,18 +1665,18 @@ export const SITE_PAGES: SitePage[] = [
         "words": "video Two API Maker servers on the same MongoDB and Redis, behind Caddy: any server answers any call, a save is live on every server at once, WebSocket clients are told whichever server holds them, each scheduler runs once, and a server…"
     },
     {
-        "title": "Databases on Your Computer: 8 Engines, Any Version, One Click",
+        "title": "Databases on Your Computer: 5 Engines, Any Version, One Click",
         "path": "/videos/launchpad-databases",
         "group": "Videos",
-        "text": "Launchpad · 7:54",
+        "text": "Launchpad · 7:38",
         "icon": "fa-circle-play",
-        "words": "video Databases on your computer with API Maker Launchpad: eight engines in a few clicks, any version Docker Hub has, their instance in API Maker in one click, another version without losing the data, and one file to export and import…"
+        "words": "video Databases on your computer with API Maker Launchpad: five engines in a few clicks, any version Docker Hub has, their instance in API Maker in one click, another version without losing the data, and one file to export and import…"
     },
     {
         "title": "Many Projects on One Computer: Tabs, Settings and Your Editor in Sync",
         "path": "/videos/launchpad-projects",
         "group": "Videos",
-        "text": "Launchpad · 6:44",
+        "text": "Launchpad · 6:43",
         "icon": "fa-circle-play",
         "words": "video Several API Maker projects on one computer, each in its tab and on its own ports. Every setting of a project on one page, a project deleted with everything it made, and your editor kept in sync with API Maker, both ways, with the…"
     },
@@ -1684,7 +1684,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Launchpad: Deploy API Maker to Your Own Servers over SSH",
         "path": "/videos/launchpad-cloud-mode",
         "group": "Videos",
-        "text": "Cloud mode · 6:49",
+        "text": "Cloud mode · 6:48",
         "icon": "fa-circle-play",
         "words": "video The Cloud mode of API Maker Launchpad installs API Maker on servers you rent anywhere, from one server to a load balanced cluster, and keeps them running. Everything happens over SSH from your computer: no agent, a layout to start…"
     },
@@ -1692,7 +1692,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Design Clusters on a Canvas: Replica Sets, Galera, Gateways and HTTPS",
         "path": "/videos/launchpad-clusters",
         "group": "Videos",
-        "text": "Clusters · 8:07",
+        "text": "Clusters · 8:08",
         "icon": "fa-circle-play",
         "words": "video Design a cluster on a canvas: API Maker on several servers behind a gateway, databases clustered over the servers you pick, a MongoDB replica set, MariaDB as a Galera cluster, Caddy, Ferron or Pingap as reverse proxies with their own…"
     },
@@ -1719,5 +1719,13 @@ export const SITE_PAGES: SitePage[] = [
         "text": "Upgrade from v3 · 7:37",
         "icon": "fa-circle-play",
         "words": "video A server of API Maker 3 moved to version 4 where it is, with API Maker Launchpad: a check that changes nothing, servers it can not move refused with the reason, a review of every change to the env file and the Caddyfile, the migration…"
+    },
+    {
+        "title": "Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster",
+        "path": "/videos/midday-on-api-maker",
+        "group": "Videos",
+        "text": "Supabase compatible · 4:39",
+        "icon": "fa-circle-play",
+        "words": "video Midday, the open source finance app built on Supabase, runs on API Maker with 1 line of code changed. 1,389 tests passed, none failed, and every call got faster: 1.1× to 6.6× more answers a second, with 464 MB instead of 965 MB of…"
     }
 ];

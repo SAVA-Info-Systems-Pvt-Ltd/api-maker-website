@@ -28,27 +28,27 @@ const DETAILS: VideoDetails = {
             title: "Turn it on"
         },
         {
-            t: 179,
+            t: 177,
             title: "Connect an app"
         },
         {
-            t: 239,
+            t: 238,
             title: "Work in the account"
         },
         {
-            t: 283,
+            t: 282,
             title: "Stay in control"
         },
         {
-            t: 391,
+            t: 390,
             title: "More apps"
         },
         {
-            t: 417,
+            t: 415,
             title: "Safe by design"
         },
         {
-            t: 439,
+            t: 438,
             title: "Recap"
         }
     ],
@@ -94,63 +94,63 @@ const DETAILS: VideoDetails = {
         {
             t: 111,
             title: "Turn it on",
-            text: "Let us begin. On the dashboard, open AI MCP Server. It stays off until somebody turns it on, for each account, and the page says what happens next. You give one address to your AI app. You sign in, and you choose what it may do. It also says it plainly: what the AI reads goes to the company that makes it. Your secrets are never sent. Now say what this server is."
+            text: "Let us begin. Open AI MCP Server. It stays off until somebody turns it on, for each account, and the page says what happens next. You give one address to your AI app. You sign in, and you choose what it may do. It also says it plainly: what the AI reads goes to the company that makes it. Your secrets are never sent. Now say what this server is."
         },
         {
-            t: 140,
+            t: 139,
             text: "On development, AI apps may build. On production, they only look. Click Turn on. The tab Connect shows the address of your account. It is one address, for every AI app. Below it, pick your app. Each one gets its own steps, written for this address. For Claude, press Open Claude. Claude opens, with the name and the address filled in. For Cursor, one click installs it, or you copy the lines into its file."
         },
         {
-            t: 170,
+            t: 169,
             text: "ChatGPT gets its own steps, and a note: changing things needs a business plan. And at the bottom, a few things to try first."
         },
         {
-            t: 179,
+            t: 178,
             title: "Connect an app",
             text: "When Claude connects, it opens a page of your own admin panel: Allow access. It says which app asks, and that it is a known app. It also says where the browser goes back to, which account, and which door. Then you choose what Claude may do. Look only reads. Builder also makes items, runs code, and changes tables. You choose how long it stays connected. Allow sends the browser back to Claude, with a code."
         },
         {
-            t: 208,
+            t: 207,
             text: "Claude trades that code for its tokens. API Maker never gives it your password, or a secret. Apps on your computer connect the same way. In Claude Code, one command adds the server. Then type slash M C P, choose the server, and press Authenticate. The same page Allow access opens in your browser. A script, or a pipeline, uses a personal token instead. It is shown only once. API Maker keeps only its hash."
         },
         {
-            t: 240,
+            t: 238,
             title: "Work in the account",
             text: "Now let us use it. We ask Claude: what is in my account? Claude calls the tool get overview, and API Maker answers with the instances, the databases, the APIs and the tests of Calm Home. So Claude knows the account, without one line copied by hand. Calm Home needs an API for its mobile app: the top customers of the month. We ask for it in plain words. Claude reads the two tables first."
         },
         {
-            t: 268,
+            t: 267,
             text: "The orders are in MySQL, and the customers are in PostgreSQL. Then it saves a new custom API, and calls it, to check its answer. The API is in the account now, like any API the team wrote, with its code, and its history."
         },
         {
-            t: 284,
+            t: 283,
             title: "Stay in control",
             text: "Some steps are risky, and making an API public is one of them. When Claude asks for it, the call does not run. It waits for a person. Open the tab Waiting for you. The card says which app asks, and what it wants to do. Below it, the exact change, line by line. Here, the API becomes public. You can write a note for the AI. Then choose Refuse, Allow once, or Always allow this kind, for this connection."
         },
         {
-            t: 316,
+            t: 314,
             text: "The app reads your answer, and goes on. Every call of every app is written down. The tab Activity shows when, which app, which tool, on what, the result, and how long it took. Look opens one call, with what the app sent, and the start of the answer. Secrets are hidden here too. You can export it all, as CSV or as JSON. And when the AI gets it wrong?"
         },
         {
-            t: 344,
+            t: 343,
             text: "The tab Undo lists every change an app made to your items. Look shows it in a compare editor, before on the left, and after on the right. If you do not want it, Undo puts it back. Rows are different. They come back from a backup, and that is why deleting rows always waits for a yes. You also keep each connection in hand. The tab Connections lists every app, its door, what it may do, and when it was last used."
         },
         {
-            t: 373,
+            t: 371,
             text: "Give it fewer rights at any time, for example Look only, or pause it, or disconnect it. In Settings, you choose for each kind of step: Ask, Allow, or Never. You can also hide tables and columns from every AI, and set how many calls a minute an app may make."
         },
         {
-            t: 391,
+            t: 390,
             title: "More apps",
             text: "The same address works in many apps. In ChatGPT, you add a custom server in its apps, and sign in. In Lovable and Bolt, you add a connector, and build the front end of your shop while the AI reads your APIs. And for people who only ask about data, there is the data door. It gives an app only rows and APIs, as one API user, so its groups decide what it reaches."
         },
         {
-            t: 417,
+            t: 416,
             title: "Safe by design",
             text: "A word on safety. A token works for one account, at one address. A renew token used twice cuts the connection, because somebody holds a copy. A page of another site cannot call your server. Secrets never leave the server, and keys found in a text are hidden. And on production, AI apps only look."
         },
         {
-            t: 440,
+            t: 439,
             title: "Recap",
             text: "So, to sum up. One address connects Claude, ChatGPT, Cursor, Lovable, Bolt, and any app that speaks MCP. You sign in, and choose what each app may do. Risky steps wait for your yes, and every change to items can be undone. And every call is written down. API Maker. Build faster, spend smarter, deliver better."
         }

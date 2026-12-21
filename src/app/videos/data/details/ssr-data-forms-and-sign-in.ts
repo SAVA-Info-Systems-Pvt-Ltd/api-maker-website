@@ -40,11 +40,11 @@ const DETAILS: VideoDetails = {
             title: "Four ways to reach data"
         },
         {
-            t: 243,
+            t: 244,
             title: "A form"
         },
         {
-            t: 306,
+            t: 307,
             title: "CSRF"
         },
         {
@@ -116,7 +116,7 @@ const DETAILS: VideoDetails = {
             text: "It shows the tables the website reads, and the tables it writes, which are none. It shows how its customers sign in, that ctx dot sys is off, and a strict content security policy. It all comes from site dot config: every table, with its columns and its rows."
         },
         {
-            t: 215,
+            t: 216,
             title: "Four ways to reach data",
             text: "ctx dot db is one of four ways to reach data. ctx dot api calls the APIs of the account, as the visitor would, with their access rules and their hooks. ctx dot sys can do everything the account can, so it stays off until site dot config turns it on. ctx dot fetch reaches only the hosts that the settings list. And ctx dot cache keeps a value between requests, for a minute, or for an hour."
         },
@@ -135,14 +135,14 @@ const DETAILS: VideoDetails = {
             text: "That form carried a hidden CSRF token. The server adds one to every form that posts. A post from another site comes without it, so it is refused with a 403, before any code of the page runs. It says the form expired. There is nothing to write, and nothing to forget."
         },
         {
-            t: 327,
+            t: 328,
             title: "Customers sign in",
-            text: "Now customers sign in. The orders page needs a signed in customer, so a visitor lands on the sign in page first. Kabir is a customer in PostgreSQL. Type an email, a password, and sign in, through the auth provider customers of the account. Back on the orders page, we see one order, read from MySQL. It opens."
+            text: "Now customers sign in. The orders page needs a signed in customer, so a visitor lands on the sign in page first. Kabir is a customer in PostgreSQL. Type an email, a password, and sign in, through the auth provider customers of the account. Back on the orders page, we see one order, read from MySQL."
         },
         {
-            t: 350,
+            t: 349,
             title: "Rows of each customer",
-            text: "Now put the id of an order of another customer in the address. It says: not found. The page asked for any order, but the server still gave only the orders of Kabir. How? The orders page asks for every order, with an empty find. The rule of the orders table adds the customer of the session to every read, update, and removal. A row read by its id is checked against the same rule, so the order of someone else is not found."
+            text: "It opens. Now put the id of an order of another customer in the address. It says: not found. The page asked for any order, but the server still gave only the orders of Kabir. How? The orders page asks for every order, with an empty find. The rule of the orders table adds the customer of the session to every read, update, and removal. A row read by its id is checked against the same rule, so the order of someone else is not found."
         },
         {
             t: 380,
@@ -154,7 +154,7 @@ const DETAILS: VideoDetails = {
             text: "The session is a cookie sealed with AES 256 GCM. The browser can neither read it nor change it. It is HttpOnly, so no script of the page sees it, and it is SameSite Lax. Who can open a page is decided before its code runs. The account pages send a visitor to sign in first. And a wrong email and a wrong password get the same answer. So the sign in page does not tell which emails exist."
         },
         {
-            t: 420,
+            t: 421,
             title: "Recap",
             text: "To sum up. Loaders read data on the server, with ctx dot db. A website reads only the tables it lists, with rules for their columns and rows. Forms are checked on the server, with CSRF built in. Customers sign in with the auth providers of the account, and each one reaches only their own rows. API Maker. Build faster, spend smarter, deliver better."
         }

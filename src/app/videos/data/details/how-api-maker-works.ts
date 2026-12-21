@@ -36,23 +36,23 @@ const DETAILS: VideoDetails = {
             title: "Where your code runs"
         },
         {
-            t: 285,
+            t: 284,
             title: "The servers"
         },
         {
-            t: 322,
+            t: 321,
             title: "What a save does"
         },
         {
-            t: 355,
+            t: 354,
             title: "Everything in git"
         },
         {
-            t: 379,
+            t: 378,
             title: "One path for every request"
         },
         {
-            t: 398,
+            t: 397,
             title: "Recap"
         }
     ],
@@ -114,38 +114,38 @@ const DETAILS: VideoDetails = {
         },
         {
             t: 257,
-            text: "Settings and schemas are TypeScript that API Maker runs the moment you save. And all of it gets the same g: the request, the response, and every API of API Maker. From the dashboard, open Sandbox Settings. You see the eight languages, each with the image it runs in, ready on this server. Python has its image, and the packages of the account. Nothing is downloaded while code runs."
+            text: "Settings and schemas are TypeScript that API Maker runs the moment you save. And all of it gets the same g: the request, the response, and every API of API Maker. Open Sandbox Settings. You see the eight languages, each with the image it runs in, ready on this server. Python has its image, and the packages of the account. Nothing is downloaded while code runs."
         },
         {
-            t: 285,
+            t: 284,
             title: "The servers",
             text: "On a server, API Maker is one program, run by systemd, with its threads on every core. Caddy stands in front, for HTTPS. MongoDB holds the data of API Maker itself: accounts, schemas, code, and logs. Your data stays in your databases, wherever they are. Redis holds the cache, the counters, and what the servers share. API Maker serves the admin panel, on its own port. More servers behind Caddy make a cluster."
         },
         {
-            t: 317,
+            t: 316,
             text: "A save reaches every server through Redis, and each scheduler runs once per tick."
         },
         {
-            t: 323,
+            t: 322,
             title: "What a save does",
             text: "A write through a schema API passes these stages, in order. Keys that the schema does not know are refused. Values get their types. Text is trimmed and cased, and defaults are filled in. Your conversion function runs. Fields are encrypted or hashed. Ids are made. Then the rules and your validator decide. Anything wrong comes back at once: four hundred, with one entry for each problem, and nothing is saved."
         },
         {
-            t: 352,
+            t: 351,
             text: "Generated APIs skip all of it."
         },
         {
-            t: 356,
+            t: 355,
             title: "Everything in git",
             text: "And everything you build is a file. Schemas, settings, custom APIs, hooks, events, schedulers, utility classes, migrations, test cases, and the security report live in one Git repository. The panel commits and pushes, and a pull on another server is the deployment. Secrets never go to Git. Each server keeps its own."
         },
         {
-            t: 380,
+            t: 379,
             title: "One path for every request",
             text: "That is the point of one path. Every request meets the same gates, the same hooks, the same answer shape, and the same logs, whoever wrote the API: you, a teammate, or an AI assistant. Code that an assistant writes cannot skip a check, because the check is not in its code."
         },
         {
-            t: 399,
+            t: 398,
             title: "Recap",
             text: "To sum up. A request goes through the token and groups, pre hooks, the API, post hooks, and one answer shape. There are four families under one base URL. There are two tokens, and two gates. Code runs in sandboxes, in eight languages, with one g. There is one program per server, with MongoDB and Redis beside it. And everything is in Git. API Maker. Build faster, spend smarter, deliver better."
         }

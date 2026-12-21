@@ -26,6 +26,10 @@ Open source apps built on Supabase, running on API Maker as they are. Each one k
 4. The same tests. The recorded answers, then the app's own tests, on API Maker.
 5. The same machine. Supabase, then API Maker, each alone on one small virtual machine, the same data, the same calls.
 
+## Video
+
+Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster: https://apimaker.dev/videos/midday-on-api-maker
+
 ## Read next
 
 - [Supabase alternative](https://apimaker.dev/supabase-alternative): What API Maker answers of Supabase, part by part.

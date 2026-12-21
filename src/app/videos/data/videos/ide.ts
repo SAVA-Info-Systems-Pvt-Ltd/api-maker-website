@@ -4,14 +4,14 @@ import type { VideoEntry } from '../../videos.types';
 export const V_IDE: VideoEntry = {
     slug: "ide",
     key: "78_ide",
-    youtubeId: "BUwfYs1C9XU",
+    youtubeId: "5mWOD7z4jok",
     title: "An IDE in the Browser for Your Backend Code: Go to Definition, Search, Git Blame",
     label: "Developer tools",
     number: 7,
-    seconds: 432,
-    uploaded: "2026-12-11T02:18:27.208Z",
+    seconds: 420,
+    uploaded: "2026-12-21T03:38:46.736Z",
     hook: "Every code editor of the API Maker admin panel opens an IDE: every file of your repository in tabs, go to definition in TypeScript, Python and every other language, search in all the files, saves into the items, the debugger, and git blame with the history of each file.",
-    chapters: 11,
+    chapters: 10,
     playlist: "code",
     playlists: [],
     docs: {

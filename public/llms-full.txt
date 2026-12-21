@@ -8030,15 +8030,15 @@ Every video has a page with its chapters and transcript. All of them: https://ap
 
 URL: https://apimaker.dev/videos/trailer (1 min)
 
-Months of backend work. What if it took minutes? In under a minute: connect six databases and every table answers APIs, design tables in the panel, read across engines in one call, write your logic in eight languages, and get security, realtime, caching and websites built in, on a Rust core.
+Months of backend work. What if it took minutes? In under a minute: connect PostgreSQL, MySQL, MariaDB or MongoDB and every table answers APIs, design tables in the panel, write your logic in TypeScript or JavaScript, and get security, realtime, caching and websites built in, on a Rust core. Free and open source, on your own server.
 
 SQL Server, Oracle and the languages beside TypeScript and JavaScript are part of Enterprise. API Maker Enterprise: https://apimaker.dev/enterprise
 
-## Video: What Is API Maker? The Backend Engine for the AI Era
+## Video: What Is API Maker? The Open Source Backend Engine for the AI Era
 
 URL: https://apimaker.dev/videos/what-is-api-maker (2 min)
 
-Building a backend still takes months: hand-written APIs, security gaps, slow and expensive servers. API Maker connects MongoDB, MySQL, PostgreSQL, SQL Server, Oracle or MariaDB and gives every table about thirty secure REST APIs at once, so your team, or your AI assistant, writes only the business logic.
+Building a backend still takes months: hand-written APIs, security gaps, slow and expensive servers. API Maker, free and open source, connects PostgreSQL, MySQL, MariaDB or MongoDB and gives every table about thirty secure REST APIs at once, so your team, or your AI assistant, writes only the business logic.
 
 This video was recorded before API Maker became open source. Today API Maker is free, with no license key. API Maker is open source: https://apimaker.dev/open-source
 
@@ -8048,7 +8048,7 @@ SQL Server, Oracle and the languages beside TypeScript and JavaScript are part o
 
 URL: https://apimaker.dev/videos/full-demo (15 min)
 
-The tour of the first API Maker demo, recorded again on API Maker v4. Install it with Launchpad, open the dashboard, connect a database and get the APIs of every table, read across six databases in one call, filter and save across engines, write a custom API and see where it spends its time, then the IDE and debugger, schedulers and WebSockets, websites rendered on the server, Index Maker, analytics, a Git pull on every server and engine upgrades.
+The tour of the first API Maker demo, recorded again on API Maker v4. Install it with Launchpad, open the admin panel, connect a database and get the APIs of every table, read across six databases in one call, filter and save across engines, write a custom API and see where it spends its time, then the IDE and debugger, schedulers and WebSockets, websites rendered on the server, Index Maker, analytics, a Git pull on every server and engine upgrades.
 
 The IDE, the debugger, Index Maker, analytics and reads from one instance to another are part of Enterprise. API Maker Enterprise: https://apimaker.dev/enterprise
 
@@ -8090,9 +8090,9 @@ A real web shop in plain JavaScript calls API Maker from the browser: the token 
 
 ## Video: API Maker Admin Panel Tour: Find Any Page in Two Keystrokes
 
-URL: https://apimaker.dev/videos/admin-panel-tour (4 min)
+URL: https://apimaker.dev/videos/admin-panel-tour (3 min)
 
-API Maker puts your whole backend in one admin panel. In under four minutes, learn where everything lives: the welcome dashboard, search, the menus of the top bar, the Command K palette, the user menu and the tools, light and dark themes, and the three kinds of users.
+API Maker puts your whole backend in one admin panel. In under four minutes, learn where everything lives: the menus of the top bar, the Command K palette, the user menu and the tools, light and dark themes, and the three kinds of users.
 
 ## Video: Connect 6 Databases and Get REST APIs for Every Table
 
@@ -8360,13 +8360,13 @@ Everything you build in API Maker is text. Put the whole project in a Git reposi
 
 ## Video: Developer Accounts: A Workspace for Every Developer on One Server
 
-URL: https://apimaker.dev/videos/developer-accounts (4 min)
+URL: https://apimaker.dev/videos/developer-accounts (3 min)
 
 A team builds one backend together. With developer accounts, every developer gets a workspace of their own on the same API Maker server, with their own API path, secrets and masks and their schedulers paused, and their work reaches the team through Git.
 
 ## Video: Root User, Admin Accounts and Installation Settings Explained
 
-URL: https://apimaker.dev/videos/root-and-admin-accounts (7 min)
+URL: https://apimaker.dev/videos/root-and-admin-accounts (6 min)
 
 One API Maker installation can serve many projects. The root user opens an admin account for each one and sets what every server of the installation runs with, from one page: Deployment Settings checked by every server first, where each value comes from, sealed exports and Security Settings.
 
@@ -8480,11 +8480,11 @@ URL: https://apimaker.dev/videos/scale-out (7 min)
 
 Two API Maker servers on the same MongoDB and Redis, behind Caddy: any server answers any call, a save is live on every server at once, WebSocket clients are told whichever server holds them, each scheduler runs once, and a server which stops hands over its clients and schedulers. Shown live, with two servers.
 
-## Video: Databases on Your Computer: 8 Engines, Any Version, One Click
+## Video: Databases on Your Computer: 5 Engines, Any Version, One Click
 
 URL: https://apimaker.dev/videos/launchpad-databases (8 min)
 
-Databases on your computer with API Maker Launchpad: eight engines in a few clicks, any version Docker Hub has, their instance in API Maker in one click, another version without losing the data, and one file to export and import everything a server holds.
+Databases on your computer with API Maker Launchpad: five engines in a few clicks, any version Docker Hub has, their instance in API Maker in one click, another version without losing the data, and one file to export and import everything a server holds.
 
 SQL Server and Oracle connect to API Maker Enterprise. API Maker Enterprise: https://apimaker.dev/enterprise
 
@@ -8531,6 +8531,12 @@ What moving from API Maker 3 to 4 means for a team: what version 4 is, what was 
 URL: https://apimaker.dev/videos/move-a-v3-server-with-launchpad (8 min)
 
 A server of API Maker 3 moved to version 4 where it is, with API Maker Launchpad: a check that changes nothing, servers it can not move refused with the reason, a review of every change to the env file and the Caddyfile, the migration run on the server itself, and everything put back, data included, when anything fails.
+
+## Video: Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster
+
+URL: https://apimaker.dev/videos/midday-on-api-maker (5 min)
+
+Midday, the open source finance app built on Supabase, runs on API Maker with 1 line of code changed. 1,389 tests passed, none failed, and every call got faster: 1.1× to 6.6× more answers a second, with 464 MB instead of 965 MB of memory at rest. One command brings the Supabase project over, and Midday keeps supabase-js. Measured on 17 December 2026, on one virtual machine of 2 vCPUs and 4 GB: self-hosted Supabase v0.8.6, then API Maker, each alone. Every number and every step: https://apimaker.dev/supabase-compatible-projects/midday
 
 # API Maker Enterprise
 
@@ -10281,6 +10287,6 @@ This is a feature of API Maker Enterprise.
 
 URL: https://apimaker.dev/videos/native-languages (8 min)
 
-Code you mark Run on native process runs on the machine of API Maker, with the language API Maker finds on its PATH. API Maker Launchpad finds what your Mac and your servers have, and installs Node.js, Bun, Python, PHP, Go, Rust, .NET, Java or Kotlin from their publishers, every download checked against its checksum.
+Code you mark Run on native process runs on the machine of API Maker, with the language API Maker finds on its PATH. API Maker Launchpad finds what your Mac and your servers have, and installs Node.js, Bun, Python, PHP, Go, Rust, .NET, Java or Kotlin from their publishers, every download checked against its checksum. In Local mode, a new project offers Node.js and Bun ; the other languages come with API Maker Enterprise.
 
 This is a feature of API Maker Enterprise.

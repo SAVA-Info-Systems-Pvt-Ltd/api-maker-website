@@ -38,27 +38,27 @@ const DETAILS: VideoDetails = {
             title: "A change from the editor"
         },
         {
-            t: 163,
+            t: 167,
             title: "A change from the panel"
         },
         {
-            t: 177,
+            t: 181,
             title: "A team, one sync token"
         },
         {
-            t: 200,
+            t: 204,
             title: "Encrypted, end to end"
         },
         {
-            t: 223,
+            t: 227,
             title: "Offline, and merged"
         },
         {
-            t: 240,
+            t: 244,
             title: "Built on standards"
         },
         {
-            t: 257,
+            t: 261,
             title: "Recap"
         }
     ],
@@ -110,32 +110,32 @@ const DETAILS: VideoDetails = {
             text: "Marketing wants free shipping from one hundred and twenty. We change it to one hundred and twenty. Save. The local client sends the file, and API Maker saves Cart Quote. In the panel, open Cart Quote, and its code. It already says one hundred and twenty."
         },
         {
-            t: 163,
+            t: 167,
             title: "A change from the panel",
             text: "Now the other way. The shipping fee becomes seven point nine, and we save it in the panel. The local client writes the file, and VS Code shows it: seven point nine. Nobody copied anything."
         },
         {
-            t: 177,
+            t: 181,
             title: "A team, one sync token",
             text: "Many developers can sync the same account at once, each in their own editor, with the same sync token. When one of them saves, the others get the change a moment later. Every line says where it came from: the panel, a Git pull, or another computer. It also says who joins and who leaves. And the bar of the admin panel shows who is connected."
         },
         {
-            t: 200,
+            t: 204,
             title: "Encrypted, end to end",
             text: "The local client talks to API Maker inside the encrypted channel of the panel. The sync token never travels. The local client proves that it knows it, and the server proves it back. So nothing is sent to anybody else. Whatever it receives, it writes only inside its own folder. And a new sync token disconnects every local client at once."
         },
         {
-            t: 224,
+            t: 228,
             title: "Offline, and merged",
             text: "Work done while the client was stopped is merged when it starts again. The newer change of a file wins, and what it replaces is kept in dot local client slash backups. The config file with its token, node modules, and coverage never go to Git."
         },
         {
-            t: 240,
+            t: 244,
             title: "Built on standards",
             text: "The folder is the repository of the account. What you see is what is reviewed, and pulled on every server. Every account has the same layout, so a person or an AI assistant finds their way. And npm run test runs the tests from the same folder."
         },
         {
-            t: 258,
+            t: 262,
             title: "Recap",
             text: "To sum up. You need a sync token, a clone, and npm run start. A save on either side reaches the other. Every table and every call of g has types in your editor. A whole team can share one token, encrypted. And offline work is merged, with nothing lost. API Maker. Build faster, spend smarter, deliver better."
         }

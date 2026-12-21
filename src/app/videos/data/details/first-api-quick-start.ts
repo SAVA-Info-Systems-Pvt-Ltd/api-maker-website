@@ -28,43 +28,43 @@ const DETAILS: VideoDetails = {
             title: "Sign in"
         },
         {
-            t: 99,
+            t: 95,
             title: "What a new account holds"
         },
         {
-            t: 116,
+            t: 111,
             title: "Step one: a database"
         },
         {
-            t: 173,
+            t: 169,
             title: "Step two: the first write"
         },
         {
-            t: 215,
+            t: 211,
             title: "A product"
         },
         {
-            t: 251,
+            t: 247,
             title: "Read it back"
         },
         {
-            t: 273,
+            t: 268,
             title: "A refusal"
         },
         {
-            t: 293,
+            t: 288,
             title: "Step three: a token for your app"
         },
         {
-            t: 328,
+            t: 323,
             title: "The rest of the sample"
         },
         {
-            t: 358,
+            t: 353,
             title: "Where next"
         },
         {
-            t: 371,
+            t: 367,
             title: "Recap"
         }
     ],
@@ -97,59 +97,59 @@ const DETAILS: VideoDetails = {
         {
             t: 78,
             title: "Sign in",
-            text: "The admin panel opens on its login card. Sara types her email, her password, and the letters of the captcha. She signs in, and sees her dashboard, with the same four panels as every account."
+            text: "The admin panel opens on its login card. Sara types her email, her password, and the letters of the captcha. She signs in."
         },
         {
-            t: 100,
+            t: 95,
             title: "What a new account holds",
             text: "A new account is not empty. Custom API has samples to learn from: uploads to S3, a WebSocket notification, a captcha, and more. But Instance API is empty. There is no database yet."
         },
         {
-            t: 116,
+            t: 111,
             title: "Step one: a database",
             text: "Step one: a database. Open the Database Installer. It runs databases in containers, on the server of API Maker. Pick PostgreSQL. The dialog has everything filled in. Name it shop. Insert default data is on: a small shop comes with it, and APIs to learn from. Install. It downloads the image, makes the container, starts the database, and makes the first database. Then the instance of API Maker, and the default data."
         },
         {
-            t: 149,
+            t: 144,
             text: "The instance shop is ready, and its APIs work now. Close the dialog. Open Instance API. Here is the instance shop, with its database, and the tables of the shop: categories, customers, products, orders, their items, and reviews. Each table has a schema, with the rules of its columns."
         },
         {
-            t: 174,
+            t: 169,
             title: "Step two: the first write",
             text: "Step two: the first write. API Testing signs every call for you. Pick shop, then its database, then categories, and Save single or multiple. Type a category: a name with spaces around it, and a slug in capitals. Send. We get two hundred and one: it is saved. The name is trimmed, and the slug is in small letters. The schema did it."
         },
         {
-            t: 218,
+            t: 213,
             title: "A product",
             text: "Now the table products, and the same API, Save single or multiple. In Body, we type a product: a code in small letters, a name, the id of the category, and a price in cents. Send. Two hundred and one. The code is trimmed, and in capitals. The status is active, and the stock is zero: their defaults. All of it comes from the schema, without code."
         },
         {
-            t: 253,
+            t: 248,
             title: "Read it back",
             text: "Now read it back, with Get all. In the query params, find it by its code, select four columns, and add deep, with the column category_id. The schema knows where it points. Send. We get the product, with its category inside it, read in the same call."
         },
         {
-            t: 274,
+            t: 270,
             title: "A refusal",
             text: "And now a refusal. Type a product with no category, a name of one letter, a price below zero, and a status that the schema does not list. Send. We get four hundred, with every problem in one answer, each with its column. Nothing was saved."
         },
         {
-            t: 293,
+            t: 288,
             title: "Step three: a token for your app",
             text: "Your app calls the same APIs, with a token. First, the API user default needs a password. Open Secret Management, and the secret named Default. Give the API user default a password, and save. The secret stays on this server. It never goes to Git. Now the token API takes the API user and its password, and answers with a token, and a refresh token. The app sends the token in the header x-am-authorization, and reads the products, at the same address that API Testing used."
         },
         {
-            t: 332,
+            t: 328,
             title: "The rest of the sample",
             text: "The sample has more to read. Open Custom API. The installer added examples for the shop, with comments: deep populate of the orders, find and join, caching, and a sign in for your customers. Most are No Access, so only code of the account calls them. And under APIs and Logic, Utility Classes has DefaultUtils, with helpers that every piece of code can use."
         },
         {
-            t: 358,
+            t: 354,
             title: "Where next",
             text: "Where next? Connect your own databases. Write your own custom API. Replace the default API user and group with small ones. And let the security report check the account."
         },
         {
-            t: 372,
+            t: 367,
             title: "Recap",
             text: "To sum up. A new account gets its first database from the Database Installer, with a small shop. Rows are saved, and checked by their schema. They are read back with their relations. Every error comes in one answer. And your app calls the same APIs, with a token. API Maker. Build faster, spend smarter, deliver better."
         }

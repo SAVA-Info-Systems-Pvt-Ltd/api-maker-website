@@ -1,5 +1,6 @@
 import { MIDDAY as RUN } from '../shared/midday-data';
 import type { TopicBlockSide, TopicDuel, TopicPage, TopicRaceRow, TopicSection } from './topic-page.types';
+import { V_MIDDAY_ON_API_MAKER } from '../videos/data/videos/midday-on-api-maker';
 
 /*
  * /supabase-compatible-projects : open source apps built on Supabase, running on API Maker with their own code, checked with their own
@@ -470,6 +471,8 @@ const MIDDAY: TopicPage = {
         { label: 'Midday on GitHub', icon: 'fa-brands fa-github', url: RUN.midday.repository },
     ],
     sections: [HEADLINE, TESTS, CODE, SPEED, MEMORY, ...(LIVE_DUELS.length ? [LIVE] : []), USES, STEPS, MACHINE],
+    video: V_MIDDAY_ON_API_MAKER,
+    videoSub: 'The story of Midday on API Maker, step by step, in under five minutes.',
     faqs: FAQS,
     sources: [
         { label: `Midday's repository (commit ${COMMIT})`, url: `${RUN.midday.repository}/tree/${RUN.midday.commit}` },
@@ -541,6 +544,8 @@ const INDEX: TopicPage = {
             ],
         },
     ],
+    video: V_MIDDAY_ON_API_MAKER,
+    videoSub: 'The story of Midday on API Maker, step by step, in under five minutes.',
     related: MIDDAY.related,
     markdown: true,
 };

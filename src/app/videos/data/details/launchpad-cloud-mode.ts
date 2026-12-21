@@ -32,7 +32,7 @@ const DETAILS: VideoDetails = {
             title: "A project and its layout"
         },
         {
-            t: 218,
+            t: 215,
             title: "API Maker v4 on the servers"
         },
         {
@@ -40,7 +40,7 @@ const DETAILS: VideoDetails = {
             title: "The review"
         },
         {
-            t: 269,
+            t: 268,
             title: "The deployment"
         },
         {
@@ -48,7 +48,7 @@ const DETAILS: VideoDetails = {
             title: "What lands on a server"
         },
         {
-            t: 366,
+            t: 365,
             title: "Recap"
         }
     ],
@@ -100,34 +100,34 @@ const DETAILS: VideoDetails = {
         },
         {
             t: 181,
-            text: "Dedicated databases: API Maker, its own MongoDB and Redis, and your databases, on three servers. Load balanced: a gateway, API Maker on as many servers as you need, and the data. Click Use this layout. The architecture is drawn. Launchpad lists what is still missing before a deployment: the servers to connect, and the license key of each API Maker server. The servers of the layout are planned. Connect each one, or use servers you already added."
+            text: "Dedicated databases: API Maker, its own MongoDB and Redis, and your databases, on three servers. Load balanced: a gateway, API Maker on as many servers as you need, and the data. Click Use this layout. The architecture is drawn. Launchpad lists what is still missing before a deployment: the servers to connect. The servers of the layout are planned. Connect each one, or use servers you already added."
         },
         {
-            t: 219,
+            t: 216,
             title: "API Maker v4 on the servers",
-            text: "Here is production, with its servers connected, but not deployed yet. In its settings, a new environment runs API Maker version four. That is one program on each server, the Linux build for its processor, with no Node.js on the server. And every API Maker server has its own license key. No key is shared by the servers of an environment."
+            text: "Here is production, with its servers connected, but not deployed yet. In its settings, you choose API Maker, which is free, or API Maker Enterprise. Both are version four: one program on each server, the Linux build for its processor, with no Node.js on the server. Production runs API Maker Enterprise, so each API Maker server has its own license key."
         },
         {
-            t: 244,
+            t: 243,
             title: "The review",
             text: "Click Review and deploy. Launchpad reads the servers first. Then it lists, server by server, what is installed, updated, or removed, what restarts, and whether API Maker stops in the meantime. Data is never deleted unless you tick it, and nothing changes before you click Deploy. In production, a change to what already runs asks for the name of the environment first."
         },
         {
-            t: 270,
+            t: 269,
             title: "The deployment",
             text: "Click Deploy. The operation shows its stages and its steps, with the output of every server, live. Up to six servers work at the same time. API Maker downloads while the databases start, every server pulls its images at once, and a server with enough memory starts its databases side by side. You can stop a deployment, and deploying again goes on from where it stopped. It ends when API Maker answers through its entry, and each database gets its instance in API Maker."
         },
         {
-            t: 304,
+            t: 303,
             title: "What lands on a server",
             text: "What lands on a server? Its configuration, in root config: the env file, a compose file for each service, and the reverse proxy. The data of every container, in docker data. The logs. And API Maker, in root projects. systemd runs the API Maker program. It starts it at boot, and again after a crash, and its log is rotated past fifty megabytes. The firewall is set up too. The web reaches only the reverse proxies."
         },
         {
-            t: 337,
+            t: 336,
             text: "Every other port is open only to the servers that use it. And SSH is never closed. Natively, API Maker is a systemd service, and the environment can spread over as many servers as you like. In Full Docker, API Maker runs in a container on the network of its server, with everything else, on one server. Switching is planned like any change. If the new one does not answer, the one before starts again."
         },
         {
-            t: 366,
+            t: 365,
             title: "Recap",
             text: "To sum up. You run your servers from one window, over SSH, with no agent. You start from a layout, and Launchpad says what is missing. API Maker version four is one program on each server, with no Node.js. Every change is reviewed server by server before it runs. And the deployment runs in stages, live. API Maker. Build faster, spend smarter, deliver better."
         }

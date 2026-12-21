@@ -32,7 +32,7 @@ const DETAILS: VideoDetails = {
             title: "The run panel"
         },
         {
-            t: 176,
+            t: 177,
             title: "Run now"
         },
         {
@@ -44,7 +44,7 @@ const DETAILS: VideoDetails = {
             title: "Pause and stop"
         },
         {
-            t: 278,
+            t: 279,
             title: "Timeouts"
         },
         {
@@ -103,7 +103,7 @@ const DETAILS: VideoDetails = {
             text: "Add a second interval, as a cron expression. Zero, zero, nine, any day, any month, Monday to Friday. The panel checks it while you type, with the rules of the server. Its next runs are Monday at nine o'clock, then Tuesday, and so on. There are six fields. The second comes first, then the minute, the hour, the day of the month, the month, and the day of the week."
         },
         {
-            t: 121,
+            t: 122,
             text: "Names work too, from jan to dec, and from sun to sat. So do presets, like @daily or @weekdays. Five fields, the way crontab.guru writes them, run at second zero."
         },
         {
@@ -130,7 +130,7 @@ const DETAILS: VideoDetails = {
             text: "After a few runs, the Scheduler List shows how the job is doing, from the numbers of Analytics. You see its average run time, and its runs over the day. A failure shows in red. One click opens the details of its runs: the p95 and the other percentiles, the slowest run, and the runs hour by hour. If a job slows down, you see it here, before anybody waits for its data."
         },
         {
-            t: 254,
+            t: 255,
             title: "Pause and stop",
             text: "You can pause or stop a job without deleting anything. In the dialog, we switch off the interval every minute. Now the next run is Monday at nine. Untick Active, and nothing starts a run. Click Update. Every server stops it at once. It has no server now, so its dot is grey."
         },
@@ -140,21 +140,21 @@ const DETAILS: VideoDetails = {
             text: "Here is a job that waits on a slow service, with a time limit of one minute. Open its run panel. It is running now, and its seconds count up. At one minute, it is stopped. The run is listed in red, with its error: API did not respond in sixty thousand milliseconds. The next minute starts its own run. So a slow run never holds up the next one."
         },
         {
-            t: 304,
+            t: 305,
             title: "Once per cluster",
             text: "On a cluster, each scheduler runs on one server only. Every five seconds, each server writes in Redis that it is up. From that same list, each server works out the owner of every scheduler, with rendezvous hashing. They agree without talking, and the schedulers are spread evenly. The owner holds a key in Redis for twenty seconds, and renews it while it runs. So a scheduler never runs on two servers at once."
         },
         {
-            t: 332,
+            t: 333,
             text: "Now a server goes away. If it stops cleanly, it gives its keys back, and the others take its schedulers within five seconds. If it crashes, its keys expire, and the others take over within twenty seconds. And only its share moves. The schedulers of the other servers stay where they are."
         },
         {
-            t: 351,
+            t: 352,
             title: "Good to know",
             text: "Good to know. The next run may be on another server. So keep what a run needs in the cache, not in memory. Schedulers are files in Git, and they travel with a pull. A log profile records every run, and its answer too with Log Response. Schedulers of a developer account never run, so developers can work without firing real jobs."
         },
         {
-            t: 374,
+            t: 375,
             title: "Built on standards",
             text: "Every job has a name, intervals with time zones, a time limit, and a record of its runs. What the panel shows is what runs, because the same cron engine reads both. And an AI assistant writes a job like a custom API: one function, with the same g."
         },

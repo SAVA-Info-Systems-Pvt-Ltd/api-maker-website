@@ -40,23 +40,23 @@ const DETAILS: VideoDetails = {
             title: "An API user and its token"
         },
         {
-            t: 259,
+            t: 261,
             title: "Refused, then allowed"
         },
         {
-            t: 311,
+            t: 312,
             title: "A token that only reads"
         },
         {
-            t: 331,
+            t: 333,
             title: "Good to know"
         },
         {
-            t: 357,
+            t: 359,
             title: "Built on standards"
         },
         {
-            t: 374,
+            t: 376,
             title: "Recap"
         }
     ],
@@ -121,35 +121,35 @@ const DETAILS: VideoDetails = {
             text: "Open API User Permissions. There is one API user for each application. Click Add New, name it Support Desk, with the username support_desk. Its password is read from a key of the default secret, so it never goes to Git. Click Save User. For now, it is in no group. The application asks the token API for a token, with its username and password. The token works for three days."
         },
         {
-            t: 242,
+            t: 243,
             text: "Inside it are its username, the time of its last password change, and an end date. A new password ends every older token. With this token, we get a customer, without email and phone. But the orders of MySQL give four hundred and three."
         },
         {
-            t: 260,
+            t: 261,
             title: "Refused, then allowed",
             text: "We see the same in API Testing. Open API Testing. Pick postgres, then crm, then customers, and Get all. Set x-am-authorization to Support Desk. Send. The answer is four hundred and three. Support Desk has no access to this API, because it is in no group yet. Open API User Permissions, and pick Support Desk. Tick the group Support team, and Save. Back in API Testing, still as Support Desk, Send."
         },
         {
-            t: 302,
+            t: 304,
             text: "Now we get the customers, with their names, city, status, and tier. There is no email and no phone, only the columns of the group."
         },
         {
-            t: 312,
+            t: 314,
             title: "A token that only reads",
             text: "Now we try a write, with Save single-multiple, as Support Desk. In the body, we put a new customer. The answer is four hundred and three, because the group only reads. A read only token is just that: an API user in groups that only read."
         },
         {
-            t: 331,
+            t: 333,
             title: "Good to know",
             text: "Good to know. Calls made from code with g.sys.db do not pass these checks. Your code is trusted, but the outside is not. Column rules follow the groups of the API user, which is the application. Each API user can publish Swagger docs of exactly the APIs it can call. Groups, API users, and settings are files in Git, reviewed like code."
         },
         {
-            t: 357,
+            t: 359,
             title: "Built on standards",
             text: "A group opens only what it names. A new table or API stays closed to it. No check lives in the code. So code written by a person or an AI assistant cannot forget one. And one place answers who can call what."
         },
         {
-            t: 375,
+            t: 376,
             title: "Recap",
             text: "To sum up. Public, token, or no access, for each API, table, or database. One API user for each application, with its password in the secret. Groups that name tables, APIs, and columns. Refused until allowed, and read only when you want it. API Maker. Build faster, spend smarter, deliver better."
         }

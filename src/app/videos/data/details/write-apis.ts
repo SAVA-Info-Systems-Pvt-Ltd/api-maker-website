@@ -23,23 +23,23 @@ const DETAILS: VideoDetails = {
             title: "Several rows at once"
         },
         {
-            t: 99,
+            t: 103,
             title: "Many rows at once"
         },
         {
-            t: 144,
+            t: 147,
             title: "Arrays of MongoDB"
         },
         {
-            t: 204,
+            t: 207,
             title: "Good to know"
         },
         {
-            t: 227,
+            t: 230,
             title: "Built on standards"
         },
         {
-            t: 239,
+            t: 242,
             title: "Recap"
         }
     ],
@@ -73,39 +73,39 @@ const DETAILS: VideoDetails = {
             text: "Open API Testing. Pick mariadb, then marketing, then coupons, and the API Save single-multiple. We type two coupons for the Festival of Lights, in one array. But the second one has a discount of twenty, written in words. Send. The answer is four hundred, with the field and the reason. And neither coupon is saved, because the whole array is checked first. We change twenty into a number. Send again."
         },
         {
-            t: 93,
+            t: 96,
             text: "The answer is two hundred and one. Both coupons are saved, and the database gave them their numbers."
         },
         {
-            t: 101,
+            t: 104,
             title: "Many rows at once",
             text: "Now pick Update many. In find, we give the two codes. In data, we set a thousand uses for each. Send. updatedRowsCount is two. One call changes every row the find matches. Now pick Remove by query, with the same find, and returnData set to true. Send. deletedRowsCount is two. With returnData, you also get the rows as they were, with their IDs. That is enough to log what was removed, or to put it back."
         },
         {
-            t: 138,
+            t: 141,
             text: "Without returnData, you get only the count. That is faster when many rows go."
         },
         {
-            t: 146,
+            t: 149,
             title: "Arrays of MongoDB",
             text: "Now MongoDB, with the wishlists. We save a wishlist of a customer, called Festival gifts, with the Ash nightstand in it. It is saved. Pick Array operations. The body says which document to change, and what to do. The find picks the wishlist by its name. Then, in operations, we push to the path items, with dataToPush: the Glow strip. Send. Now there are two items. To remove one, pull takes a queryToRemove instead."
         },
         {
-            t: 192,
+            t: 195,
             text: "Here, the product ID of the nightstand. Send. One item is left. The document is changed in place. It is never read and written back whole."
         },
         {
-            t: 204,
+            t: 207,
             title: "Good to know",
             text: "Good to know. Update by ID changes one row, and replace by ID replaces a whole MongoDB document. Master save writes rows of many tables, across databases, in one call. Every write of a SCHEMA API goes through the schema: changes of type, rules, and encryption. And a write clears the cached answers of its table."
         },
         {
-            t: 228,
+            t: 231,
             title: "Built on standards",
             text: "One shape of write, on every database. A batch is checked before a single row is written. So a client, or an AI assistant, never leaves half a batch behind."
         },
         {
-            t: 240,
+            t: 243,
             title: "Recap",
             text: "To sum up. One save, for one row or many. One bad row, and nothing is written. Update many, and remove by query. Push and pull, in place. API Maker. Build faster, spend smarter, deliver better."
         }

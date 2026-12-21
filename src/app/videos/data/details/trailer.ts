@@ -13,16 +13,17 @@ const DETAILS: VideoDetails = {
         "instant REST API",
         "MongoDB API",
         "PostgreSQL API",
-        "Rust backend"
+        "Rust backend",
+        "open source backend"
     ],
     transcript: [
         {
             t: 0,
-            text: "Months of backend work. What if it took minutes? Connect any of six databases, and every table answers APIs. Tables designed for six engines, the SQL written for you. One call, six databases, one answer. Your logic, in eight languages, typed from your schemas. A security report finds the holes, and fixes them. Realtime, built in. Over a hundred milliseconds, from the database. Then a few, from the cache. Websites too, rendered on the server."
+            text: "Months of backend work. What if it took minutes? Connect PostgreSQL, MySQL, MariaDB, or MongoDB, and every table answers APIs. Design your tables, and the SQL is written for you. Your logic, in TypeScript or JavaScript, typed from your schemas. A security report finds the holes, and fixes them. Realtime, built in. Over a hundred milliseconds, from the database. Then a few, from the cache. Websites too, rendered on the server."
         },
         {
             t: 66,
-            text: "All of it on a Rust core : over two thousand requests per second, on a five dollar server. API Maker. Build faster, spend smarter, deliver better."
+            text: "All of it on a Rust core, free and open source, on your own server. API Maker. Build faster, spend smarter, deliver better."
         }
     ]
 };

@@ -195,6 +195,10 @@ On a machine of 2 vCPUs and 4 GB, API Maker answered 1.1× to 6.6× as many of M
 
 You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/midday.
 
+## Video
+
+Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster: https://apimaker.dev/videos/midday-on-api-maker
+
 ## Read next
 
 - [Supabase alternative](https://apimaker.dev/supabase-alternative): What API Maker answers of Supabase, part by part.

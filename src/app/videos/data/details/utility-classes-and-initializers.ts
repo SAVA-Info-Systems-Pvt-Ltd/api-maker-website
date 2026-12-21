@@ -35,15 +35,15 @@ const DETAILS: VideoDetails = {
             title: "Once per runner"
         },
         {
-            t: 276,
+            t: 280,
             title: "Good to know"
         },
         {
-            t: 305,
+            t: 309,
             title: "Built on standards"
         },
         {
-            t: 325,
+            t: 329,
             title: "Recap"
         }
     ],
@@ -103,17 +103,17 @@ const DETAILS: VideoDetails = {
             text: "Back in API Testing, pick Category Names. Its body is empty. Send. We get the eight categories, and the time they were loaded. Send again. The time is the same. The process loaded them once, before its first request. Console Logs View shows the line of the initializer, once in each of the two sandboxes that started."
         },
         {
-            t: 276,
+            t: 280,
             title: "Good to know",
             text: "Good to know. Initializers run in their order, each with a time limit. If one fails, it is logged, and the runner still serves requests. An initializer runs on the runtimes of its language. A TypeScript one runs on Node.js and on Bun. A saved initializer applies to runners that start after it. Restart All Sandbox runs it now. And classes have versions, Git, and tests, like custom APIs."
         },
         {
-            t: 306,
+            t: 310,
             title: "Built on standards",
             text: "One rule lives in one place, so the tax is never copied. Start up work has its own place, with a name, an order, and a time limit. It is not hidden in a handler. So when you ask an AI assistant for a new API, it imports utils/Money, and the rule stays in one place."
         },
         {
-            t: 325,
+            t: 329,
             title: "Recap",
             text: "To sum up. A class is written once, with types. Every API of its language imports it. A change is live at the next request. And initializers run once for each runner, before the first request. API Maker. Build faster, spend smarter, deliver better."
         }

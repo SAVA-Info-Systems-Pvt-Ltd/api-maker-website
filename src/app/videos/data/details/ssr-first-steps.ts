@@ -40,23 +40,23 @@ const DETAILS: VideoDetails = {
             title: "A page from a model"
         },
         {
-            t: 249,
+            t: 257,
             title: "Settings"
         },
         {
-            t: 269,
+            t: 278,
             title: "A real browser tab"
         },
         {
-            t: 284,
+            t: 293,
             title: "How it renders"
         },
         {
-            t: 315,
+            t: 324,
             title: "One layout"
         },
         {
-            t: 336,
+            t: 345,
             title: "Recap"
         }
     ],
@@ -118,35 +118,35 @@ const DETAILS: VideoDetails = {
             text: "A new page starts from a model. New file from a template offers many: a page, a page with data, a form, a sign in page, a layout, a JSON endpoint, and an RSS feed. Pick Page, name it about, and make it. Write what Calm Home is, and save. The preview shows slash about. The preview can take the size of any screen. Pick a phone, turn it on its side, or type your own size."
         },
         {
-            t: 242,
+            t: 250,
             text: "The shop follows, because the template is responsive."
         },
         {
-            t: 250,
+            t: 259,
             title: "Settings",
             text: "Settings says what the website can do, as site dot config says it: the tables it reads and writes, its sign in, and its content security policy. For its own domain, it even writes the nginx and Caddy blocks for your reverse proxy."
         },
         {
-            t: 270,
+            t: 279,
             title: "A real browser tab",
             text: "Now the real thing. The address opens the shop in a browser tab, and the new page with it. The browser gets finished HTML. It is one request, with no JSON to fetch, and no token in JavaScript."
         },
         {
-            t: 284,
+            t: 293,
             title: "How it renders",
             text: "How does it work? When you save, the compiler turns TSX into plain string templates, and reads the settings as values. Each version of the website is built once. Pages render in small JavaScript engines, on their own threads, in the same process as the database clients of API Maker. Every request passes the same gates: the address, the session, who can open the page, the CSRF check, and the cache."
         },
         {
-            t: 312,
+            t: 320,
             text: "A page reads its data on the server, in a loader."
         },
         {
-            t: 316,
+            t: 324,
             title: "One layout",
             text: "Every website has the same folders. Its pages have types. And its settings are values that the server reads when you save, so a typo closes a page instead of opening it. This makes websites easy to review, for people and for AI assistants. The docs even have a guide written for assistants."
         },
         {
-            t: 336,
+            t: 345,
             title: "Recap",
             text: "To sum up. A website comes from a template, at its own address. Files are routes. Pages are compiled when you save, and previewed live. New pages come from models. And pages render next to your data. API Maker. Build faster, spend smarter, deliver better."
         }

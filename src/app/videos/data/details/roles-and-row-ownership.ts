@@ -40,15 +40,15 @@ const DETAILS: VideoDetails = {
             title: "A hook for one application"
         },
         {
-            t: 276,
+            t: 278,
             title: "The best practices"
         },
         {
-            t: 314,
+            t: 317,
             title: "Built on standards"
         },
         {
-            t: 333,
+            t: 335,
             title: "Recap"
         }
     ],
@@ -109,25 +109,25 @@ const DETAILS: VideoDetails = {
             text: "A hook can also target one application. Open the post-hooks of orders, click Add Hook, and name it Status in words. Under Groups, pick Shop app. Now it runs only for API users in that group. Open the Code tab. It adds the status in words to each order, in g.res.output. Save it. In API Testing, pick the orders again, as Diya. Through the API user Default, the status stays a code: PAID."
         },
         {
-            t: 266,
+            t: 269,
             text: "Through the shop app, the same orders say: Paid, being packed. Each application gets its own behaviour, with no if in the code."
         },
         {
-            t: 276,
+            t: 279,
             title: "The best practices",
             text: "Here are the best practices. Keep token access by default. To share data publicly, use a small custom API. Use one API user for each application, small groups, and no broad flags. And lock down the group Default before production. Ask for a person token on every table that belongs to people, and add a row scope hook to it. Never open the users table through the generic APIs. Hash its passwords, and never select them."
         },
         {
-            t: 307,
+            t: 309,
             text: "A four oh one means: sign in again. A four oh three means: a permission is missing."
         },
         {
-            t: 315,
+            t: 317,
             title: "Built on standards",
             text: "Access lives in groups and hooks, not in handlers. The Security Report reads them, even hooks written by AI assistants. It flags a spread merge, a missing owner, or an API that slips past. And every rule is a file in Git, reviewed like code."
         },
         {
-            t: 333,
+            t: 336,
             title: "Recap",
             text: "To sum up. A role is a set of groups. Groups say which APIs, and a pre-hook says which rows. Use $and, never a spread, and fail closed. g.req.auth holds the application and the person. And a hook can target one application. API Maker. Build faster, spend smarter, deliver better."
         }

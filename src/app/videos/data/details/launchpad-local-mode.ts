@@ -7,7 +7,7 @@ const DETAILS: VideoDetails = {
         "Why API Maker v4: one native program, downloaded and checked",
         "Ports, resources, and the review before the start",
         "The start, step by step, and the dashboard",
-        "Services, databases, the license and the logs",
+        "Services, databases, the edition and the logs",
         "One folder for everything",
         "Closing the app, and if the app is killed"
     ],
@@ -41,27 +41,27 @@ const DETAILS: VideoDetails = {
             title: "Ports and resources"
         },
         {
-            t: 270,
+            t: 268,
             title: "The start, step by step"
         },
         {
-            t: 338,
+            t: 336,
             title: "The dashboard and the logs"
         },
         {
-            t: 430,
+            t: 419,
             title: "One folder for everything"
         },
         {
-            t: 457,
+            t: 445,
             title: "The same project in Full Docker"
         },
         {
-            t: 478,
+            t: 467,
             title: "Closing safely"
         },
         {
-            t: 523,
+            t: 512,
             title: "Recap"
         }
     ],
@@ -114,64 +114,64 @@ const DETAILS: VideoDetails = {
         },
         {
             t: 201,
-            text: "The build for this computer is downloaded, and runs as it comes. One port serves the APIs and the WebSockets. API Maker itself serves the admin panel. The code of your APIs still runs in eight languages, each in its own sandbox. And to switch to another version later, you make one choice in Project Settings."
+            text: "The build for this computer is downloaded, and runs as it comes. One port serves the APIs and the WebSockets. API Maker itself serves the admin panel. The code of your APIs, in JavaScript or TypeScript, still runs in its own sandbox. And to switch to another version later, you make one choice in Project Settings."
         },
         {
             t: 223,
             title: "Ports and resources",
-            text: "Next, ports and resources. Free ports were picked for you. With version four, one port serves the APIs and the WebSockets, and API Maker uses every core of this computer. If another program holds a port, it is flagged while you type, before anything starts. We go back to a free one. Now the review. It shows the project, Native, API Maker version four with its MongoDB and Redis, the license key for local runs, the ports, and the folder."
+            text: "Next, ports and resources. Free ports were picked for you. With version four, one port serves the APIs and the WebSockets, and API Maker uses every core of this computer. If another program holds a port, it is flagged while you type, before anything starts. We go back to a free one. Now the review. It shows the project, Native, API Maker with its MongoDB and Redis, no license key to enter, the ports, and the folder."
         },
         {
-            t: 255,
+            t: 254,
             text: "On a Mac, the first start downloads a few hundred megabytes. That is the build of API Maker, and the Linux agents of its sandboxes, then the images of MongoDB and Redis. Nothing is compiled."
         },
         {
-            t: 270,
+            t: 268,
             title: "The start, step by step",
             text: "Click Install and start. The task shows every step. Steps that wait for nothing run at the same time. The Docker images download while API Maker downloads. The configuration is written. Then MongoDB and Redis start, and the replica set that API Maker needs is made for you. Seconds later, API Maker runs, and so does its admin panel. How is version four installed? On npm, API Maker v4 is a small main package that names one package for each platform."
         },
         {
-            t: 306,
+            t: 303,
             text: "Launchpad downloads only what this computer needs. On a Mac, that is its build, and the Linux build for the same processor, for the agents of the sandboxes. Each file is checked against the hash that npm publishes. It is unpacked under releases, in the folder of its version. Then the program is asked for its version before it is used. So a build that does not run here is refused before anything changes."
         },
         {
-            t: 333,
+            t: 331,
             text: "The last two releases are kept, so going back needs no download."
         },
         {
-            t: 338,
+            t: 336,
             title: "The dashboard and the logs",
             text: "A few days later, here is the dashboard of Calm Home API. It is running, on version four, Native, as a native program. Here are the addresses: the admin panel, the API, and the WebSocket, on the port of the API. Here are the sign in details of the admin panel, the default users of a new installation. Change their passwords in the panel. Now the services. API Maker, with its APIs and WebSockets on one port, and its admin panel served by API Maker."
         },
         {
-            t: 371,
-            text: "Then MongoDB and Redis, each with its uptime, processor, and memory. Below are the databases of the project: PostgreSQL, MongoDB, and SQL Server. Each one starts with the project, or when needed. A new project starts with the license key for local runs. Every feature works, and API Maker answers only this computer and private networks. To serve anyone else, set your own key in Project Settings. Next to it is the activity of the project: created, installed, a database added, its instance created, and started."
+            t: 369,
+            text: "Then MongoDB and Redis, each with its uptime, processor, and memory. Below are the databases of the project: PostgreSQL, MongoDB, and MariaDB. Each one starts with the project, or when needed. API Maker is free and open source, and it needs no license key. Next to it is the activity of the project: created, installed, a database added, its instance created, and started. Logs shows every source in one place, live."
         },
         {
-            t: 409,
-            text: "Logs shows every source in one place, live. API Maker says how it started: its databases, its admin panel, and its WebSockets on the port of its APIs. Launchpad says what it did, like the install of version four, package by package, and each container, here the MongoDB of API Maker."
+            t: 400,
+            text: "API Maker says how it started: its databases, its admin panel, and its WebSockets on the port of its APIs. Launchpad says what it did, like the install of version four, package by package, and each container, here the MongoDB of API Maker."
         },
         {
-            t: 431,
+            t: 419,
             title: "One folder for everything",
-            text: "Everything lives in the folder you picked. The state of the project. API Maker, with its uploads, its license, and its releases. The configuration: the env file, the compose file, and the key of the replica set. The logs. And the data of every database. Docker only runs the containers. No data lives inside them, so deleting a container never deletes data."
+            text: "Everything lives in the folder you picked. The state of the project. API Maker, with its uploads and its releases. The configuration: the env file, the compose file, and the key of the replica set. The logs. And the data of every database. Docker only runs the containers. No data lives inside them, so deleting a container never deletes data."
         },
         {
-            t: 457,
+            t: 445,
             title: "The same project in Full Docker",
             text: "Here is the same project in Full Docker. The dashboard says so, and API Maker runs as its Linux build. Its card says it runs in Docker, with its processor and memory, on a small Debian image without Node.js, built on this computer. To switch, change one setting in Project Settings, while the project is stopped."
         },
         {
-            t: 479,
+            t: 467,
             title: "Closing safely",
             text: "Two projects are running. Closing the window stops every one of them at the same time: API Maker, its sandboxes, and every container of each folder. Then the app quits. And what if the app crashes, or is killed? Next to API Maker v4, the app starts its own small watchdog. Once the app is gone, the watchdog stops API Maker, removes its sandboxes, and stops the containers of the folder."
         },
         {
-            t: 508,
+            t: 497,
             text: "In Full Docker, the app writes a heartbeat every five seconds. After a minute without one, the API Maker container stops the project itself. And the next time you open the folder, anything left over is stopped."
         },
         {
-            t: 524,
+            t: 512,
             title: "Recap",
             text: "To sum up. One folder holds a whole project. API Maker v4 is one native program, downloaded and checked, without Node.js. Native or Full Docker are both drawn before you choose. The start runs what it can at the same time. And nothing is left running when you close. API Maker. Build faster. Spend smarter. Deliver better."
         }

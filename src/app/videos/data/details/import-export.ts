@@ -40,35 +40,35 @@ const DETAILS: VideoDetails = {
             title: "MariaDB"
         },
         {
-            t: 290,
+            t: 292,
             title: "SQL Server"
         },
         {
-            t: 324,
+            t: 326,
             title: "Oracle"
         },
         {
-            t: 364,
+            t: 366,
             title: "Six engines"
         },
         {
-            t: 376,
+            t: 379,
             title: "An import, table by table"
         },
         {
-            t: 456,
+            t: 459,
             title: "A copy into a new database"
         },
         {
-            t: 484,
+            t: 487,
             title: "Jobs and programs"
         },
         {
-            t: 539,
+            t: 542,
             title: "Safe by default"
         },
         {
-            t: 560,
+            t: 563,
             title: "Recap"
         }
     ],
@@ -141,54 +141,54 @@ const DETAILS: VideoDetails = {
             text: "Now MariaDB. Pick mariadb, then marketing, and Export Database. MariaDB publishes no client for a Mac, so the MySQL client works in its place, and the dialog says so. On most Linux servers, it is mariadb-dump. Click Export, and the script is ready."
         },
         {
-            t: 291,
+            t: 294,
             title: "SQL Server",
-            text: "Now SQL Server. Pick sqlserver, then warehouse, and Export Database. You get a bacpac of SqlPackage, with the schema and the data, or a T-SQL script written by the server itself, with the tables, their rows, and their foreign keys. Microsoft publishes SqlPackage for x86 servers, so on an ARM server, you get the script. Click Export. It is done."
+            text: "Now SQL Server. Pick sqlserver, then warehouse, and Export Database. You get a bacpac of SqlPackage, with the schema and the data, or a T-SQL script written by the server itself, with the tables, their rows, and their foreign keys. Microsoft publishes SqlPackage for x86 servers, so on an ARM server, you get the script. Click Export."
         },
         {
             t: 325,
             title: "Oracle",
-            text: "Now Oracle. Pick oracle, then the schema HR, and Export Schema. Data Pump runs inside the database itself, so there is no program on the server. It uses one moment: every table as it was when the export started. You can pick a dump that an older Oracle reads, workers, and the directory object. Click Export, and the Data Pump file comes back from the database."
+            text: "It is done. Now Oracle. Pick oracle, then the schema HR, and Export Schema. Data Pump runs inside the database itself, so there is no program on the server. It uses one moment: every table as it was when the export started. You can pick a dump that an older Oracle reads, workers, and the directory object. Click Export, and the Data Pump file comes back from the database."
         },
         {
-            t: 364,
+            t: 367,
             title: "Six engines",
             text: "Six engines, each with its own program, its own file forms, and its own options. Every file can be restored by hand with that program, without API Maker. Nothing is locked in."
         },
         {
-            t: 377,
+            t: 379,
             title: "An import, table by table",
             text: "Now an import. This morning, catalog was exported. Since then, three reviews were deleted by mistake, and a customer wrote a new one. The file of this morning has the three reviews, but not the new one. Click Import into Database. Pick the file of this morning. It is sent at once, in pieces, and read. You see what it holds: an export of the panel, from mongodb, made with mongodump, its size, its SHA-256, and its four collections."
         },
         {
-            t: 411,
+            t: 414,
             text: "Then it is compared with the database of now. Each collection of the file sits beside the collection of today. reviews changed, because its documents differ. The others are the same. A table can also be new, or exist only now. For each one, you choose. Replace makes the table the same as the file. Merge adds the rows of the file that are not there. Or Keep, or Remove."
         },
         {
-            t: 439,
+            t: 441,
             text: "Pick nothing, then Merge for reviews. The three lost reviews come back, and the new one stays. Click Import. Say yes. Then each chosen table is counted again. reviews has its three reviews back, and the new one."
         },
         {
-            t: 457,
+            t: 459,
             title: "A copy into a new database",
             text: "To look at a file without touching anything, import it into a new database. Take the export of crm, pick it, and import it into crm_review, a new database made by the import. Every table is new, so Everything takes them all. Click Import, say yes, and crm_review sits beside crm."
         },
         {
-            t: 486,
+            t: 488,
             title: "Jobs and programs",
             text: "Import & Export Jobs lists every export and import of the instance, newest first, with its file, and until when it stays. Two jobs run at a time on each server, and the others wait for their turn. Tick some, and remove two, with their files, or Clear all. Open Sandbox Settings, and Import & Export Tools. There is one row for each program, with its publisher. You see the versions that your account keeps on every server."
         },
         {
-            t: 519,
+            t: 521,
             text: "Here, it is an older PostgreSQL client, for the older PostgreSQL of Calm Home. The jobs run it, or Automatic, which is the version most compatible with each database, installed the first time a job needs it. This server says what it runs now, found by itself. And you set how long the files of the jobs stay."
         },
         {
-            t: 540,
+            t: 542,
             title: "Safe by default",
             text: "The passwords of the instances never go on a command line. The programs read them from files that only the server can read, removed when the job ends, and hidden in the logs. A download link opens for fifteen minutes. And an import that replaces or removes data asks for the name of the database first."
         },
         {
-            t: 560,
+            t: 563,
             title: "Recap",
             text: "To sum up. You export and import from the three dots of every card. The own programs of each database are installed for you. Six engines each have their file forms and options. Imports are compared with the database of now, table by table. And you see the jobs, and the programs on Sandbox Settings. API Maker. Build faster, spend smarter, deliver better."
         }

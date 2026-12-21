@@ -24,47 +24,47 @@ const DETAILS: VideoDetails = {
             title: "The switch and a run"
         },
         {
-            t: 104,
+            t: 101,
             title: "The report"
         },
         {
-            t: 122,
+            t: 120,
             title: "The lines of a file"
         },
         {
-            t: 174,
+            t: 172,
             title: "Two tests for the red lines"
         },
         {
-            t: 196,
+            t: 193,
             title: "Python and its utility classes"
         },
         {
-            t: 224,
+            t: 222,
             title: "Eight languages"
         },
         {
-            t: 255,
+            t: 252,
             title: "Clear coverage"
         },
         {
-            t: 267,
+            t: 265,
             title: "npm run test"
         },
         {
-            t: 288,
+            t: 286,
             title: "In CI"
         },
         {
-            t: 312,
+            t: 310,
             title: "Good to know"
         },
         {
-            t: 336,
+            t: 334,
             title: "Best practices"
         },
         {
-            t: 357,
+            t: 356,
             title: "Recap"
         }
     ],
@@ -97,68 +97,64 @@ const DETAILS: VideoDetails = {
         {
             t: 75,
             title: "The switch and a run",
-            text: "Test Cases is on the dashboard. Delivery Fee, a custom API of Calm Home, has a test case with two tests. At the bottom of the list is a switch: Collect the code coverage. It is on by default for the runs of this browser, and it slows a run a little. The test case runs Delivery Fee twice: first a parcel of two kilos, then one of ten, both in the city."
+            text: "Delivery Fee, a custom API of Calm Home, has a test case with two tests. At the bottom of the list is a switch: Collect the code coverage. It is on by default for the runs of this browser, and it slows a run a little. The test case runs Delivery Fee twice: first a parcel of two kilos, then one of ten, both in the city. Click Run. Two of two pass."
         },
         {
             t: 101,
-            text: "Click Run. Two of two pass."
-        },
-        {
-            t: 104,
             title: "The report",
             text: "Open the Coverage tab of the run. Most of the lines ran, but not all. There are three files: the custom API Delivery Fee, the utility class pricing slash Rates that it uses, and the test case itself. The lowest comes first, so what needs a test is at the top."
         },
         {
-            t: 123,
+            t: 120,
             title: "The lines of a file",
             text: "Here is Delivery Fee, line by line. Green shows the lines that ran. Red shows the lines no test reached. Lines eight and nine were missed, where a parcel without a weight is refused. So were twelve and thirteen, where express doubles the fee. A line without a mark holds no code. And next, in pricing slash Rates, the rate of the country never ran either. Here is how lines of TypeScript are counted."
         },
         {
-            t: 153,
+            t: 151,
             text: "A test run starts the V8 profiler in the sandbox of the account. The code is compiled again, with a counter on every block. And each count goes back to its line of TypeScript, through the source map. Counting starts with the run, and stops when it ends. The code that serves your API is never changed."
         },
         {
-            t: 175,
+            t: 173,
             title: "Two tests for the red lines",
             text: "Back to the test case. We add two tests for the red lines: an express parcel to the country, which costs twice as much, and a parcel of zero kilos, which is refused. Save, and Run. Four of four pass. Every file is at one hundred percent, so every line ran."
         },
         {
-            t: 197,
+            t: 195,
             title: "Python and its utility classes",
             text: "Loyalty Points is a custom API written in Python. It takes the tier of a customer from loyalty slash Tiers, a Python utility class, and its test case is in Python too. Click Run all. Six of six pass. There are six files, each with the badge of its language. In Tiers, in Python, all lines ran. And then, in Loyalty Points, the refusal of an order without a total never ran."
         },
         {
-            t: 225,
+            t: 223,
             title: "Eight languages",
             text: "Every language counts its own lines, in a build made for the test run. TypeScript uses the V8 profiler and the source map. Python uses sys dot monitoring. Go uses go tool cover. PHP, C sharp, and Rust use a counter before each statement. Java and Kotlin use counters written into their compiled classes. Custom APIs, test cases, and utility classes, in all eight languages, go into one report."
         },
         {
-            t: 255,
+            t: 253,
             title: "Clear coverage",
             text: "Clear coverage removes the coverage of the last run, but its results stay. Clear results removes both. The last run is kept for thirty days, so the page shows it again after a reload."
         },
         {
-            t: 268,
+            t: 266,
             title: "npm run test",
             text: "In the folder of the local client, npm run test runs the same tests on the server, and prints the coverage of every file. It writes coverage slash lcov dot info, with the paths of your files. Then Coverage Gutters in VS Code, or Show Coverage Data in WebStorm, mark the lines in your editor."
         },
         {
-            t: 289,
+            t: 287,
             title: "In CI",
             text: "For CI, a run is one call: POST run, with coverage set to true. The answer holds the results, and the coverage of every file, with its totals. npm run test exits with zero when everything passed. It also writes coverage-summary dot json, in the shape that istanbul uses, so a job can require a minimum coverage."
         },
         {
-            t: 313,
+            t: 311,
             title: "Good to know",
             text: "Good to know. A sandbox on Bun has no profiler. The run says so, and counts no TypeScript. Java and Kotlin count their lines on JDK twenty four and later. Hooks, events, and schedulers that ran during the tests are named in a warning, but not counted. And a very large report keeps only its totals, until the next run."
         },
         {
-            t: 336,
+            t: 334,
             title: "Best practices",
             text: "Here are the best practices. Read the red lines, not only the percentage. Each one is a case that no test checks. Mock g dot sys to reach the error paths. Keep coverage on in CI, with a minimum. And run the tests after every change. The next run shows what the change left untested."
         },
         {
-            t: 358,
+            t: 356,
             title: "Recap",
             text: "To sum up. With one switch, every run of the test cases counts its lines. The report lists every file: the test cases, the custom APIs they ran, and the utility classes they used. Red lines show what no test reached. Eight languages are each counted in their own way. And npm run test brings it to your editor, and to CI. API Maker. Build faster, spend smarter, deliver better."
         }

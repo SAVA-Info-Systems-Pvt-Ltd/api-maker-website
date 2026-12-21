@@ -57,11 +57,11 @@ const DETAILS: VideoDetails = {
             title: "Root settings"
         },
         {
-            t: 445,
+            t: 444,
             title: "Best practices"
         },
         {
-            t: 468,
+            t: 467,
             title: "Recap"
         }
     ],
@@ -153,15 +153,15 @@ const DETAILS: VideoDetails = {
         {
             t: 424,
             title: "Root settings",
-            text: "The root user owns the settings of every token. From its dashboard, open Deployment Settings, the Security card, and Your APIs. Here you set the secret that signs every token, tokens accepted across admin accounts, how long they last, the refresh, the issuer, and the algorithm."
+            text: "The root user owns the settings of every token. Open Deployment Settings, the Security card, and Your APIs. Here you set the secret that signs every token, tokens accepted across admin accounts, how long they last, the refresh, the issuer, and the algorithm."
         },
         {
-            t: 446,
+            t: 445,
             title: "Best practices",
             text: "Here are some best practices. Hash passwords in the schema. Put a condition on every provider, so blocking someone is one update. Keep tokens short, and refresh them. Put display data in the token, never secrets. A custom validator must check a signature, not only read the token. And give roles with a groups column."
         },
         {
-            t: 468,
+            t: 467,
             title: "Recap",
             text: "That was auth providers. A DB token generator over your own table. Hashed passwords, and tokens that are signed and refreshed. An API that asks for a person, with one setting. Your own sign in code, and single sign on. API Maker. Build faster. Spend smarter. Deliver better."
         }

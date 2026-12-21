@@ -20,35 +20,35 @@ const DETAILS: VideoDetails = {
             title: "Making a webhook"
         },
         {
-            t: 122,
+            t: 120,
             title: "Who may call it"
         },
         {
-            t: 145,
+            t: 143,
             title: "How to call it"
         },
         {
-            t: 170,
+            t: 168,
             title: "Out of git"
         },
         {
-            t: 193,
+            t: 191,
             title: "A dry run"
         },
         {
-            t: 211,
+            t: 209,
             title: "The real call"
         },
         {
-            t: 267,
+            t: 265,
             title: "Refused calls"
         },
         {
-            t: 291,
+            t: 289,
             title: "Good habits"
         },
         {
-            t: 311,
+            t: 308,
             title: "Recap"
         }
     ],
@@ -77,57 +77,57 @@ const DETAILS: VideoDetails = {
         {
             t: 53,
             title: "Making a webhook",
-            text: "Webhooks live with the other ways to change the engine. On the dashboard, under Operations, open Upgrade Engine. At the top are the two ways you may know already: a bundle, or a version from npm. Below them is the third way: upgrade or downgrade by API. There is no webhook yet, and three steps say what one does. An address that can replace your engine must be protected, so a webhook is made of three values."
+            text: "Webhooks live with the other ways to change the engine. Open Upgrade Engine. At the top are the two ways you may know already: a bundle, or a version from npm. Below them is the third way: upgrade or downgrade by API. There is no webhook yet, and three steps say what one does. An address that can replace your engine must be protected, so a webhook is made of three values."
         },
         {
-            t: 83,
+            t: 81,
             text: "Click New webhook. API Maker fills them in with random values. Keep them, or type your own. First, a name, so you know later who calls it. The hook URL is the last part of the address. The access token says which webhook is called. And the secret proves that the caller is allowed to use it. The secret deserves a moment, because you see it only once. Show it, and copy it now."
         },
         {
-            t: 111,
+            t: 109,
             text: "Once it is saved, it is kept encrypted. It can only be replaced, never read back. The final URL is what your pipeline calls, with a POST."
         },
         {
-            t: 122,
+            t: 120,
             title: "Who may call it",
             text: "Next, you decide what a call can do. Allow downgrades lets a pipeline go back to an older version. Turn it off, and an older version is refused. Active stops every call at once, without removing anything. And when you list addresses, only those callers get an answer. So we add the address of our pipeline, and we keep it."
         },
         {
-            t: 144,
+            t: 142,
             title: "How to call it",
             text: "Save it. Now, how does the pipeline call it? The row answers at a glance: who can call it, whether it downgrades, and its last call. Open it, and the page writes the call for you, with the address and the token filled in. Only the secret is left for you to add. A second call asks how it is going. And the whole step is ready to paste into a pipeline."
         },
         {
-            t: 171,
+            t: 168,
             title: "Out of git",
             text: "You may wonder why this is not in your repository, since almost everything else is. A repository travels: to other environments, to every developer, and to anyone who can read it. An address that can replace the engine should not travel with it. So a webhook is never part of a commit, a pull, or a push. Each installation makes its own, and it stays there."
         },
         {
-            t: 193,
+            t: 191,
             title: "A dry run",
             text: "Before the first real call, you want to know that it would work, without any risk. That is what dry run is for. API Maker checks all of it: the credentials, the address, the version, and which way it goes. Then it says what it would do, and it installs nothing."
         },
         {
-            t: 211,
+            t: 209,
             title: "The real call",
             text: "Now the real one. It is the same call, without dry run. It answers at once, with the name of the run, because a deployment takes longer than most proxies wait. From there, a second call asks how it is going. It says running, while the servers download and install it. Then it says restarting, until each server answers on the new version. A call may find nobody for a moment, so ask again."
         },
         {
-            t: 238,
+            t: 236,
             text: "And then it says done. And what if the new version does not start? Underneath, each server does what the page does. It downloads the package for its own machine, and checks it. It unpacks it next to the running version. It checks that the program starts. The new version takes its place. And if it cannot start, the server goes back to the version it ran before. The status then says failed, and why."
         },
         {
-            t: 267,
+            t: 265,
             title: "Refused calls",
             text: "An address on the internet gets calls you did not plan, so you want to see them. Every call is listed, even refused ones, with the address it came from. Here is our dry run. Here is an older version, while downgrades are off. Here is a caller who is not on the list. And here is a wrong secret. Each one says why it was refused, and nothing was installed."
         },
         {
-            t: 291,
+            t: 289,
             title: "Good habits",
             text: "Here are a few good habits. Keep the secret in the secrets of your pipeline, never in its code. Make one webhook for each pipeline, so you can switch one off alone. List the addresses that can call it. And on production, keep downgrades off, unless going back is the job of that pipeline."
         },
         {
-            t: 311,
+            t: 309,
             title: "Recap",
             text: "To sum up. A webhook is an address, a token, and a secret, kept on your server and out of Git. A call with a version is answered at once. A second call says how it is going. A server that cannot start goes back by itself. And every call is listed, even refused ones. API Maker. Build faster, spend smarter, deliver better."
         }

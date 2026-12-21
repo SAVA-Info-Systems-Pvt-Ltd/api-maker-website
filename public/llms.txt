@@ -173,7 +173,7 @@ Microservices on one API Maker installation: each service is an admin account wi
 Every feature on video, on the real admin panel with real data, each with chapters and a transcript: https://apimaker.dev/videos
 
 - [Start here: what API Maker is, and how to install it](https://apimaker.dev/videos/playlists/start-here): 8 videos. New to API Maker? Start here: what it is and how it works, the whole product in one demo, and how to install it, on your computer with Launchpad or on your own server. Then your first API, called from a web or mobile app, and a tour of the admin panel.
-- [API Maker v4: the complete course](https://apimaker.dev/videos/playlists/complete-course): 73 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you need.
+- [API Maker v4: the complete course](https://apimaker.dev/videos/playlists/complete-course): 74 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you need.
 - [Databases, schemas and migrations](https://apimaker.dev/videos/playlists/databases): 7 videos. Connect your databases; create databases and tables in the panel; vectors, JSON, bytes, shapes and intervals as plain JSON; schemas checked on every write; encryption, ids and concurrency; relations and the ER diagram; migrations that run once in every environment.
 - [Generated REST APIs: read, write and relations](https://apimaker.dev/videos/playlists/generated-apis): 9 videos. The APIs every table gets without code: one query language for every database, writes, master save, deep populate, virtual fields, find and join, and request headers that shape every answer.
 - [Custom APIs and your own code](https://apimaker.dev/videos/playlists/custom-apis): 7 videos. Your logic as live APIs: your first custom API, one standard for errors and validation, hidden gems from uploads to caching, hooks before and after every API, system APIs, utility classes and process initializers, and sandboxes of its own for a heavy API.
@@ -202,7 +202,7 @@ API Maker Enterprise is the open source API Maker with more features and support
 
 - [API Maker Enterprise](https://apimaker.dev/enterprise): everything it adds, and how to get it
 - [API Maker vs API Maker Enterprise](https://apimaker.dev/enterprise/compare): the two editions, row by row
-- [Videos of API Maker Enterprise](https://apimaker.dev/enterprise/videos): 20 videos, 2 h 50 min, each with chapters and a transcript
+- [Videos of API Maker Enterprise](https://apimaker.dev/enterprise/videos): 20 videos, 2 h 49 min, each with chapters and a transcript
 - [AI Assistant](https://apimaker.dev/ai-assistant): A chat in the admin panel that reads your account, builds and tests what you ask, and asks before risky steps.
 - [AI Engineer](https://apimaker.dev/enterprise#ai-engineer): Takes the tickets of your bug tracker or your sheet one at a time, fixes the code, tests the fix and writes the result on the ticket.
 - [AI MCP Server](https://apimaker.dev/ai-mcp-server): Claude, ChatGPT, Cursor, Lovable and Bolt work in your account, with the rights you choose and your yes before risky steps.

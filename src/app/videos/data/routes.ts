@@ -94,7 +94,8 @@ export const VIDEO_SLUGS: string[] = [
     "launchpad-day-two",
     "native-languages",
     "upgrade-from-v3",
-    "move-a-v3-server-with-launchpad"
+    "move-a-v3-server-with-launchpad",
+    "midday-on-api-maker"
 ];
 
 export const PLAYLIST_SLUGS: string[] = [

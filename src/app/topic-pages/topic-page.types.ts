@@ -239,6 +239,7 @@ export interface TopicPage {
     actions: TopicAction[];
     sections: TopicSection[];
     video?: VideoEntry;
+    videoSub?: string;                          // the line under « Watch it » ; « On the real admin panel, with real data. » when missing
     faqs?: { q: string; a: string }[];
     sources?: { label: string; url: string }[];
     related: TopicLink[];

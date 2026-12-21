@@ -33,23 +33,23 @@ const DETAILS: VideoDetails = {
             title: "Every other language"
         },
         {
-            t: 228,
+            t: 231,
             title: "The native process"
         },
         {
-            t: 245,
+            t: 248,
             title: "How it works"
         },
         {
-            t: 271,
+            t: 274,
             title: "Safe by design"
         },
         {
-            t: 295,
+            t: 298,
             title: "Good to know"
         },
         {
-            t: 313,
+            t: 317,
             title: "Recap"
         }
     ],
@@ -106,31 +106,31 @@ const DETAILS: VideoDetails = {
             text: "The same tab debugs every language that API Maker runs. Each one does the same small sum: forty, sixty, and fifty, with a breakpoint where the total is one hundred and fifty. First, Bun. Set a breakpoint, and Send. It stops, with the total in the variables. Continue. Now Python, through debugpy. The same breakpoint gives the same stop. Continue. Now PHP, through Xdebug. Set a breakpoint. It stops, with dollar total."
         },
         {
-            t: 185,
+            t: 187,
             text: "Continue. Now C#, through netcoredbg. Set a breakpoint. It stops. Continue. Now Go, through Delve. Set a breakpoint. It stops. Continue. Now Rust, through LLDB. Set a breakpoint. It stops. Continue. Now Java, through the debugger of the JVM. Set a breakpoint. It stops. Continue. And Kotlin, on the same JVM. Set a breakpoint. It stops. Continue."
         },
         {
-            t: 229,
+            t: 233,
             title: "The native process",
             text: "And now TypeScript on the native process. The code runs on the server machine, for the lowest delay, not in a sandbox. Set a breakpoint, and Send. It stops the same way. Continue."
         },
         {
-            t: 246,
+            t: 249,
             title: "How it works",
             text: "Behind the tab, each language keeps its own engine: the inspector of Node.js and Bun, debugpy, Xdebug, netcoredbg, Delve, LLDB, and the debugger of the JVM. The server speaks to each of them, and the panel speaks to the server. So you get one tab, and the same keys, F5, F10, and F11, in every language."
         },
         {
-            t: 271,
+            t: 275,
             title: "Safe by design",
             text: "And it is safe by design. No debug port is open on the network. Only the server reaches the engines, through the agent of the runner. What the debugger shows travels inside the encrypted channel of the admin panel. And a run stops only when it asks for the debugger, on an account that is debugging. So the calls of your users never wait at a breakpoint."
         },
         {
-            t: 295,
+            t: 299,
             title: "Good to know",
             text: "Good to know. Hooks, schedulers, and utility classes stop at their breakpoints too. Other callers ask for the debugger with the header x-am-run-in-debugger. A paused request can wait up to an hour. And a debug runner that nobody uses goes away by itself."
         },
         {
-            t: 314,
+            t: 317,
             title: "Recap",
             text: "To sum up. One switch turns debugging on. A click sets a breakpoint, in every language. The Debug tab shows where it stopped, the variables, the console, watch, and the call stack. It works in sandboxes, and on the native process. And no port is open, because only the server reaches the engines. API Maker. Build faster, spend smarter, deliver better."
         }

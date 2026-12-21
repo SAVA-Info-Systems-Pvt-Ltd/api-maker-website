@@ -36,7 +36,7 @@ const DETAILS: VideoDetails = {
             title: "A write drops it"
         },
         {
-            t: 210,
+            t: 211,
             title: "Resets from code and headers"
         },
         {
@@ -48,11 +48,11 @@ const DETAILS: VideoDetails = {
             title: "What to know"
         },
         {
-            t: 281,
+            t: 282,
             title: "Built on standards"
         },
         {
-            t: 296,
+            t: 297,
             title: "Recap"
         }
     ],
@@ -91,11 +91,11 @@ const DETAILS: VideoDetails = {
             text: "In API Testing, pick Get all of order_events, with a find for one request id. The table has no index for it. Send. It takes over a hundred milliseconds, from the database. The bar says api. Send it again. Now it takes a few milliseconds, and the bar says cache. From a terminal, the response header x-am-data-source tells where each answer came from. The first read takes over a hundred milliseconds, from the database."
         },
         {
-            t: 122,
+            t: 123,
             text: "The next reads take about a millisecond, from Redis. That is about a hundred times faster, and the database did nothing."
         },
         {
-            t: 132,
+            t: 133,
             title: "The answer in Redis",
             text: "The Redis Dashboard shows what is kept. Click Expand all. You see the key of the account, then instance API, mysql, sales, and order_events. The answer is kept as it was sent, for two hours by default, and the timer counts down. A second key keeps its status and its content type. The key is the table, plus a hash of the request. This hash includes the API user, and the tokens of the person who asks."
         },
@@ -104,7 +104,7 @@ const DETAILS: VideoDetails = {
             text: "It includes the headers that change an answer, and the query, the body, and the parameters. So two callers with different rights never share an answer, and each tenant has its own."
         },
         {
-            t: 174,
+            t: 175,
             title: "A write drops it",
             text: "Now the order is delivered. Among the APIs of the table, pick Update by id. Give the id, five hundred thousand, and in the body, set event type to DELIVERED. Send. Every cached answer of order_events is cleared. Now we send the same read. It comes from the database again, and it says DELIVERED. The next one comes from the cache again."
         },
@@ -114,22 +114,22 @@ const DETAILS: VideoDetails = {
             text: "Sometimes data changes outside API Maker, for example with an import, or a job in the database. One line of code resets a table: g dot sys dot cache dot resetCacheDB, or the system API it calls. A caller can also ask for a fresh answer, with the header x-am-cache-control set to reset_cache. From the terminal, the next read goes to the database, and it is kept again."
         },
         {
-            t: 239,
+            t: 240,
             title: "Custom APIs",
             text: "A custom API is cached the same way, for each body, query, and caller. resetCacheOnModificationOf names the tables whose writes clear its answers. Here, the orders report forgets its answers when order_events changes."
         },
         {
-            t: 256,
+            t: 257,
             title: "What to know",
             text: "Good to know. A cached answer runs no hook. A hook that limits rows to the caller still holds, because the caller is part of the key. Answers longer than a limit are not kept, and every answer expires after two hours. Both are in the settings. The Redis is the external Redis that the root user sets in Deployment Settings. Every server shares it."
         },
         {
-            t: 281,
+            t: 282,
             title: "Built on standards",
             text: "The setting is a file in Git, next to the table. No API has cache code in it, so nothing forgets to clear the cache. And one rule holds for every API of the table: a read is cached, and a write clears it."
         },
         {
-            t: 297,
+            t: 298,
             title: "Recap",
             text: "To sum up. Caching is one setting. A repeated read answers in about a millisecond. The key keeps callers and tenants apart. Every write clears the cached answers of its table. And code or a header resets them when data changes outside. API Maker. Build faster, spend smarter, deliver better."
         }

@@ -48,7 +48,7 @@ const DETAILS: VideoDetails = {
             title: "Good to know"
         },
         {
-            t: 379,
+            t: 380,
             title: "Built on standards"
         },
         {
@@ -117,16 +117,16 @@ const DETAILS: VideoDetails = {
             text: "The hook of the API ran first, then the hook of the table. Now open Test Hooks. Pick a version, and one hook. You see its code. You can change it here, and try it without saving. Send. Only the hook ran. There is no API, so there are no rows, and data is null. Its log line says zero rows."
         },
         {
-            t: 294,
+            t: 295,
             title: "A loop, stopped",
             text: "Here is one last hook, with a mistake. Customer count adds the total count to every answer of customers. It asks for the count with skipHookRunning set to false. So the hooks of the count run too, and this hook is one of them. It also has no isApiRequestFromUser check. So it would count, and count again, for ever. Open API Testing. Pick postgres, then crm, then customers, and Get all."
         },
         {
-            t: 333,
+            t: 334,
             text: "Send. The answer is five hundred. The same count was called again while the first one was still running. The error says: duplicate API calls or cycle detected, with the list of calls. The rows of Get all are kept, and the loop stops at its second turn."
         },
         {
-            t: 352,
+            t: 353,
             title: "Good to know",
             text: "Good to know. When a pre hook returns a value, that value is the answer, in place of the API. A hook that throws refuses the call. Calls from your own code skip hooks, unless skipHookRunning is false. Active turns a hook off, and Groups run it for some applications only. An answer from the cache runs no hook. And an API and all its hooks use one language."
         },
@@ -136,7 +136,7 @@ const DETAILS: VideoDetails = {
             text: "A rule lives in one place, for every API of a database or a table, today and tomorrow. The logs say what each hook did, in the order it ran. So an endpoint written by an AI assistant gets the same limits and the same hidden fields, without knowing about them."
         },
         {
-            t: 397,
+            t: 398,
             title: "Recap",
             text: "To sum up. There are four levels, before and after the API. One hook can hold a rule for a whole database. Post hooks change answers after the API. Test Hooks tries a hook alone. And API Maker stops loops. API Maker. Build faster, spend smarter, deliver better."
         }

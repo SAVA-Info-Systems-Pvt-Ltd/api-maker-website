@@ -3,14 +3,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
     <url>
         <loc>https://apimaker.dev/videos/trailer</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/trailer.webp</video:thumbnail_loc>
             <video:title>API Maker v4: Months of Backend Work, Done in Minutes</video:title>
-            <video:description>Months of backend work. What if it took minutes? In under a minute: connect six databases and every table answers APIs, design tables in the panel, read across engines in one call, write your logic in eight languages, and get security, realtime, caching and websites built in, on a Rust core.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/2JifHPAGRmo</video:player_loc>
-            <video:duration>87</video:duration>
-            <video:publication_date>2026-12-09T16:17:26+00:00</video:publication_date>
+            <video:description>Months of backend work. What if it took minutes? In under a minute: connect PostgreSQL, MySQL, MariaDB or MongoDB and every table answers APIs, design tables in the panel, write your logic in TypeScript or JavaScript, and get security, realtime, caching and websites built in, on a Rust core. Free and open source, on your own server.</video:description>
+            <video:player_loc>https://www.youtube.com/embed/_Gz9Y_jK4bs</video:player_loc>
+            <video:duration>85</video:duration>
+            <video:publication_date>2026-12-21T03:00:47+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -24,18 +24,19 @@
             <video:tag>MongoDB API</video:tag>
             <video:tag>PostgreSQL API</video:tag>
             <video:tag>Rust backend</video:tag>
+            <video:tag>open source backend</video:tag>
         </video:video>
     </url>
     <url>
         <loc>https://apimaker.dev/videos/what-is-api-maker</loc>
-        <lastmod>2026-11-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/what-is-api-maker.webp</video:thumbnail_loc>
-            <video:title>What Is API Maker? The Backend Engine for the AI Era</video:title>
-            <video:description>Building a backend still takes months: hand-written APIs, security gaps, slow and expensive servers. API Maker connects MongoDB, MySQL, PostgreSQL, SQL Server, Oracle or MariaDB and gives every table about thirty secure REST APIs at once, so your team, or your AI assistant, writes only the business logic.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/sUw7Ex485hM</video:player_loc>
-            <video:duration>111</video:duration>
-            <video:publication_date>2026-11-11T08:51:46+00:00</video:publication_date>
+            <video:title>What Is API Maker? The Open Source Backend Engine for the AI Era</video:title>
+            <video:description>Building a backend still takes months: hand-written APIs, security gaps, slow and expensive servers. API Maker, free and open source, connects PostgreSQL, MySQL, MariaDB or MongoDB and gives every table about thirty secure REST APIs at once, so your team, or your AI assistant, writes only the business logic.</video:description>
+            <video:player_loc>https://www.youtube.com/embed/_c0d2ugXzuY</video:player_loc>
+            <video:duration>114</video:duration>
+            <video:publication_date>2026-12-21T03:00:56+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -48,18 +49,19 @@
             <video:tag>REST API generator</video:tag>
             <video:tag>instant API from database</video:tag>
             <video:tag>AI era backend</video:tag>
+            <video:tag>open source backend</video:tag>
         </video:video>
     </url>
     <url>
         <loc>https://apimaker.dev/videos/full-demo</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/full-demo.webp</video:thumbnail_loc>
             <video:title>API Maker Demo: From Install to APIs Across Six Databases</video:title>
-            <video:description>The tour of the first API Maker demo, recorded again on API Maker v4. Install it with Launchpad, open the dashboard, connect a database and get the APIs of every table, read across six databases in one call, filter and save across engines, write a custom API and see where it spends its time, then the IDE and debugger, schedulers and WebSockets, websites rendered on the server, Index Maker, analytics, a Git pull on every server and engine upgrades.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/aMwUbqIfjNA</video:player_loc>
-            <video:duration>892</video:duration>
-            <video:publication_date>2026-12-09T09:02:00+00:00</video:publication_date>
+            <video:description>The tour of the first API Maker demo, recorded again on API Maker v4. Install it with Launchpad, open the admin panel, connect a database and get the APIs of every table, read across six databases in one call, filter and save across engines, write a custom API and see where it spends its time, then the IDE and debugger, schedulers and WebSockets, websites rendered on the server, Index Maker, analytics, a Git pull on every server and engine upgrades.</video:description>
+            <video:player_loc>https://www.youtube.com/embed/4mZqP9M3nhA</video:player_loc>
+            <video:duration>871</video:duration>
+            <video:publication_date>2026-12-21T03:02:29+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -77,14 +79,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/how-api-maker-works</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/how-api-maker-works.webp</video:thumbnail_loc>
             <video:title>How API Maker Works: The Life of a Request, from Your App to Your Data</video:title>
             <video:description>How API Maker works, in six minutes: the life of one request through Caddy, the token and groups, your hooks, the API and one envelope. Then the four families of APIs, the two tokens and their gates, where your code runs in eight languages, the servers, what a save does and why everything is in git.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/Ni6BP-w4CsA</video:player_loc>
-            <video:duration>443</video:duration>
-            <video:publication_date>2026-12-10T23:55:08+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/SA2tQnDWoEw</video:player_loc>
+            <video:duration>442</video:duration>
+            <video:publication_date>2026-12-21T03:03:29+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -100,14 +102,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/launchpad-local-mode</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/launchpad-local-mode.webp</video:thumbnail_loc>
             <video:title>Run API Maker on Your Computer with Launchpad, in One Click</video:title>
             <video:description>API Maker Launchpad is a desktop app that runs API Maker on your computer. Pick a folder: it installs API Maker v4, its MongoDB and Redis, and your databases. One click starts everything, a watchdog stands by, and closing the app stops it all, with nothing left running.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/AMDUcOfjpBE</video:player_loc>
-            <video:duration>564</video:duration>
-            <video:publication_date>2026-12-09T07:53:23+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/_ox6ZzgIH40</video:player_loc>
+            <video:duration>552</video:duration>
+            <video:publication_date>2026-12-21T03:03:54+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -122,14 +124,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/install-on-ubuntu</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/install-on-ubuntu.webp</video:thumbnail_loc>
             <video:title>Install API Maker v4 on Ubuntu with One Command</video:title>
             <video:description>One command on a fresh Ubuntu server installs API Maker version four, without a single question: Docker for the sandboxes of your code, Redis, the Oracle client, API Maker run by systemd, and its own web server in front, with HTTPS. Its settings are variables of the environment; upgrades come from the admin panel; more servers come from API Maker Launchpad.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/C8NO8yrG8fw</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/vAZn-5s56ms</video:player_loc>
             <video:duration>282</video:duration>
-            <video:publication_date>2026-12-11T10:49:16+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:05:14+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -145,14 +147,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/first-api-quick-start</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/first-api-quick-start.webp</video:thumbnail_loc>
             <video:title>Your First API in 10 Minutes: The API Maker Quick Start</video:title>
             <video:description>The API Maker quick start, in ten minutes: a new account gets its first database from the Database Installer, PostgreSQL with a small shop inside. Save a category and a product through their schema, read them back with a relation, see a refusal with every error in one answer, then call the same APIs from an app with a token.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/Z6Dpy5-CXHI</video:player_loc>
-            <video:duration>410</video:duration>
-            <video:publication_date>2026-12-11T11:11:09+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/FAOU5mNgrKQ</video:player_loc>
+            <video:duration>405</video:duration>
+            <video:publication_date>2026-12-21T03:05:26+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -169,14 +171,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/call-apis-from-your-app</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/call-apis-from-your-app.webp</video:thumbnail_loc>
             <video:title>Call Your API Maker APIs from a Web or Mobile App: Tokens, CORS, Errors and Types</video:title>
             <video:description>A real web shop in plain JavaScript calls API Maker from the browser: the token of the app from a public custom API (the password stays in the secret), pages of products with select, sort, limit, skip and the total, a customer who signs in for a token of their own, an expired token refreshed without the customer noticing, errors shown under their fields, allowed origins, types from the schemas, and the same calls from Swift and Kotlin.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/n2rGKBaN6o0</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/d1_Z2-vUEgk</video:player_loc>
             <video:duration>489</video:duration>
-            <video:publication_date>2026-12-10T23:33:02+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:05:57+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -193,14 +195,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/admin-panel-tour</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/admin-panel-tour.webp</video:thumbnail_loc>
             <video:title>API Maker Admin Panel Tour: Find Any Page in Two Keystrokes</video:title>
-            <video:description>API Maker puts your whole backend in one admin panel. In under four minutes, learn where everything lives: the welcome dashboard, search, the menus of the top bar, the Command K palette, the user menu and the tools, light and dark themes, and the three kinds of users.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/-plJg7kBh2M</video:player_loc>
-            <video:duration>256</video:duration>
-            <video:publication_date>2026-12-09T08:17:20+00:00</video:publication_date>
+            <video:description>API Maker puts your whole backend in one admin panel. In under four minutes, learn where everything lives: the menus of the top bar, the Command K palette, the user menu and the tools, light and dark themes, and the three kinds of users.</video:description>
+            <video:player_loc>https://www.youtube.com/embed/M7swi7ULp9A</video:player_loc>
+            <video:duration>197</video:duration>
+            <video:publication_date>2026-12-21T03:06:54+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -215,14 +217,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/connect-databases</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/connect-databases.webp</video:thumbnail_loc>
             <video:title>Connect 6 Databases and Get REST APIs for Every Table</video:title>
             <video:description>Connect MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server and Oracle to one API Maker backend. Connection strings stay in a secret on the server, every instance is tested before it is saved, and every table answers REST APIs without a line of code.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/vPufnBFYV1c</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/sxMsDKau7bg</video:player_loc>
             <video:duration>405</video:duration>
-            <video:publication_date>2026-12-09T17:20:33+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:07:41+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -240,14 +242,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/table-designer</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/table-designer.webp</video:thumbnail_loc>
             <video:title>Create Databases and Tables in the Panel: One Designer, Six Engines</video:title>
             <video:description>Make databases and tables on MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server and Oracle right in the API Maker panel. Design column by column, read the statements written for your engine before they run, run scripts of your own, edit tables as ALTER statements, and keep the schemas of API Maker in step, both ways.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/6i1PE4XTEXs</video:player_loc>
-            <video:duration>753</video:duration>
-            <video:publication_date>2026-12-10T21:34:50+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/8gYUYZuHiQ8</video:player_loc>
+            <video:duration>757</video:duration>
+            <video:publication_date>2026-12-21T03:08:21+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -265,14 +267,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/data-types</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/data-types.webp</video:thumbnail_loc>
             <video:title>Vectors, JSON, Bytes, Shapes and Intervals Through One REST API, on Six Databases</video:title>
             <video:description>Every column type of MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server and Oracle goes through the same APIs as plain JSON: AI embeddings as lists of numbers, JSON as JSON, bytes as one Buffer object, shapes as GeoJSON, intervals as objects. Shown on MariaDB 12.1 vectors, MongoDB BSON vectors and PostgreSQL.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/B7qk6NzHJFI</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/jaWmJiTT99k</video:player_loc>
             <video:duration>340</video:duration>
-            <video:publication_date>2026-12-10T23:54:55+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:09:07+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -288,14 +290,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/table-schemas</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/table-schemas.webp</video:thumbnail_loc>
             <video:title>Table Schemas in TypeScript, Checked on Every Write</video:title>
             <video:description>In API Maker, the schema of a table is TypeScript written from the real table, kept in Git, and checked by the server on every write, whoever writes. Follow the rules of the support tickets of Calm Home: validations and conversions, nested objects and arrays, vectors and JSON, invented keys refused, and a schema compared with its table.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/MBjWB4ecpJA</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/5TbBZzMkM1o</video:player_loc>
             <video:duration>413</video:duration>
-            <video:publication_date>2026-12-09T18:24:06+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:09:49+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -312,14 +314,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/encryption-ids-and-locking</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/encryption-ids-and-locking.webp</video:thumbnail_loc>
             <video:title>Encrypted and Hashed Fields, Auto Increment and Optimistic Locking</video:title>
             <video:description>Encryption, hashing, auto increment numbers, generated ids and updates that never erase each other: in API Maker each one is a key in the schema of a table, on MongoDB as on SQL. See what the database really holds, how your code reads it back with the secret, and how a stale update is refused.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/N809DG-NmUs</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/gN6x1D04u4U</video:player_loc>
             <video:duration>403</video:duration>
-            <video:publication_date>2026-12-09T09:02:41+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:10:34+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -335,14 +337,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/relations-and-er-diagram</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/relations-and-er-diagram.webp</video:thumbnail_loc>
             <video:title>Relations Across Databases and the ER Diagram</video:title>
             <video:description>A few keys in a schema link two tables, whatever their engines: the shipments of the warehouse meet the orders of the shop. Typos are caught when the schema is saved, and deep populate, find and join, master save and the ER diagram all follow the relation.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/JQ_AJXVdQxc</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/bY3tO2LfNuk</video:player_loc>
             <video:duration>288</video:duration>
-            <video:publication_date>2026-12-09T09:27:47+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:11:16+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -357,14 +359,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/generated-apis-tour</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/generated-apis-tour.webp</video:thumbnail_loc>
             <video:title>Instant REST APIs for Every Table: A Tour of the Generated APIs</video:title>
             <video:description>Every table answers REST APIs without a line of code: seventeen operations on MongoDB and fourteen on SQL, in two families, SCHEMA and GEN, with one envelope for success and error. Take the tour from the panel, from a terminal with curl, and in the Swagger docs of an application.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/v2Rrk_armss</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/WDZUSoKkFtY</video:player_loc>
             <video:duration>317</video:duration>
-            <video:publication_date>2026-12-09T10:11:01+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:11:57+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -381,14 +383,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/read-apis</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/read-apis.webp</video:thumbnail_loc>
             <video:title>One Query Language for Six Databases: find, select, sort, aggregate</video:title>
             <video:description>Read data the same way on MongoDB, MySQL, PostgreSQL, SQL Server, Oracle and MariaDB: find, select, sort and limit, with the operators of MongoDB, on every engine. See one query asked in three dialects, every operator on SQL, count, distinct, an aggregate, and a million rows streamed.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/vURogqey77k</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/YXkeYlSFeiM</video:player_loc>
             <video:duration>392</video:duration>
-            <video:publication_date>2026-12-09T11:15:23+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:11:59+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -404,14 +406,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/write-apis</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/write-apis.webp</video:thumbnail_loc>
             <video:title>Save, Update and Remove on Any Database with the Same API Calls</video:title>
             <video:description>Save one row or many, update and remove by a filter, push into an array or pull from it: the same calls on every engine. See a batch with one bad row refused before anything is written, the coupons of a festival updated in one call, and a wishlist changed in place on MongoDB.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/6JrOJd_N8C0</video:player_loc>
-            <video:duration>270</video:duration>
-            <video:publication_date>2026-12-09T11:57:54+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/1g_a40Wc2W0</video:player_loc>
+            <video:duration>273</video:duration>
+            <video:publication_date>2026-12-21T03:13:25+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -427,14 +429,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/master-save</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/master-save.webp</video:thumbnail_loc>
             <video:title>Master Save: Write a Tree of Rows Across Databases in One Call</video:title>
             <video:description>One call writes a tree of rows: a customer in PostgreSQL, her order and its lines in MySQL. Each row gets the id it needs, and when one row is wrong, nothing is written in any database. Then the whole tree is read back with deep.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/MX0lsXLRup0</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/RuzTWSzLfh4</video:player_loc>
             <video:duration>224</video:duration>
-            <video:publication_date>2026-12-09T12:20:15+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:13:25+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -449,14 +451,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/deep-populate</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/deep-populate.webp</video:thumbnail_loc>
             <video:title>Deep Populate: Join Data Across Six Databases in One API Call</video:title>
             <video:description>Deep populate swaps the ids in your rows for the rows they point to: one call, any depth, in one database or across six engines. An order comes back with its customer and city from PostgreSQL, its coupon from MariaDB, its employee from Oracle, its lines from MySQL with their products from MongoDB, and its shipments from SQL Server.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/Igw2PmAOuPw</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/Ao5CkmD-dzM</video:player_loc>
             <video:duration>559</video:duration>
-            <video:publication_date>2026-12-09T13:02:44+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:14:23+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -473,14 +475,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/virtual-fields</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/virtual-fields.webp</video:thumbnail_loc>
             <video:title>Virtual Fields: One-to-Many Relations Across Databases</video:title>
             <video:description>Deep fills an id with the row it points to. A virtual field goes the other way: the rows of another table that point back here, like the orders of a customer, in one call, even from another database. Declare it in the schema, read a customer with their orders, reviews and tickets from three databases, and shape every level.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/qjYoCIZRwuY</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/cVmo-ZNTjqY</video:player_loc>
             <video:duration>318</video:duration>
-            <video:publication_date>2026-12-09T13:46:07+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:14:53+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -495,14 +497,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/find-and-join</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/find-and-join.webp</video:thumbnail_loc>
             <video:title>Filter by a Related Table, Even in Another Database: Find and Join</video:title>
             <video:description>Filter rows by a related table, even when it lives in another database: a dot in find follows the relation, like customer_id.loyalty_tier. See it in one database, across two engines and three, why the innermost table is queried first, and the same in counts and updates.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/ud03wi-zQKM</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/uXa4MY8EhyM</video:player_loc>
             <video:duration>306</video:duration>
-            <video:publication_date>2026-12-09T14:28:56+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:15:05+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -517,14 +519,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/request-headers</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/request-headers.webp</video:thumbnail_loc>
             <video:title>Shape Every API Answer with Request Headers: camelCase, XML, YAML, Flat</video:title>
             <video:description>The client chooses the shape of the answer, with no code on the server: the case of its keys, JSON, XML or YAML, nested or flat, with its timing in meta, encrypted, or compressed. One request header each, on every API of API Maker.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/orxu1m25glg</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/v2cTga9dbrE</video:player_loc>
             <video:duration>287</video:duration>
-            <video:publication_date>2026-12-09T15:11:59+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:16:16+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -540,14 +542,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/first-custom-api</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/first-custom-api.webp</video:thumbnail_loc>
             <video:title>Your First Custom API: From a Function to a Live Endpoint</video:title>
             <video:description>A TypeScript function becomes a live API: no project to scaffold, no routes, no build, no deploy. Write Top Customers of Calm Home in one dialog, with every instance, database, table and column completed by the editor, save it, call it, and switch versions in a click.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/a1S8IZAnWqw</video:player_loc>
-            <video:duration>350</video:duration>
-            <video:publication_date>2026-12-09T15:55:02+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/h3Xq7PCVTX8</video:player_loc>
+            <video:duration>349</video:duration>
+            <video:publication_date>2026-12-21T03:16:33+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -563,14 +565,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/custom-api-standards</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/custom-api-standards.webp</video:thumbnail_loc>
             <video:title>Custom APIs on One Standard: Validation, Standard Errors, Fast Fixes</video:title>
             <video:description>Your own code, kept on one standard whoever writes it: one envelope for every API, request schemas that validate and clean input without code, standard errors in every language, typed tables from Generated Interfaces, and a real bug found from its stack and line, fixed and live again in seconds.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/RsDKVvmlaq0</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/dRicxlP5L40</video:player_loc>
             <video:duration>576</video:duration>
-            <video:publication_date>2026-12-09T19:27:42+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:17:59+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -586,14 +588,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/custom-api-gems</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/custom-api-gems.webp</video:thumbnail_loc>
             <video:title>Custom API Gems: Uploads, Downloads, npm Packages, a Browser, Caching</video:title>
             <video:description>The things most teams build by hand around their code, ready in a custom API: file uploads checked before the code runs, downloads by file name, any content type, external calls side by side, npm packages in a click, Chromium in a sandbox group of its own for PDF invoices, and caching in one line.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/7Ka9ffKq9CI</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/BsF3dpGRNA0</video:player_loc>
             <video:duration>476</video:duration>
-            <video:publication_date>2026-12-09T20:30:43+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:18:01+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -610,14 +612,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/eight-languages</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/eight-languages.webp</video:thumbnail_loc>
             <video:title>One API in 8 Languages: TypeScript, Python, PHP, C#, Go, Rust, Java, Kotlin</video:title>
             <video:description>One custom API, written eight times: TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin. Each team writes the language it knows, with the same typed g object, and every API answers the same way. See the language picker, eight calls with one answer, code compiled when saved, and a compile error in the console.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/MuldZm4shVs</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/rYGqSbid9kg</video:player_loc>
             <video:duration>319</video:duration>
-            <video:publication_date>2026-12-09T20:53:28+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:18:41+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -635,14 +637,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/api-hooks</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/api-hooks.webp</video:thumbnail_loc>
             <video:title>API Hooks: Run Your Code Before and After Every API</video:title>
             <video:description>A rule written once, for a whole database, one table or one API: pre hooks run before the API, post hooks after it. Watch the hooks of Calm Home cap reads at fifty rows, keep their order, mask phone numbers in answers, get tested alone with Test Hooks, and see a loop between hooks stopped by API Maker.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/qAMcH1ZhiHI</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/BVMJLy4H_M8</video:player_loc>
             <video:duration>433</video:duration>
-            <video:publication_date>2026-12-09T21:56:22+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:19:42+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -657,14 +659,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/system-apis</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/system-apis.webp</video:thumbnail_loc>
             <video:title>System APIs: Encryption, Hashing, Tokens and Redis, Ready to Call</video:title>
             <video:description>Encryption, hashing, tokens, Redis keys, data checks, table meta, indexes and events: APIs every API Maker account already has, closed by default and opened one by one. Use them from the panel, from a terminal and from your code.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/5BuAALPHiLA</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/DeWxMY1jIPk</video:player_loc>
             <video:duration>309</video:duration>
-            <video:publication_date>2026-12-09T22:18:58+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:20:08+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -680,14 +682,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/utility-classes-and-initializers</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/utility-classes-and-initializers.webp</video:thumbnail_loc>
             <video:title>Utility Classes and Process Initializers: Shared Code, Loaded Once</video:title>
             <video:description>Code that many APIs share, and code that runs once when a process starts. Write a utility class of Calm Home, use it in two APIs, change it once and see both follow, then load data in a process initializer before the first request.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/R2TMeyUsA60</video:player_loc>
-            <video:duration>360</video:duration>
-            <video:publication_date>2026-12-09T23:01:46+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/HZfa0jn1Kpc</video:player_loc>
+            <video:duration>363</video:duration>
+            <video:publication_date>2026-12-21T03:21:23+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -702,14 +704,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/events</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/events.webp</video:thumbnail_loc>
             <video:title>Event-Driven APIs: React to Saves, Code and HTTP Calls</video:title>
             <video:description>Code that reacts to what happens: after a save, from your code, or over HTTP, without a queue or a worker to run. Follow the events of Calm Home: an order saved, a row written behind the answer, a chain of events emitted from code, and a careless loop stopped by API Maker.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/t9hZkQTdSbM</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/mU0EUJJYZbg</video:player_loc>
             <video:duration>307</video:duration>
-            <video:publication_date>2026-12-09T23:44:11+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:21:34+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -724,14 +726,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/websockets</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/websockets.webp</video:thumbnail_loc>
             <video:title>WebSockets Without a Realtime Server: Push Live Data from Your APIs</video:title>
             <video:description>Live data for your apps from the same server as your APIs: a save, a status, pushed the moment it happens. Follow Kabir, a customer of Calm Home: one WebSocket, his orders live, a status pushed from code with emitEventWS, a rule for each subscription, and how far it scales.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/MeWnpjfNPME</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/vz0tDXgwqYA</video:player_loc>
             <video:duration>271</video:duration>
-            <video:publication_date>2026-12-10T00:26:46+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:22:04+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -747,14 +749,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/schedulers</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/schedulers.webp</video:thumbnail_loc>
             <video:title>Schedulers: Cron Jobs Without a Cron Server</video:title>
             <video:description>Code that runs on a clock: every minute, every night, or on weekdays at nine. No cron server, no double runs, and every run on record. Build a low stock alert for the buyers of Calm Home with intervals and cron expressions, run it now, pause it, give it a timeout, and see it run once per cluster with failover.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/rIrDZwAWeZc</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/OkHAo2BsbrM</video:player_loc>
             <video:duration>432</video:duration>
-            <video:publication_date>2026-12-10T01:09:36+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:22:14+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -770,14 +772,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/schedulers-every-server-and-locks</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/schedulers-every-server-and-locks.webp</video:thumbnail_loc>
             <video:title>Schedulers on Every Server and Distributed Locks with Redis</video:title>
             <video:description>Run a scheduler on every server, or in every runner of every server, and share the work between the runs with g.req.scheduler. Then keep each piece of work to one run with g.sys.system.getLock and releaseLock: an invoice sent once across two servers, three payments at a time, holds that end by themselves, in all eight languages.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/MWbCE9P1nno</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/Pf9tcUlxMBI</video:player_loc>
             <video:duration>403</video:duration>
-            <video:publication_date>2026-12-11T02:16:39+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:23:31+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -798,14 +800,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/authorization-basics</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/authorization-basics.webp</video:thumbnail_loc>
             <video:title>API Authorization Without Auth Code: Access Types, API Users, Groups</video:title>
             <video:description>Who may call which API, read which column and write what: set once, checked on every call, with no line of auth code. The support desk of Calm Home gets its own key: public, token or no access per API, an API user with its password in the secret, groups that name tables, APIs and columns, and a token that only reads.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/N5Df6mqrmmk</video:player_loc>
-            <video:duration>413</video:duration>
-            <video:publication_date>2026-12-10T02:13:08+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/DKEFQ1i8akc</video:player_loc>
+            <video:duration>415</video:duration>
+            <video:publication_date>2026-12-21T03:23:41+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -820,14 +822,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/sign-in-and-sso</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/sign-in-and-sso.webp</video:thumbnail_loc>
             <video:title>Sign-In for Your Users: DB Token Generator, Custom Tokens and SSO</video:title>
             <video:description>Your app has people: customers, staff, partners. Auth providers let them sign in and tell every API who is calling, without one line of login code: a DB token generator over your own table with hashed passwords, signed and refreshed tokens, a custom token generator, single sign-on with Google, Azure AD and AWS, and g.req.auth in your code.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/RY2YiTJ8XI4</video:player_loc>
-            <video:duration>505</video:duration>
-            <video:publication_date>2026-12-11T01:05:15+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/4IDB2CrSayg</video:player_loc>
+            <video:duration>503</video:duration>
+            <video:publication_date>2026-12-21T03:25:17+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -844,14 +846,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/roles-and-row-ownership</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/roles-and-row-ownership.webp</video:thumbnail_loc>
             <video:title>Role-Based Access and Row Ownership: Users See Only Their Own Data</video:title>
             <video:description>Groups decide which APIs a caller may use; which rows are theirs is the other half. Give the customers of Calm Home access to their own orders and nothing else: roles as groups, a pre-hook that scopes rows with $and, rules that fail closed, g.req.auth, and a hook for one application only.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/40hJDlaFgNQ</video:player_loc>
-            <video:duration>371</video:duration>
-            <video:publication_date>2026-12-10T04:21:21+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/XDKvcFvg1Lg</video:player_loc>
+            <video:duration>374</video:duration>
+            <video:publication_date>2026-12-21T03:25:07+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -866,14 +868,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/security-report</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/security-report.webp</video:thumbnail_loc>
             <video:title>APIs Security Report: Find Data Leaks and Fix Them in One Click</video:title>
             <video:description>Can one customer read the data of another? API Maker scans your whole account, shows the proof of every leak, and fixes it one click at a time. On Calm Home after a busy sprint: what a data leak is, the two gates of every request, the score and the six questions of the scan, how to read a finding, and every fix explained step by step, for groups, system APIs, person tokens and row scoping hooks.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/LqNjdgyhFug</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/8GIqProus08</video:player_loc>
             <video:duration>1110</video:duration>
-            <video:publication_date>2026-12-10T07:26:49+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:25:56+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -889,14 +891,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/security-code-scan</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/security-code-scan.webp</video:thumbnail_loc>
             <video:title>Scan Your API Code for Leaks in 8 Languages, Fix It in One Click</video:title>
             <video:description>The APIs Security Report of API Maker reads the code of your account in TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin, finds what it leaks on its own at its line, and fixes it in one click, in the language it is written in. On Calm Home: TLS checks off, SQL put together from the request, a key in the code, and row scoping hooks graded, rewritten and written in Python and Go.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/_A6oQHvk2S0</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/p0RNQXhfLxU</video:player_loc>
             <video:duration>553</video:duration>
-            <video:publication_date>2026-12-10T22:45:49+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:26:50+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -912,14 +914,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/security-features</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/security-features.webp</video:thumbnail_loc>
             <video:title>Secure by Default: Encrypted APIs, Allowed Origins, Two-Step Sign-In</video:title>
             <video:description>Security that ships with the server: encrypted requests and answers, Encrypt Strings for your env file, allowed origins, two-step sign in, and the known vulnerabilities of every package, with a report. The security features of API Maker, on Calm Home.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/TFTxzakf8q4</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/rTsL-TwxgVQ</video:player_loc>
             <video:duration>300</video:duration>
-            <video:publication_date>2026-12-10T05:23:51+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:27:23+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -935,14 +937,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/rate-limiting</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/rate-limiting.webp</video:thumbnail_loc>
             <video:title>API Rate Limiting with Plans in Your Own Database, Across Servers</video:title>
             <video:description>Rate limit your APIs per API user, end user, tenant, header or IP with plans kept as rows of your own MySQL, PostgreSQL, MongoDB, SQL Server, Oracle or MariaDB tables. Sliding window, fixed window or token bucket, 429 with Retry-After, one count for every server, limits from code in eight languages, and Cloudflare done right.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/QXiDT2hRloE</video:player_loc>
-            <video:duration>690</video:duration>
-            <video:publication_date>2026-12-11T09:46:20+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/JzPbhW7gBco</video:player_loc>
+            <video:duration>693</video:duration>
+            <video:publication_date>2026-12-21T03:27:30+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -965,14 +967,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/automatic-caching</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/automatic-caching.webp</video:thumbnail_loc>
             <video:title>Automatic API Caching with Redis: One Setting, Under a Millisecond</video:title>
             <video:description>Some reads make the database do the same work again and again. One setting keeps their answers in Redis, a write drops them on its own, and a read of a table of a million rows answers in under a millisecond. See the cache key, resets from code and headers, and caching for custom APIs.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/jqHdEEzpuVQ</video:player_loc>
-            <video:duration>333</video:duration>
-            <video:publication_date>2026-12-10T07:50:03+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/dQOwvcxfZsQ</video:player_loc>
+            <video:duration>334</video:duration>
+            <video:publication_date>2026-12-21T03:28:08+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -988,14 +990,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/index-maker</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/index-maker.webp</video:thumbnail_loc>
             <video:title>Index Maker: Find Slow Queries and Create the Right Index, 6 Databases</video:title>
             <video:description>Index Maker watches the database queries of your APIs, tells you which ones read a whole table, and gives them the right index, on six database engines. Follow one slow API on a table of a million order events: one run of its custom API in API Testing, a scanning period, query shapes, one verdict on six engines, suggestions ranked by cost, the index form, and the same call fast again.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/PR-GbWpcIos</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/WBOA9e4GcvY</video:player_loc>
             <video:duration>571</video:duration>
-            <video:publication_date>2026-12-10T09:12:40+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:28:55+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1012,14 +1014,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/automatic-indexes</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/automatic-indexes.webp</video:thumbnail_loc>
             <video:title>Automatic Indexes: Index Maker Indexes Your Database on Its Own</video:title>
             <video:description>Indexes that find themselves: recorded, decided, written down with a reason, and created in every environment. Turn on the automatic mode of Index Maker, watch its first decision with a reason for every query, then carry its decisions to every environment with the am_index_maker migration script and the index system APIs.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/S2XJqxWQReI</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/AzNfB8ilg3g</video:player_loc>
             <video:duration>545</video:duration>
-            <video:publication_date>2026-12-10T10:16:12+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:29:34+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1034,14 +1036,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/database-migrations</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/database-migrations.webp</video:thumbnail_loc>
             <video:title>Database Migrations in TypeScript or Python, Once per Environment</video:title>
             <video:description>Changes to your databases that run once in every environment, in order, in the language of your team. Write a migration in TypeScript and one in Python, test it first, run the pending scripts from the dialog or from every deploy, and see what each server remembers.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/e818TDrYL00</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/7n9hXOfStc0</video:player_loc>
             <video:duration>433</video:duration>
-            <video:publication_date>2026-12-10T11:19:39+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:30:39+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1057,14 +1059,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/multi-tenant</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/multi-tenant.webp</video:thumbnail_loc>
             <video:title>Multi-Tenant APIs: One Set of APIs, a Database per Tenant</video:title>
             <video:description>One set of APIs for every customer, each with a database of its own. Keep tenants in a table named by the secret, build a multi-tenant instance with one structure for many databases, pick the tenant by path or header, refuse suspended tenants, keep every tenant apart, and move a tenant safely.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/QhkzJ8-km1k</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/HmYjQCDfHaM</video:player_loc>
             <video:duration>396</video:duration>
-            <video:publication_date>2026-12-10T12:23:42+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:31:03+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1079,14 +1081,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/translated-error-messages</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/translated-error-messages.webp</video:thumbnail_loc>
             <video:title>Translate API Error Messages into Every Language with One Header</video:title>
             <video:description>Every error of your APIs in the language of the person who called them, without one line of translation in your code. Build a French dictionary, see what a dictionary holds, translate the errors of your own custom APIs, and pick the language with one request header.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/zGMbWuJvY3g</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/djEFRIfeLGs</video:player_loc>
             <video:duration>271</video:duration>
-            <video:publication_date>2026-12-10T13:06:51+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:31:30+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1101,14 +1103,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/database-name-masking</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/database-name-masking.webp</video:thumbnail_loc>
             <video:title>Database Name Masking: One Name in Code, Any Database per Developer</video:title>
             <video:description>Your code names the production database, while your laptop, your staging server and your teammates have other copies. Database name masking keeps one name in the code and lets each account map it to another database: the same address, every API following the mask, and nothing committed to Git.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/vZTBnSpeN_M</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/Ii0t1hOpw4E</video:player_loc>
             <video:duration>233</video:duration>
-            <video:publication_date>2026-12-10T13:29:45+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:32:12+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1122,14 +1124,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/import-export</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/import-export.webp</video:thumbnail_loc>
             <video:title>Import and Export Databases: mongodump, pg_dump, mysqldump and More</video:title>
             <video:description>Export a table, a database or a whole instance of MongoDB, PostgreSQL, MySQL, MariaDB, SQL Server or Oracle from the API Maker admin panel, made by the database's own program, and import a file back compared with the database of now, table by table.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/sUP4zl4H6gg</video:player_loc>
-            <video:duration>602</video:duration>
-            <video:publication_date>2026-12-11T02:42:28+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/yqnRnS1imQ4</video:player_loc>
+            <video:duration>604</video:duration>
+            <video:publication_date>2026-12-21T03:32:32+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1152,14 +1154,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/automatic-backup</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/automatic-backup.webp</video:thumbnail_loc>
             <video:title>Automatic Database Backups to S3, Encrypted, Restored Table by Table</video:title>
             <video:description>Back up MongoDB, PostgreSQL, MySQL, MariaDB, SQL Server and Oracle on schedules into Amazon S3, Cloudflare R2, Backblaze B2 or any store which speaks S3 from the API Maker admin panel: encrypted, kept by your rules, and restored table by table.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/oIGSj4XEY8A</video:player_loc>
-            <video:duration>411</video:duration>
-            <video:publication_date>2026-12-11T02:16:39+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/clfcpoODzAE</video:player_loc>
+            <video:duration>409</video:duration>
+            <video:publication_date>2026-12-21T03:33:12+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1182,14 +1184,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/api-testing</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/api-testing.webp</video:thumbnail_loc>
             <video:title>API Testing in the Panel: Call, Debug, Export and Share Any API</video:title>
             <video:description>One page to call any API of your account, change its code and run it, read its logs, and take the request away as code. A tour of the API Testing page: twelve categories, query params and the model of an answer, rows generated from the schema, the answer as a table you can edit and export, keyboard shortcuts, logs, cURL and request states.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/Qjc8KGRTUcY</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/z3Qo8GtK9Qw</video:player_loc>
             <video:duration>382</video:duration>
-            <video:publication_date>2026-12-10T14:12:37+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:34:09+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1205,14 +1207,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/test-cases</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/test-cases.webp</video:thumbnail_loc>
             <video:title>Test Cases with Mocks and Code Coverage for Your Custom APIs</video:title>
             <video:description>A custom API that works today can break tomorrow with one character. Give Cart Quote four tests with mocks instead of a database, watch one run find a real bug before a customer does, fix it, run them all, see every line the tests ran, and run the same tests with npm run test in your CI.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/JoO-mXUGPlA</video:player_loc>
-            <video:duration>384</video:duration>
-            <video:publication_date>2026-12-10T14:55:39+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/HwtZdUgS6mE</video:player_loc>
+            <video:duration>381</video:duration>
+            <video:publication_date>2026-12-21T03:34:15+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1228,14 +1230,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/test-cases-in-depth</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/test-cases-in-depth.webp</video:thumbnail_loc>
             <video:title>Mocks That Fail, Count and Compute: Test Cases in 8 Languages and in CI</video:title>
             <video:description>The bugs that reach production hide in the paths nobody tests: a database that is busy once, a retry never run. Give Stock Check a mock that fails its call with a 503 for one call, watch the retry run and every line of it covered, answer calls with functions of the test in eight languages, and run the tests of your commit with npm run test, from your repository and in CI.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/MWDymlP0PKs</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/90VjoU2J3r0</video:player_loc>
             <video:duration>446</video:duration>
-            <video:publication_date>2026-12-10T22:45:49+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:35:35+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1252,14 +1254,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/code-coverage</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/code-coverage.webp</video:thumbnail_loc>
             <video:title>Code Coverage of Backend Tests in Eight Languages</video:title>
             <video:description>Which lines of your backend did the tests really run? Turn on one switch and every run of the test cases counts its lines, in TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin. See the report of a run, the red lines no test reached, the two tests that cover them, a utility class of Python in the same report, and the same coverage in VS Code, WebStorm and CI.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/j9aVYiHNA4U</video:player_loc>
-            <video:duration>402</video:duration>
-            <video:publication_date>2026-12-10T22:47:32+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/zsCQ1FSE2og</video:player_loc>
+            <video:duration>400</video:duration>
+            <video:publication_date>2026-12-21T03:35:41+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1277,14 +1279,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/debugging</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/debugging.webp</video:thumbnail_loc>
             <video:title>Debug an API from the Failing Call to the Line That Broke</video:title>
             <video:description>Something broke at checkout. Follow one real bug from the failing call to the line that broke, with every debugging tool of API Maker: Log Explorer, stack traces that name the line, Test Hooks, Console Logs View, the queries of one call, Debug Settings, and a breakpoint in your own code.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/osXT3Z6le4s</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/JU92OcVyyjQ</video:player_loc>
             <video:duration>541</video:duration>
-            <video:publication_date>2026-12-10T18:27:34+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:37:02+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1300,14 +1302,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/debugging-every-language</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/debugging-every-language.webp</video:thumbnail_loc>
             <video:title>Debug Your Backend in Every Language: Breakpoints in the Browser</video:title>
             <video:description>Set a breakpoint with a click and stop your API code on its line, in TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin: variables, console, step over, watch and call stack in the Debug tab of API Testing, in sandboxes and on the native process, with no debug port open on the network.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/VPnHTZYAQy0</video:player_loc>
-            <video:duration>354</video:duration>
-            <video:publication_date>2026-12-11T01:51:45+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/lYGAcAar2Gs</video:player_loc>
+            <video:duration>357</video:duration>
+            <video:publication_date>2026-12-21T03:37:06+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1328,14 +1330,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/ide</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/ide.webp</video:thumbnail_loc>
             <video:title>An IDE in the Browser for Your Backend Code: Go to Definition, Search, Git Blame</video:title>
             <video:description>Every code editor of the API Maker admin panel opens an IDE: every file of your repository in tabs, go to definition in TypeScript, Python and every other language, search in all the files, saves into the items, the debugger, and git blame with the history of each file.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/BUwfYs1C9XU</video:player_loc>
-            <video:duration>432</video:duration>
-            <video:publication_date>2026-12-11T02:18:27+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/5mWOD7z4jok</video:player_loc>
+            <video:duration>420</video:duration>
+            <video:publication_date>2026-12-21T03:38:46+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1356,14 +1358,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/vs-code-local-client</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/vs-code-local-client.webp</video:thumbnail_loc>
             <video:title>Code Your Backend in VS Code: Two-Way Sync with the Local Client</video:title>
             <video:description>The panel is not the only place to write code. The local client keeps a folder on your computer and API Maker in step, both ways, in VS Code, WebStorm or any editor, with the types of your tables in it. A sync token, a clone, npm run start, and every save lands on the other side.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/ELMOsd5tyIY</video:player_loc>
-            <video:duration>295</video:duration>
-            <video:publication_date>2026-12-10T17:00:10+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/oezYmTdq6Bc</video:player_loc>
+            <video:duration>299</video:duration>
+            <video:publication_date>2026-12-21T03:38:38+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1378,14 +1380,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/ai-assistants</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/ai-assistants.webp</video:thumbnail_loc>
             <video:title>Build Your Backend with AI Assistants That Follow One Standard</video:title>
             <video:description>An AI assistant writes good code when it knows the platform, sees the project and gets checked. See the docs written for assistants and llms.txt, prompts that work, your backend as files with the types of every table, the security report in the repository, and the checks that hold for every line, whoever wrote it.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/IiHLLy2BdyQ</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/QuIbVOe7EPI</video:player_loc>
             <video:duration>255</video:duration>
-            <video:publication_date>2026-12-10T19:36:09+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:39:39+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1401,14 +1403,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/ai-mcp-server</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/ai-mcp-server.webp</video:thumbnail_loc>
             <video:title>Connect Claude, ChatGPT and Cursor to Your Backend With MCP</video:title>
             <video:description>Give one address to Claude, ChatGPT, Cursor, Lovable or Bolt, and the AI app works in your backend: it reads your MySQL and PostgreSQL tables, builds a custom API and tests it. You sign in and choose what it may do, risky steps wait for your yes, and every change can be undone. With API Maker, on Calm Home.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/4p1VzVcbNpQ</video:player_loc>
-            <video:duration>479</video:duration>
-            <video:publication_date>2026-12-11T04:56:17+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/Ss8_2uwFV9E</video:player_loc>
+            <video:duration>478</video:duration>
+            <video:publication_date>2026-12-21T03:40:28+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1430,14 +1432,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/ai-assistant</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/ai-assistant.webp</video:thumbnail_loc>
             <video:title>AI Assistant: Build and Test APIs by Chat, With Undo and Approvals</video:title>
             <video:description>An AI chat inside your backend: it reads your MySQL and PostgreSQL tables, writes a custom API, tries it in the sandbox, and asks before every risky step. Every change can be undone, and it never touches your secrets. With API Maker, on Calm Home.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/CxioWmanH-0</video:player_loc>
-            <video:duration>716</video:duration>
-            <video:publication_date>2026-12-11T04:33:05+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/_hSV8IsQtJ0</video:player_loc>
+            <video:duration>709</video:duration>
+            <video:publication_date>2026-12-21T03:40:22+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1457,14 +1459,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/git-integration</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/git-integration.webp</video:thumbnail_loc>
             <video:title>Git Integration: Branches, Commits, Pull and Deploy Hooks for Your Backend</video:title>
             <video:description>Everything you build in API Maker is text. Put the whole project in a Git repository of yours: connect it, commit, branch, compare changes, pull with a live log, read the history of every item, and let your CI pull through a deployment hook.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/L-Y6EGYbDPc</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/jHkuszA8lUE</video:player_loc>
             <video:duration>383</video:duration>
-            <video:publication_date>2026-12-10T19:36:09+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:41:49+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1479,14 +1481,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/developer-accounts</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/developer-accounts.webp</video:thumbnail_loc>
             <video:title>Developer Accounts: A Workspace for Every Developer on One Server</video:title>
             <video:description>A team builds one backend together. With developer accounts, every developer gets a workspace of their own on the same API Maker server, with their own API path, secrets and masks and their schedulers paused, and their work reaches the team through Git.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/i_XHTUIHBfE</video:player_loc>
-            <video:duration>217</video:duration>
-            <video:publication_date>2026-12-11T00:39:56+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/cMMHecU7rC4</video:player_loc>
+            <video:duration>205</video:duration>
+            <video:publication_date>2026-12-21T03:41:57+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1500,14 +1502,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/root-and-admin-accounts</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/root-and-admin-accounts.webp</video:thumbnail_loc>
             <video:title>Root User, Admin Accounts and Installation Settings Explained</video:title>
             <video:description>One API Maker installation can serve many projects. The root user opens an admin account for each one and sets what every server of the installation runs with, from one page: Deployment Settings checked by every server first, where each value comes from, sealed exports and Security Settings.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/cR9s5xFNCL0</video:player_loc>
-            <video:duration>394</video:duration>
-            <video:publication_date>2026-12-11T09:17:17+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/yPsZynfNXBQ</video:player_loc>
+            <video:duration>375</video:duration>
+            <video:publication_date>2026-12-21T03:43:13+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1522,14 +1524,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/management-api</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/management-api.webp</video:thumbnail_loc>
             <video:title>Create API Maker Accounts from Your Own Code: The Management API for SaaS</video:title>
             <video:description>One call from your sign-up system makes an admin account of API Maker: its Git repository pulled, its secret saved and a deployment hook, with nobody in the panel. Turn the API on, make an account, change its owner and its secret, remove it, read every refusal, and keep the token safe.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/y8EZSekD8lk</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/rfcA3dsaMCU</video:player_loc>
             <video:duration>351</video:duration>
-            <video:publication_date>2026-12-11T09:17:05+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:43:24+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1545,14 +1547,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/analytics-and-monitoring</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/analytics-and-monitoring.webp</video:thumbnail_loc>
             <video:title>API Analytics and Monitoring Built In: RED Metrics, p95, Apdex, Live</video:title>
             <video:description>API Maker measures every call of every API, with nothing to install and no code to write. Read the RED numbers, percentiles and Apdex, follow an error down to the request that caused it, and watch your servers live: memory, disk, Docker, storage and process logs.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/h6WaxjIkbp0</video:player_loc>
-            <video:duration>768</video:duration>
-            <video:publication_date>2026-12-11T09:18:41+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/9_6b-qfc7vc</video:player_loc>
+            <video:duration>766</video:duration>
+            <video:publication_date>2026-12-21T03:44:39+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1570,14 +1572,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/logging</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/logging.webp</video:thumbnail_loc>
             <video:title>API Logging and the Log Explorer: Search Any Call, Follow Them Live</video:title>
             <video:description>Every call of your APIs written down: who called, what was sent, what came back, and what the code printed. Choose what is logged with a log profile, search and filter, open the detail of a call, follow calls live, and clean up old logs.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/QawL5-Ucjyk</video:player_loc>
-            <video:duration>350</video:duration>
-            <video:publication_date>2026-12-11T01:28:42+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/Qv0wtjaHbqk</video:player_loc>
+            <video:duration>349</video:duration>
+            <video:publication_date>2026-12-21T03:44:50+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1592,14 +1594,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/health-check-ai-reporting</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/health-check-ai-reporting.webp</video:thumbnail_loc>
             <video:title>AI Health Reports for Your APIs by Email: OpenAI, Claude, Gemini</video:title>
             <video:description>Check the numbers of every API on a schedule and get an AI analysis by email with API Maker: OpenAI, Anthropic Claude, Google Gemini, xAI Grok, Mistral AI or DeepSeek, with your own sealed keys. See a report built on Calm Home, its checks, its mail, and the tokens and cost of every run.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/xgp5StgDc-I</video:player_loc>
-            <video:duration>655</video:duration>
-            <video:publication_date>2026-12-11T04:10:04+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/4zV-ICGrEiE</video:player_loc>
+            <video:duration>652</video:duration>
+            <video:publication_date>2026-12-21T03:46:06+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1622,14 +1624,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/vulnerability-tools</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/vulnerability-tools.webp</video:thumbnail_loc>
             <video:title>Fix Vulnerable npm and PyPI Packages in One Click, Check Any Version First</video:title>
             <video:description>See which language each vulnerable package comes from, move it to a safe version in one click, and check any version of npm, PyPI, Composer, NuGet, Go, Cargo and Maven packages before you use it. Then get an AI Vulnerability Report by mail, only when something changes. With API Maker, on Calm Home.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/eQ7FfPkNpHI</video:player_loc>
-            <video:duration>403</video:duration>
-            <video:publication_date>2026-12-11T03:05:39+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/IVVR-oGbvB0</video:player_loc>
+            <video:duration>401</video:duration>
+            <video:publication_date>2026-12-21T03:46:17+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1650,14 +1652,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/sandboxes-and-runtimes</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/sandboxes-and-runtimes.webp</video:thumbnail_loc>
             <video:title>Sandboxes, Runtimes and Packages: Where Your Code Runs</video:title>
             <video:description>Your code runs in eight languages, each in an image built with the packages it needs, apart from the server and from other accounts. Tour Sandbox Settings: Node.js or Bun, packages from PyPI, npm and NuGet, a Dockerfile of your own with guard rails, and where code runs: lean, sandbox or native.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/OnuhrASHL_w</video:player_loc>
-            <video:duration>393</video:duration>
-            <video:publication_date>2026-12-10T19:38:15+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/RBUlbIEEpWs</video:player_loc>
+            <video:duration>392</video:duration>
+            <video:publication_date>2026-12-21T03:47:33+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1674,14 +1676,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/separate-sandboxes</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/separate-sandboxes.webp</video:thumbnail_loc>
             <video:title>Separate Sandboxes for Heavy APIs: Bun, Sandbox Count and Restarts</video:title>
             <video:description>Give a heavy API sandboxes of its own: its runtime (Bun or Node.js), its packages, its sandbox count and a restart timer, shared by every API of the group. See what a save refuses, how calls take turns or meet the oldest sandbox with x-am-run-in-sandbox, restarts which drop no call, and npm packages for code on the native process.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/mnhC_9HotAQ</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/TXlbiN9J1jA</video:player_loc>
             <video:duration>513</video:duration>
-            <video:publication_date>2026-12-11T01:28:47+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:47:59+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1700,14 +1702,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/native-languages-panel</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/native-languages-panel.webp</video:thumbnail_loc>
             <video:title>Install Node.js, Python, Go or Java on Every Server, per Admin</video:title>
             <video:description>Code on the native process needs its language on your servers. Install Node.js, Bun, Python, PHP, .NET, Go, Rust, Java or Kotlin from Sandbox Settings: every server downloads the official build, checks its checksum and runs it once. Each admin runs its own version, and nothing else on the server changes.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/RXBg7a7ieT0</video:player_loc>
-            <video:duration>372</video:duration>
-            <video:publication_date>2026-12-11T01:53:23+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/9UazKGpngLs</video:player_loc>
+            <video:duration>371</video:duration>
+            <video:publication_date>2026-12-21T03:48:43+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1726,14 +1728,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/upgrade-every-server</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/upgrade-every-server.webp</video:thumbnail_loc>
             <video:title>Upgrade API Maker on Every Server from One Page, Safely</video:title>
             <video:description>A new version of API Maker on every server of the installation, from one page of the panel. See how the page Upgrade/Downgrade Engine installs it from npm or from a bundle, checks its hashes and the program, goes back on its own with a watchdog when the new version does not start, and where Launchpad and the license of each server fit in.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/J1UPhutTH08</video:player_loc>
-            <video:duration>321</video:duration>
-            <video:publication_date>2026-12-10T20:01:57+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/ecUibt6eThU</video:player_loc>
+            <video:duration>320</video:duration>
+            <video:publication_date>2026-12-21T03:49:17+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1748,14 +1750,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/engine-webhooks</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/engine-webhooks.webp</video:thumbnail_loc>
             <video:title>Upgrade or Downgrade API Maker From Your Pipeline With One Call</video:title>
             <video:description>An engine webhook installs a version of API Maker on every server with one call from your CI: answered at once, followed with a second call, and rolled back by itself when the new version can not start. It stays on your server, out of git.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/_k2NKBumd4k</video:player_loc>
-            <video:duration>351</video:duration>
-            <video:publication_date>2026-12-11T02:42:23+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/SqbXthP409o</video:player_loc>
+            <video:duration>349</video:duration>
+            <video:publication_date>2026-12-21T03:50:11+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1774,14 +1776,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/built-in-web-server</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/built-in-web-server.webp</video:thumbnail_loc>
             <video:title>HTTPS Without Caddy or Nginx: The Built-in Web Server of API Maker</video:title>
             <video:description>API Maker serves HTTPS itself, with no reverse proxy in front: each connection is decided once and goes straight to the API code, kernel TLS does the encryption on Linux, and certificates from Let's Encrypt renew by themselves and are shared by every server. Set it up on the Web Server page of the admin panel, the installer or API Maker Launchpad.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/4n_pd0Oo0hM</video:player_loc>
-            <video:duration>915</video:duration>
-            <video:publication_date>2026-12-11T04:33:08+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/Yazx2-AJvm0</video:player_loc>
+            <video:duration>914</video:duration>
+            <video:publication_date>2026-12-21T03:50:44+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1806,14 +1808,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/ssr-first-steps</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/ssr-first-steps.webp</video:thumbnail_loc>
             <video:title>Server-Side Rendered Websites with API Maker: First Steps in TSX</video:title>
             <video:description>API Maker serves websites too: pages written in TSX, rendered by the server right next to your data, edited and previewed in the panel. Make the first pages of the Calm Home shop from a template: files are routes, compiled at the save, and previewed live on every screen size.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/iROFQD5WSr0</video:player_loc>
-            <video:duration>370</video:duration>
-            <video:publication_date>2026-12-10T20:24:29+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/axTzfdFybLg</video:player_loc>
+            <video:duration>379</video:duration>
+            <video:publication_date>2026-12-21T03:51:38+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1829,14 +1831,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/ssr-data-forms-and-sign-in</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/ssr-data-forms-and-sign-in.webp</video:thumbnail_loc>
             <video:title>SSR Websites: Loaders, Forms with CSRF and Customer Sign-In</video:title>
             <video:description>A website comes alive with data. The Calm Home shop reads four databases in loaders on the server, reads only the tables it lists with rules for their columns and rows, takes a form checked on the server with CSRF built in, and lets customers sign in, each one seeing only their own orders.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/j8fQM9592y0</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/FeIIfiWgLE0</video:player_loc>
             <video:duration>461</video:duration>
-            <video:publication_date>2026-12-10T20:46:46+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:52:11+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1851,14 +1853,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/ssr-cache-and-seo</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/ssr-cache-and-seo.webp</video:thumbnail_loc>
             <video:title>SSR Websites: Page Cache, SEO, Sitemaps, Images and a Custom Domain</video:title>
             <video:description>A website has to be fast, found by search engines, and safe with the code and pictures it sends. Give the Calm Home shop a page cache, the head and JSON-LD of every page, robots.txt and a sitemap with every product, a UI library pinned by its hashes, smaller images, and a domain of its own.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/KzVZVAMGE04</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/P09UPIHRfKY</video:player_loc>
             <video:duration>430</video:duration>
-            <video:publication_date>2026-12-10T21:09:27+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:53:20+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1874,14 +1876,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/ssr-storefront</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/ssr-storefront.webp</video:thumbnail_loc>
             <video:title>A Real Online Store on Four Databases, Rendered by API Maker</video:title>
             <video:description>The Calm Home storefront: a real shop on four databases, rendered by API Maker. Walk through it as a customer, from the home page and categories to a product read from four engines, the cart, sign in and an order with its shipment, then read the code of each page and see it on a phone.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/W4JaIApehJE</video:player_loc>
-            <video:duration>330</video:duration>
-            <video:publication_date>2026-12-10T21:09:31+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/S9WSGoFP1lo</video:player_loc>
+            <video:duration>332</video:duration>
+            <video:publication_date>2026-12-21T03:53:40+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1896,14 +1898,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/developer-tools</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/developer-tools.webp</video:thumbnail_loc>
             <video:title>Developer Tools: Swagger, Redis Dashboard, Typed Rows and Shortcuts</video:title>
             <video:description>The small tools that save hours: Swagger documents of your APIs, the cache in plain sight in the Redis Dashboard, typed rows from Generated Interfaces, the keys of the panel, and the docs in your language with a cheat sheet.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/Dka4OE8QJ4o</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/JuAFS4XD6b8</video:player_loc>
             <video:duration>287</video:duration>
-            <video:publication_date>2026-12-10T21:10:26+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:54:47+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1918,14 +1920,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/why-rust</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/why-rust.webp</video:thumbnail_loc>
             <video:title>Why Rust: API Maker Load-Tested Live on a $5 Server</video:title>
             <video:description>API Maker is written in Rust. Put it on the smallest server Linode sells, five dollars a month, and load it live: 1,900 requests a second from MongoDB, 9,100 from the cache, memory flat at about 51 MB, and a restart in about a tenth of a second.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/-49UfvoT_BI</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/Ew1vr_rujws</video:player_loc>
             <video:duration>325</video:duration>
-            <video:publication_date>2026-12-09T07:05:28+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:55:06+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1942,14 +1944,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/api-maker-vs-supabase</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/api-maker-vs-supabase.webp</video:thumbnail_loc>
             <video:title>API Maker vs Supabase: Same Server, Same Data, Real Benchmark</video:title>
             <video:description>API Maker 4.6.0 and self-hosted Supabase v0.8.6 on identical Akamai Linode servers (2 vCPU, 4 GB), PostgreSQL, HTTPS on both: 4,960 vs 631 requests per second for a whole table, 542 MB vs 1,785 MB of memory at rest, install in 30 s vs 4 min 40 s. Every step of the test, on screen. Tested on 8 December 2026. The full report is on apimaker.dev.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/0jZMh3jHPpU</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/wgT2zQqzLRo</video:player_loc>
             <video:duration>569</video:duration>
-            <video:publication_date>2026-12-09T07:05:29+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:55:51+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1969,14 +1971,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/api-maker-vs-hasura</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/api-maker-vs-hasura.webp</video:thumbnail_loc>
             <video:title>API Maker vs Hasura: REST vs GraphQL on the Same Server</video:title>
             <video:description>API Maker 4.6.0 against Hasura v2.51.9 and the Hasura v3 engine, on the very same Akamai Linode server (2 vCPU, 4 GB), PostgreSQL and MongoDB: 5,083 vs 677 and 1,058 requests per second for a whole table, 51 MB vs 208 MB of memory at rest, install in 34 s vs 102 s. Every step of the test, on screen. Tested on 8 December 2026. The full report is on apimaker.dev.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/JXeaL2ZZeEU</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/zM41ywoCNAk</video:player_loc>
             <video:duration>630</video:duration>
-            <video:publication_date>2026-12-11T03:05:43+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:56:11+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -1996,14 +1998,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/api-maker-vs-directus</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/api-maker-vs-directus.webp</video:thumbnail_loc>
             <video:title>API Maker vs Directus: Same Server Benchmark on PostgreSQL, MySQL</video:title>
             <video:description>API Maker 4.6.0 and Directus 12.7.0 on identical Akamai Linode servers (2 vCPU, 4 GB): 5,116 vs 555 requests per second for a whole table on PostgreSQL, 6,114 vs 595 on MySQL, 51 MB vs 193 MB of memory at rest. Directus got its fastest settings first. Every step of the test, on screen. Tested on 8 December 2026. The full report is on apimaker.dev. API Maker is free and open source.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/4xcGIFc05jM</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/nlus76cYJ3Y</video:player_loc>
             <video:duration>627</video:duration>
-            <video:publication_date>2026-12-11T03:28:19+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:57:18+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2023,14 +2025,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/scale-out</loc>
-        <lastmod>2026-12-11</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/scale-out.webp</video:thumbnail_loc>
             <video:title>Scale Out a Backend: Many API Maker Servers Behind One Load Balancer</video:title>
             <video:description>Two API Maker servers on the same MongoDB and Redis, behind Caddy: any server answers any call, a save is live on every server at once, WebSocket clients are told whichever server holds them, each scheduler runs once, and a server which stops hands over its clients and schedulers. Shown live, with two servers.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/Y7a77DVLyF4</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/1CdkB7lOFWA</video:player_loc>
             <video:duration>416</video:duration>
-            <video:publication_date>2026-12-11T00:40:52+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T03:57:39+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2047,14 +2049,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/launchpad-databases</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/launchpad-databases.webp</video:thumbnail_loc>
-            <video:title>Databases on Your Computer: 8 Engines, Any Version, One Click</video:title>
-            <video:description>Databases on your computer with API Maker Launchpad: eight engines in a few clicks, any version Docker Hub has, their instance in API Maker in one click, another version without losing the data, and one file to export and import everything a server holds.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/WPwpDNTRKso</video:player_loc>
-            <video:duration>474</video:duration>
-            <video:publication_date>2026-12-09T07:29:54+00:00</video:publication_date>
+            <video:title>Databases on Your Computer: 5 Engines, Any Version, One Click</video:title>
+            <video:description>Databases on your computer with API Maker Launchpad: five engines in a few clicks, any version Docker Hub has, their instance in API Maker in one click, another version without losing the data, and one file to export and import everything a server holds.</video:description>
+            <video:player_loc>https://www.youtube.com/embed/f47Q3CgbKrE</video:player_loc>
+            <video:duration>458</video:duration>
+            <video:publication_date>2026-12-21T03:59:01+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2070,14 +2072,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/launchpad-projects</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/launchpad-projects.webp</video:thumbnail_loc>
             <video:title>Many Projects on One Computer: Tabs, Settings and Your Editor in Sync</video:title>
             <video:description>Several API Maker projects on one computer, each in its tab and on its own ports. Every setting of a project on one page, a project deleted with everything it made, and your editor kept in sync with API Maker, both ways, with the local client.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/ptZnLk4WMM0</video:player_loc>
-            <video:duration>404</video:duration>
-            <video:publication_date>2026-12-10T21:58:03+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/kewO6Iy4hys</video:player_loc>
+            <video:duration>403</video:duration>
+            <video:publication_date>2026-12-21T03:59:21+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2091,14 +2093,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/launchpad-cloud-mode</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/launchpad-cloud-mode.webp</video:thumbnail_loc>
             <video:title>Launchpad: Deploy API Maker to Your Own Servers over SSH</video:title>
             <video:description>The Cloud mode of API Maker Launchpad installs API Maker on servers you rent anywhere, from one server to a load balanced cluster, and keeps them running. Everything happens over SSH from your computer: no agent, a layout to start from, every change reviewed server by server, and a live deployment in stages.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/dx4oxLGy29Q</video:player_loc>
-            <video:duration>409</video:duration>
-            <video:publication_date>2026-12-10T21:58:06+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/Ok2SOn8bHNk</video:player_loc>
+            <video:duration>408</video:duration>
+            <video:publication_date>2026-12-21T03:59:58+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2113,14 +2115,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/launchpad-clusters</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/launchpad-clusters.webp</video:thumbnail_loc>
             <video:title>Design Clusters on a Canvas: Replica Sets, Galera, Gateways and HTTPS</video:title>
             <video:description>Design a cluster on a canvas: API Maker on several servers behind a gateway, databases clustered over the servers you pick, a MongoDB replica set, MariaDB as a Galera cluster, Caddy, Ferron or Pingap as reverse proxies with their own domains and Let's Encrypt certificates, and every rule checked before anything is deployed.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/H-ORMmJgzYA</video:player_loc>
-            <video:duration>487</video:duration>
-            <video:publication_date>2026-12-10T22:20:58+00:00</video:publication_date>
+            <video:player_loc>https://www.youtube.com/embed/zrWS5xbemBo</video:player_loc>
+            <video:duration>488</video:duration>
+            <video:publication_date>2026-12-21T04:00:47+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2137,14 +2139,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/launchpad-day-two</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/launchpad-day-two.webp</video:thumbnail_loc>
             <video:title>Launchpad Day Two: Upgrades, Health, Logs and Moving Data Between Servers</video:title>
             <video:description>Day two with Launchpad: upgrades that say what they will do, the health of every server, a terminal, files and logs without SSH by hand, data moved between servers while it runs with every byte checked, data from your laptop to production in one file, and your Cloud settings sealed in one file.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/5DFs09LOk_M</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/lBNIsRVuvV0</video:player_loc>
             <video:duration>489</video:duration>
-            <video:publication_date>2026-12-10T22:21:55+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T04:01:40+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2160,14 +2162,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/native-languages</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/native-languages.webp</video:thumbnail_loc>
             <video:title>Node.js, Python, Go and Java for Native APIs, Installed for You</video:title>
-            <video:description>Code you mark Run on native process runs on the machine of API Maker, with the language API Maker finds on its PATH. API Maker Launchpad finds what your Mac and your servers have, and installs Node.js, Bun, Python, PHP, Go, Rust, .NET, Java or Kotlin from their publishers, every download checked against its checksum.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/WHJ1EYawT1g</video:player_loc>
-            <video:duration>497</video:duration>
-            <video:publication_date>2026-12-09T07:53:16+00:00</video:publication_date>
+            <video:description>Code you mark Run on native process runs on the machine of API Maker, with the language API Maker finds on its PATH. API Maker Launchpad finds what your Mac and your servers have, and installs Node.js, Bun, Python, PHP, Go, Rust, .NET, Java or Kotlin from their publishers, every download checked against its checksum. In Local mode, a new project offers Node.js and Bun ; the other languages come with API Maker Enterprise.</video:description>
+            <video:player_loc>https://www.youtube.com/embed/ORn5O5hohD4</video:player_loc>
+            <video:duration>508</video:duration>
+            <video:publication_date>2026-12-21T04:02:30+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2183,14 +2185,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/upgrade-from-v3</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/upgrade-from-v3.webp</video:thumbnail_loc>
             <video:title>Upgrade from API Maker 3 to 4: What Changes in Your Code, Branch and Database</video:title>
             <video:description>What moving from API Maker 3 to 4 means for a team: what version 4 is, what was removed and what takes its place, a Git branch written by API Maker 3 pulled as it is and written the version 4 way by its first commit, and a database of version 3 opened by version 4. The same data, and the same tokens.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/4slpQoofQhw</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/BazvP2HkOm4</video:player_loc>
             <video:duration>368</video:duration>
-            <video:publication_date>2026-12-10T23:56:11+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T04:02:42+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2206,14 +2208,14 @@
     </url>
     <url>
         <loc>https://apimaker.dev/videos/move-a-v3-server-with-launchpad</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <video:video>
             <video:thumbnail_loc>https://apimaker.dev/assets/videos/move-a-v3-server-with-launchpad.webp</video:thumbnail_loc>
             <video:title>Move an API Maker 3 Server to v4 in Place, with API Maker Launchpad</video:title>
             <video:description>A server of API Maker 3 moved to version 4 where it is, with API Maker Launchpad: a check that changes nothing, servers it can not move refused with the reason, a review of every change to the env file and the Caddyfile, the migration run on the server itself, and everything put back, data included, when anything fails.</video:description>
-            <video:player_loc>https://www.youtube.com/embed/RJUBoqKljJY</video:player_loc>
+            <video:player_loc>https://www.youtube.com/embed/WbWPinBLCfk</video:player_loc>
             <video:duration>457</video:duration>
-            <video:publication_date>2026-12-10T23:10:45+00:00</video:publication_date>
+            <video:publication_date>2026-12-21T04:03:28+00:00</video:publication_date>
             <video:family_friendly>yes</video:family_friendly>
             <video:requires_subscription>no</video:requires_subscription>
             <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
@@ -2225,6 +2227,34 @@
             <video:tag>rollback</video:tag>
             <video:tag>API Maker Launchpad</video:tag>
             <video:tag>Caddy</video:tag>
+        </video:video>
+    </url>
+    <url>
+        <loc>https://apimaker.dev/videos/midday-on-api-maker</loc>
+        <lastmod>2026-12-21</lastmod>
+        <video:video>
+            <video:thumbnail_loc>https://apimaker.dev/assets/videos/midday-on-api-maker.webp</video:thumbnail_loc>
+            <video:title>Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster</video:title>
+            <video:description>Midday, the open source finance app built on Supabase, runs on API Maker with 1 line of code changed. 1,389 tests passed, none failed, and every call got faster: 1.1× to 6.6× more answers a second, with 464 MB instead of 965 MB of memory at rest. One command brings the Supabase project over, and Midday keeps supabase-js. Measured on 17 December 2026, on one virtual machine of 2 vCPUs and 4 GB: self-hosted Supabase v0.8.6, then API Maker, each alone. Every number and every step: https://apimaker.dev/supabase-compatible-projects/midday</video:description>
+            <video:player_loc>https://www.youtube.com/embed/qTVr8_sganE</video:player_loc>
+            <video:duration>279</video:duration>
+            <video:publication_date>2026-12-21T05:37:29+00:00</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:requires_subscription>no</video:requires_subscription>
+            <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
+            <video:live>no</video:live>
+            <video:tag>Supabase alternative</video:tag>
+            <video:tag>self-hosted Supabase</video:tag>
+            <video:tag>Midday</video:tag>
+            <video:tag>self-host Midday</video:tag>
+            <video:tag>open source finance app</video:tag>
+            <video:tag>supabase-js</video:tag>
+            <video:tag>Supabase compatible</video:tag>
+            <video:tag>open source Supabase alternative</video:tag>
+            <video:tag>PostgreSQL backend</video:tag>
+            <video:tag>row level security</video:tag>
+            <video:tag>open source backend</video:tag>
+            <video:tag>API benchmark</video:tag>
         </video:video>
     </url>
 </urlset>
