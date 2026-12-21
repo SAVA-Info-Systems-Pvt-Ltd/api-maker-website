@@ -1,13 +1,13 @@
 /*
  * Written by api_maker_video_work_rust/videos/1_product_animation/web.ts : do not edit by hand.
  *
- * The tour of the home page : a 6-minute video of the 30 tools of the hero, in its five sections, on the
+ * The tour of the home page : a 3-minute video of the 16 tools of the hero, in its 4 sections, on the
  * real admin panel (the cut of the product animation that starts on the board of the tools and ends on it), where each
  * band and each tool starts in it (seconds), for the chapters of the player and the jump of each tool of the list.
  */
 
 export interface TourBand {
-    key: 'development' | 'testing' | 'deployment' | 'security' | 'maintenance';
+    key: 'development' | 'testing' | 'deployment' | 'security';
     name: string;
     start: number;
     end: number;
@@ -25,38 +25,32 @@ export const TOUR = {
     posterSrcset: '/assets/tour/poster-1280.webp 1280w, /assets/tour/poster-1920.webp 1920w',
     width: 1600,
     height: 900,
-    seconds: 351.13,
-    bytes: 25145659,
+    seconds: 192.47,
+    bytes: 13652561,
     bands: [
         {
             "key": "development",
             "name": "Development",
             "start": 1.07,
-            "end": 102.9
+            "end": 81.07
         },
         {
             "key": "testing",
             "name": "Testing",
-            "start": 102.9,
-            "end": 173.9
+            "start": 81.07,
+            "end": 105.73
         },
         {
             "key": "deployment",
             "name": "Deployment",
-            "start": 173.9,
-            "end": 231.9
+            "start": 105.73,
+            "end": 130.57
         },
         {
             "key": "security",
             "name": "Security",
-            "start": 231.9,
-            "end": 289.9
-        },
-        {
-            "key": "maintenance",
-            "name": "Maintenance",
-            "start": 289.9,
-            "end": 347.4
+            "start": 130.57,
+            "end": 188.73
         }
     ] as TourBand[],
     tools: [
@@ -68,147 +62,77 @@ export const TOUR = {
         {
             "name": "Function Runtime",
             "band": "development",
-            "start": 13.27
+            "start": 13.43
         },
         {
             "name": "Code Standards & ORM",
             "band": "development",
-            "start": 24.1
+            "start": 24.27
         },
         {
             "name": "Realtime & Jobs Engine",
             "band": "development",
-            "start": 35.6
+            "start": 35.77
         },
         {
             "name": "SSR Website Builder",
             "band": "development",
-            "start": 46.6
-        },
-        {
-            "name": "Multi-Tenant & Microservices",
-            "band": "development",
-            "start": 57.77
-        },
-        {
-            "name": "API Docs Generator",
-            "band": "development",
-            "start": 69.1
+            "start": 46.77
         },
         {
             "name": "Cache Manager",
             "band": "development",
-            "start": 79.77
+            "start": 57.93
         },
         {
             "name": "Migration Manager",
             "band": "development",
-            "start": 91.1
+            "start": 69.27
         },
         {
             "name": "Test Runner",
             "band": "testing",
-            "start": 104.43
+            "start": 82.6
         },
         {
             "name": "API Testing UI",
             "band": "testing",
-            "start": 115.43
-        },
-        {
-            "name": "Debugger",
-            "band": "testing",
-            "start": 127.6
-        },
-        {
-            "name": "Cloud IDE",
-            "band": "testing",
-            "start": 140.27
-        },
-        {
-            "name": "AI Assistant",
-            "band": "testing",
-            "start": 151.1
-        },
-        {
-            "name": "AI MCP Server",
-            "band": "testing",
-            "start": 162.6
+            "start": 93.6
         },
         {
             "name": "Launchpad",
             "band": "deployment",
-            "start": 175.43
+            "start": 107.27
         },
         {
             "name": "Deploy Pipeline",
             "band": "deployment",
-            "start": 186.77
-        },
-        {
-            "name": "Import & Export",
-            "band": "deployment",
-            "start": 198.6
-        },
-        {
-            "name": "Built-in SSL & Proxy",
-            "band": "deployment",
-            "start": 209.6
-        },
-        {
-            "name": "Health Analyzer",
-            "band": "deployment",
-            "start": 220.6
+            "start": 118.6
         },
         {
             "name": "Vulnerability Analyzer",
             "band": "security",
-            "start": 233.43
+            "start": 132.1
         },
         {
             "name": "Authorization",
             "band": "security",
-            "start": 244.6
+            "start": 143.6
         },
         {
             "name": "Security Shield",
             "band": "security",
-            "start": 255.77
+            "start": 154.77
         },
         {
             "name": "Secrets Vault",
             "band": "security",
-            "start": 266.93
+            "start": 165.93
         },
         {
             "name": "Code Sandboxes",
             "band": "security",
-            "start": 278.77
-        },
-        {
-            "name": "Health Observer",
-            "band": "maintenance",
-            "start": 291.43
-        },
-        {
-            "name": "Auto Indexer",
-            "band": "maintenance",
-            "start": 302.77
-        },
-        {
-            "name": "Backup Manager",
-            "band": "maintenance",
-            "start": 313.6
-        },
-        {
-            "name": "Database Cloner",
-            "band": "maintenance",
-            "start": 324.77
-        },
-        {
-            "name": "Vulnerability Observer",
-            "band": "maintenance",
-            "start": 335.6
+            "start": 177.77
         }
     ] as TourTool[],
 };
