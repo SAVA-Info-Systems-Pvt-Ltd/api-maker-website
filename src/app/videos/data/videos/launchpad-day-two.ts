@@ -7,7 +7,7 @@ export const V_LAUNCHPAD_DAY_TWO: VideoEntry = {
     youtubeId: "lBNIsRVuvV0",
     title: "Launchpad Day Two: Upgrades, Health, Logs and Moving Data Between Servers",
     label: "Day two",
-    number: 73,
+    number: 74,
     seconds: 489,
     uploaded: "2026-12-21T04:01:40.907Z",
     hook: "Day two with Launchpad: upgrades that say what they will do, the health of every server, a terminal, files and logs without SSH by hand, data moved between servers while it runs with every byte checked, data from your laptop to production in one file, and your Cloud settings sealed in one file.",

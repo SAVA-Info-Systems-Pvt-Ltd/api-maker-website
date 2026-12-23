@@ -7,7 +7,7 @@ export const V_LAUNCHPAD_CLOUD_MODE: VideoEntry = {
     youtubeId: "Ok2SOn8bHNk",
     title: "Launchpad: Deploy API Maker to Your Own Servers over SSH",
     label: "Cloud mode",
-    number: 71,
+    number: 72,
     seconds: 408,
     uploaded: "2026-12-21T03:59:58.682Z",
     hook: "The Cloud mode of API Maker Launchpad installs API Maker on servers you rent anywhere, from one server to a load balanced cluster, and keeps them running. Everything happens over SSH from your computer: no agent, a layout to start from, every change reviewed server by server, and a live deployment in stages.",

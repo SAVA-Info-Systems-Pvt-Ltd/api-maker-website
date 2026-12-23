@@ -6,16 +6,22 @@
 - This file: https://apimaker.dev/supabase-compatible-projects.md
 - Edition: open source (Apache-2.0)
 
-Open source apps built on Supabase, running on API Maker as they are. Each one keeps its code and supabase-js. Its own tests run on both, the calls it makes to Supabase are compared with the answers Supabase gave, and both are measured on the same small machine.
+Open source apps built on Supabase, running on API Maker with their own code : one or two lines change in each. Their own tests run on both, the calls they make to Supabase are compared with the answers Supabase gave, and both are measured on the same small machine.
 
 ## At a glance
 
-- Projects: 1 : Midday
-- Code changed: 1 line
-- Tests passed: 1,389
+- Projects: 2 : Atomic CRM, Midday
+- Code changed: Atomic CRM : 2 import lines, Midday : 1 line
+- Tests passed: 2,054
+
+## Videos
+
+- Atomic CRM with API Maker: Drop-In Replacement for Supabase: https://apimaker.dev/videos/atomic-crm-on-api-maker
+- Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster: https://apimaker.dev/videos/midday-on-api-maker
 
 ## The apps so far
 
+- Atomic CRM: Contacts, companies, deals and tasks, with AI assistants. 2 import lines changed, 665 tests passed. On 2 vCPUs it showed its screens 1.2× to 2.4× as often as on Supabase. (API Maker: 2 import lines changed, 665 tests passed, 185 MB less memory) (https://apimaker.dev/supabase-compatible-projects/atomic-crm)
 - Midday: Invoices, time tracking, receipts and a Vault for freelancers. 1 line changed, 1,389 tests passed. On 2 vCPUs : 1.1× to 6.6× Supabase's answers a second. (API Maker: 1 line changed, 1,389 tests passed, 501 MB less memory) (https://apimaker.dev/supabase-compatible-projects/midday)
 
 ## How each app is set up and checked
@@ -25,10 +31,6 @@ Open source apps built on Supabase, running on API Maker as they are. Each one k
 3. One command. npx api-maker supabase import moves the project : settings, migrations, policies, buckets and files.
 4. The same tests. The recorded answers, then the app's own tests, on API Maker.
 5. The same machine. Supabase, then API Maker, each alone on one small virtual machine, the same data, the same calls.
-
-## Video
-
-Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster: https://apimaker.dev/videos/midday-on-api-maker
 
 ## Read next
 

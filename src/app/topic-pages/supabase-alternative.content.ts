@@ -1,5 +1,5 @@
 import type { TopicAction, TopicFact, TopicLink, TopicPage, TopicRow, TopicSection, TopicSnippet } from './topic-page.types';
-import { V_API_MAKER_VS_SUPABASE } from '../videos/data/videos/api-maker-vs-supabase';
+import { V_ATOMIC_CRM_ON_API_MAKER } from '../videos/data/videos/atomic-crm-on-api-maker';
 import { BENCH_SERVERS } from '../shared/benchmark-data';
 import { ENTERPRISE, MARKETPLACE_WORDS, OPEN_SOURCE, PACKAGES } from '../shared/editions';
 import { SUPABASE_BENCH, SUPABASE_NUMBERS as NUM } from './supabase-benchmark.content';
@@ -153,6 +153,13 @@ const MIDDAY_LINK: TopicLink = {
     text: 'A real open source app on API Maker : its own tests passed, both measured',
     icon: 'fa-plug',
 };
+// The second one, a CRM : atomic-crm.content.ts
+const ATOMIC_CRM_LINK: TopicLink = {
+    label: 'Atomic CRM, Supabase compatible',
+    path: '/supabase-compatible-projects/atomic-crm',
+    text: 'An open source CRM on API Maker, 2 import lines changed : tested and measured',
+    icon: 'fa-plug',
+};
 
 // The benchmark of 8 Dec 2026, as the pages of the move quote it : what was measured, said first
 const BENCH_WORDS = `On ${NUM.date}, on two identical servers of ${NUM.vcpus} vCPUs, API Maker's own REST APIs answered ${NUM.readsTimes} times `
@@ -283,7 +290,8 @@ const PILLAR_PAGE: TopicPage = {
             ],
         },
     ],
-    video: V_API_MAKER_VS_SUPABASE,
+    video: V_ATOMIC_CRM_ON_API_MAKER,
+    videoSub: 'API Maker as a drop-in replacement for Supabase, shown on a real app, in under two minutes.',
     faqs: [
         {
             q: 'Is API Maker an open source alternative to Supabase?',
@@ -558,7 +566,7 @@ const MIGRATE: TopicPage = {
         },
     ],
     sources: [SUPABASE_SOURCE.restore],
-    related: [MIDDAY_LINK, part('compatibility'), part('lovable'), PILLAR_LINK],
+    related: [ATOMIC_CRM_LINK, part('compatibility'), part('lovable'), PILLAR_LINK],
 };
 
 // ── Pricing ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -866,7 +874,7 @@ const AUTH: TopicPage = {
         ], 'From Supabase\'s pricing page, and its docs about Auth hooks and custom SMTP.'),
         notSame([
             'There is no built-in mail server for tests on the Internet : your own provider sends every email and every SMS.',
-            'Not there yet : a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, and Auth as an OAuth server.',
+            'Not there yet : a phone as the second factor, codes by WhatsApp, Web3 wallets and sign-in with X.',
             'CAPTCHA and the rate limits of [auth.rate_limit] are not applied : set a limit on /auth/v1 in the web server in front.',
             'Tokens are signed with ES256 and the key of the project. Tokens signed with the JWT secret are still taken.',
         ]),
@@ -1786,7 +1794,7 @@ const COMPATIBILITY: TopicPage = {
         },
         notSame([
             'Emails of Auth : supabase.com has a small mail server for tests, 2 an hour to your team. Here your own provider sends every one.',
-            'Auth : a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, CAPTCHA, its rate limits, Auth as an OAuth server.',
+            'Auth : a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, CAPTCHA, its rate limits.',
             'REST : explain(), geojson() and the OpenAPI document.',
             'Storage : listV2(), analytics buckets and vector buckets.',
             'Edge Functions : Supabase.ai, Deno.openKv, Deno.cron, starting other programs.',

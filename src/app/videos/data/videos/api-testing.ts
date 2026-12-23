@@ -7,7 +7,7 @@ export const V_API_TESTING: VideoEntry = {
     youtubeId: "z3Qo8GtK9Qw",
     title: "API Testing in the Panel: Call, Debug, Export and Share Any API",
     label: "API Testing",
-    number: 49,
+    number: 50,
     seconds: 382,
     uploaded: "2026-12-21T03:34:09.185Z",
     hook: "One page to call any API of your account, change its code and run it, read its logs, and take the request away as code. A tour of the API Testing page: twelve categories, query params and the model of an answer, rows generated from the schema, the answer as a table you can edit and export, keyboard shortcuts, logs, cURL and request states.",

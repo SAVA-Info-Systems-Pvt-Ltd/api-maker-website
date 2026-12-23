@@ -1791,6 +1791,49 @@
     }
 }
 
+// ── Real screens, two in a row ────────────────────────────────
+.tp-shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.tp-shot {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--fx-border);
+    border-radius: 16px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid var(--fx-border);
+    }
+
+    figcaption {
+        padding: 0.95rem 1.15rem 1.1rem;
+    }
+}
+
+.tp-shot__title {
+    margin: 0 0 0.25rem;
+    color: var(--fx-text);
+    font-size: 1.02rem;
+    font-weight: 750;
+}
+
+.tp-shot__text {
+    margin: 0;
+    color: var(--fx-text-2);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
 // ── Specs and the steps of a method ───────────────────────────
 .tp-specs {
     display: grid;
@@ -2323,7 +2366,7 @@
 @media (max-width: 575.98px) {
     .tp-duels,
     .tp-duels--three,
-    .tp-specs { grid-template-columns: minmax(0, 1fr); }
+    .tp-specs, .tp-shots { grid-template-columns: minmax(0, 1fr); }
 
     // A card of a duel on a phone : its two products side by side, half the height
     .tp-duel {
@@ -2347,4 +2390,179 @@
         width: 13px;
         height: 13px;
     }
+}
+
+// ── The videos right under the hero ───────────────────────────
+.tp-top { padding-top: 3.25rem; }
+
+// One video : the player, and its chapters in a panel exactly as tall (they scroll inside it)
+.tp-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    max-width: 1140px;
+    margin: 0 auto;
+
+    &--solo {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 880px;
+    }
+}
+
+.tp-stage__side { position: relative; }
+
+.tp-stage__panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0.6rem 0.9rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 18px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+}
+
+.tp-stage__label {
+    margin: 0 0.6rem 0.6rem;
+    color: var(--fx-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    i { margin-right: 0.3rem; color: var(--fx-accent-2); font-size: 0.85em; }
+}
+
+.tp-stage__list {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    scrollbar-width: thin;
+}
+
+.tp-stage__more { margin: 0.8rem 0.6rem 0; }
+
+.tp-chapter {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--fx-text-2);
+    font: inherit;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+
+    &:hover {
+        background: var(--fx-chip-bg);
+        color: var(--fx-text);
+
+        .tp-chapter__time { background: var(--fx-grad-btn); color: #ffffff; }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fx-ring);
+        outline-offset: -2px;
+    }
+}
+
+.tp-chapter__time {
+    flex: none;
+    min-width: 2.9rem;
+    padding: 0.16rem 0.4rem;
+    border-radius: 7px;
+    background: var(--fx-chip-bg);
+    color: var(--fx-chip-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+// Several videos : a card each
+.tp-reel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.tp-reel__card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+    border: 1px solid var(--fx-border);
+    border-radius: 26px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+}
+
+.tp-reel__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.1rem 0.6rem 0.6rem;
+}
+
+.tp-reel__name {
+    margin: 0 0 0.35rem;
+    color: var(--fx-text);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.tp-reel__text {
+    flex: 1;
+    margin: 0 0 0.8rem;
+    color: var(--fx-text-2);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+// Under the player there is no height to match : the chapters are one row that scrolls sideways
+@media (max-width: 991.98px) {
+    .tp-top { padding-top: 2.5rem; }
+    .tp-stage { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+
+    .tp-stage__panel {
+        position: static;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .tp-stage__label { display: none; }
+
+    .tp-stage__list {
+        display: flex;
+        gap: 0.5rem;
+        padding-bottom: 0.4rem;
+        overflow: auto hidden;
+    }
+
+    .tp-stage__list li { flex: none; }
+
+    .tp-chapter {
+        padding: 0.45rem 0.8rem 0.45rem 0.45rem;
+        border: 1px solid var(--fx-border);
+        background: var(--fx-surface);
+        white-space: nowrap;
+    }
+
+    .tp-stage__more { align-self: flex-start; margin: 0.6rem 0 0; }
+}
+
+@media (max-width: 767.98px) {
+    .tp-reel { grid-template-columns: minmax(0, 1fr); }
 }

@@ -7,7 +7,7 @@ export const V_SSR_FIRST_STEPS: VideoEntry = {
     youtubeId: "axTzfdFybLg",
     title: "Server-Side Rendered Websites with API Maker: First Steps in TSX",
     label: "SSR websites",
-    number: 65,
+    number: 66,
     seconds: 379,
     uploaded: "2026-12-21T03:51:38.579Z",
     hook: "API Maker serves websites too: pages written in TSX, rendered by the server right next to your data, edited and previewed in the panel. Make the first pages of the Calm Home shop from a template: files are routes, compiled at the save, and previewed live on every screen size.",

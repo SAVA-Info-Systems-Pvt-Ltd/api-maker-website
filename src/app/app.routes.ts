@@ -39,7 +39,7 @@ const TOPIC_SLUGS: Record<string, string[]> = {
         'edge-functions', 'graphql', 'cron', 'queues', 'vector', 'studio', 'local-development', 'client-libraries', 'compatibility',
         'lovable',
     ],
-    'supabase-compatible-projects': ['midday'],
+    'supabase-compatible-projects': ['atomic-crm', 'midday'],
     'compare': [
         'supabase', 'supabase-alternatives', 'supabase-vs-firebase', 'supabase-vs-appwrite', 'supabase-vs-pocketbase',
         'supabase-vs-neon', 'supabase-vs-convex', 'supabase-vs-nhost', 'supabase-vs-hasura', 'supabase-vs-planetscale', 'supabase-vs-mongodb', 'supabase-vs-amplify',
@@ -417,7 +417,8 @@ export const TOPIC_PAGE_FILES = {
     'https://apimaker.dev/supabase-alternative/client-libraries': 'src/app/topic-pages/supabase-alternative.content.ts',
     'https://apimaker.dev/supabase-alternative/compatibility': 'src/app/topic-pages/supabase-alternative.content.ts',
     'https://apimaker.dev/supabase-alternative/lovable': 'src/app/topic-pages/supabase-alternative.content.ts',
-    'https://apimaker.dev/supabase-compatible-projects': 'src/app/topic-pages/supabase-compatible-projects.content.ts | src/app/shared/midday-data.ts',
+    'https://apimaker.dev/supabase-compatible-projects': 'src/app/topic-pages/supabase-compatible-projects.content.ts | src/app/shared/midday-data.ts | src/app/shared/atomic-crm-data.ts',
+    'https://apimaker.dev/supabase-compatible-projects/atomic-crm': 'src/app/topic-pages/atomic-crm.content.ts | src/app/shared/atomic-crm-data.ts',
     'https://apimaker.dev/supabase-compatible-projects/midday': 'src/app/topic-pages/supabase-compatible-projects.content.ts | src/app/shared/midday-data.ts',
     'https://apimaker.dev/open-source': 'src/app/topic-pages/open-source.content.ts | src/app/shared/editions.ts',
     'https://apimaker.dev/supabase-alternative-in-rust': 'src/app/topic-pages/supabase-alternative-in-rust.content.ts | src/app/shared/editions.ts',

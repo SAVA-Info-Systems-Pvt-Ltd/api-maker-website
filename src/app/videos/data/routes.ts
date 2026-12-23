@@ -95,6 +95,7 @@ export const VIDEO_SLUGS: string[] = [
     "native-languages",
     "upgrade-from-v3",
     "move-a-v3-server-with-launchpad",
+    "atomic-crm-on-api-maker",
     "midday-on-api-maker"
 ];
 

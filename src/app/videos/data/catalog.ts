@@ -95,6 +95,7 @@ import { V_LAUNCHPAD_DAY_TWO } from './videos/launchpad-day-two';
 import { V_NATIVE_LANGUAGES } from './videos/native-languages';
 import { V_UPGRADE_FROM_V3 } from './videos/upgrade-from-v3';
 import { V_MOVE_A_V3_SERVER_WITH_LAUNCHPAD } from './videos/move-a-v3-server-with-launchpad';
+import { V_ATOMIC_CRM_ON_API_MAKER } from './videos/atomic-crm-on-api-maker';
 import { V_MIDDAY_ON_API_MAKER } from './videos/midday-on-api-maker';
 
 // Every video, in the order of the channel
@@ -192,6 +193,7 @@ export const VIDEOS: VideoEntry[] = [
     V_NATIVE_LANGUAGES,
     V_UPGRADE_FROM_V3,
     V_MOVE_A_V3_SERVER_WITH_LAUNCHPAD,
+    V_ATOMIC_CRM_ON_API_MAKER,
     V_MIDDAY_ON_API_MAKER,
 ];
 
@@ -273,6 +275,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "api-maker-vs-hasura",
             "api-maker-vs-directus",
             "midday-on-api-maker",
+            "atomic-crm-on-api-maker",
             "scale-out",
             "api-testing",
             "test-cases",
@@ -301,7 +304,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "launchpad-day-two",
             "move-a-v3-server-with-launchpad"
         ],
-        seconds: 29858
+        seconds: 29972
     },
     {
         slug: "databases",
@@ -598,9 +601,10 @@ export const COURSE: CoursePart[] = [
             "api-maker-vs-hasura",
             "api-maker-vs-directus",
             "midday-on-api-maker",
+            "atomic-crm-on-api-maker",
             "scale-out"
         ],
-        seconds: 3180
+        seconds: 3294
     },
     {
         playlist: "testing",

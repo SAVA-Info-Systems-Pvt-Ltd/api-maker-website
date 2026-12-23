@@ -7,7 +7,7 @@ export const V_UPGRADE_FROM_V3: VideoEntry = {
     youtubeId: "BazvP2HkOm4",
     title: "Upgrade from API Maker 3 to 4: What Changes in Your Code, Branch and Database",
     label: "Upgrade from v3",
-    number: 64,
+    number: 65,
     seconds: 368,
     uploaded: "2026-12-21T04:02:42.330Z",
     hook: "What moving from API Maker 3 to 4 means for a team: what version 4 is, what was removed and what takes its place, a Git branch written by API Maker 3 pulled as it is and written the version 4 way by its first commit, and a database of version 3 opened by version 4. The same data, and the same tokens.",

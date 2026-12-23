@@ -95,6 +95,66 @@
     </div>
 </section>
 
+<!-- The videos of the page, first : the player of YouTube loads on the click -->
+@if (page.topVideos; as top) {
+    <section class="fx-section tp-top" id="video" aria-labelledby="tp-top-video">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="tp-top-video" class="fx-head__title">{{ top.title }} <span class="fx-grad">{{ top.accent }}</span></h2>
+                <p class="fx-head__sub">{{ top.sub }}</p>
+            </div>
+
+            @if (top.items.length === 1) {
+                @for (item of top.items; track item.video.slug) {
+                    <div class="tp-stage" [class.tp-stage--solo]="!item.chapters?.length">
+                        <app-video-player #player [video]="item.video" sizes="(max-width: 992px) 92vw, 800px"></app-video-player>
+                        @if (item.chapters?.length) {
+                            <div class="tp-stage__side">
+                                <div class="tp-stage__panel">
+                                    <p class="tp-stage__label" id="tp-chapters"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Chapters</p>
+                                    <ol class="tp-stage__list" aria-labelledby="tp-chapters">
+                                        @for (chapter of item.chapters; track chapter.t) {
+                                            <li>
+                                                <button type="button" class="tp-chapter" (click)="player.play(chapter.t)"
+                                                        [attr.aria-label]="'Play from ' + clock(chapter.t) + ': ' + chapter.title">
+                                                    <span class="tp-chapter__time">{{ clock(chapter.t) }}</span>
+                                                    <span class="tp-chapter__name">{{ chapter.title }}</span>
+                                                </button>
+                                            </li>
+                                        }
+                                    </ol>
+                                    <a class="fx-watch__page tp-stage__more" [routerLink]="videoPath(item.video.slug)" (click)="scrollToTop()">
+                                        Read the transcript <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            } @else {
+                <div class="tp-reel">
+                    @for (item of top.items; track item.video.slug) {
+                        <article class="tp-reel__card">
+                            <app-video-player [video]="item.video" sizes="(max-width: 768px) 92vw, 540px"></app-video-player>
+                            <div class="tp-reel__body">
+                                <h3 class="tp-reel__name">{{ item.name ?? item.video.title }}</h3>
+                                @if (item.text) {
+                                    <p class="tp-reel__text">{{ item.text }}</p>
+                                }
+                                @if (item.path) {
+                                    <a class="fx-watch__page" [routerLink]="item.path" (click)="scrollToTop()">
+                                        {{ item.name }}: tests and numbers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                }
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+}
+
 @for (section of sections; track section; let si = $index) {
     <section class="fx-section tp-section" [attr.id]="section.id ?? null" [attr.aria-labelledby]="'tp-' + si">
         <div class="container">
@@ -531,6 +591,21 @@
             }
 
             <!-- Specs : what was the same, then each step -->
+            @if (section.shots) {
+                <div class="tp-shots">
+                    @for (shot of section.shots; track shot.src) {
+                        <figure class="tp-shot">
+                            <img [src]="shot.src + '.webp'" [attr.srcset]="shot.src + '-800.webp 800w, ' + shot.src + '.webp 1440w'" sizes="(max-width: 900px) 94vw, 580px"
+                                 [alt]="shot.alt" width="1440" height="810" loading="lazy" decoding="async">
+                            <figcaption>
+                                <h3 class="tp-shot__title">{{ shot.title }}</h3>
+                                <p class="tp-shot__text">{{ shot.text }}</p>
+                            </figcaption>
+                        </figure>
+                    }
+                </div>
+            }
+
             @if (section.specs; as specs) {
                 <dl class="tp-specs">
                     @for (spec of specs.items; track spec.label) {

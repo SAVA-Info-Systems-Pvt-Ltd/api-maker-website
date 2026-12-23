@@ -1,0 +1,122 @@
+{
+  "name": "Atomic CRM on API Maker and on Supabase : tests passed",
+  "page": "https://apimaker.dev/supabase-compatible-projects/atomic-crm",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "atomicCrm": {
+    "repository": "https://github.com/marmelab/atomic-crm",
+    "commit": "06572fa83cfc4b341a8d8830c7a4fcb6bf0a1f52",
+    "license": "MIT"
+  },
+  "date": "2026-12-22",
+  "codeChanged": {
+    "withSupabaseJs": 0,
+    "withApiMakerClient": {
+      "files": 1,
+      "lines": 2,
+      "dependencyLines": 1
+    }
+  },
+  "import": {
+    "seconds": 15.1,
+    "working": 423,
+    "of": 423,
+    "migrations": 36
+  },
+  "suites": [
+    {
+      "system": "API Maker",
+      "suite": "Atomic CRM's own browser tests (Playwright)",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 3
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : The data of the CRM",
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Accounts and sign-in",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : The door for AI assistants (OAuth and MCP)",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Edge Functions",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Files",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Atomic CRM's own browser tests (Playwright)",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 3
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : The data of the CRM",
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Accounts and sign-in",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : The door for AI assistants (OAuth and MCP)",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Edge Functions",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Files",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Atomic CRM's browser tests, with API Maker's client in the place of supabase-js",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 3
+    }
+  ]
+}

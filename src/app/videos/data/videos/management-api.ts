@@ -7,7 +7,7 @@ export const V_MANAGEMENT_API: VideoEntry = {
     youtubeId: "rfcA3dsaMCU",
     title: "Create API Maker Accounts from Your Own Code: The Management API for SaaS",
     label: "Management API",
-    number: 59,
+    number: 60,
     seconds: 351,
     uploaded: "2026-12-21T03:43:24.188Z",
     hook: "One call from your sign-up system makes an admin account of API Maker: its Git repository pulled, its secret saved and a deployment hook, with nobody in the panel. Turn the API on, make an account, change its owner and its secret, remove it, read every refusal, and keep the token safe.",

@@ -7,7 +7,7 @@ export const V_CODE_COVERAGE: VideoEntry = {
     youtubeId: "zsCQ1FSE2og",
     title: "Code Coverage of Backend Tests in Eight Languages",
     label: "Coverage",
-    number: 52,
+    number: 53,
     seconds: 400,
     uploaded: "2026-12-21T03:35:41.735Z",
     hook: "Which lines of your backend did the tests really run? Turn on one switch and every run of the test cases counts its lines, in TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin. See the report of a run, the red lines no test reached, the two tests that cover them, a utility class of Python in the same report, and the same coverage in VS Code, WebStorm and CI.",

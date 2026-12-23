@@ -7,7 +7,7 @@ export const V_DEVELOPER_ACCOUNTS: VideoEntry = {
     youtubeId: "cMMHecU7rC4",
     title: "Developer Accounts: A Workspace for Every Developer on One Server",
     label: "Dev accounts",
-    number: 56,
+    number: 57,
     seconds: 205,
     uploaded: "2026-12-21T03:41:57.353Z",
     hook: "A team builds one backend together. With developer accounts, every developer gets a workspace of their own on the same API Maker server, with their own API path, secrets and masks and their schedulers paused, and their work reaches the team through Git.",

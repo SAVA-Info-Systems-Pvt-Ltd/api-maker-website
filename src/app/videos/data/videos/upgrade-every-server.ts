@@ -7,7 +7,7 @@ export const V_UPGRADE_EVERY_SERVER: VideoEntry = {
     youtubeId: "ecUibt6eThU",
     title: "Upgrade API Maker on Every Server from One Page, Safely",
     label: "Deploy",
-    number: 62,
+    number: 63,
     seconds: 320,
     uploaded: "2026-12-21T03:49:17.687Z",
     hook: "A new version of API Maker on every server of the installation, from one page of the panel. See how the page Upgrade/Downgrade Engine installs it from npm or from a bundle, checks its hashes and the program, goes back on its own with a watchdog when the new version does not start, and where Launchpad and the license of each server fit in.",

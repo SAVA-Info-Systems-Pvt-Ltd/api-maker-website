@@ -340,7 +340,7 @@ API Maker vs Supabase: Same Server, Same Data, Real Benchmark: https://apimaker.
 - [Supabase alternative](https://apimaker.dev/supabase-alternative): The open source, drop-in replacement : every part
 - [Move from Supabase](https://apimaker.dev/supabase-alternative/migrate): One command each way, a restore point first
 - [Benchmarks](https://apimaker.dev/benchmarks): API Maker alone on servers of 1 to 8 vCPUs, with the raw output
-- [Midday, Supabase compatible](https://apimaker.dev/supabase-compatible-projects/midday): A real Supabase app on API Maker : its own tests, measured on a small machine
+- [Supabase Compatible Projects](https://apimaker.dev/supabase-compatible-projects): Atomic CRM and Midday on API Maker : their own tests, measured on a small machine
 
 ## About API Maker
 

@@ -551,6 +551,8 @@ function sectionsText(page: any, codeLangOf: (file: string) => string, level: st
                 lines.push(`${side.name}: ${side.total} at rest.`, '', tableRow(['Part', 'What it does', 'MB at rest']), '|---|---|--:|');
                 for (const part of side.parts) lines.push(tableRow([part.name, part.role, number(part.mb)]));
             });
+        } else if (section.kind === 'shots') {
+            for (const shot of section.shots) lines.push(`- ${shot.title}: ${shot.text} (${SITE}/${shot.src}.webp)`);
         } else if (section.kind === 'specs') {
             for (const spec of section.specs) lines.push(`- ${spec.label}: ${spec.value}`);
             if (section.steps?.length) {
@@ -636,6 +638,10 @@ function pageMarkdown(page: any, codeLangOf: (file: string) => string): string {
         lines.push(`## ${page.factsTitle ?? 'At a glance'}`, '');
         for (const fact of page.facts) lines.push(`- ${fact.label}: ${fact.value}`);
         lines.push('');
+    }
+    if (page.topVideos) {
+        const videos = page.topVideos.items.map((item: any) => item.video);
+        lines.push(videos.length > 1 ? '## Videos' : '## Video', '', ...videos.map((video: any) => `- ${video.title}: ${url(`videos/${video.slug}`)}`), '');
     }
     lines.push(...sectionsText(page, codeLangOf, '##'), ...questionsText(page, '##'));
     if (page.video) lines.push('## Video', '', `${page.video.title}: ${url(`videos/${page.video.slug}`)}`, '');

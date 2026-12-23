@@ -1,5 +1,5 @@
 import type { FeatureCodeLang } from '../features/feature-page/feature-code';
-import type { VideoEntry } from '../videos/videos.types';
+import type { VideoChapter, VideoEntry } from '../videos/videos.types';
 
 /*
  * Content of a topic page : a comparison (/compare), the REST API of one database (/rest-api) or a guide (/guides).
@@ -195,6 +195,14 @@ export interface TopicSpec {
     value: string;
 }
 
+// A real screen of a product : <src>.webp, 1440 × 810, and <src>-800.webp for small screens (public/assets/images)
+export interface TopicShot {
+    src: string;            // 'assets/images/atomic-crm/deals' : without the size and the extension
+    alt: string;            // what the picture shows, for who does not see it
+    title: string;
+    text: string;
+}
+
 interface SectionHead {
     title: string;
     accent: string;         // end of the title, in the colors of the brand
@@ -219,7 +227,22 @@ export type TopicSection =
     | SectionHead & { kind: 'tries'; vs: string; measures: TopicMetric[]; tries: TopicTry[]; us: { label: string; values: number[]; text: string } }
     | SectionHead & { kind: 'paths'; paths: TopicPath[] }
     | SectionHead & { kind: 'blocks'; unit: number; sides: TopicBlockSide[] }  // unit : MB a square
+    | SectionHead & { kind: 'shots'; shots: TopicShot[] }
     | SectionHead & { kind: 'specs'; specs: TopicSpec[]; steps?: TopicStep[] };
+
+// The videos right under the hero. One : a large player, its chapters beside it. More : a card each, with a link to its page.
+export interface TopicTopVideos {
+    title: string;
+    accent: string;
+    sub: string;
+    items: {
+        video: VideoEntry;
+        chapters?: VideoChapter[];              // of a single video : a click plays from there
+        name?: string;                          // of a card
+        text?: string;
+        path?: string;
+    }[];
+}
 
 export interface TopicPage {
     path: string;                               // '/compare/supabase'
@@ -238,7 +261,8 @@ export interface TopicPage {
     facts?: TopicFact[];
     actions: TopicAction[];
     sections: TopicSection[];
-    video?: VideoEntry;
+    topVideos?: TopicTopVideos;                 // right under the hero ; a page has these or `video`, not both
+    video?: VideoEntry;                         // near the end of the page, before the questions
     videoSub?: string;                          // the line under « Watch it » ; « On the real admin panel, with real data. » when missing
     faqs?: { q: string; a: string }[];
     sources?: { label: string; url: string }[];

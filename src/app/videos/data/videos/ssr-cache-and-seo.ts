@@ -7,7 +7,7 @@ export const V_SSR_CACHE_AND_SEO: VideoEntry = {
     youtubeId: "P09UPIHRfKY",
     title: "SSR Websites: Page Cache, SEO, Sitemaps, Images and a Custom Domain",
     label: "SSR websites",
-    number: 67,
+    number: 68,
     seconds: 430,
     uploaded: "2026-12-21T03:53:20.812Z",
     hook: "A website has to be fast, found by search engines, and safe with the code and pictures it sends. Give the Calm Home shop a page cache, the head and JSON-LD of every page, robots.txt and a sitemap with every product, a UI library pinned by its hashes, smaller images, and a domain of its own.",

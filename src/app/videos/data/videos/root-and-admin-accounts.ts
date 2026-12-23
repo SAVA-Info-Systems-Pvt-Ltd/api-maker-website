@@ -7,7 +7,7 @@ export const V_ROOT_AND_ADMIN_ACCOUNTS: VideoEntry = {
     youtubeId: "yPsZynfNXBQ",
     title: "Root User, Admin Accounts and Installation Settings Explained",
     label: "Root & admins",
-    number: 58,
+    number: 59,
     seconds: 375,
     uploaded: "2026-12-21T03:43:13.504Z",
     hook: "One API Maker installation can serve many projects. The root user opens an admin account for each one and sets what every server of the installation runs with, from one page: Deployment Settings checked by every server first, where each value comes from, sealed exports and Security Settings.",

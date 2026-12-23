@@ -110,5 +110,6 @@ export const VIDEO_PAGE_FILES = {
     'https://apimaker.dev/videos/native-languages': 'src/app/videos/watch-page/watch-page.component.html | src/app/videos/data/videos/native-languages.ts | src/app/videos/data/details/native-languages.ts',
     'https://apimaker.dev/videos/upgrade-from-v3': 'src/app/videos/watch-page/watch-page.component.html | src/app/videos/data/videos/upgrade-from-v3.ts | src/app/videos/data/details/upgrade-from-v3.ts',
     'https://apimaker.dev/videos/move-a-v3-server-with-launchpad': 'src/app/videos/watch-page/watch-page.component.html | src/app/videos/data/videos/move-a-v3-server-with-launchpad.ts | src/app/videos/data/details/move-a-v3-server-with-launchpad.ts',
+    'https://apimaker.dev/videos/atomic-crm-on-api-maker': 'src/app/videos/watch-page/watch-page.component.html | src/app/videos/data/videos/atomic-crm-on-api-maker.ts | src/app/videos/data/details/atomic-crm-on-api-maker.ts',
     'https://apimaker.dev/videos/midday-on-api-maker': 'src/app/videos/watch-page/watch-page.component.html | src/app/videos/data/videos/midday-on-api-maker.ts | src/app/videos/data/details/midday-on-api-maker.ts',
 };

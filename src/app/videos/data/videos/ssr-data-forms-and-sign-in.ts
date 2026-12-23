@@ -7,7 +7,7 @@ export const V_SSR_DATA_FORMS_AND_SIGN_IN: VideoEntry = {
     youtubeId: "FeIIfiWgLE0",
     title: "SSR Websites: Loaders, Forms with CSRF and Customer Sign-In",
     label: "SSR websites",
-    number: 66,
+    number: 67,
     seconds: 461,
     uploaded: "2026-12-21T03:52:11.249Z",
     hook: "A website comes alive with data. The Calm Home shop reads four databases in loaders on the server, reads only the tables it lists with rules for their columns and rows, takes a form checked on the server with CSRF built in, and lets customers sign in, each one seeing only their own orders.",

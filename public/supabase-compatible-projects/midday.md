@@ -18,6 +18,10 @@ Midday is an open source app for the finances of freelancers and small companies
 - Answers a second: 1.1× to 6.6× Supabase's
 - Memory at rest: 464 MB vs 965 MB
 
+## Video
+
+- Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster: https://apimaker.dev/videos/midday-on-api-maker
+
 ## Midday on the same machine
 
 One virtual machine of 2 vCPUs and 4 GB, Supabase then API Maker, each alone on it, with the same rows and the same calls of Midday.
@@ -195,16 +199,12 @@ On a machine of 2 vCPUs and 4 GB, API Maker answered 1.1× to 6.6× as many of M
 
 You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/midday.
 
-## Video
-
-Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster: https://apimaker.dev/videos/midday-on-api-maker
-
 ## Read next
 
 - [Supabase alternative](https://apimaker.dev/supabase-alternative): What API Maker answers of Supabase, part by part.
 - [The move, step by step](https://apimaker.dev/supabase-alternative/migrate): One command moves a Supabase project, and one brings it back.
 - [API Maker vs Supabase](https://apimaker.dev/compare/supabase): The two on identical servers of the cloud, every API measured.
-- [Open source](https://apimaker.dev/open-source): API Maker is free and open source, under the Apache License 2.0.
+- [Atomic CRM](https://apimaker.dev/supabase-compatible-projects/atomic-crm): An open source CRM on API Maker, 2 import lines changed.
 
 ## About API Maker
 

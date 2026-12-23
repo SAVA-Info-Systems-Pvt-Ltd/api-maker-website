@@ -4,6 +4,8 @@
  * points at its file with a DataDownload, so search engines (Google Dataset Search) and AI assistants get the rows, not
  * only the page. License of the numbers : CC BY 4.0 (owner's choice, 10 Dec 2026).
  *
+ * - atomic_crm_benchmark.json and .csv : /supabase-compatible-projects/atomic-crm, the screens and calls of Atomic CRM on both
+ * - atomic_crm_tests.json and .csv : the same page, the tests which passed on both
  * - midday_benchmark.json   : /supabase-compatible-projects/midday, API Maker and Supabase answering the calls of Midday
  * - midday_tests.json       : the same page, the tests which passed on both
  * - rest_benchmark.json     : /benchmarks, requests a second of every API on every Linode server
@@ -14,6 +16,7 @@
  */
 import * as fs from 'fs';
 import * as path from 'path';
+import { ATOMIC_CRM } from '../src/app/shared/atomic-crm-data';
 import { MIDDAY } from '../src/app/shared/midday-data';
 import { SUPABASE_ALTERNATIVES } from '../src/app/shared/supabase-alternatives-data';
 import { BENCH_RUN, BENCH_SERVERS } from '../src/app/shared/benchmark-data';
@@ -44,10 +47,12 @@ write('supabase_alternatives.json', {
 });
 
 const csvCell = (value: unknown) => `"${String(Array.isArray(value) ? value.join(' ') : value ?? '').replace(/"/g, '""')}"`;
-const columns = Object.keys(alternatives[0]) as (keyof typeof alternatives[number])[];
-fs.writeFileSync(path.join(OUT, 'supabase_alternatives.csv'),
-    [columns.join(','), ...alternatives.map(row => columns.map(column => csvCell(row[column])).join(','))].join('\n') + '\n', { encoding: 'utf8' });
-console.log('datasets: public/json/supabase_alternatives.csv');
+function writeCsv(file: string, rows: Record<string, unknown>[]): void {
+    const columns = Object.keys(rows[0]);
+    fs.writeFileSync(path.join(OUT, file), [columns.join(','), ...rows.map(row => columns.map(column => csvCell(row[column])).join(','))].join('\n') + '\n', { encoding: 'utf8' });
+    console.log(`datasets: public/json/${file}`);
+}
+writeCsv('supabase_alternatives.csv', alternatives);
 
 // ── Midday : the speed ──
 
@@ -97,6 +102,50 @@ write('midday_benchmark.json', {
         latencyP99Ms: B[key].realtime.latencyMs.p99,
     })),
 });
+
+// ── Atomic CRM : its screens and calls, its tests ──
+
+const C = ATOMIC_CRM.benchmark as any;
+if (!C) throw new Error('datasets.ts : atomic-crm-data.ts has no benchmark');
+const crm = {
+    page: 'https://apimaker.dev/supabase-compatible-projects/atomic-crm',
+    license: LICENSE,
+    credit: CREDIT,
+    atomicCrm: { repository: ATOMIC_CRM.app.repository, commit: ATOMIC_CRM.app.commit, license: ATOMIC_CRM.app.license },
+};
+const crmCalls = SIDES.flatMap(({ system, key }) => Object.entries(C[key].scenarios).map(([call, s]: [string, any]) => ({
+    system, call, description: s.title, requestsPerScreen: s.screens === null ? null : s.requestCount, connections: s.connections,
+    screensPerSecond: s.screens, requestsPerSecond: s.rps, p50Ms: s.p50, p99Ms: s.p99, cpuBusyPercent: s.cpuBusyPercent, failedRequests: s.failed,
+})));
+write('atomic_crm_benchmark.json', {
+    name: 'Atomic CRM on API Maker and on Supabase : screens a second, requests a second, latency and memory',
+    ...crm,
+    date: C.apiMaker.at.slice(0, 10),
+    machine: { vcpus: C.machine.given.cpus, memoryMb: C.machine.given.memoryMb, os: C.machine.os, hypervisor: C.machine.hypervisor },
+    settings: { secondsPerRound: C.settings.duration, rounds: C.settings.rounds, warmupSeconds: C.settings.warmup, tool: 'autocannon', postgrestPool: C.pool.best },
+    rows: C.apiMaker.seeded,
+    versions: { apiMaker: C.apiMaker.version, supabase: C.supabase.version },
+    calls: crmCalls.map((call, index) => ({ ...call, roundsRequestsPerSecond: (Object.values(C[index < crmCalls.length / 2 ? 'apiMaker' : 'supabase'].scenarios) as any[])[index % (crmCalls.length / 2)].rounds })),
+    atRest: SIDES.map(({ system, key }) => ({ system, startSeconds: C[key].startedSeconds, memoryUsedMb: C[key].rest.usedMb, cpuBusyPercent: C[key].rest.cpuBusyPercent, containers: C[key].rest.containers.length })),
+});
+writeCsv('atomic_crm_benchmark.csv', crmCalls);
+
+const V = ATOMIC_CRM.tests as any;
+const crmTests = SIDES.flatMap(({ system, key }) => [
+    { system, suite: "Atomic CRM's own browser tests (Playwright)", passed: V.browser[key].passed, failed: V.browser[key].failed, skipped: V.browser[key].skipped },
+    ...V.conformance[key].areas.map((area: any) => ({ system, suite: `Calls to Supabase, recorded answers : ${area.name}`, passed: area.passed, failed: area.failed, skipped: 0 })),
+]).concat([
+    { system: 'API Maker', suite: "Atomic CRM's browser tests, with API Maker's client in the place of supabase-js", passed: V.browser.apiMakerClient.passed, failed: V.browser.apiMakerClient.failed, skipped: V.browser.apiMakerClient.skipped },
+]);
+write('atomic_crm_tests.json', {
+    name: 'Atomic CRM on API Maker and on Supabase : tests passed',
+    ...crm,
+    date: ATOMIC_CRM.checked,
+    codeChanged: { withSupabaseJs: 0, withApiMakerClient: { files: ATOMIC_CRM.change.files, lines: ATOMIC_CRM.change.lines, dependencyLines: ATOMIC_CRM.change.dependencyLines } },
+    import: ATOMIC_CRM.move,
+    suites: crmTests,
+});
+writeCsv('atomic_crm_tests.csv', crmTests);
 
 // ── Midday : the tests ──
 

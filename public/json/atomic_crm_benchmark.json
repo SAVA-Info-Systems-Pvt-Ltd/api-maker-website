@@ -1,0 +1,564 @@
+{
+  "name": "Atomic CRM on API Maker and on Supabase : screens a second, requests a second, latency and memory",
+  "page": "https://apimaker.dev/supabase-compatible-projects/atomic-crm",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "atomicCrm": {
+    "repository": "https://github.com/marmelab/atomic-crm",
+    "commit": "06572fa83cfc4b341a8d8830c7a4fcb6bf0a1f52",
+    "license": "MIT"
+  },
+  "date": "2026-12-22",
+  "machine": {
+    "vcpus": 2,
+    "memoryMb": 4096,
+    "os": "Ubuntu 24.04.5 LTS",
+    "hypervisor": "QEMU with Apple Hypervisor.framework (HVF)"
+  },
+  "settings": {
+    "secondsPerRound": 20,
+    "rounds": 3,
+    "warmupSeconds": 5,
+    "tool": "autocannon",
+    "postgrestPool": 20
+  },
+  "rows": {
+    "sales": 5,
+    "companies": 300,
+    "contacts": 2000,
+    "deals": 400,
+    "contact_notes": 6000,
+    "deal_notes": 800,
+    "tasks": 4000,
+    "tags": 8
+  },
+  "versions": {
+    "apiMaker": "api_maker_be 4.8.0",
+    "supabase": "self-hosted/v0.8.7 : edge-runtime v1.82.0, envoy v1.39.6, gotrue v2.200.0, imgproxy v4.0.25, postgres 17.6.1.136, postgrest v14.18, storage-api v1.112.8"
+  },
+  "calls": [
+    {
+      "system": "API Maker",
+      "call": "screen-dashboard",
+      "description": "The dashboard",
+      "requestsPerScreen": 12,
+      "connections": 50,
+      "screensPerSecond": 51.8,
+      "requestsPerSecond": 621.5,
+      "p50Ms": 67,
+      "p99Ms": 234,
+      "cpuBusyPercent": 100.4,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        621.5,
+        624,
+        606.8
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-contacts",
+      "description": "The list of contacts",
+      "requestsPerScreen": 5,
+      "connections": 50,
+      "screensPerSecond": 278.9,
+      "requestsPerSecond": 1394.3,
+      "p50Ms": 32,
+      "p99Ms": 83,
+      "cpuBusyPercent": 100.2,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1431.3,
+        1394.3,
+        1358.6
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-contact",
+      "description": "One contact, with notes and tasks",
+      "requestsPerScreen": 8,
+      "connections": 50,
+      "screensPerSecond": 1168.3,
+      "requestsPerSecond": 9346.4,
+      "p50Ms": 5,
+      "p99Ms": 8,
+      "cpuBusyPercent": 98.4,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        9786.1,
+        9346.4,
+        9074.1
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-companies",
+      "description": "The companies, as cards",
+      "requestsPerScreen": 27,
+      "connections": 50,
+      "screensPerSecond": 215,
+      "requestsPerSecond": 5804.4,
+      "p50Ms": 7,
+      "p99Ms": 27,
+      "cpuBusyPercent": 99.2,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        5804.4,
+        5718.2,
+        5929.2
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-company",
+      "description": "One company, with its activity",
+      "requestsPerScreen": 6,
+      "connections": 50,
+      "screensPerSecond": 1356.9,
+      "requestsPerSecond": 8141.1,
+      "p50Ms": 5,
+      "p99Ms": 10,
+      "cpuBusyPercent": 99,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        8141.1,
+        8250.7,
+        8094.7
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-deals",
+      "description": "The board of deals",
+      "requestsPerScreen": 4,
+      "connections": 50,
+      "screensPerSecond": 847.2,
+      "requestsPerSecond": 3388.8,
+      "p50Ms": 14,
+      "p99Ms": 26,
+      "cpuBusyPercent": 99.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        3388.8,
+        3336.3,
+        3718.6
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-deal",
+      "description": "One deal, with its notes",
+      "requestsPerScreen": 6,
+      "connections": 50,
+      "screensPerSecond": 1737.4,
+      "requestsPerSecond": 10424.3,
+      "p50Ms": 4,
+      "p99Ms": 7,
+      "cpuBusyPercent": 97.8,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        10424.3,
+        9613.7,
+        10545.6
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "search",
+      "description": "The search over contacts, companies, deals, tasks and notes",
+      "requestsPerScreen": 1,
+      "connections": 50,
+      "screensPerSecond": 2324.6,
+      "requestsPerSecond": 2324.6,
+      "p50Ms": 21,
+      "p99Ms": 28,
+      "cpuBusyPercent": 99.5,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        2324.6,
+        2336.7,
+        2292
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "auth-user",
+      "description": "Who is signed in (getUser)",
+      "requestsPerScreen": null,
+      "connections": 50,
+      "screensPerSecond": null,
+      "requestsPerSecond": 3398.1,
+      "p50Ms": 14,
+      "p99Ms": 20,
+      "cpuBusyPercent": 99.8,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        3688.1,
+        3398.1,
+        3224.2
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "file-download",
+      "description": "An attachment of 50 KB, downloaded",
+      "requestsPerScreen": null,
+      "connections": 50,
+      "screensPerSecond": null,
+      "requestsPerSecond": 4465.4,
+      "p50Ms": 10,
+      "p99Ms": 18,
+      "cpuBusyPercent": 97.9,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        4465.4,
+        4352.5,
+        4513
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "note-create",
+      "description": "A new note on a contact (its trigger updates the contact)",
+      "requestsPerScreen": null,
+      "connections": 20,
+      "screensPerSecond": null,
+      "requestsPerSecond": 4091.6,
+      "p50Ms": 4,
+      "p99Ms": 8,
+      "cpuBusyPercent": 94.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        4040.9,
+        4091.6,
+        4177.3
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "file-upload",
+      "description": "An attachment of 20 KB, uploaded",
+      "requestsPerScreen": null,
+      "connections": 20,
+      "screensPerSecond": null,
+      "requestsPerSecond": 2371.6,
+      "p50Ms": 6,
+      "p99Ms": 41,
+      "cpuBusyPercent": 92.2,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1989.5,
+        2371.6,
+        2953.1
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "function-user",
+      "description": "An administrator edits a person (Atomic CRM's Edge Function `users`)",
+      "requestsPerScreen": null,
+      "connections": 10,
+      "screensPerSecond": null,
+      "requestsPerSecond": 466.5,
+      "p50Ms": 20,
+      "p99Ms": 42,
+      "cpuBusyPercent": 90.4,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        466.5,
+        471.5,
+        452.2
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "auth-sign-in",
+      "description": "A sign-in with a password (bcrypt)",
+      "requestsPerScreen": null,
+      "connections": 10,
+      "screensPerSecond": null,
+      "requestsPerSecond": 42.5,
+      "p50Ms": 226,
+      "p99Ms": 386,
+      "cpuBusyPercent": 100.2,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        42.5,
+        42.5,
+        44.1
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-dashboard",
+      "description": "The dashboard",
+      "requestsPerScreen": 12,
+      "connections": 50,
+      "screensPerSecond": 43.8,
+      "requestsPerSecond": 525.8,
+      "p50Ms": 49,
+      "p99Ms": 483,
+      "cpuBusyPercent": 100.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        522.4,
+        528.3,
+        525.8
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-contacts",
+      "description": "The list of contacts",
+      "requestsPerScreen": 5,
+      "connections": 50,
+      "screensPerSecond": 213.4,
+      "requestsPerSecond": 1067.1,
+      "p50Ms": 31,
+      "p99Ms": 185,
+      "cpuBusyPercent": 99.8,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1056,
+        1076.6,
+        1067.1
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-contact",
+      "description": "One contact, with notes and tasks",
+      "requestsPerScreen": 8,
+      "connections": 50,
+      "screensPerSecond": 533.7,
+      "requestsPerSecond": 4269.8,
+      "p50Ms": 11,
+      "p99Ms": 17,
+      "cpuBusyPercent": 87.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        4419.2,
+        4269.8,
+        4213.7
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-companies",
+      "description": "The companies, as cards",
+      "requestsPerScreen": 27,
+      "connections": 50,
+      "screensPerSecond": 111,
+      "requestsPerSecond": 2997.3,
+      "p50Ms": 15,
+      "p99Ms": 43,
+      "cpuBusyPercent": 93.7,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        3010.4,
+        2963.7,
+        2997.3
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-company",
+      "description": "One company, with its activity",
+      "requestsPerScreen": 6,
+      "connections": 50,
+      "screensPerSecond": 626.6,
+      "requestsPerSecond": 3759.4,
+      "p50Ms": 13,
+      "p99Ms": 22,
+      "cpuBusyPercent": 91.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        3759.4,
+        3830.8,
+        3731.1
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-deals",
+      "description": "The board of deals",
+      "requestsPerScreen": 4,
+      "connections": 50,
+      "screensPerSecond": 562.1,
+      "requestsPerSecond": 2248.4,
+      "p50Ms": 21,
+      "p99Ms": 47,
+      "cpuBusyPercent": 93.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        2251.1,
+        2246.7,
+        2248.4
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-deal",
+      "description": "One deal, with its notes",
+      "requestsPerScreen": 6,
+      "connections": 50,
+      "screensPerSecond": 725.4,
+      "requestsPerSecond": 4352.6,
+      "p50Ms": 11,
+      "p99Ms": 16,
+      "cpuBusyPercent": 88,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        4352.6,
+        4333.2,
+        4407.8
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "search",
+      "description": "The search over contacts, companies, deals, tasks and notes",
+      "requestsPerScreen": 1,
+      "connections": 50,
+      "screensPerSecond": 1618.5,
+      "requestsPerSecond": 1618.5,
+      "p50Ms": 27,
+      "p99Ms": 87,
+      "cpuBusyPercent": 98,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1618.5,
+        1642,
+        1592.7
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "auth-user",
+      "description": "Who is signed in (getUser)",
+      "requestsPerScreen": null,
+      "connections": 50,
+      "screensPerSecond": null,
+      "requestsPerSecond": 3106.4,
+      "p50Ms": 15,
+      "p99Ms": 32,
+      "cpuBusyPercent": 95.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        3078.9,
+        3106.4,
+        3126.9
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "file-download",
+      "description": "An attachment of 50 KB, downloaded",
+      "requestsPerScreen": null,
+      "connections": 50,
+      "screensPerSecond": null,
+      "requestsPerSecond": 1325.6,
+      "p50Ms": 33,
+      "p99Ms": 66,
+      "cpuBusyPercent": 91,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1325.6,
+        1335,
+        1301.9
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "note-create",
+      "description": "A new note on a contact (its trigger updates the contact)",
+      "requestsPerScreen": null,
+      "connections": 20,
+      "screensPerSecond": null,
+      "requestsPerSecond": 2769.3,
+      "p50Ms": 7,
+      "p99Ms": 15,
+      "cpuBusyPercent": 96.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        2769.3,
+        2803,
+        2765.7
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "file-upload",
+      "description": "An attachment of 20 KB, uploaded",
+      "requestsPerScreen": null,
+      "connections": 20,
+      "screensPerSecond": null,
+      "requestsPerSecond": 774.7,
+      "p50Ms": 25,
+      "p99Ms": 47,
+      "cpuBusyPercent": 93.8,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        774.7,
+        799.3,
+        707.6
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "function-user",
+      "description": "An administrator edits a person (Atomic CRM's Edge Function `users`)",
+      "requestsPerScreen": null,
+      "connections": 10,
+      "screensPerSecond": null,
+      "requestsPerSecond": 203.2,
+      "p50Ms": 45,
+      "p99Ms": 121,
+      "cpuBusyPercent": 96.3,
+      "failedRequests": 14,
+      "roundsRequestsPerSecond": [
+        203.2,
+        227.5,
+        196.9
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "auth-sign-in",
+      "description": "A sign-in with a password (bcrypt)",
+      "requestsPerScreen": null,
+      "connections": 10,
+      "screensPerSecond": null,
+      "requestsPerSecond": 36.9,
+      "p50Ms": 261,
+      "p99Ms": 684,
+      "cpuBusyPercent": 99.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        35.1,
+        37,
+        36.9
+      ]
+    }
+  ],
+  "atRest": [
+    {
+      "system": "API Maker",
+      "startSeconds": 0.427791948,
+      "memoryUsedMb": 600,
+      "cpuBusyPercent": 1.9,
+      "containers": 2
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "startSeconds": 10.37352323,
+      "memoryUsedMb": 785,
+      "cpuBusyPercent": 3.9,
+      "containers": 7
+    }
+  ]
+}

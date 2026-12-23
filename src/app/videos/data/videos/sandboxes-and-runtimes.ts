@@ -7,7 +7,7 @@ export const V_SANDBOXES_AND_RUNTIMES: VideoEntry = {
     youtubeId: "RBUlbIEEpWs",
     title: "Sandboxes, Runtimes and Packages: Where Your Code Runs",
     label: "Sandboxes",
-    number: 61,
+    number: 62,
     seconds: 392,
     uploaded: "2026-12-21T03:47:33.556Z",
     hook: "Your code runs in eight languages, each in an image built with the packages it needs, apart from the server and from other accounts. Tour Sandbox Settings: Node.js or Bun, packages from PyPI, npm and NuGet, a Dockerfile of your own with guard rails, and where code runs: lean, sandbox or native.",

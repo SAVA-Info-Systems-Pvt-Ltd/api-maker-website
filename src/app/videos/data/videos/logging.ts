@@ -7,7 +7,7 @@ export const V_LOGGING: VideoEntry = {
     youtubeId: "Qv0wtjaHbqk",
     title: "API Logging and the Log Explorer: Search Any Call, Follow Them Live",
     label: "Logging",
-    number: 60,
+    number: 61,
     seconds: 349,
     uploaded: "2026-12-21T03:44:50.588Z",
     hook: "Every call of your APIs written down: who called, what was sent, what came back, and what the code printed. Choose what is logged with a log profile, search and filter, open the detail of a call, follow calls live, and clean up old logs.",

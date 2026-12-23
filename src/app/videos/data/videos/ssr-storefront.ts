@@ -7,7 +7,7 @@ export const V_SSR_STOREFRONT: VideoEntry = {
     youtubeId: "S9WSGoFP1lo",
     title: "A Real Online Store on Four Databases, Rendered by API Maker",
     label: "SSR storefront",
-    number: 68,
+    number: 69,
     seconds: 332,
     uploaded: "2026-12-21T03:53:40.266Z",
     hook: "The Calm Home storefront: a real shop on four databases, rendered by API Maker. Walk through it as a customer, from the home page and categories to a product read from four engines, the cart, sign in and an order with its shipment, then read the code of each page and see it on a phone.",

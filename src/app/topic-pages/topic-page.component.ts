@@ -6,13 +6,13 @@ import { FooterComponent } from '../footer/footer.component';
 import { FeatureToken, codeLangOf, highlightCode } from '../features/feature-page/feature-code';
 import { ENTERPRISE, ENTERPRISE_LINE, OPEN_SOURCE } from '../shared/editions';
 import { SUPABASE_IMAGE, SeoCrumb, SeoService } from '../shared/seo.service';
-import { shareImage, videoPath } from '../videos/video-format';
+import { clock, shareImage, videoPath } from '../videos/video-format';
 import { V_WHAT_IS_API_MAKER } from '../videos/data/videos/what-is-api-maker';
 import { VideoPlayerComponent } from '../videos/video-player/video-player.component';
 import { TOPIC_LOGOS } from './topic-logos';
 import type {
     TopicBlockPart, TopicCard, TopicDuel, TopicFigure, TopicHop, TopicLane, TopicLogo, TopicMetric, TopicPage, TopicPath, TopicRaceGroup,
-    TopicRaceRow, TopicRaceSet, TopicSection, TopicSide, TopicSnippet, TopicSpec, TopicStep, TopicTile,
+    TopicRaceRow, TopicRaceSet, TopicSection, TopicShot, TopicSide, TopicSnippet, TopicSpec, TopicStep, TopicTile,
 } from './topic-page.types';
 
 type Snippet = TopicSnippet & { lines: FeatureToken[][]; id: number };
@@ -308,6 +308,7 @@ interface SectionView {
     tries?: TriesView;
     paths?: (TopicPath & { hops: HopView[] })[];
     blocks?: { unit: number; sides: BlockSideView[] };
+    shots?: TopicShot[];
     specs?: { items: TopicSpec[]; steps?: TopicStep[] };
     table?: { rowTitle: string; columns: string[]; rows: RowView[] };
     tiles?: TileView[];
@@ -364,6 +365,7 @@ export class TopicPageComponent {
         this.sets.set({});
         this.markdownPath = page.markdown ? `${page.path}.md` : null;
         this.nav = [
+            ...(page.topVideos && page.sections.some(section => section.nav) ? [{ id: 'video', label: 'Video', icon: 'fa-circle-play' }] : []),
             ...page.sections.flatMap(section => (section.id && section.nav ? [{ id: section.id, ...section.nav }] : [])),
             ...(page.faqs?.length && page.sections.some(section => section.nav) ? [{ id: 'questions', label: 'Questions', icon: 'fa-circle-question' }] : []),
         ];
@@ -395,6 +397,7 @@ export class TopicPageComponent {
                 case 'tries': view.tries = triesView(section); break;
                 case 'paths': view.paths = section.paths.map(pathView); break;
                 case 'blocks': view.blocks = { unit: section.unit, sides: section.sides.map((side, i) => blockView(section.unit, side, i === 0)) }; break;
+                case 'shots': view.shots = section.shots; break;
                 case 'specs': view.specs = { items: section.specs, steps: section.steps }; break;
                 case 'choose': view.sides = section.sides; break;
                 case 'steps': view.steps = section.steps; break;
@@ -425,6 +428,10 @@ export class TopicPageComponent {
             jsonLd: page.jsonLd ?? [],
         });
         this.cdr.markForCheck();
+    }
+
+    clock(seconds: number): string {
+        return clock(seconds);
     }
 
     videoPath(slug: string): string {

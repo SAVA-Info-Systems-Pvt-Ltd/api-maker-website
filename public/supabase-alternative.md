@@ -180,7 +180,7 @@ API Maker is free and open source. API Maker Enterprise, for teams who need its 
 
 ## Video
 
-API Maker vs Supabase: Same Server, Same Data, Real Benchmark: https://apimaker.dev/videos/api-maker-vs-supabase
+Atomic CRM with API Maker: Drop-In Replacement for Supabase: https://apimaker.dev/videos/atomic-crm-on-api-maker
 
 ## Read next
 

@@ -30,7 +30,7 @@
  *     (media/<video>/out/site/thumbnail.png, npm run site-thumbnails there : no number of the episode on them), or the
  *     YouTube ones for a video which has none ;
  *   - public/sitemap_videos.xml : the video sitemap of the pages of the videos (build-work/sitemap_index.xml lists it).
- * And in the docs (api_maker_docs_rust) :
+ * And in the docs (api-maker-docs) :
  *   - build/videos.json : what build/mkdocs_hooks.py needs to draw a video (and build/MarkdownText.ts a link to it) ;
  *   - docs/assets/videos/ : the same thumbnails.
  *
@@ -46,7 +46,7 @@ import { writeTourLists } from './tour-list';
 
 const ROOT = path.join(__dirname, '..', '..');
 const VIDEO_REPO = path.resolve(ROOT, process.env.AM_VIDEO_REPO || '../api_maker_video_work_rust');
-const DOCS_REPO = path.resolve(ROOT, process.env.AM_DOCS_REPO || '../api_maker_docs_rust');
+const DOCS_REPO = path.resolve(ROOT, process.env.AM_DOCS_REPO || '../api-maker-docs');
 const SITE = 'https://apimaker.dev';
 const DOCS = 'https://docs.apimaker.dev';
 
@@ -139,6 +139,7 @@ const SLUGS: Record<string, string> = {
     '89_vs_hasura': 'api-maker-vs-hasura',
     '90_vs_directus': 'api-maker-vs-directus',
     '1_midday_on_api_maker': 'midday-on-api-maker',
+    '1_atomic_crm_on_api_maker': 'atomic-crm-on-api-maker',
     '48_ssr_first_steps': 'ssr-first-steps',
     '49_ssr_data_forms_auth': 'ssr-data-forms-and-sign-in',
     '50_ssr_cache_seo_live': 'ssr-cache-and-seo',
@@ -245,6 +246,7 @@ const LABELS: Record<string, string> = {
     '59_cloud_run_clusters': 'Clusters',
     '60_cloud_run_day_two': 'Day two',
     '1_midday_on_api_maker': 'Supabase compatible',
+    '1_atomic_crm_on_api_maker': 'Supabase compatible',
 };
 
 // The page of this website about the topic of a video : a feature (its name comes from features.ts) or another page. A feature of
@@ -331,12 +333,14 @@ const SITE_PAGES: Record<string, string | { path: string; label: string }> = {
     '89_vs_hasura': { path: '/compare/hasura', label: 'API Maker vs Hasura' },
     '90_vs_directus': { path: '/compare/directus', label: 'API Maker vs Directus' },
     '1_midday_on_api_maker': { path: '/supabase-compatible-projects/midday', label: 'Midday on API Maker' },
+    '1_atomic_crm_on_api_maker': { path: '/supabase-compatible-projects/atomic-crm', label: 'Atomic CRM on API Maker' },
 };
 
 // A video in no playlist of YouTube which is not a lesson for the start (a story told for YouTube) : its part of the course on
 // the website, after the video named. Without a line here a video in no playlist opens "Start here".
 const SITE_PARTS: Record<string, { playlist: string; after: string }> = {
     '1_midday_on_api_maker': { playlist: 'performance', after: '90_vs_directus' },
+    '1_atomic_crm_on_api_maker': { playlist: 'performance', after: '1_midday_on_api_maker' },
 };
 
 // The page of the docs of a video, where its src/youtube.ts names a page which says less about it
@@ -646,8 +650,10 @@ async function main(): Promise<void> {
             const own = courseVideos.filter(video => video.playlist === list.slug);
             const homeless = own.filter(video => !list.videos.includes(video.slug)).map(video => video.slug);
             const slugs = [...homeless.filter(slug => !SITE_PARTS[bySlug.get(slug).key]), ...list.videos.filter(slug => bySlug.get(slug).playlist === list.slug)];
-            // A video of SITE_PARTS goes after the video it names
-            for (const slug of homeless.filter(slug => SITE_PARTS[bySlug.get(slug).key])) {
+            // A video of SITE_PARTS goes after the video it names, which may be another one of them : in the order written there
+            const parts = Object.keys(SITE_PARTS);
+            const placed = homeless.filter(slug => SITE_PARTS[bySlug.get(slug).key]).sort((a, b) => parts.indexOf(bySlug.get(a).key) - parts.indexOf(bySlug.get(b).key));
+            for (const slug of placed) {
                 const after = slugs.indexOf(slugOf(SITE_PARTS[bySlug.get(slug).key].after));
                 slugs.splice(after < 0 ? slugs.length : after + 1, 0, slug);
             }

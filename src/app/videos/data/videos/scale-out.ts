@@ -7,7 +7,7 @@ export const V_SCALE_OUT: VideoEntry = {
     youtubeId: "1CdkB7lOFWA",
     title: "Scale Out a Backend: Many API Maker Servers Behind One Load Balancer",
     label: "Scale out",
-    number: 48,
+    number: 49,
     seconds: 416,
     uploaded: "2026-12-21T03:57:39.431Z",
     hook: "Two API Maker servers on the same MongoDB and Redis, behind Caddy: any server answers any call, a save is live on every server at once, WebSocket clients are told whichever server holds them, each scheduler runs once, and a server which stops hands over its clients and schedulers. Shown live, with two servers.",

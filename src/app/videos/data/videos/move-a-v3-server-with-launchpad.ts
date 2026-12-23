@@ -7,7 +7,7 @@ export const V_MOVE_A_V3_SERVER_WITH_LAUNCHPAD: VideoEntry = {
     youtubeId: "WbWPinBLCfk",
     title: "Move an API Maker 3 Server to v4 in Place, with API Maker Launchpad",
     label: "Upgrade from v3",
-    number: 74,
+    number: 75,
     seconds: 457,
     uploaded: "2026-12-21T04:03:28.177Z",
     hook: "A server of API Maker 3 moved to version 4 where it is, with API Maker Launchpad: a check that changes nothing, servers it can not move refused with the reason, a review of every change to the env file and the Caddyfile, the migration run on the server itself, and everything put back, data included, when anything fails.",

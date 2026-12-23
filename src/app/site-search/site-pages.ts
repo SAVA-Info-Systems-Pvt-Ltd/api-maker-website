@@ -1077,7 +1077,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Start here: what API Maker is, and how to install it",
         "path": "/videos/playlists/start-here",
         "group": "Videos",
-        "text": "8 videos. New to API Maker? Start here: what it is and how it works, the whole product in one demo, and how to install it, on your computer with Launchpad or on your own…",
+        "text": "9 videos. New to API Maker? Start here: what it is and how it works, the whole product in one demo, and how to install it, on your computer with Launchpad or on your own…",
         "icon": "fa-list-ul",
         "words": "playlist course videos"
     },
@@ -1085,7 +1085,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "API Maker v4: the complete course",
         "path": "/videos/playlists/complete-course",
         "group": "Videos",
-        "text": "74 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you…",
+        "text": "75 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you…",
         "icon": "fa-list-ul",
         "words": "playlist course videos"
     },
@@ -1186,12 +1186,12 @@ export const SITE_PAGES: SitePage[] = [
         "words": "playlist course videos"
     },
     {
-        "title": "API Maker v4: Months of Backend Work, Done in Minutes",
+        "title": "API Maker: Your Whole Backend in One Program (Open Source, Rust)",
         "path": "/videos/trailer",
         "group": "Videos",
-        "text": "Trailer · 1:25",
+        "text": "Trailer · 1:17",
         "icon": "fa-circle-play",
-        "words": "video Months of backend work. What if it took minutes? In under a minute: connect PostgreSQL, MySQL, MariaDB or MongoDB and every table answers APIs, design tables in the panel, write your logic in TypeScript or JavaScript, and get…"
+        "words": "video Every app needs a backend. API Maker is one open source program, written in Rust: connect PostgreSQL, MySQL, MariaDB or MongoDB and every table answers secure REST APIs, design tables, write your own logic in TypeScript or JavaScript…"
     },
     {
         "title": "What Is API Maker? The Open Source Backend Engine for the AI Era",
@@ -1768,6 +1768,14 @@ export const SITE_PAGES: SitePage[] = [
         "text": "Upgrade from v3 · 7:37",
         "icon": "fa-circle-play",
         "words": "video A server of API Maker 3 moved to version 4 where it is, with API Maker Launchpad: a check that changes nothing, servers it can not move refused with the reason, a review of every change to the env file and the Caddyfile, the migration…"
+    },
+    {
+        "title": "Atomic CRM with API Maker: Drop-In Replacement for Supabase",
+        "path": "/videos/atomic-crm-on-api-maker",
+        "group": "Videos",
+        "text": "Supabase compatible · 1:54",
+        "icon": "fa-circle-play",
+        "words": "video Run Atomic CRM with API Maker. API Maker is an open source, drop-in replacement for Supabase: it answers the same calls, so Atomic CRM, the open source CRM built on Supabase, runs with 2 import lines changed, or none if it keeps…"
     },
     {
         "title": "Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster",

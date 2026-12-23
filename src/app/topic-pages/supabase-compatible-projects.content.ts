@@ -1,11 +1,15 @@
 import { MIDDAY as RUN } from '../shared/midday-data';
-import type { TopicBlockSide, TopicDuel, TopicPage, TopicRaceRow, TopicSection } from './topic-page.types';
+import { ATOMIC_CRM_CARD, ATOMIC_CRM_PAGE } from './atomic-crm.content';
+import { BENCH_LICENSE, blockSide, day, duel, mb, ms, n, secs } from './compatible-parts';
+import type { TopicPage, TopicRaceRow, TopicSection } from './topic-page.types';
+import MIDDAY_VIDEO from '../videos/data/details/midday-on-api-maker';
+import { V_ATOMIC_CRM_ON_API_MAKER } from '../videos/data/videos/atomic-crm-on-api-maker';
 import { V_MIDDAY_ON_API_MAKER } from '../videos/data/videos/midday-on-api-maker';
 
 /*
  * /supabase-compatible-projects : open source apps built on Supabase, running on API Maker with their own code, checked with their own
- * tests and with the answers Supabase gave to the calls they make, measured on the same small machine. The first one is
- * Midday (github.com/midday-ai/midday).
+ * tests and with the answers Supabase gave to the calls they make, measured on the same small machine. This file holds the
+ * list page and Midday (github.com/midday-ai/midday) ; Atomic CRM is in atomic-crm.content.ts.
  *
  * Every number comes from src/app/shared/midday-data.ts, which the work of the move writes
  * (api_maker_internal_work/OS_project_migration/supabase_to_api_maker/midday/scripts/website-data.mjs) : never type one here.
@@ -18,18 +22,10 @@ const AM = BENCH.apiMaker;
 const SB = BENCH.supabase;
 const T = RUN.tests;
 const MIDDAY_PAGE = 'https://apimaker.dev/supabase-compatible-projects/midday';
-const BENCH_LICENSE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
 
-// How the numbers read
-const n = (value: number) => Math.round(value).toLocaleString('en-US');
-const one = (value: number) => value.toLocaleString('en-US', { maximumFractionDigits: 1 });
-const ms = (value: number) => `${n(value)} ms`;
-const mb = (value: number) => `${n(value)} MB`;
-const secs = (value: number) => `${one(value)} s`;
-const times = (a: number, b: number) => (a / b >= 100 ? `${Math.round(a / b)}×` : `${(a / b).toFixed(1)}×`);
-const DATE = new Date(`${AM.at.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const DATE = day(AM.at);
 const COMMIT = RUN.midday.commit.slice(0, 8);
-const COMMIT_DATE = new Date(`${RUN.midday.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const COMMIT_DATE = day(RUN.midday.date);
 
 // The tests, as a reader counts them
 const MIDDAY_RUN = T.midday.apiMaker.passed;                         // Midday's own tests which ran
@@ -94,40 +90,6 @@ const speedOf = (calls: string) => (MORE_EVERYWHERE
 const LESS_MEMORY = restMemory(SB) - restMemory(AM);
 if (LESS_MEMORY <= 0) throw new Error('supabase-compatible-projects.content.ts : API Maker used no less memory at rest : the page says it did');
 
-// The parts of each side : the name a reader knows, what it does, its color in the squares of memory (as on /compare/supabase)
-const PARTS: { test: RegExp; name: string; role: string; tone: number }[] = [
-    { test: /^am-db-|^supabase-db$/, name: 'PostgreSQL 17', role: 'database', tone: 1 },
-    { test: /^am-redis-/, name: 'Redis', role: 'cache', tone: 2 },
-    { test: /^realtime-dev\.supabase-realtime$/, name: 'Realtime', role: 'live updates', tone: 4 },
-    { test: /^supabase-storage$/, name: 'Storage', role: 'files', tone: 6 },
-    { test: /^supabase-envoy$/, name: 'Envoy', role: 'API gateway', tone: 9 },
-    { test: /^supabase-imgproxy$/, name: 'imgproxy', role: 'image resizing', tone: 10 },
-    { test: /^supabase-rest$/, name: 'PostgREST', role: 'REST API', tone: 11 },
-    { test: /^supabase-auth$/, name: 'Auth', role: 'sign-in', tone: 13 },
-];
-const partOf = (container: string) => {
-    const part = PARTS.find(item => item.test.test(container));
-    if (!part) throw new Error(`supabase-compatible-projects.content.ts : no name for the container ${container}`);
-    return part;
-};
-const toMb = (memory: string) => {
-    const value = Number.parseFloat(memory);
-    return /GiB|GB/.test(memory) ? value * 1024 : /KiB|kB/.test(memory) ? value / 1024 : value;
-};
-
-function duel(icon: string, label: string, unit: string, better: 'more' | 'less', us: number, them: number, show: (value: number) => string, word: string): TopicDuel {
-    if (better === 'more' ? us <= them : us >= them) throw new Error(`supabase-compatible-projects.content.ts : API Maker does not lead on "${label}" : the badge would say it does`);
-    return {
-        icon,
-        label,
-        unit,
-        better,
-        us: { value: us, text: show(us) },
-        them: { value: them, text: show(them) },
-        lead: `${better === 'more' ? times(us, them) : times(them, us)} ${word}`,
-    };
-}
-
 // The headline : one call of each part Midday uses, where API Maker answered more (all of them are in the race below)
 const HEADLINE_CALLS: { key: Key; icon: string; label: string }[] = [
     { key: 'rest-profile', icon: 'fa-user-shield', label: 'A person and the team' },
@@ -187,15 +149,6 @@ const SPEED: TopicSection = {
         + 'at the same cost (10) on both : most of its time is that work.',
 };
 
-const blockSide = (name: string, side: typeof AM | typeof SB): TopicBlockSide => {
-    const parts = side.rest.containers
-        .map(container => ({ ...partOf(container.name), mb: Math.round(toMb(container.memory)) }))
-        .map(({ name: part, role, tone, mb: size }) => ({ name: part, role, tone, mb: size }));
-    if (side.rest.engineRssMb) parts.unshift({ name: 'API Maker', role: 'Auth, REST, Storage, Realtime', tone: 0, mb: Math.round(side.rest.engineRssMb) });
-    parts.sort((a, b) => (a.tone === 0 ? -1 : b.tone === 0 ? 1 : b.mb - a.mb));
-    return { name, total: mb(parts.reduce((sum, part) => sum + part.mb, 0)), parts };
-};
-
 const MEMORY: TopicSection = {
     kind: 'blocks',
     id: 'memory',
@@ -204,7 +157,7 @@ const MEMORY: TopicSection = {
     accent: 'part by part',
     intro: 'What each part held at rest, a minute after its start, before the load. Each square is 10 MB.',
     unit: 10,
-    sides: [blockSide('API Maker', AM), blockSide('Supabase', SB)],
+    sides: [blockSide('API Maker', AM, AM.rest.engineRssMb, 'Auth, REST, Storage, Realtime'), blockSide('Supabase', SB)],
     note: `The whole machine, Ubuntu and Docker included : ${mb(restMemory(AM))} with API Maker, ${mb(restMemory(SB))} with Supabase, `
         + `of ${mb(BENCH.machine.memoryMb)}.`,
 };
@@ -457,7 +410,7 @@ const MIDDAY: TopicPage = {
         + `It was built on Supabase. It runs on API Maker with ${LINES} line of its code changed, and ${n(ALL_PASSED)} tests pass : its own, `
         + `its API's end-to-end tests, and the calls it makes to Supabase. On the same small machine API Maker answered `
         + `${speedOf('of those calls')}, with ${mb(LESS_MEMORY)} less memory used at rest.`,
-    checked: new Date(`${RUN.checked}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+    checked: day(RUN.checked),
     facts: [
         { icon: 'fa-code-compare', label: 'Midday code changed', value: `${LINES} line, ${RUN.change.files} file` },
         { icon: 'fa-vial', label: 'Tests passed', value: `${n(ALL_PASSED)}, none failed` },
@@ -471,8 +424,12 @@ const MIDDAY: TopicPage = {
         { label: 'Midday on GitHub', icon: 'fa-brands fa-github', url: RUN.midday.repository },
     ],
     sections: [HEADLINE, TESTS, CODE, SPEED, MEMORY, ...(LIVE_DUELS.length ? [LIVE] : []), USES, STEPS, MACHINE],
-    video: V_MIDDAY_ON_API_MAKER,
-    videoSub: 'The story of Midday on API Maker, step by step, in under five minutes.',
+    topVideos: {
+        title: 'Watch',
+        accent: 'the story',
+        sub: 'Midday on API Maker, step by step, in under five minutes.',
+        items: [{ video: V_MIDDAY_ON_API_MAKER, chapters: MIDDAY_VIDEO.chapters }],
+    },
     faqs: FAQS,
     sources: [
         { label: `Midday's repository (commit ${COMMIT})`, url: `${RUN.midday.repository}/tree/${RUN.midday.commit}` },
@@ -484,7 +441,7 @@ const MIDDAY: TopicPage = {
         { label: 'Supabase alternative', path: '/supabase-alternative', text: 'What API Maker answers of Supabase, part by part.', icon: 'fa-right-left' },
         { label: 'The move, step by step', path: '/supabase-alternative/migrate', text: 'One command moves a Supabase project, and one brings it back.', icon: 'fa-route' },
         { label: 'API Maker vs Supabase', path: '/compare/supabase', text: 'The two on identical servers of the cloud, every API measured.', icon: 'fa-scale-balanced' },
-        { label: 'Open source', path: '/open-source', text: 'API Maker is free and open source, under the Apache License 2.0.', icon: 'fa-code-fork' },
+        { label: 'Atomic CRM', path: '/supabase-compatible-projects/atomic-crm', text: `An open source CRM on API Maker, ${ATOMIC_CRM_CARD.lines} changed.`, icon: 'fa-address-book' },
     ],
     markdown: true,
     jsonLd: [MIDDAY_DATASET, MIDDAY_TESTS_DATASET, MIDDAY_ARTICLE],
@@ -492,7 +449,7 @@ const MIDDAY: TopicPage = {
 };
 
 // The apps of the family, as their pages name them
-const APPS = [MIDDAY.name];
+const APPS = [ATOMIC_CRM_PAGE.name, MIDDAY.name];
 
 const INDEX: TopicPage = {
     path: '/supabase-compatible-projects',
@@ -502,14 +459,15 @@ const INDEX: TopicPage = {
     chip: { icon: 'fa-plug', label: 'Supabase compatible' },
     edition: 'open',
     title: 'Supabase Compatible Projects With API Maker',
-    answer: 'Open source apps built on Supabase, running on API Maker as they are. Each one keeps its code and supabase-js. Its own tests run on both, '
-        + 'the calls it makes to Supabase are compared with the answers Supabase gave, and both are measured on the same small machine.',
+    answer: 'Open source apps built on Supabase, running on API Maker with their own code : one or two lines change in each. Their own tests run on both, '
+        + 'the calls they make to Supabase are compared with the answers Supabase gave, and both are measured on the same small machine.',
     facts: [
         { icon: 'fa-plug', label: 'Projects', value: `${APPS.length} : ${APPS.join(', ')}` },
-        { icon: 'fa-code-compare', label: 'Code changed', value: `${LINES} line` },
-        { icon: 'fa-vial', label: 'Tests passed', value: n(ALL_PASSED) },
+        { icon: 'fa-code-compare', label: 'Code changed', value: `Atomic CRM : ${ATOMIC_CRM_CARD.lines}, ${MIDDAY.name} : ${LINES} line` },
+        { icon: 'fa-vial', label: 'Tests passed', value: n(ATOMIC_CRM_CARD.tests + ALL_PASSED) },
     ],
     actions: [
+        { label: 'Atomic CRM', icon: 'fa-address-book', path: ATOMIC_CRM_PAGE.path },
         { label: 'Midday', icon: 'fa-file-invoice-dollar', path: '/supabase-compatible-projects/midday' },
         { label: 'Move your Supabase app', icon: 'fa-right-left', path: '/supabase-alternative/migrate' },
     ],
@@ -520,6 +478,7 @@ const INDEX: TopicPage = {
             title: 'The apps',
             accent: 'so far',
             cards: [
+                { icon: 'fa-address-book', title: ATOMIC_CRM_PAGE.name, text: ATOMIC_CRM_CARD.text, path: ATOMIC_CRM_PAGE.path, leads: ATOMIC_CRM_CARD.leads },
                 {
                     icon: 'fa-file-invoice-dollar',
                     title: 'Midday',
@@ -544,13 +503,35 @@ const INDEX: TopicPage = {
             ],
         },
     ],
-    video: V_MIDDAY_ON_API_MAKER,
-    videoSub: 'The story of Midday on API Maker, step by step, in under five minutes.',
-    related: MIDDAY.related,
+    topVideos: {
+        title: 'Watch the apps',
+        accent: 'on API Maker',
+        sub: 'API Maker as a drop-in replacement for Supabase, shown on real apps.',
+        items: [
+            {
+                video: V_ATOMIC_CRM_ON_API_MAKER,
+                name: ATOMIC_CRM_PAGE.name,
+                text: 'An open source CRM, on its real screens, in under two minutes.',
+                path: ATOMIC_CRM_PAGE.path,
+            },
+            {
+                video: V_MIDDAY_ON_API_MAKER,
+                name: MIDDAY.name,
+                text: 'An open source finance app, told step by step, in under five minutes.',
+                path: MIDDAY.path,
+            },
+        ],
+    },
+    related: [
+        { label: 'Supabase alternative', path: '/supabase-alternative', text: 'What API Maker answers of Supabase, part by part.', icon: 'fa-right-left' },
+        ...MIDDAY.related.filter(link => !['/supabase-alternative', ATOMIC_CRM_PAGE.path].includes(link.path)),
+        { label: 'Open source', path: '/open-source', text: 'API Maker is free and open source, under the Apache License 2.0.', icon: 'fa-code-fork' },
+    ],
     markdown: true,
 };
 
 export const COMPATIBLE_PAGES: Record<string, TopicPage> = {
     index: INDEX,
+    'atomic-crm': ATOMIC_CRM_PAGE,
     midday: MIDDAY,
 };
