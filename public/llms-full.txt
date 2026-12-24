@@ -2853,6 +2853,14 @@ The admin panel of a moved project: https://apimaker.dev/supabase-alternative/st
 
 ### Questions
 
+**What is an API log?**
+
+The record of one call to an API: when it came, who sent it, what was asked, what was answered, and how long it took. With the logs of your APIs you find out why one call failed, days after it did.
+
+**What should an API log keep?**
+
+The time, the path and method, the status, the duration, the caller, the error and the output of your code. Keep bodies only where you need them, and never passwords. In API Maker a log profile decides it for each API.
+
 **Does logging slow down the APIs?**
 
 No. A call is logged after its response, and the logs are written in batches.
@@ -5262,6 +5270,10 @@ Each path comes after /api/gen/<api path>/<instance>/<database>/<table>, for exa
 
 Install API Maker, put the connection string in the secret, create a PostgreSQL instance and test it. Every table then answers at /api/gen/<api path>/<instance>/<database>/<schema.table> with a token.
 
+**Is it safe to put a REST API in front of PostgreSQL on the internet?**
+
+Yes, when the database itself stays private and the API checks every call. In API Maker every table is locked until you open it, groups decide the tables and fields, and a pre hook keeps each person to their own rows.
+
 **How is it different from PostgREST?**
 
 PostgREST is an open source server for PostgreSQL only. API Maker, open source too, adds other databases, your own code, access groups and an admin panel. A project from Supabase keeps PostgREST's grammar at /rest/v1.
@@ -5433,6 +5445,14 @@ Each path comes after /api/gen/<api path>/<instance>/<database>/<table>, for exa
 
 Install API Maker, put the connection string in the secret, create a MariaDB instance and test it. Every table then has REST APIs behind a token.
 
+**REST API or a direct MariaDB connection : which one do I need?**
+
+Connect directly from your own code next to the database. Use a REST API for web pages, phones and other companies : a browser cannot speak the protocol of MariaDB, and the password of the database stays on your server.
+
+**Does MariaDB have a REST API of its own?**
+
+The server itself answers SQL over its own protocol, not REST. MaxScale, the proxy of MariaDB, can run SQL statements over HTTP, for whoever holds a login of the database. For an endpoint per table, with tokens and rules, use a generator such as API Maker, or write the API yourself.
+
 ## REST API for MongoDB
 
 URL: https://apimaker.dev/rest-api/mongodb
@@ -5600,14 +5620,21 @@ Yes. TiDB is added as a MySQL instance, with a mysql:// connection string on por
 
 URL: https://apimaker.dev/guides
 
-Short answers to the questions people ask about turning a database into a REST API and seeing how its tables link, each with the steps and a video.
+Short answers to the questions people ask about turning a database into a REST API : how to do it, which tool to take, what to lock, and the server it needs.
 
-### Pick a question
+### How to do it
 
 - How to auto-generate a REST API: What an API generator makes, and what you still write (https://apimaker.dev/guides/how-to-auto-generate-a-rest-api)
 - How to generate REST APIs from databases: The connection string and the table URL of each database (https://apimaker.dev/guides/how-to-generate-rest-apis-from-databases)
 - How to create APIs from a database instantly: From install to the first call, with curl (https://apimaker.dev/guides/how-to-create-apis-from-databases-instantly)
 - How to draw an ER diagram of a database: Every table, its fields and the relations between them, in one picture (https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database)
+
+### What to choose
+
+- The best tools to generate a REST API from a database: Seven tools side by side : databases, APIs, license (https://apimaker.dev/guides/best-tools-to-generate-rest-apis-from-a-database)
+- REST API or a direct database connection: MariaDB, MySQL or PostgreSQL : when to put an API in front (https://apimaker.dev/guides/rest-api-vs-database-connection)
+- How to secure a PostgreSQL API: Nine things to lock before the API is public (https://apimaker.dev/guides/how-to-secure-a-postgresql-api)
+- What size server for a database and an API: Measured on seven servers, from $5 a month (https://apimaker.dev/guides/server-size-for-a-database-and-api)
 
 ## How to auto-generate a REST API
 
@@ -5653,7 +5680,7 @@ shop is the name of the instance, main the database, products the table.
 | Validation of values | You declare a schema |
 | Who may call what | You set API users and groups |
 | Business rules | You write hooks and custom APIs |
-| API documentation | Generated : Swagger for each API user |
+| Request code and TypeScript types | Generated, in the admin panel |
 
 ### When generation is not enough
 
@@ -5666,6 +5693,10 @@ shop is the name of the instance, main the database, products the table.
 **Is an auto-generated API safe to use?**
 
 In API Maker each API needs a token unless you make it public, groups decide the APIs, tables and fields of each user, and hooks can keep each person to their own rows. A security report checks your code for data leaks.
+
+**Which tool should I use?**
+
+It depends on the database and on the code you still need. API Maker, PostgREST, Supabase, Hasura, Directus, NocoDB and DreamFactory are compared in the guide to the best tools, linked below.
 
 **Can I change what a generated API does?**
 
@@ -5726,6 +5757,10 @@ x-am-authorization: <token>
 
 Within one instance, yes : deep populate and find-and-join bring related rows in one call. Across instances, even of different kinds, with API Maker Enterprise.
 
+**How do I connect a database to an API for production?**
+
+Give the API a database user of its own with few rights, keep the port of the database private, and put its connection string in the secret, encrypted. Put HTTPS in front of the API, and ask for a token on every call.
+
 **Do my tables have to change?**
 
 No. The generated APIs work on your tables as they are. A schema is optional.
@@ -5769,6 +5804,10 @@ The answer is { "success": true, "statusCode": 200, "data": [ … ] }.
 - API Maker is free and open source, on your computer and on your servers.
 
 ### Questions
+
+**What is the easiest way to get an API from a database?**
+
+Let a generator read the database. In API Maker you paste the connection string and press Test Instance : each table answers at its own URL, and there is no code to write or to deploy.
 
 **How long does it take?**
 
@@ -5833,6 +5872,343 @@ Yes. It draws every active instance with its databases and tables, and a relatio
 **Does it work with MongoDB?**
 
 Yes. Generate writes the schema of a collection from its documents, and relations are declared the same way as for an SQL table.
+
+## The best tools to auto-generate REST APIs from a database
+
+URL: https://apimaker.dev/guides/best-tools-to-generate-rest-apis-from-a-database
+
+Choose by your database, and by how much backend you still need around the API. API Maker is open source : it serves REST for PostgreSQL, MySQL, MariaDB and MongoDB, and runs your own code beside it. PostgREST is the smallest choice for one PostgreSQL database, and Supabase builds a platform on it. Hasura answers GraphQL first. Directus and NocoDB add a screen to edit the data. DreamFactory reaches the most data sources, mostly with paid plans.
+
+Facts about the other products come from their own pages, read on 24 December 2026. Products change : check their pages before you decide.
+
+### Seven tools side by side
+
+| Tool | Databases | What it makes | License |
+|---|---|---|---|
+| API Maker | PostgreSQL, MySQL, MariaDB and MongoDB, several at once. API Maker Enterprise adds SQL Server and Oracle | 14 REST endpoints for an SQL table, 17 for a MongoDB collection, and your own APIs in TypeScript or JavaScript | Open source (Apache-2.0) |
+| PostgREST | PostgreSQL | A REST API. Your logic lives in the database, as its functions | Open source (MIT) |
+| Supabase | PostgreSQL | A REST API made by PostgREST, with sign-in, storage and realtime | Open source (Apache-2.0), or hosted |
+| Hasura v2 | PostgreSQL, SQL Server and more | GraphQL. A saved query can also be a REST endpoint | Open source (Apache-2.0) and paid editions |
+| Directus | One SQL database a project | REST and GraphQL, with a data studio | Its own license (MSCL), with a free tier |
+| NocoDB | PostgreSQL, MySQL, SQL Server or Oracle | A spreadsheet view of the tables, with REST APIs and Swagger | Sustainable Use License |
+| DreamFactory | SQL and NoSQL databases, by connectors | REST APIs with OpenAPI documentation, stored procedures too | Free with the PostgreSQL connector. Paid from $1,500 a month |
+
+### Which one fits you
+
+- Several databases, one API: API Maker : the same filters and the same tokens for SQL and MongoDB tables. (https://apimaker.dev/rest-api)
+- An API and business logic: API Maker : hooks before and after each call, custom APIs and schedulers. (https://apimaker.dev/custom-api)
+- One PostgreSQL, nothing else: PostgREST is a small server for that one job. See it beside API Maker. (https://apimaker.dev/compare/postgrest)
+- An app written with supabase-js: Supabase, or API Maker on your own server : the app keeps its code. (https://apimaker.dev/supabase-alternative)
+- GraphQL first: Hasura. See what its editions include, and a benchmark. (https://apimaker.dev/compare/hasura)
+- A screen for editors: Directus. See it beside API Maker, benchmark included. (https://apimaker.dev/compare/directus)
+
+### Seven questions to ask any of them
+
+Try them on a copy of your own database : an afternoon answers more than any table.
+
+- Does it work on the tables I have, without moving or renaming them?
+- Is a table closed until I open it? A generator which opens every table to everyone is a data leak.
+- Can one person see only their own rows, and only the fields they need?
+- Can one call bring related rows, or will my app send ten requests?
+- Where does my own logic go, and in which language?
+- What happens at the next release of my database, or of the tool?
+- What does the license allow, and what does the price grow with : users, tables, requests?
+
+### What a generated API looks like
+
+The same question to API Maker and to PostgREST : products over 100, the cheapest first.
+
+API Maker:
+
+```text
+GET /api/gen/admin/postgres/inventory/public.products?find={"price":{"$gt":100}}&sort=price&limit=10
+x-am-authorization: <token>
+```
+
+PostgREST:
+
+```text
+GET /products?price=gt.100&order=price.asc&limit=10
+Authorization: Bearer <JWT>
+```
+
+API Maker answers this grammar too, at /rest/v1, for a project which comes from Supabase.
+
+
+### Questions
+
+**What is the easiest way to get an API from a database?**
+
+An API generator : you give it the connection string and it serves REST endpoints for your tables. With API Maker Launchpad, a desktop app, you install the engine, add the connection string, press Test Instance and call a table.
+
+**Which tools generate a REST API from MongoDB?**
+
+API Maker gives each collection 17 REST endpoints, aggregation included. DreamFactory has a MongoDB connector in its paid plans. PostgREST and Supabase work with PostgreSQL, and Directus with SQL databases.
+
+**Which open source tools generate REST APIs?**
+
+API Maker (Apache-2.0), PostgREST (MIT), Supabase (Apache-2.0) and the v2 engine of Hasura (Apache-2.0). Directus and NocoDB publish their source under licenses of their own, with limits on use.
+
+**Is a generated API enough for production?**
+
+For reading and writing tables, yes, once it has tokens, rules for rows and fields, validation and logs. Rules which touch several tables, or call another service, still need code of yours.
+
+### Sources
+
+- [PostgREST on GitHub](https://github.com/PostgREST/postgrest)
+- [The REST API of Supabase](https://supabase.com/docs/guides/api)
+- [Hasura on GitHub](https://github.com/hasura/graphql-engine)
+- [RESTified endpoints of Hasura v2](https://hasura.io/docs/2.0/restified/overview/)
+- [Directus license](https://github.com/directus/directus/blob/main/license)
+- [NocoDB on GitHub](https://github.com/nocodb/nocodb)
+- [DreamFactory on GitHub](https://github.com/dreamfactorysoftware/dreamfactory)
+- [DreamFactory pricing](https://www.dreamfactory.com/pricing)
+
+## REST API vs a direct database connection
+
+URL: https://apimaker.dev/guides/rest-api-vs-database-connection
+
+They do two different jobs. MariaDB, MySQL and PostgreSQL store the data. A REST API is a door in front of them. Connect directly from code you trust which runs next to the database. Use a REST API as soon as the caller is a browser, a phone, another team or another company : it checks who calls, keeps the database password on your server, and shares a few connections between many callers.
+
+The limits of MariaDB and PostgreSQL come from their own manuals, read on 24 December 2026.
+
+### Direct connection or REST API
+
+| Question | Direct connection | REST API |
+|---|---|---|
+| Who can use it | A program with a database driver | Anything which speaks HTTP : browsers, phones, scripts, other companies |
+| The database password | In every program which connects | On the API server only. Callers hold a token, which ends |
+| Who may see what | The users and grants of the database | Rules for each API, table, field and row |
+| Many callers | One connection for each | A small pool, shared by all of them |
+| Speed of one query | The shortest way | One HTTP call more. A cached answer does not reach the database at all |
+| A column changes | Every program which reads it changes the same day | The API can keep its old answer |
+| Checks, logs, limits | Each program brings its own | In one place |
+| Best for | Your own backend, reports, migrations, backups | Apps, partners, automation tools, AI agents |
+
+### Which one to use
+
+A direct connection:
+
+- The code runs on your server, next to the database
+- It is a report, a migration or a backup
+- It needs one long transaction over many statements
+- You control every program which connects
+
+A REST API:
+
+- The caller is a web page or a mobile app
+- Other teams or companies read your data
+- Each person may see only their own rows
+- Serverless functions open many short connections
+
+
+### REST API vs MariaDB or MySQL
+
+- MariaDB takes 151 client connections at once by default (max_connections). 151 phones connected directly would use them all.
+- A browser has no way to speak the protocol of MariaDB : a web page needs an API in between.
+- Keep port 3306 private, and let only the API server connect.
+- With an API in front, an app written in any language reads MariaDB with one HTTP call.
+
+### REST API vs PostgreSQL
+
+- PostgreSQL starts a process of its own for each connection, and takes 100 of them by default. Many clients need a pool in front, and an API has one.
+- Row Level Security can protect the rows of a direct connection. It works per database role, so each person needs a role, or a setting the server fills in.
+- Keep port 5432 private. When a program must connect from outside, use sslmode=verify-full.
+
+### The same rows, both ways
+
+Direct : SQL over a connection:
+
+```text
+-- mariadb://app:password@10.0.0.5:3306/inventory
+SELECT name, price FROM products
+WHERE stock > 0 ORDER BY price LIMIT 10;
+```
+
+REST : one HTTP request:
+
+```http
+GET /api/gen/admin/mariadb/inventory/products?find={"stock":{"$gt":0}}&sort=price&limit=10&select=name,price
+x-am-authorization: <token>
+```
+
+API Maker serves this URL for every table, with no code. Nobody outside learns the password of the database.
+
+
+### Questions
+
+**Is a REST API slower than a direct connection?**
+
+For one query, a little : there is one HTTP call more. Under load the pool helps, and a cached answer skips the database. On a $24 server, API Maker answered 5,902 reads a second from MySQL, and 18,227 from its cache.
+
+**Can a web page connect straight to MariaDB or PostgreSQL?**
+
+No. A browser speaks HTTP and WebSocket, not the protocol of a database. And a password inside a web page is readable by everyone. Put a REST API in between.
+
+**Do I have to write the REST API myself?**
+
+No. A generator such as API Maker serves REST endpoints for every table of MariaDB, MySQL, PostgreSQL or MongoDB from the connection string. You write only your own rules.
+
+**Can I use both?**
+
+Yes, and most teams do : reports and backups connect directly, on the private network, and every app goes through the API.
+
+### Sources
+
+- [MariaDB : max_connections](https://mariadb.com/docs/server/server-management/variables-and-modes/server-system-variables#max_connections)
+- [PostgreSQL : connection settings](https://www.postgresql.org/docs/current/runtime-config-connection.html)
+- [PostgreSQL : architecture](https://www.postgresql.org/docs/current/tutorial-arch.html)
+- [PostgreSQL : SSL support](https://www.postgresql.org/docs/current/libpq-ssl.html)
+
+## How to secure a PostgreSQL API before you make it public
+
+URL: https://apimaker.dev/guides/how-to-secure-a-postgresql-api
+
+Close the database first : port 5432 answers only to the API server, which connects with a role of its own and few rights. Then make the API ask three questions of every call : who are you, may you use this API, and is this row yours? Add HTTPS, checks on what comes in, a limit on how often it comes, logs, and a backup you have restored once.
+
+The facts about PostgreSQL, Nginx and the OWASP list come from their own pages, read on 24 December 2026.
+
+### Nine things to lock
+
+1. Keep PostgreSQL private. Port 5432 is open to the API server only, by a firewall and by pg_hba.conf. Nobody else needs it.
+2. Give the API a role of its own. Never the postgres superuser. The role gets the tables and the operations the API uses, nothing more.
+3. Encrypt both roads. HTTPS in front of the API. Between the API and a database on another machine, TLS with sslmode=verify-full.
+4. Ask for a token on every call. A call without a token gets 401 and nothing else. Give tokens an end date.
+5. Check the row, not only the API. Order 1042 may belong to another customer. Add the owner to every filter on the server, or use Row Level Security.
+6. Return only the fields needed. Password hashes, notes and internal prices never leave the server. Choose the fields, instead of hiding them in the app.
+7. Check what comes in. Types, lengths and allowed values, before the database. Send values as parameters : never build SQL by joining text.
+8. Limit how much, and how often. A largest page size, a time limit for queries, and a limit on calls for each address or user.
+9. Log, back up, and test. Keep who called what. Restore a backup once. Then try to break in yourself, as below.
+
+### The role of the API
+
+A role which can do its job, and no more:
+
+```text
+create role api_app login password '<long password>' connection limit 50;
+
+grant connect on database inventory to api_app;
+grant usage on schema public to api_app;
+grant select on public.products to api_app;
+grant select, insert, update on public.orders to api_app;
+
+-- one slow query can not hold the database
+alter role api_app set statement_timeout = '10s';
+```
+
+A table the role has no grant on does not exist for the API, whatever a bug or a stolen token asks.
+
+Try it as a stranger:
+
+```bash
+API=https://api.example.com/api/gen/admin/postgres/inventory
+
+# no token : must print 401
+curl -s -o /dev/null -w "%{http_code}\n" "$API/public.orders"
+
+# the token of Ada, the order of Ben : must give no row
+curl -sG "$API/public.orders" --data-urlencode 'find={"id":1042}' \
+  -H "x-am-authorization: <token of the app>" \
+  -H "x-am-user-authorization: <token of Ada>"
+
+# from another machine, the database : must not answer
+nc -vz -w 3 db.example.com 5432
+```
+
+
+### The same nine, with API Maker
+
+| What to lock | How |
+|---|---|
+| The database | API Maker runs on your server, so PostgreSQL needs no public port |
+| The role | Its connection string is in the secret, encrypted and out of Git |
+| TLS | sslmode=require, verify-ca or verify-full in the connection string. HTTPS by Caddy or Nginx in front |
+| Tokens | Every API is locked until you open it. API users and groups decide who calls what |
+| Rows | A pre hook adds the owner to each filter. The security report finds the tables without one, and writes the hook |
+| Fields | A group grants read and write for each field |
+| Values | A schema converts and validates them before the database, and refuses the rest |
+| Limits | The web server in front, for example limit_req of Nginx. API Maker Enterprise has limits per user, API and address |
+| Logs | A log profile keeps the calls you choose, and the log explorer finds them |
+
+### Questions
+
+**What is the most common hole in an API?**
+
+An API which checks who calls, and not whose row it is. Broken Object Level Authorization is the first risk of the OWASP API Security Top 10 : a user changes the id in the URL and reads the order of someone else.
+
+**Is Row Level Security enough?**
+
+It protects rows inside PostgreSQL, and a table with it enabled and no policy shows nothing. The owner of the table is usually not subject to it, so connect with another role. You still need tokens, HTTPS, validation and limits.
+
+**Should PostgreSQL be open to the internet?**
+
+No, when the API is the only one which uses it. Let the API server connect over a private network, or on the same machine. People who need the database use a VPN or an SSH tunnel.
+
+**How do I know nothing is left open?**
+
+Call every endpoint without a token, then with the token of the wrong person. In API Maker, the security report reads your settings and your code, gives a grade, and names each table people can read too much of.
+
+### Sources
+
+- [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)
+- [PostgreSQL : row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+- [PostgreSQL : pg_hba.conf](https://www.postgresql.org/docs/current/auth-pg-hba-conf.html)
+- [PostgreSQL : SSL support](https://www.postgresql.org/docs/current/libpq-ssl.html)
+- [Nginx : limit_req](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html)
+
+## What size server do you need for a production database and API?
+
+URL: https://apimaker.dev/guides/server-size-for-a-database-and-api
+
+Start with 2 vCPU and 4 GB of memory. On such a server, $24 a month, with the database on the same machine, API Maker answered 4,425 to 5,902 reads a second in our benchmark. A server of 1 vCPU and 1 GB, $5 a month, answered 2,439 to 4,126. Few apps get that many calls : the size of your data and your slowest queries decide more than the number of users.
+
+### Seven servers, measured
+
+Requests a second on PostgreSQL 18. API Maker, its databases and Redis are on the same server.
+
+| Server | A month | Reads, with tokens | Reads from the cache | Inserts |
+|---|---|---|---|---|
+| 1 vCPU, 1 GB, shared | $5 | 3,560 | 11,064 | 1,818 |
+| 2 vCPU, 4 GB, shared | $24 | 5,290 | 17,836 | 3,021 |
+| 4 vCPU, 8 GB, shared | $48 | 7,680 | 26,420 | 3,969 |
+| 8 vCPU, 32 GB, shared | $192 | 12,013 | 39,947 | 5,754 |
+| 2 vCPU, 4 GB, dedicated | $36 | 4,384 | 14,883 | 2,335 |
+| 4 vCPU, 8 GB, dedicated | $72 | 8,245 | 30,205 | 4,236 |
+| 8 vCPU, 16 GB, dedicated | $144 | 11,913 | 43,173 | 5,874 |
+
+Linode, Mumbai. 100 connections for 15 seconds, 2 rounds, the average, with no error. Each read returns a table of 10 rows and 10 columns : a query over large tables costs more.
+
+### Size your own
+
+1. Count your busiest second. Requests of a day, divided by 86,400, times 10 for the busy hour. One million a day is 12 a second on average, and about 116 at the peak.
+2. Give the database its memory. The tables and indexes you read most should fit in memory. API Maker itself took 84 to 112 MB at rest, and 176 MB at the most under load.
+3. Plan the disk. An SSD with room for the data, its indexes, logs and one local backup : three times the size of the data is a good start.
+4. Leave half of it free. A server which is at 50 % on a usual day survives a busy one, a backup and a slow query at the same time.
+5. Measure, then change. Look at the CPU, the memory and the slowest calls after a week. An index often does more than a bigger server.
+
+### When one server is not enough
+
+- All on one server: The simplest and the cheapest, and enough for most apps. (https://apimaker.dev/architectures/single-server)
+- Cache first: A cached read does not reach the database. The table above shows how much that gives. (https://apimaker.dev/automatic-caching)
+- More servers: The database on its own machine, then two API servers behind a load balancer. (https://apimaker.dev/architectures)
+
+### Questions
+
+**Can the database and the API run on the same server?**
+
+Yes. Every number on this page was measured that way. Move the database to its own machine when both need the same memory, or when you want two API servers.
+
+**Is a server with 1 GB of memory enough?**
+
+For a hobby project or a small tool, yes. Ours answered 2,439 to 4,126 reads a second for $5 a month. For production take 4 GB : a backup, an upgrade or a large query needs room.
+
+**Shared or dedicated CPU?**
+
+In our runs they were close : with 4 vCPU, 7,680 reads a second on shared CPU and 8,245 on dedicated. A shared CPU has neighbours, so its speed can change. Choose dedicated when a steady answer time matters.
+
+**How many users can such a server take?**
+
+Count requests, not users. A person who opens a screen every 10 seconds, with 3 requests a screen, makes 0.3 requests a second. 1,000 of them at once make 300.
 
 # Comparisons
 
@@ -7207,7 +7583,7 @@ Speed: Is it fast on a small server?
 | Rules and validation | Schemas in TypeScript, hooks and custom APIs, beside your database constraints | Constraints and permissions inside the database |
 | Sign-in | Your users table, Google, Azure AD, AWS Cognito or a provider you write ; Supabase Auth for a project from Supabase | JSON Web Tokens. Database roles decide access |
 | Your server code | TypeScript and JavaScript. Enterprise adds Python, PHP, C#, Go, Rust, Java and Kotlin | Lives in the database, not in the server |
-| API documentation | OpenAPI for each API user | OpenAPI |
+| API documentation | Request code and TypeScript types, in the admin panel. API Maker Enterprise adds OpenAPI for each API user | OpenAPI |
 | Source | Open source, Apache License 2.0. Your code, schemas and settings are files in your own Git repository | Open source (MIT) |
 | Price | Free and open source. API Maker Enterprise is billed by the cloud, on AWS, Google Cloud and Azure Marketplace | Free |
 

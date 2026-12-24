@@ -66,6 +66,16 @@ export const MONITORING_PAGE: FeatureInfo = {
     },
     faqs: [
         {
+            q: 'What is an API log?',
+            a: 'The record of one call to an API: when it came, who sent it, what was asked, what was answered, and how long it took. With '
+                + 'the logs of your APIs you find out why one call failed, days after it did.',
+        },
+        {
+            q: 'What should an API log keep?',
+            a: 'The time, the path and method, the status, the duration, the caller, the error and the output of your code. Keep bodies only '
+                + 'where you need them, and never passwords. In API Maker a log profile decides it for each API.',
+        },
+        {
             q: 'Does logging slow down the APIs?',
             a: 'No. A call is logged after its response, and the logs are written in batches.',
         },

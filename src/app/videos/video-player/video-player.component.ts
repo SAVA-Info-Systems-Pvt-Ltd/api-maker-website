@@ -59,7 +59,7 @@ export class VideoPlayerComponent implements OnDestroy {
 
     playing = false;
     src: SafeResourceUrl | null = null;
-    // Where it starts : a chapter, or ?t= in the address of the page
+    // Where it starts : a chapter, or #t= in the address of the page
     startAt = 0;
 
     private readonly sanitizer = inject(DomSanitizer);
@@ -77,7 +77,7 @@ export class VideoPlayerComponent implements OnDestroy {
         return clock(this.seconds);
     }
 
-    // A chapter or ?t= first, else where the visitor left the video
+    // A chapter or #t= first, else where the visitor left the video
     get startLabel(): string {
         if (this.startAt > 0) return `Starts at ${clock(this.startAt)}`;
         const resume = this.slug ? this.progress.resumeAt(this.slug) : 0;
@@ -89,7 +89,7 @@ export class VideoPlayerComponent implements OnDestroy {
         return `Play the video: ${this.title}, ${this.length}${extra ? `. ${extra}` : ''}`;
     }
 
-    // Starts again where the visitor left it (no chapter, no ?t= asked)
+    // Starts again where the visitor left it (no chapter, no #t= asked)
     get resuming(): boolean {
         return !this.startAt && !!this.slug && this.progress.resumeAt(this.slug) > 0;
     }
@@ -202,7 +202,7 @@ export class VideoPlayerComponent implements OnDestroy {
         this.frame?.nativeElement.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), EMBED_ORIGIN);
     }
 
-    // A video started further on (a chapter, ?t=, a resume) does not count the marks before its start
+    // A video started further on (a chapter, #t=, a resume) does not count the marks before its start
     private trackStart(): void {
         this.videoMarks.clear();
         if (this.seconds > 0) VIDEO_MARKS.filter(mark => this.startAt >= (this.seconds * mark) / 100).forEach(mark => this.videoMarks.add(mark));

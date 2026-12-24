@@ -674,7 +674,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Guides",
         "path": "/guides",
         "group": "Guides",
-        "text": "Short guides : auto-generate a REST API, generate REST APIs from databases, create APIs from a database instantly, and draw an ER diagram of your tables.",
+        "text": "Short guides : generate a REST API from a database, compare the tools, secure a PostgreSQL API, size a server, and draw an ER diagram of your tables.",
         "icon": "fa-book-open"
     },
     {
@@ -703,6 +703,34 @@ export const SITE_PAGES: SitePage[] = [
         "path": "/guides/how-to-draw-an-er-diagram-of-a-database",
         "group": "Guides",
         "text": "Draw an ER diagram of your PostgreSQL, MySQL, MariaDB or MongoDB tables and the relations between them, even across databases. Steps and a video.",
+        "icon": "fa-book-open"
+    },
+    {
+        "title": "The best tools to auto-generate REST APIs from a database",
+        "path": "/guides/best-tools-to-generate-rest-apis-from-a-database",
+        "group": "Guides",
+        "text": "Seven tools that generate REST APIs from a database, compared : API Maker, PostgREST, Supabase, Hasura, Directus, NocoDB, DreamFactory.",
+        "icon": "fa-book-open"
+    },
+    {
+        "title": "REST API vs a direct database connection",
+        "path": "/guides/rest-api-vs-database-connection",
+        "group": "Guides",
+        "text": "REST API vs a direct connection to MariaDB, MySQL or PostgreSQL : who may connect, passwords, speed, connection limits, and when to use each one.",
+        "icon": "fa-book-open"
+    },
+    {
+        "title": "How to secure a PostgreSQL API before you make it public",
+        "path": "/guides/how-to-secure-a-postgresql-api",
+        "group": "Guides",
+        "text": "A checklist to secure a PostgreSQL-backed API before it is public : private port, own role, TLS, tokens, row rules, validation, limits, logs, backups.",
+        "icon": "fa-book-open"
+    },
+    {
+        "title": "What size server do you need for a production database and API?",
+        "path": "/guides/server-size-for-a-database-and-api",
+        "group": "Guides",
+        "text": "What size VPS a production database and API need : requests a second measured on seven servers from $5 to $192 a month, and how to size yours.",
         "icon": "fa-book-open"
     },
     {

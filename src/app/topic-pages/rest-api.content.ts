@@ -1,5 +1,6 @@
 import type { TopicAction, TopicCard, TopicFact, TopicLink, TopicPage, TopicRow, TopicSection } from './topic-page.types';
 import { ENTERPRISE, listWords } from '../shared/editions';
+import { API_OR_CONNECTION_GUIDE, SECURE_GUIDE } from './guides-choosing.content';
 import { V_CONNECT_DATABASES } from '../videos/data/videos/connect-databases';
 
 /*
@@ -218,6 +219,10 @@ export const REST_API_PAGES: Record<string, TopicPage> = {
                 a: 'Install API Maker, put the connection string in the secret, create a PostgreSQL instance and test it. Every table then answers at /api/gen/<api path>/<instance>/<database>/<schema.table> with a token.',
             },
             {
+                q: 'Is it safe to put a REST API in front of PostgreSQL on the internet?',
+                a: 'Yes, when the database itself stays private and the API checks every call. In API Maker every table is locked until you open it, groups decide the tables and fields, and a pre hook keeps each person to their own rows.',
+            },
+            {
                 q: 'How is it different from PostgREST?',
                 a: 'PostgREST is an open source server for PostgreSQL only. API Maker, open source too, adds other databases, your own code, access groups and an admin panel. A project from Supabase keeps PostgREST\'s grammar at /rest/v1.',
             },
@@ -227,6 +232,8 @@ export const REST_API_PAGES: Record<string, TopicPage> = {
             },
         ],
         related: [
+            SECURE_GUIDE,
+            API_OR_CONNECTION_GUIDE,
             { label: 'API Maker vs PostgREST', path: '/compare/postgrest', text: 'A REST server for PostgreSQL, compared', icon: 'fa-scale-balanced' },
             { label: 'API Maker vs Supabase', path: '/compare/supabase', text: 'A Postgres platform, compared', icon: 'fa-scale-balanced' },
             database('mysql'),
@@ -277,7 +284,7 @@ export const REST_API_PAGES: Record<string, TopicPage> = {
                 a: 'Yes. Percona Server speaks the protocol of MySQL : add it as a MySQL instance.',
             },
         ],
-        related: [database('mariadb'), database('tidb'), database('postgresql'), GENERATE_GUIDE],
+        related: [API_OR_CONNECTION_GUIDE, database('mariadb'), database('tidb'), database('postgresql'), GENERATE_GUIDE],
     },
 
     mariadb: {
@@ -317,8 +324,16 @@ export const REST_API_PAGES: Record<string, TopicPage> = {
                 q: 'How do I create a REST API for MariaDB?',
                 a: 'Install API Maker, put the connection string in the secret, create a MariaDB instance and test it. Every table then has REST APIs behind a token.',
             },
+            {
+                q: 'REST API or a direct MariaDB connection : which one do I need?',
+                a: 'Connect directly from your own code next to the database. Use a REST API for web pages, phones and other companies : a browser cannot speak the protocol of MariaDB, and the password of the database stays on your server.',
+            },
+            {
+                q: 'Does MariaDB have a REST API of its own?',
+                a: 'The server itself answers SQL over its own protocol, not REST. MaxScale, the proxy of MariaDB, can run SQL statements over HTTP, for whoever holds a login of the database. For an endpoint per table, with tokens and rules, use a generator such as API Maker, or write the API yourself.',
+            },
         ],
-        related: [database('mysql'), database('postgresql'), database('tidb'), GENERATE_GUIDE],
+        related: [API_OR_CONNECTION_GUIDE, database('mysql'), database('postgresql'), database('tidb'), GENERATE_GUIDE],
     },
 
     'sql-server': {

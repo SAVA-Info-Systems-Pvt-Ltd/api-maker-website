@@ -23,13 +23,9 @@ User-agent: cohere-ai
 Allow: /
 Disallow: /cdn-cgi/
 
-# Googlebot reads every page, but not the files written for language models : llms.txt lists the Markdown twin of each
-# page, and Google counted each twin it found as a page it does not index (Search Console, 10 Dec 2026). The twins
-# answer with noindex (Caddyfile of apimaker.dev).
-User-agent: Googlebot
-Allow: /
-Disallow: /cdn-cgi/
-Disallow: /llms
+# The files for language models (llms.txt, llms-full.txt, the Markdown twin of each page) answer with
+# "X-Robots-Tag: noindex, nofollow" (Caddyfile of apimaker.dev). No Disallow for them : Google could then not read that
+# header, and listed such a file of the docs as "Indexed, though blocked by robots.txt" (Search Console, 24 Dec 2026).
 
 Sitemap: https://apimaker.dev/sitemap.xml
 Sitemap: https://apimaker.dev/sitemap_www.xml

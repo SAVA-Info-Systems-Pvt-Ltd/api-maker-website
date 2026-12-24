@@ -22,7 +22,7 @@ import type { VideoDetails, VideoEntry, VideoPlaylist } from '../videos.types';
 const NO_DETAILS: VideoDetails = { learn: [], chapters: [], tags: [], transcript: [] };
 
 /**
- * /videos/<slug> : the page of one video. The player (it starts at once when the person came from a card, or at ?t=),
+ * /videos/<slug> : the page of one video. The player (it starts at once when the person came from a card, or at #t=),
  * its number and its part of the course, what it shows, its chapters (each one jumps in the video), what you will learn,
  * its transcript, the other videos of its part, and the next one. Its structured data (VideoObject) is what makes search
  * engines list it as a video. One component for every video : its route gives the slug.
@@ -170,7 +170,7 @@ export class WatchPageComponent implements AfterViewInit, OnDestroy {
         // After the page is on screen (and hydrated) : the page may start the video, or say where it starts
         this.timer = setTimeout(() => {
             this.revealCurrent();
-            const at = Number(new URLSearchParams(location.search).get('t'));
+            const at = this.startSecond();
             if (at > 0 && at < this.video.seconds) this.player?.cue(at);
             if (!this.autoplay) return;
             this.player?.play();
@@ -183,6 +183,13 @@ export class WatchPageComponent implements AfterViewInit, OnDestroy {
                 // a browser which refuses : the video plays again after a reload, nothing worse
             }
         });
+    }
+
+    // /videos/<slug>#t=62 : the second the video starts at. ?t=62 is the address of before (Caddy sends it to #t=62 : Google
+    // counted each ?t= as a page of its own).
+    private startSecond(): number {
+        const seconds = new URLSearchParams(location.hash.slice(1)).get('t') ?? new URLSearchParams(location.search).get('t');
+        return Number(seconds) || 0;
     }
 
     ngOnDestroy(): void {

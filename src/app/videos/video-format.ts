@@ -96,13 +96,13 @@ export function shorten(text: string, max = 200): string {
  * "Video isn't on a watch page" (Search Console, 10 Dec 2026). The other pages show the thumbnail and load the player on a
  * click, so they show no video to a crawler.
  *
- * The chapters are a SeekToAction : the pattern of the address that starts the video at a second (?t=, read by the watch
- * page), from which Google can make the key moments. A Clip for each chapter listed its own ?t= address : Google crawled
- * each one and counted it as a page that is not indexed ("Alternate page with proper canonical tag", about 400 of them).
+ * The chapters are not in it. A Clip for each chapter, then a SeekToAction, named addresses with ?t= : Google crawled each
+ * one, the pattern "?t={seek_to_second_number}" too, and counted about 535 of them as pages it does not index (Search Console,
+ * 24 Dec 2026). The page shows its chapters as text, and the video on YouTube has them for the key moments of Google. An
+ * address that starts the video at a second has it after a # (#t=62, read by the watch page) : never another page.
  */
 export function videoObject(video: VideoEntry, details?: VideoDetails): Record<string, unknown> {
     const page = SITE_URL + videoPath(video.slug);
-    const chapters = details?.chapters ?? [];
     return {
         '@type': 'VideoObject',
         '@id': `${page}#video`,
@@ -119,15 +119,6 @@ export function videoObject(video: VideoEntry, details?: VideoDetails): Record<s
         author: { '@id': `${SITE_URL}/#organization` },
         about: { '@id': `${SITE_URL}/#software` },
         ...(details?.tags.length ? { keywords: details.tags.join(', ') } : {}),
-        ...(chapters.length
-            ? {
-                potentialAction: {
-                    '@type': 'SeekToAction',
-                    target: `${page}?t={seek_to_second_number}`,
-                    'startOffset-input': 'required name=seek_to_second_number',
-                },
-            }
-            : {}),
         ...(details?.transcript.length ? { transcript: details.transcript.map(part => part.text).join('\n\n') } : {}),
     };
 }

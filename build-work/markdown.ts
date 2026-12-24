@@ -4,8 +4,8 @@
  * the HTML : the text of the page, without its menus, animations and scripts. llms.txt says where the twins are, and
  * Caddy answers a page with its twin when the request asks for text/markdown (the Accept header).
  * No page links its twin : Google crawled the .md files it found linked and counted each one as a page it does not index
- * (Search Console, 10 Dec 2026). The owner chose to keep them out of its sight : Caddy sends them with noindex, and
- * robots.txt keeps Googlebot out of llms.txt, which lists them.
+ * (Search Console, 10 Dec 2026). The owner chose to keep them out of its sight : Caddy sends them, and llms.txt which lists
+ * them, with "noindex, nofollow".
  *
  * - The pages made from content files (features, guides, database pages, comparisons, architectures, microservices
  *   patterns, videos and playlists, API Maker Enterprise) are written from that content, with the builders of llms-full.txt

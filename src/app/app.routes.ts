@@ -46,7 +46,11 @@ const TOPIC_SLUGS: Record<string, string[]> = {
         'hasura', 'postgrest', 'dreamfactory', 'directus', 'xano', 'firebase',
     ],
     'rest-api': ['postgresql', 'mysql', 'mariadb', 'sql-server', 'oracle', 'mongodb', 'tidb'],
-    'guides': ['how-to-auto-generate-a-rest-api', 'how-to-generate-rest-apis-from-databases', 'how-to-create-apis-from-databases-instantly', 'how-to-draw-an-er-diagram-of-a-database'],
+    'guides': [
+        'how-to-auto-generate-a-rest-api', 'how-to-generate-rest-apis-from-databases', 'how-to-create-apis-from-databases-instantly',
+        'how-to-draw-an-er-diagram-of-a-database', 'best-tools-to-generate-rest-apis-from-a-database', 'rest-api-vs-database-connection',
+        'how-to-secure-a-postgresql-api', 'server-size-for-a-database-and-api',
+    ],
     'open-source': [],
     'supabase-alternative-in-rust': [],
     'api-maker-one-click-install-options': [],
@@ -450,11 +454,15 @@ export const TOPIC_PAGE_FILES = {
     'https://apimaker.dev/rest-api/oracle': 'src/app/topic-pages/rest-api.content.ts',
     'https://apimaker.dev/rest-api/mongodb': 'src/app/topic-pages/rest-api.content.ts',
     'https://apimaker.dev/rest-api/tidb': 'src/app/topic-pages/rest-api.content.ts',
-    'https://apimaker.dev/guides': 'src/app/topic-pages/guides.content.ts',
+    'https://apimaker.dev/guides': 'src/app/topic-pages/guides.content.ts | src/app/topic-pages/guides-choosing.content.ts',
     'https://apimaker.dev/guides/how-to-auto-generate-a-rest-api': 'src/app/topic-pages/guides.content.ts',
     'https://apimaker.dev/guides/how-to-generate-rest-apis-from-databases': 'src/app/topic-pages/guides.content.ts',
     'https://apimaker.dev/guides/how-to-create-apis-from-databases-instantly': 'src/app/topic-pages/guides.content.ts',
     'https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database': 'src/app/topic-pages/guides.content.ts',
+    'https://apimaker.dev/guides/best-tools-to-generate-rest-apis-from-a-database': 'src/app/topic-pages/guides-choosing.content.ts',
+    'https://apimaker.dev/guides/rest-api-vs-database-connection': 'src/app/topic-pages/guides-choosing.content.ts',
+    'https://apimaker.dev/guides/how-to-secure-a-postgresql-api': 'src/app/topic-pages/guides-choosing.content.ts',
+    'https://apimaker.dev/guides/server-size-for-a-database-and-api': 'src/app/topic-pages/guides-choosing.content.ts | src/app/shared/benchmark-data.ts',
 };
 
 function loadVideosHub() {

@@ -6,6 +6,7 @@ import { V_API_MAKER_VS_DIRECTUS } from '../videos/data/videos/api-maker-vs-dire
 import { BENCH_SERVERS } from '../shared/benchmark-data';
 import { ENTERPRISE, MARKETPLACE_WORDS, OPEN_SOURCE, isEnterpriseOnly, listWords } from '../shared/editions';
 import { FEATURES } from '../features/features';
+import { TOOLS_GUIDE } from './guides-choosing.content';
 import { SUPABASE_COMPARE_CARDS, SUPABASE_COMPARE_PAGES } from './compare-supabase.content';
 import { SUPABASE_BENCH, SUPABASE_BENCH_ANSWER, SUPABASE_BENCH_DATASET, SUPABASE_BENCH_FAQS, SUPABASE_BENCH_META, SUPABASE_BENCH_WHY, SUPABASE_SPEED } from './supabase-benchmark.content';
 import { HASURA_BENCH, HASURA_BENCH_ANSWER, HASURA_BENCH_DATASET, HASURA_BENCH_FAQS, HASURA_BENCH_META, HASURA_BENCH_WHY, HASURA_SPEED } from './hasura-benchmark.content';
@@ -592,6 +593,7 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             { label: 'Supabase alternative', path: '/supabase-alternative', text: 'The open source, drop-in replacement for Supabase', icon: 'fa-right-left' },
             compare('supabase'),
             compare('hasura'),
+            TOOLS_GUIDE,
             GENERATED_APIS_LINK,
         ],
     },
@@ -855,7 +857,7 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
                     { label: 'Rules and validation', values: ['Schemas in TypeScript, hooks and custom APIs, beside your database constraints', 'Constraints and permissions inside the database'] },
                     { label: 'Sign-in', values: [AM_SIGN_IN, 'JSON Web Tokens. Database roles decide access'] },
                     { label: 'Your server code', values: [AM_LANGUAGES, 'Lives in the database, not in the server'], logos: [AM_LANG_LOGOS, []] },
-                    { label: 'API documentation', values: ['OpenAPI for each API user', 'OpenAPI'] },
+                    { label: 'API documentation', values: [`Request code and TypeScript types, in the admin panel. ${ENTERPRISE.name} adds OpenAPI for each API user`, 'OpenAPI'] },
                     { label: 'Source', values: [AM_SOURCE, 'Open source (MIT)'] },
                     { label: 'Price', values: [AM_PRICE, 'Free'] },
                 ],

@@ -89,11 +89,15 @@ Facts about other products come from their own pages. The same rows with their s
 
 ## Guides
 
-- [Guides](https://apimaker.dev/guides): Short guides : auto-generate a REST API, generate REST APIs from databases, create APIs from a database instantly, and draw an ER diagram of your tables.
+- [Guides](https://apimaker.dev/guides): Short guides : generate a REST API from a database, compare the tools, secure a PostgreSQL API, size a server, and draw an ER diagram of your tables.
 - [How to auto-generate a REST API](https://apimaker.dev/guides/how-to-auto-generate-a-rest-api): An API generator turns the tables of your database into REST endpoints with no CRUD code. What is generated, what you still write, and how to do it.
 - [How to generate REST APIs from databases](https://apimaker.dev/guides/how-to-generate-rest-apis-from-databases): Generate REST APIs from PostgreSQL, MySQL, MariaDB, MongoDB or TiDB : the connection string of each one, the URL of a table and a first request.
 - [How to create APIs from a database instantly](https://apimaker.dev/guides/how-to-create-apis-from-databases-instantly): Create REST APIs from your database in minutes : install API Maker, add the connection string, get a token and call a table. With curl and a video.
 - [How to draw an ER diagram of a database](https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database): Draw an ER diagram of your PostgreSQL, MySQL, MariaDB or MongoDB tables and the relations between them, even across databases. Steps and a video.
+- [The best tools to auto-generate REST APIs from a database](https://apimaker.dev/guides/best-tools-to-generate-rest-apis-from-a-database): Seven tools that generate REST APIs from a database, compared : API Maker, PostgREST, Supabase, Hasura, Directus, NocoDB, DreamFactory.
+- [REST API vs a direct database connection](https://apimaker.dev/guides/rest-api-vs-database-connection): REST API vs a direct connection to MariaDB, MySQL or PostgreSQL : who may connect, passwords, speed, connection limits, and when to use each one.
+- [How to secure a PostgreSQL API before you make it public](https://apimaker.dev/guides/how-to-secure-a-postgresql-api): A checklist to secure a PostgreSQL-backed API before it is public : private port, own role, TLS, tokens, row rules, validation, limits, logs, backups.
+- [What size server do you need for a production database and API?](https://apimaker.dev/guides/server-size-for-a-database-and-api): What size VPS a production database and API need : requests a second measured on seven servers from $5 to $192 a month, and how to size yours.
 
 ## Comparisons
 

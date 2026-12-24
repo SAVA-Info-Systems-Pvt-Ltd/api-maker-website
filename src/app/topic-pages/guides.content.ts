@@ -1,4 +1,5 @@
 import type { TopicAction, TopicLink, TopicPage } from './topic-page.types';
+import { API_OR_CONNECTION_GUIDE, CHOOSING_PAGES, SECURE_GUIDE, SERVER_SIZE_GUIDE, TOOLS_GUIDE } from './guides-choosing.content';
 import { V_CONNECT_DATABASES } from '../videos/data/videos/connect-databases';
 import { V_FIRST_API_QUICK_START } from '../videos/data/videos/first-api-quick-start';
 import { V_GENERATED_APIS_TOUR } from '../videos/data/videos/generated-apis-tour';
@@ -6,7 +7,8 @@ import { V_RELATIONS_AND_ER_DIAGRAM } from '../videos/data/videos/relations-and-
 
 /*
  * Short answers to the questions people search for (/guides) : the answer first, then the steps, then a video.
- * The facts come from the docs : check them there before changing one.
+ * The facts come from the docs : check them there before changing one. The guides which help to choose a tool, a way to connect, a
+ * server or what to lock are in guides-choosing.content.ts.
  */
 
 const DOCS = 'https://docs.apimaker.dev/v4/docs';
@@ -49,6 +51,8 @@ const GENERATED_APIS: TopicLink = {
     icon: 'fa-plug',
 };
 
+const card = (link: TopicLink) => ({ icon: link.icon, title: link.label, text: link.text, path: link.path });
+
 const TOKEN_REQUEST = [
     'POST /api/system-api/admin/token',
     'Content-Type: application/json',
@@ -61,17 +65,23 @@ export const GUIDE_PAGES: Record<string, TopicPage> = {
         path: '/guides',
         name: 'Guides',
         metaTitle: 'Guides : REST APIs from a Database – API Maker',
-        metaDescription: 'Short guides : auto-generate a REST API, generate REST APIs from databases, create APIs from a database instantly, and draw an ER diagram of your tables.',
+        metaDescription: 'Short guides : generate a REST API from a database, compare the tools, secure a PostgreSQL API, size a server, and draw an ER diagram of your tables.',
         chip: CHIP,
         title: 'Guides',
-        answer: 'Short answers to the questions people ask about turning a database into a REST API and seeing how its tables link, each with the steps and a video.',
+        answer: 'Short answers to the questions people ask about turning a database into a REST API : how to do it, which tool to take, what to lock, and the server it needs.',
         actions: ACTIONS,
         sections: [
             {
                 kind: 'cards',
-                title: 'Pick a',
-                accent: 'question',
-                cards: [AUTO, DATABASES_GUIDE, INSTANT, ER_GUIDE].map(link => ({ icon: link.icon, title: link.label, text: link.text, path: link.path })),
+                title: 'How to',
+                accent: 'do it',
+                cards: [AUTO, DATABASES_GUIDE, INSTANT, ER_GUIDE].map(card),
+            },
+            {
+                kind: 'cards',
+                title: 'What to',
+                accent: 'choose',
+                cards: [TOOLS_GUIDE, API_OR_CONNECTION_GUIDE, SECURE_GUIDE, SERVER_SIZE_GUIDE].map(card),
             },
         ],
         related: [
@@ -136,7 +146,7 @@ export const GUIDE_PAGES: Record<string, TopicPage> = {
                     { label: 'Validation of values', values: ['You declare a schema'] },
                     { label: 'Who may call what', values: ['You set API users and groups'] },
                     { label: 'Business rules', values: ['You write hooks and custom APIs'] },
-                    { label: 'API documentation', values: ['Generated : Swagger for each API user'] },
+                    { label: 'Request code and TypeScript types', values: ['Generated, in the admin panel'] },
                 ],
             },
             {
@@ -157,11 +167,15 @@ export const GUIDE_PAGES: Record<string, TopicPage> = {
                 a: 'In API Maker each API needs a token unless you make it public, groups decide the APIs, tables and fields of each user, and hooks can keep each person to their own rows. A security report checks your code for data leaks.',
             },
             {
+                q: 'Which tool should I use?',
+                a: 'It depends on the database and on the code you still need. API Maker, PostgREST, Supabase, Hasura, Directus, NocoDB and DreamFactory are compared in the guide to the best tools, linked below.',
+            },
+            {
                 q: 'Can I change what a generated API does?',
                 a: 'Yes. A pre hook runs before the database call and a post hook after it, in TypeScript or JavaScript. Settings of each API turn on things such as caching and logs.',
             },
         ],
-        related: [DATABASES_GUIDE, INSTANT, GENERATED_APIS, { label: 'Hooks', path: '/hooks', text: 'Your code before and after each call', icon: 'fa-code-branch' }],
+        related: [TOOLS_GUIDE, DATABASES_GUIDE, INSTANT, SECURE_GUIDE, GENERATED_APIS, { label: 'Hooks', path: '/hooks', text: 'Your code before and after each call', icon: 'fa-code-branch' }],
     },
 
     'how-to-generate-rest-apis-from-databases': {
@@ -243,11 +257,15 @@ export const GUIDE_PAGES: Record<string, TopicPage> = {
                 a: 'Within one instance, yes : deep populate and find-and-join bring related rows in one call. Across instances, even of different kinds, with API Maker Enterprise.',
             },
             {
+                q: 'How do I connect a database to an API for production?',
+                a: 'Give the API a database user of its own with few rights, keep the port of the database private, and put its connection string in the secret, encrypted. Put HTTPS in front of the API, and ask for a token on every call.',
+            },
+            {
                 q: 'Do my tables have to change?',
                 a: 'No. The generated APIs work on your tables as they are. A schema is optional.',
             },
         ],
-        related: [AUTO, INSTANT, { label: 'Find and join', path: '/find-and-join', text: 'Filter on fields of related tables', icon: 'fa-diagram-project' }, GENERATED_APIS],
+        related: [AUTO, INSTANT, API_OR_CONNECTION_GUIDE, TOOLS_GUIDE, { label: 'Find and join', path: '/find-and-join', text: 'Filter on fields of related tables', icon: 'fa-diagram-project' }, GENERATED_APIS],
     },
 
     'how-to-create-apis-from-databases-instantly': {
@@ -310,6 +328,10 @@ export const GUIDE_PAGES: Record<string, TopicPage> = {
         ],
         video: V_FIRST_API_QUICK_START,
         faqs: [
+            {
+                q: 'What is the easiest way to get an API from a database?',
+                a: 'Let a generator read the database. In API Maker you paste the connection string and press Test Instance : each table answers at its own URL, and there is no code to write or to deploy.',
+            },
             {
                 q: 'How long does it take?',
                 a: 'The quick start video does it in about ten minutes, once API Maker is installed.',
@@ -419,4 +441,6 @@ export const GUIDE_PAGES: Record<string, TopicPage> = {
             { label: 'Deep populate', path: '/deep-populate', text: 'Related rows in one call', icon: 'fa-sitemap' },
         ],
     },
+
+    ...CHOOSING_PAGES,
 };

@@ -116,7 +116,7 @@ export class BenchmarksPageComponent {
 
     constructor() {
         inject(SeoService).set({
-            title: 'API Maker Benchmarks: Requests per Second on Real Servers',
+            title: 'API Benchmarks: 7 Servers, Requests per Second – API Maker',
             description: 'API Maker measured on 1 to 8 vCPU Linode servers: requests per second on MongoDB, PostgreSQL and MySQL, memory and WebSocket clients, with raw output.',
             path: '/benchmarks',
             crumbs: [{ name: 'Benchmarks', path: '/benchmarks' }],
