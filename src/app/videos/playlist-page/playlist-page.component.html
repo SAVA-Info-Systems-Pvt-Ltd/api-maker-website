@@ -73,7 +73,7 @@
                 <a class="pl-deck" [routerLink]="videoPath(videos[0].slug)" [state]="linkState" tabindex="-1" aria-hidden="true">
                     @for (video of videos.slice(0, 3); track video.slug; let i = $index) {
                         <img class="pl-deck__card pl-deck__card--{{ i }}" [src]="thumb(video.slug, i > 0)" [attr.srcset]="i === 0 ? srcset(video.slug) : null"
-                             sizes="(max-width: 992px) 80vw, 460px" alt="" width="1280" height="720" [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+                             sizes="(max-width: 992px) 80vw, 460px" [alt]="video.title" width="1280" height="720" [attr.loading]="i === 0 ? 'eager' : 'lazy'"
                              [attr.fetchpriority]="i === 0 ? 'high' : null" decoding="async">
                     }
                     <span class="pl-deck__play"><i class="fa-solid fa-play"></i></span>

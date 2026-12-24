@@ -6,7 +6,7 @@
     } @else {
         <button type="button" class="vp__facade" (click)="play()" [attr.aria-label]="ariaLabel">
             @if (poster) {
-                <img class="vp__img" [src]="poster" [attr.srcset]="srcset || null" [attr.sizes]="srcset ? sizes : null" alt=""
+                <img class="vp__img" [src]="poster" [attr.srcset]="srcset || null" [attr.sizes]="srcset ? sizes : null" [alt]="title"
                      [attr.width]="vertical ? 540 : 1280" [attr.height]="vertical ? 960 : 720"
                      [attr.loading]="eager ? 'eager' : 'lazy'" [attr.fetchpriority]="eager ? 'high' : null" decoding="async">
             }

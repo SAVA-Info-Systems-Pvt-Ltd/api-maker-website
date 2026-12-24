@@ -408,6 +408,7 @@ export const TOPIC_PAGE_FILES = {
     'https://apimaker.dev/supabase-alternative/pricing': 'src/app/topic-pages/supabase-alternative.content.ts',
     'https://apimaker.dev/supabase-alternative/rest-api': 'src/app/topic-pages/supabase-alternative.content.ts',
     'https://apimaker.dev/supabase-alternative/auth': 'src/app/topic-pages/supabase-alternative.content.ts',
+    'https://apimaker.dev/supabase-alternative/emails-and-sms': 'src/app/topic-pages/supabase-alternative.content.ts',
     'https://apimaker.dev/supabase-alternative/row-level-security': 'src/app/topic-pages/supabase-alternative.content.ts',
     'https://apimaker.dev/supabase-alternative/storage': 'src/app/topic-pages/supabase-alternative.content.ts',
     'https://apimaker.dev/supabase-alternative/realtime': 'src/app/topic-pages/supabase-alternative.content.ts',

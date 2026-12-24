@@ -41,6 +41,8 @@ async function main(): Promise<void> {
     const urls = pages.filter(page => page.loc && page.day >= since).map(page => page.loc.replace(/&amp;/g, '&'));
     console.log(`${host} : ${urls.length} of ${pages.length} pages changed since ${since}`);
     for (const url of urls) console.log(`  ${url}`);
+    const undated = pages.filter(page => page.loc && !page.day);
+    if (undated.length) console.warn(`⚠️  Never sent, no lastmod in the sitemap (add the page to the file maps of app.routes.ts) :\n${undated.map(page => `  ${page.loc}`).join('\n')}`);
     if (!urls.length) return;
     if (urls.length > MOST) throw new Error(`More than ${MOST} pages : choose a later --since`);
 

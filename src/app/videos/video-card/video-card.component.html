@@ -7,8 +7,9 @@
     }
     <span class="vc__thumb">
         <!-- Low priority : the cards are never the main image of a page, they leave the line to the player's poster -->
-        <img [src]="small" [attr.srcset]="row || list ? null : srcset" [attr.sizes]="row || list ? null : sizes" alt="" width="640" height="360"
-             loading="lazy" decoding="async" fetchpriority="low">
+        <!-- alt is for search engines (Bing) ; a screen reader skips the picture, the title is read below -->
+        <img [src]="small" [attr.srcset]="row || list ? null : srcset" [attr.sizes]="row || list ? null : sizes" [alt]="video.title" aria-hidden="true"
+             width="640" height="360" loading="lazy" decoding="async" fetchpriority="low">
         <span class="vc__play" aria-hidden="true"><i class="fa-solid" [class.fa-play]="!current" [class.fa-chart-simple]="current"></i></span>
         <!-- The length, or what is left of a video started : on every card -->
         @if (left) {
