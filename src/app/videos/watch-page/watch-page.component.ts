@@ -151,7 +151,7 @@ export class WatchPageComponent implements AfterViewInit, OnDestroy {
         if (this.part) crumbs.push({ name: this.part.list.name, path: playlistPath(this.part.list.slug) });
         crumbs.push({ name: video.title, path: videoPath(video.slug) });
         inject(SeoService).set({
-            title: videoTitle(video.title),
+            title: videoTitle(video),
             description: shorten(video.hook, 160),
             path: videoPath(video.slug),
             image: shareImage(video),

@@ -72,13 +72,36 @@ export function embedUrl(youtubeId: string, start = 0, origin = ''): string {
     return `${EMBED}${encodeURIComponent(youtubeId)}?${params}`;
 }
 
+// Titles for search results, for the videos whose title on YouTube is longer than 70 characters : Bing Webmaster Tools reports
+// them as "Title too long" (site scan of 24 Dec 2026). The page itself, and YouTube, keep the whole title.
+const SHORT_TITLES: Record<string, string> = {
+    'call-apis-from-your-app': 'Call Your API Maker APIs from a Web or Mobile App',
+    'data-types': 'Vectors, JSON, Bytes and Shapes Through One REST API',
+    'eight-languages': 'One API in 8 Languages, from TypeScript and Python to Rust',
+    'git-integration': 'Git Integration: Branches, Commits and Deploy Hooks',
+    'ide': 'An IDE in the Browser for Your Backend Code',
+    'launchpad-day-two': 'Launchpad Day Two: Upgrades, Health, Logs and Data Moves',
+    'management-api': 'Management API: Create API Maker Accounts from Your Code',
+    'request-headers': 'Shape Every API Answer with Request Headers',
+    'test-cases-in-depth': 'Test Cases in Depth: Mocks That Fail, Count and Compute',
+    'upgrade-from-v3': 'Upgrade from API Maker 3 to 4: Code, Branch and Database',
+    'vulnerability-tools': 'Fix Vulnerable npm and PyPI Packages in One Click',
+};
+
 // The title of the page of a video. Search results show about 60 characters : the name of the site goes when it would
 // push the title past that (88 of 91 titles were longer than 65 characters with it, Search Console check of 10 Dec 2026).
-export function videoTitle(title: string): string {
+export function videoTitle(video: VideoEntry): string {
+    const title = SHORT_TITLES[video.slug] ?? video.title;
     for (const suffix of [' – API Maker video', ' – API Maker']) {
         if (title.length + suffix.length <= 60) return title + suffix;
     }
     return title;
+}
+
+// The title of the page of a playlist : the name of the site goes when it would push the title past 70 characters
+export function playlistTitle(title: string): string {
+    const full = `${title} – API Maker videos`;
+    return full.length <= 70 ? full : title;
 }
 
 // The first sentences of a text, at most `max` characters : a meta description

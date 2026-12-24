@@ -7,7 +7,7 @@ import { PLAYLISTS } from '../data/catalog';
 import { CourseMapComponent } from '../course-map/course-map.component';
 import { CourseOutlineComponent } from '../course-outline/course-outline.component';
 import { VideoCardComponent } from '../video-card/video-card.component';
-import { minutes, playlistPath, shorten, thumbSrcset, thumbUrl, videoPath } from '../video-format';
+import { minutes, playlistPath, playlistTitle, shorten, thumbSrcset, thumbUrl, videoPath } from '../video-format';
 import { COURSE_PLAYLIST, COURSE_VIDEOS, PARTS, type CoursePartView, findPlaylist, findVideos, nextUp, partOf, partOfPlaylist } from '../video-lookup';
 import { VideoNavService, prefetchWatchPage, videoLinkState } from '../video-nav';
 import { VideoProgressService } from '../video-progress';
@@ -105,7 +105,7 @@ export class PlaylistPageComponent {
         const listed = [...this.videos, ...this.extras];
         this.intro = seo?.intro ?? '';
         inject(SeoService).set({
-            title: seo ? seo.title(this.videos.length) : `${this.list.title} – API Maker videos`,
+            title: seo ? seo.title(this.videos.length) : playlistTitle(this.list.title),
             description: seo ? seo.description(this.videos.length, this.length) : shorten(`${this.videos.length} videos, ${this.length}. ${this.list.description}`, 160),
             path: playlistPath(this.list.slug),
             crumbs: [{ name: 'Videos', path: '/videos' }, { name: this.list.name, path: playlistPath(this.list.slug) }],
