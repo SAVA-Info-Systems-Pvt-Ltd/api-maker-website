@@ -949,18 +949,26 @@
 
 @keyframes pr-panel { from { opacity: 0; transform: translateY(10px); } }
 
-// ── The plans of the Cloud : every fact on the same line in the four of them ──
-.pr-plans {
+// ── The plans of the Cloud, as layers ─────────────────────────
+// The cards stand on what their plans share, and all of it stands on what every plan has. On a wide screen they are one grid : the shared
+// layer is under the three paid plans, and Free runs down beside it
+.pr-board {
+    --gap: 1.1rem;
+    --over: 2rem; // how far a layer reaches under what stands on it
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.1rem;
+    gap: var(--gap);
 
     &--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+.pr-plans { display: contents; }
+
 .pr-plan {
+    position: relative;
+    z-index: 2;
     display: grid;
-    grid-row: span 11; // name, text, price, button, server, 6 facts
+    grid-row: span var(--rows); // name, text, price, button, server, and its facts
     grid-template-rows: subgrid;
     row-gap: 0;
     padding: 1.5rem 1.35rem 0.8rem;
@@ -982,7 +990,7 @@
 
 .pr-facts {
     display: grid;
-    grid-row: span 6;
+    grid-row: span var(--facts);
     grid-template-rows: subgrid;
     margin: 1.3rem 0 0;
 
@@ -1130,12 +1138,18 @@
     &__title i { margin-right: 0.2rem; color: var(--fo-accent-2); font-size: 0.8rem; }
 
     ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 0.6rem; margin: 0; padding: 0; list-style: none; }
-    li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: 0.45rem; align-items: baseline; color: var(--fo-text); line-height: 1.25; }
+    li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 0.45rem; align-items: baseline; color: var(--fo-text); line-height: 1.25; }
     li > i { width: 1rem; color: var(--fo-accent-2); font-size: 0.8rem; text-align: center; }
     li span { font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
     li b { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
     li small { grid-column: 2; color: var(--fo-text-3); font-size: 0.8rem; font-weight: 500; }
     p { margin: 0.7rem 0 0; padding-top: 0.55rem; border-top: 1px solid var(--fo-border); color: var(--fo-code); font-size: 0.86rem; font-weight: 600; }
+    p + p { margin-top: 0.3rem; padding-top: 0; border-top: 0; }
+    &__for { color: var(--fo-text-2) !important; font-weight: 500 !important; }
+
+    // Next to the largest plan of the tab
+    &__bar { grid-column: 1 / -1; height: 5px; margin-top: 0.4rem; border-radius: 999px; background: color-mix(in srgb, var(--fo-text-3) 20%, transparent); overflow: hidden; }
+    &__bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--fo-code), var(--fo-accent-2)); transition: width 0.35s ease; }
 
     // Free : a part of a server
     &--part { background: color-mix(in srgb, var(--fo-text-3) 8%, var(--fo-surface)); }
@@ -1645,120 +1659,82 @@
 .pr-yes { background: color-mix(in srgb, var(--fo-code) 14%, transparent); color: var(--fo-code); }
 .pr-no { color: var(--fo-text-3); }
 
-// ── The plans of the Cloud : what changes, on the base they share ──
-.pr-diff {
-    --first: 24%;
-    --one: calc((100% - var(--first)) / var(--columns));
-    border-radius: 20px 20px 0 0;
-
-    // The colour of the plan we suggest, from its name down to the base
-    tbody { background: linear-gradient(90deg, transparent calc(var(--first) + var(--one) * var(--pro)), color-mix(in srgb, var(--fo-accent-2) 7%, transparent) 0 calc(var(--first) + var(--one) * (var(--pro) + 1)), transparent 0); }
-    tr > :first-child { width: var(--first); }
-    thead th { text-align: center; }
-    thead th:first-child { text-align: left; vertical-align: bottom; }
-    tbody td { padding: 0.45rem 0.4rem; text-align: center; vertical-align: middle; }
-    tbody th { vertical-align: middle; }
-    tbody tr:last-child > * { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
-
-    &__title { color: var(--fo-text); font-size: 1.12rem; font-weight: 700; }
-
-    &__cell {
-        display: grid;
-        align-content: center;
-        justify-items: center;
-        gap: 0.15rem;
-        min-height: 44px;
-        padding: 0.4rem 0.5rem;
-        border-radius: 12px;
-        text-wrap: balance;
-
-        small { white-space: pre-line; }
-
-        // Over several plans
-        &.is-wide {
-            background: linear-gradient(90deg, color-mix(in srgb, var(--fo-code) 15%, var(--fo-surface)), color-mix(in srgb, var(--fo-accent-2) 15%, var(--fo-surface)));
-            font-weight: 600;
-        }
-    }
-
-    &__number { font-size: 1.22rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-
-    &__meter {
-        width: min(100%, 130px);
-        height: 7px;
-        margin: 0.1rem 0;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--fo-text-3) 16%, transparent);
-        overflow: hidden;
-
-        > span { display: block; min-width: 5px; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--fo-code), var(--fo-accent-2)); transition: width 0.35s ease; }
-    }
-
-    // What Enterprise adds, in one cell
-    &__items {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.4rem;
-        margin: 0;
-        padding: 0.3rem 0;
-        list-style: none;
-
-        li { padding: 0.28rem 0.75rem; border-radius: 999px; background: var(--fo-surface); font-size: 0.88rem; }
-        i { margin-right: 0.25rem; color: var(--fo-accent-2); font-size: 0.8rem; }
-    }
-}
-
-.pr-diff__logos {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 5px;
-    margin-bottom: 0.2rem;
-
-    .pr-logo { width: 28px; height: 28px; }
-}
-
-// Joined to the table above it : the columns of the plans stand on it
-.pr-base {
-    display: grid;
-    gap: 1.5rem;
-    padding: 1.7rem 1.8rem 1.9rem;
+// ── What the plans share ──────────────────────────────────────
+// The card of Free goes on beside the layer of the paid plans
+.pr-free {
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    margin-top: calc(-1 * var(--gap));
+    padding: 0 1.35rem 1.2rem;
     border: 1px solid var(--fo-border);
-    border-top: 4px solid;
-    border-image: linear-gradient(90deg, var(--fo-code), var(--fo-accent-2)) 1;
-    border-image-width: 4px 0 0;
+    border-top: 0;
     border-radius: 0 0 20px 20px;
-    background: linear-gradient(120deg, color-mix(in srgb, var(--fo-code) 13%, var(--fo-surface)), color-mix(in srgb, var(--fo-accent-2) 13%, var(--fo-surface)));
+    background: var(--fo-surface);
     box-shadow: var(--fo-shadow);
 
-    .pr-rocket { --size: 46px; flex: none; }
-    header { display: flex; align-items: center; gap: 0.9rem; }
-    h3 { margin: 0; color: var(--fo-text); font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
-    header p { margin: 0; color: var(--fo-text-2); font-size: 0.96rem; }
+    h3 { margin: 0; padding: 1rem 0 0.7rem; border-top: 1px solid var(--fo-border); color: var(--fo-text); font-size: 1.05rem; font-weight: 700; }
+    .pr-facts { display: block; margin: 0; }
+}
 
-    &__values {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 0.7rem;
-        margin: 0;
+.pr-layer {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-column: 2 / -1;
+    grid-template-rows: auto 1fr; // beside a longer Free, its boxes grow
+    gap: 1.35rem;
+    margin-top: calc(-1 * (var(--gap) + var(--over)));
+    padding: calc(var(--over) + 1.6rem) 1.6rem 1.7rem;
+    border: 1px solid color-mix(in srgb, var(--fo-accent-2) 34%, var(--fo-border));
+    border-radius: 0 0 22px 22px;
+    background: color-mix(in srgb, var(--fo-accent-2) 11%, var(--fo-surface));
 
-        > div { grid-column: span 3; padding: 0.85rem 1rem; border-radius: 14px; background: var(--fo-surface); }
-        .is-logos { grid-column: span 4; }
-        :not(.is-logos) + .is-logos:last-child { grid-column: span 6; } // the only one
-        dd small { display: block; color: var(--fo-text-2); font-size: 0.84rem; font-weight: 400; }
-        dt { display: flex; gap: 0.5rem; color: var(--fo-text-2); font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
-        dt > i { color: var(--fo-accent-2); font-size: 0.86rem; line-height: 1.5; }
-        dd { margin: 0.2rem 0 0; color: var(--fo-text); font-size: 1.04rem; font-weight: 700; line-height: 1.4; }
-        .pr-diff__logos { justify-content: flex-start; margin: 0.35rem 0 0.4rem; }
+    &--all {
+        z-index: 0;
+        grid-column: 1 / -1;
+        border-color: color-mix(in srgb, var(--fo-code) 30%, var(--fo-border));
+        background: linear-gradient(100deg, color-mix(in srgb, var(--fo-code) 20%, var(--fo-surface)), color-mix(in srgb, var(--fo-accent-2) 22%, var(--fo-surface)));
     }
 
-    &__ticks {
-        h4 { margin: 0 0 0.6rem; color: var(--fo-text); font-size: 1.02rem; font-weight: 700; }
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 0.85rem; }
+    .pr-rocket { --size: 40px; }
+    h3 { margin: 0; color: var(--fo-text); font-size: 1.35rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
 
-        ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem 1.4rem; margin: 0; padding: 0; list-style: none; }
-        li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 0.45rem; color: var(--fo-text); font-size: 0.95rem; font-weight: 600; line-height: 1.4; }
-        li > i { color: var(--fo-code); font-size: 0.9rem; line-height: 1.5; text-align: center; }
+    &__mark { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--fo-grad-btn); color: #ffffff; font-size: 1.05rem; }
+
+    // The plans which have it
+    &__plans {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0 0 0 auto;
+        padding: 0;
+        list-style: none;
+
+        li { padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--fo-surface); color: var(--fo-text); font-size: 0.88rem; font-weight: 600; }
+        i { margin-right: 0.2rem; color: var(--fo-code); font-size: 0.78rem; }
+    }
+
+    dl { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.7rem; margin: 0; }
+    dl > div { grid-column: span var(--span, 3); padding: 0.85rem 1rem 0.9rem; border-radius: 14px; background: var(--fo-surface); }
+    dt { display: flex; gap: 0.5rem; color: var(--fo-text-2); font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+    dt > i { width: 1.1rem; color: var(--fo-accent-2); font-size: 0.86rem; line-height: 1.55; text-align: center; }
+    dd { margin: 0.2rem 0 0; color: var(--fo-text); font-size: 1.02rem; font-weight: 700; line-height: 1.4; text-wrap: balance; }
+    dd small { display: block; margin-top: 0.1rem; color: var(--fo-text-2); font-size: 0.85rem; font-weight: 400; }
+
+    // No limit : the words stand at the foot of the box, in the colour of the brand
+    .is-open { display: flex; flex-direction: column; }
+    .is-open dd { margin-top: auto; padding-top: 0.45rem; color: var(--fo-code); font-size: 1.16rem; line-height: 1.3; }
+
+    &__logos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.3rem 0 0.45rem; }
+
+    &__ticks {
+        h4 { margin: 0 0 0.75rem; color: var(--fo-text); font-size: 1.05rem; font-weight: 700; }
+
+        ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+        li { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 0.65rem; color: var(--fo-text); font-size: 0.94rem; font-weight: 600; line-height: 1.35; }
+        li > i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--fo-surface); color: var(--fo-code); font-size: 0.88rem; }
         small { display: block; color: var(--fo-text-2); font-size: 0.84rem; font-weight: 400; }
     }
 }
@@ -1864,10 +1840,26 @@
 
 .pr-foot { margin: 1.75rem 0 0; color: var(--fo-text-3); font-size: 0.9rem; }
 
+// The card of Free and .pr-free are one column
+@media (min-width: 1200px) {
+    .pr-plan--free { border-bottom: 0; border-radius: 20px 20px 0 0; }
+}
+
 // ── Smaller screens ───────────────────────────────────────────
 @media (max-width: 1199.98px) {
-    .pr-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pr-plans--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    // Two cards in a row, then each layer over the whole width
+    .pr-board:not(.pr-board--three) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        .pr-free,
+        .pr-layer { grid-column: 1 / -1; margin-top: 0; }
+        .pr-free { padding-top: 0.4rem; border-top: 1px solid var(--fo-border); border-radius: 20px; }
+        .pr-free h3 { border-top: 0; }
+        .pr-free .pr-facts { display: grid; grid-row: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; column-gap: 1.4rem; }
+        .pr-layer { padding-top: 1.6rem; border-radius: 22px; }
+    }
+
+    .pr-layer__ticks ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .pr-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     // The table moves in its own box : the names of the plans and of the rows stay in sight
@@ -1886,13 +1878,6 @@
         .pr-table__group > th { position: static; background: none; }
         .pr-table__group > th > span { position: sticky; left: 1.4rem; }
     }
-
-    .pr-diff { --first: 230px; }
-    .pr-base__values > div { grid-column: span 4; }
-    .pr-base__values .is-logos,
-    .pr-base__values :not(.is-logos) + .is-logos:last-child { grid-column: span 6; }
-    .pr-base__values .is-logos + .is-logos:last-child { grid-column: 1 / -1; }
-    .pr-base__ticks ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 991.98px) {
@@ -1935,32 +1920,19 @@
         .pr-table__group > th > span { left: 0.9rem; }
     }
 
-    .pr-diff {
-        --first: 142px;
-        table { width: calc(142px + var(--columns) * 150px); }
-        // The words of a wide cell stay in sight while it moves
-        .is-wide > * { position: sticky; left: 155px; right: 13px; max-width: calc(100vw - 210px); }
-        .is-wide { justify-items: start; text-align: left; }
-        .is-wide .pr-diff__items,
-        .is-wide .pr-diff__logos { justify-content: flex-start; }
-    }
-
-    .pr-base__ticks ul { grid-template-columns: minmax(0, 1fr); }
-    .pr-base__values { gap: 0.5rem; }
-    .pr-base__values > div { grid-column: span 6; padding: 0.7rem 0.8rem; }
-    .pr-base__values .is-logos,
-    .pr-base__values :not(.is-logos) + .is-logos:last-child { grid-column: 1 / -1; }
     .pr-table__what { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
     .pr-table__what > i { justify-self: start; }
     .en-box,
     .pr-edition { padding: 1.3rem 1.2rem; }
 
     // One plan after the other, moved with a finger : the next one shows its edge
-    .pr-plans,
-    .pr-plans--three {
+    .pr-board,
+    .pr-board--three { display: block; }
+
+    .pr-plans {
+        display: grid;
         grid-auto-columns: min(82%, 330px);
         grid-auto-flow: column;
-        grid-template-columns: none;
         gap: 0.8rem;
         margin-inline: -12px;
         padding: 2px 12px 1.1rem;
@@ -1973,7 +1945,18 @@
         &::-webkit-scrollbar { display: none; }
     }
 
-    .pr-plan { grid-row: 1 / span 12; scroll-snap-align: start; }
+    .pr-plan { grid-row: 1 / span var(--rows); scroll-snap-align: start; }
+
+    .pr-board .pr-layer { margin-top: 0; padding: 1.3rem 1.1rem 1.4rem; border-radius: 22px; }
+    .pr-board .pr-free + .pr-layer,
+    .pr-board .pr-layer + .pr-layer { margin-top: 0.9rem; }
+    .pr-board:not(.pr-board--three) .pr-free .pr-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-layer h3 { flex: 1 1 0; }
+    .pr-layer__plans { flex: 1 0 100%; margin-left: 0; }
+    .pr-layer dl { gap: 0.5rem; }
+    .pr-layer dl > div { grid-column: 1 / -1; padding: 0.7rem 0.85rem; }
+    .pr-layer dl > .is-open { grid-column: span 6; }
+    .pr-layer__ticks ul { grid-template-columns: minmax(0, 1fr); }
 
     .pr-atlas {
         header { grid-template-columns: auto minmax(0, 1fr); }
@@ -1990,7 +1973,6 @@
     .pr-lib-line__logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .pr-launch,
     .pr-library,
-    .pr-base,
     .pr-bills { padding: 1.3rem 1rem; }
     .pr-launch__go .fo-btn { flex: 1 1 100%; justify-content: center; }
     .pr-fold > summary { gap: 0.8rem; padding: 1rem; }

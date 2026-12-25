@@ -185,8 +185,10 @@ export const VPS_KINDS: { id: VpsKind; name: string; icon: string; text: string;
  */
 export const S3_STORAGE = { block: 250, prices: [7, 9, 10] as ZonePrices, downloadPrices: [6.25, 18.75, 8.75] as ZonePrices, sizes: [250, 500, 1000, 2000, 5000, 10000] };
 export const s3PriceOf = (gb: number, zone: Zone): number => Math.ceil(gb / S3_STORAGE.block) * S3_STORAGE.prices[zone];
-const s3Words = (zone: Zone): string =>
-    `${usd(S3_STORAGE.prices[zone])} a month for every ${S3_STORAGE.block} GB. Uploads are free, downloads cost ${usd(S3_STORAGE.downloadPrices[zone])} a TB`;
+const s3Words = (zone: Zone) => ({
+    value: `${usd(S3_STORAGE.prices[zone])} a month for every ${S3_STORAGE.block} GB`,
+    hint: `Optional. Uploads are free, downloads cost ${usd(S3_STORAGE.downloadPrices[zone])} a TB`,
+});
 
 // Memory and disk in GB, downloads in TB a month. The prices are without S3 storage. The disk of a high memory plan is the one of its server and one we add
 export interface PlanServer { kind: VpsKind; vcpu: number; memory: number; disk: number; downloads: number; prices: ZonePrices }
@@ -313,33 +315,23 @@ export const PLANS: Record<VpsKind, CloudPlan[]> = {
     ],
 };
 
-// What the card of a plan says. The table under the cards has every line
-const ON_CARD: FactName[] = ['Admin accounts', 'Sandboxes', 'Your code', 'Websites', 'Space for websites and files', 'If you do not use it'];
-
 // The server of a plan, in four numbers
-export interface ConfigPart { icon: string; value: string; unit: string; name: string }
-const part = (icon: string, value: string | number, unit: string, name: string): ConfigPart => ({ icon, value: `${value}`, unit, name });
+// `part` : how much of the largest plan of its tab it has, for the bar under it
+export interface ConfigPart { icon: string; value: string; unit: string; name: string; part?: number }
+const part = (icon: string, value: string | number, unit: string, name: string, share?: number): ConfigPart => ({ icon, value: `${value}`, unit, name, part: share });
 const configOf = (id: string): { title: string; parts: ConfigPart[] } => {
     const has = PLAN_SERVERS[id];
     if (!has) return {
         title: 'A part of one server',
         parts: [part('fa-cube', 1, '', 'sandbox'), part('fa-memory', 100, 'MB', 'memory'), part('fa-database', 500, 'MB', 'database'), part('fa-hard-drive', 2, 'GB', 'for files')],
     };
+    const most = (of: 'vcpu' | 'memory' | 'disk' | 'downloads') => has[of] / Math.max(...PLANS[has.kind].map(plan => PLAN_SERVERS[plan.id]?.[of] ?? 0));
     return {
         title: 'Your own server',
-        parts: [part('fa-microchip', has.vcpu, 'vCPU', coresOf(has.kind)), part('fa-memory', has.memory, 'GB', 'memory'), part('fa-hard-drive', has.disk, 'GB', 'disk'),
-            part('fa-download', has.downloads, 'TB', 'downloads a month')],
+        parts: [part('fa-microchip', has.vcpu, 'vCPU', coresOf(has.kind), most('vcpu')), part('fa-memory', has.memory, 'GB', 'memory', most('memory')),
+            part('fa-hard-drive', has.disk, 'GB', 'disk', most('disk')), part('fa-download', has.downloads, 'TB', 'downloads a month', most('downloads'))],
     };
 };
-// The cards of a tab, with so many GB of S3 storage. Free is in the first tab only
-export const cardsOf = (kind: VpsKind, s3 = 0) => PLANS[kind].map(plan => ({
-    ...plan,
-    config: configOf(plan.id),
-    facts: plan.facts.filter(fact => ON_CARD.includes(fact.name as FactName)),
-    logos: plan.id === 'free' ? RUNTIMES : LANGUAGES,
-    space: spaceOf(plan.id, s3),
-}));
-
 // ── Every plan, side by side ──────────────────────────────────
 // A cell : yes, no, words, or logos with words under them
 export type CompareCell = boolean | string | { logos: Logo[]; text: string };
@@ -361,7 +353,8 @@ export interface CompareColumn { id: string; name: string; price: string; unit: 
 // `inAll` : its name where every plan has it
 export interface CompareGroup { name: string; inAll?: string; rows: CompareRow[] }
 const ENTERPRISE_ADDS = 'What Enterprise adds';
-// Six cells in a row : API Maker, Enterprise, then the four balanced plans of the Cloud. compareSelf and compareCloud take theirs
+const S3_ROW = 'S3 storage';
+// Six cells in a row : API Maker, Enterprise, then the four balanced plans of the Cloud. COMPARE_SELF and boardOf take theirs
 const COMPARE_GROUPS: CompareGroup[] = [
     {
         name: 'Size',
@@ -372,8 +365,8 @@ const COMPARE_GROUPS: CompareGroup[] = [
             row('API calls', 'Not counted', 'Not counted'),
             row('Websites', 'Unlimited', 'Unlimited'),
             row('Space for websites and files', 'Your disk', 'Your disk'),
-            { name: 'S3 storage', icon: 'fa-box-archive', hint: 'An option, or your own S3 account', cells: ['Your own account', 'Your own account', 'Your own account',
-                ...Array.from({ length: 3 }, () => s3Words(0))] },
+            // Its words in the Cloud follow the region : boardOf
+            { name: S3_ROW, icon: 'fa-box-archive', cells: ['Your own account', 'Your own account', 'Your own account', ...Array.from({ length: 3 }, () => s3Words(0).value)] },
             row('Emails', 'Your own provider', 'Your own provider or mail server'),
         ],
     },
@@ -429,84 +422,81 @@ export const COMPARE_SELF: { columns: CompareColumn[]; groups: CompareGroup[] } 
         { id: 'open', name: 'API Maker', price: '$0', unit: 'any number of servers' },
         { id: 'enterprise', name: 'Enterprise', price: usd(ENTERPRISE_PRICE.month), unit: 'a server, a month', featured: true },
     ],
-    groups: COMPARE_GROUPS.map(group => ({ ...group, rows: group.rows.map(one => ({
-        ...one, cells: one.cells.slice(0, 2),
-        hint: one.name === 'S3 storage' ? undefined : one.hint, // its hint is on the option of the Cloud
-    })) })),
+    groups: COMPARE_GROUPS.map(group => ({ ...group, rows: group.rows.map(one => ({ ...one, cells: one.cells.slice(0, 2) })) })),
 };
 
 /*
- * The comparison of the Cloud tab, for a kind of server, in two parts : what changes from plan to plan, and what all of them have. A row goes to the one
- * or to the other by its cells, so a change of a plan moves it by itself. A plan on high memory or high compute has the cells of Business, but for its own server.
+ * The plans of the Cloud tab, for a kind of server, as layers. A card has only what changes between the plans you pay for. What these share stands under them
+ * (`paid`), with the same lines of Free beside it (`free`), and what every plan has stands under all of them (`all`). A row goes to its layer by its cells, so
+ * a change of a plan moves it by itself. A plan on high memory or high compute has the cells of Business, so there only the server changes, and `all` has the rest.
  */
-// `span` : plans side by side with the same words share one cell. `part` : how much of the largest plan it has, for the bar of a number
-export interface DiffCell { value: CompareCell; span: number; note?: string; part?: number }
-// `items` : the rows of Enterprise, which are in the same plans, as one row
-export interface DiffRow { name: string; hint?: string; icon: string; cells: DiffCell[]; items?: CompareRow[] }
-export interface CloudComparison {
-    columns: CompareColumn[];
-    differences: DiffRow[];
-    common: { values: { name: string; icon: string; hint?: string; value: string }[]; logos: { name: string; icon: string; logos: Logo[]; text: string }[]; ticks: { name: string; rows: CompareRow[] }[] };
+export interface Fact { name: string; icon: string; value: CompareCell }
+// `open` : what has no limit. `spans` : how many of 12 columns a box has, so a line is always full
+export interface Shared {
+    names: string[];
+    open: SharedValue[];
+    values: SharedValue[];
+    logos: { name: string; icon: string; logos: Logo[]; text: string }[];
+    ticks: { name: string; rows: CompareRow[] }[];
+    spans: { values: number; logos: number };
 }
+export interface SharedValue { name: string; icon: string; value: string; hint?: string }
 
 const wordsOf = (cell: CompareCell): string => typeof cell === 'object' ? cell.text : `${cell}`;
-const joined = (cells: CompareCell[]): DiffCell[] => cells.reduce<DiffCell[]>((all, value) => {
-    const last = all[all.length - 1];
-    if (last && wordsOf(last.value) === wordsOf(value)) last.span++;
-    else all.push({ value, span: 1 });
-    return all;
-}, []);
-
-// The server of each plan, as numbers. They stand in for these rows of the table of the Self Hosted tab
-const AS_NUMBERS: string[] = ['Server', 'Space for websites and files'] satisfies FactName[];
-const serverRows = (kind: VpsKind): DiffRow[] => {
-    const plans = PLANS[kind].map(plan => PLAN_SERVERS[plan.id]);
-    const number = (name: string, icon: string, hint: string, of: 'vcpu' | 'memory' | 'disk', unit: string, free: DiffCell, note?: (id: string) => string): DiffRow => {
-        const most = Math.max(...plans.map(has => has?.[of] ?? 0));
-        return { name, icon, hint, cells: PLANS[kind].map(({ id }, at) => plans[at] ? { value: `${plans[at][of]} ${unit}`, span: 1, part: plans[at][of] / most, note: note?.(id) } : free) };
-    };
-    return [
-        number('CPU', 'fa-microchip', kind === 'balanced' ? 'Its cores also work for other servers' : 'Cores for you alone', 'vcpu', 'vCPU', { value: 'A part of one server', span: 1 }),
-        number('Memory', 'fa-memory', 'For your code, websites and database', 'memory', 'GB', { value: '100 MB', span: 1, part: 0.1 / Math.max(...plans.map(has => has?.memory ?? 0)), note: 'for its sandbox' }),
-        number('Disk', 'fa-hard-drive', 'Or your own S3 account for the files', 'disk', 'GB', { value: '2 GB', span: 1, part: 2 / Math.max(...plans.map(has => has?.disk ?? 0)), note: 'for its website and files' },
-            id => `${spaceOf(id)!.disk} GB for your data,\n${spaceOf(id)!.downloads} TB of downloads a month`),
-    ];
-};
-// The words of these rows without the size of the server, which the numbers above them say
+const isSame = (cells: CompareCell[]): boolean => cells.every(cell => wordsOf(cell) === wordsOf(cells[0]));
+// The card says these with its numbers, and with the bar of its space
+const IN_NUMBERS: string[] = ['Server', 'Space for websites and files'] satisfies FactName[];
+// The words of these rows without the size of the server, which the card says
 const ON_ANY_SERVER: Partial<Record<string, string>> = { 'Sandboxes': 'As many as fit in its memory', 'Database': 'On its disk, or your own' } satisfies Partial<Record<FactName, string>>;
+const NO_LIMIT = ['As many as you need', 'As many as fit in its memory', 'Not counted', 'Unlimited'];
 
-export const compareCloud = (kind: VpsKind, zone: Zone): CloudComparison => {
-    const plans = PLANS[kind];
-    const cellsOf = (one: CompareRow): CompareCell[] => plans.map((plan, at) => {
-        const cell = one.cells[kind === 'balanced' ? 2 + at : one.cells.length - 1];
-        if (cell === s3Words(0)) return s3Words(zone);
-        const text = PLAN_SERVERS[plan.id] && ON_ANY_SERVER[one.name];
-        return !text ? cell : typeof cell === 'object' ? { ...cell, text } : text;
-    });
-    const differences = serverRows(kind);
-    const common: CloudComparison['common'] = { values: [], logos: [], ticks: [] };
-    for (const group of COMPARE_GROUPS) {
-        const rows = group.rows.filter(one => !AS_NUMBERS.includes(one.name)).map(one => ({ ...one, cells: cellsOf(one) }));
-        const isSame = (one: CompareRow) => joined(one.cells).length === 1;
-        const different = rows.filter(one => !isSame(one));
-        if (group.name === ENTERPRISE_ADDS && different.length) {
-            differences.push({ name: group.name, icon: 'fa-layer-group', cells: joined(different[0].cells), items: different });
-        } else {
-            differences.push(...different.map(one => ({ ...one, cells: joined(one.cells) })));
-        }
-        const ticks = rows.filter(one => isSame(one) && one.cells[0] === true);
-        if (ticks.length) common.ticks.push({ name: group.inAll ?? group.name, rows: ticks });
-        for (const { name, icon, hint, cells: [cell] } of rows.filter(isSame)) {
-            if (typeof cell === 'object') common.logos.push({ name, icon, ...cell });
-            else if (typeof cell === 'string') common.values.push({ name, icon, hint, value: cell });
+const shared = (plans: CloudPlan[], groups: CompareGroup[], zone: Zone): Shared => {
+    const has: Shared = { names: plans.map(plan => plan.name), open: [], values: [], logos: [], ticks: [], spans: { values: 3, logos: 6 } };
+    for (const group of groups) {
+        const ticks = group.rows.filter(one => one.cells[0] === true);
+        if (ticks.length) has.ticks.push({ name: group.inAll ?? group.name, rows: ticks });
+        for (const { name, icon, hint, cells: [cell] } of group.rows) {
+            if (typeof cell === 'object') has.logos.push({ name, icon, ...cell });
+            else if (typeof cell === 'string') (NO_LIMIT.includes(cell) ? has.open : has.values).push({ name, icon, hint, value: cell, ...(name === S3_ROW ? s3Words(zone) : {}) });
         }
     }
+    // One box of logos shares its line with the values
+    if (has.logos.length > 1) has.spans = { values: has.values.length === 3 ? 4 : 3, logos: 12 / has.logos.length };
+    return has;
+};
+
+// `s3` : so many GB of S3 storage, on every plan with a server of its own
+export const boardOf = (kind: VpsKind, zone: Zone, s3 = 0) => {
+    const plans = PLANS[kind];
+    const paid = plans.filter(plan => PLAN_SERVERS[plan.id]);
+    const free = plans.find(plan => !PLAN_SERVERS[plan.id]);
+    const cellOf = (one: CompareRow, plan: CloudPlan): CompareCell => {
+        const cell = one.cells[kind === 'balanced' ? 2 + plans.indexOf(plan) : one.cells.length - 1];
+        const text = plan !== free && ON_ANY_SERVER[one.name];
+        return !text ? cell : typeof cell === 'object' ? { ...cell, text } : text;
+    };
+    const groups = COMPARE_GROUPS.map(group => ({ ...group, rows: group.rows.filter(one => !IN_NUMBERS.includes(one.name)) }));
+    // The rows of a layer, with one cell for each of its plans
+    const layer = (of: CloudPlan[], takes: (one: CompareRow) => boolean): CompareGroup[] =>
+        groups.map(group => ({ ...group, rows: group.rows.filter(takes).map(one => ({ ...one, cells: of.map(plan => cellOf(one, plan)) })) }));
+    const inAll = (one: CompareRow) => isSame(plans.map(plan => cellOf(one, plan)));
+    const inPaid = (one: CompareRow) => !inAll(one) && isSame(paid.map(plan => cellOf(one, plan)));
+    const own = groups.flatMap(group => group.rows).filter(one => !inAll(one) && !inPaid(one));
+    // Free, next to what the others share. Its card has its S3 storage, and one line is enough for all that Enterprise adds
+    const beside = (plan: CloudPlan): Fact[] => groups.flatMap(group => {
+        const rows = group.rows.filter(one => inPaid(one) && one.name !== S3_ROW);
+        return group.name === ENTERPRISE_ADDS && rows.length ? [{ name: group.name, icon: 'fa-layer-group', value: false }] : rows.map(one => ({ name: one.name, icon: one.icon, value: cellOf(one, plan) }));
+    });
     return {
-        columns: plans.map(plan => ({
-            id: plan.id, name: plan.name, price: usd(planPriceIn(plan.id, zone)), unit: plan.unit === 'a month' ? 'a month' : 'a server, a month', featured: plan.featured,
+        cards: plans.map(plan => ({
+            ...plan,
+            config: configOf(plan.id),
+            space: spaceOf(plan.id, s3),
+            facts: [plan.facts.find(fact => fact.name === IN_NUMBERS[1])!, ...own.map(one => ({ name: one.name, icon: one.icon, value: cellOf(one, plan) }))] as Fact[],
         })),
-        differences,
-        common,
+        paid: free ? shared(paid, layer(paid, inPaid), zone) : null,
+        free: free ? beside(free) : [],
+        all: shared(plans, layer(plans, inAll), zone),
     };
 };
 

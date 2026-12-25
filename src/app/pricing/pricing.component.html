@@ -334,7 +334,7 @@
 </div>
 
 
-<!-- A comparison : its columns, and what each has. The one of the Cloud tab is .pr-diff -->
+<!-- A comparison : its columns, and what each has -->
 <ng-template #compareTable let-columns="columns" let-groups="groups" let-title="title">
     <div class="pr-table" [class.pr-table--two]="columns.length === 2" tabindex="0" role="region" [attr.aria-labelledby]="title" [style.--columns]="columns.length">
         <table data-scrollwrap="1">
@@ -412,6 +412,64 @@
     </div>
 </div>
 
+<!-- What a plan has of one thing : no, words, or logos with words under them -->
+<ng-template #factValue let-value>
+    @if (asLogos(value); as part) {
+        <span class="pr-grid" aria-hidden="true">
+            @for (logo of part.logos; track logo.name) {<span class="pr-logo" [title]="logo.name"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}
+        </span>
+        {{ part.text }}
+    } @else {{{ isNo(value) ? 'No' : value }}}
+</ng-template>
+
+<!-- What several plans share, under exactly those plans -->
+<ng-template #sharedLayer let-has let-id="id" let-title="title" let-all="all">
+    <div class="pr-layer" [class.pr-layer--all]="all" role="group" [attr.aria-labelledby]="id">
+        <header>
+            @if (all) {<span class="pr-rocket" aria-hidden="true"></span>} @else {<span class="pr-layer__mark" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>}
+            <h3 [id]="id">{{ title }}</h3>
+            <ul class="pr-layer__plans" aria-label="The same in">
+                @for (name of has.names; track name) {<li><i class="fa-solid fa-check" aria-hidden="true"></i> {{ name }}</li>}
+            </ul>
+        </header>
+        <dl>
+            @for (one of has.open; track one.name) {
+                <div class="is-open">
+                    <dt><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> @if (one.name === accountNames[0]) {<ng-container *ngTemplateOutlet="accountLabel"/>} @else {<span>{{ one.name }}</span>}</dt>
+                    <dd>{{ one.value }}</dd>
+                </div>
+            }
+            @for (one of has.values; track one.name) {
+                <div [style.--span]="has.spans.values">
+                    <dt><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span>{{ one.name }}</span></dt>
+                    <dd>{{ one.value }} @if (one.hint) {<small>{{ one.hint }}</small>}</dd>
+                </div>
+            }
+            @for (one of has.logos; track one.name) {
+                <div class="is-logos" [style.--span]="has.spans.logos">
+                    <dt><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span>{{ one.name }}</span></dt>
+                    <dd>
+                        <span class="pr-layer__logos" aria-hidden="true">
+                            @for (logo of one.logos; track logo.name) {<span class="pr-logo" [title]="logo.name"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}
+                        </span>
+                        {{ one.text }}
+                    </dd>
+                </div>
+            }
+        </dl>
+        @for (group of has.ticks; track group.name) {
+            <div class="pr-layer__ticks">
+                <h4>{{ group.name }}</h4>
+                <ul>
+                    @for (one of group.rows; track one.name) {
+                        <li><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span>{{ one.name }} @if (one.hint) {<small>{{ one.hint }}</small>}</span></li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</ng-template>
+
 <!-- API Maker Cloud -->
 <div class="pr-panel" id="pr-panel-cloud" data-way="cloud" role="tabpanel" aria-labelledby="pr-way-cloud" [hidden]="way() !== 'cloud'">
 <section class="en-band" id="cloud" aria-labelledby="pr-cloud-title">
@@ -466,9 +524,11 @@
             <app-region-dialog #regionDialog [kind]="kind()" [region]="region()" (picked)="picked.set($event)"/>
         </div>
 
-        <div class="pr-plans" [class.pr-plans--three]="plans().length === 3">
+        <!-- The plans as layers : a card for what changes, then what the paid ones share with Free beside it, then what all of them have -->
+        <div class="pr-board" [class.pr-board--three]="!board().paid" [style.--facts]="plans()[0].facts.length" [style.--rows]="plans()[0].facts.length + 5">
+        <div class="pr-plans">
             @for (plan of plans(); track plan.id) {
-                <article class="pr-plan" [class.pr-plan--featured]="plan.featured" [attr.aria-labelledby]="'pr-plan-' + plan.id">
+                <article class="pr-plan" [class.pr-plan--featured]="plan.featured" [class.pr-plan--free]="!plan.space" [attr.aria-labelledby]="'pr-plan-' + plan.id">
                     <h3 class="pr-name" [id]="'pr-plan-' + plan.id">{{ plan.name }}</h3>
                     <p class="pr-text">{{ plan.text }}</p>
                     <p class="pr-price"><b>{{ usd(planPriceHere(plan.id) + (plan.space ? s3Price() : 0)) }}</b> <span>{{ s3On() && plan.space ? 'a month' : plan.unit }}</span>
@@ -480,21 +540,20 @@
                         <b class="pr-config__title"><i class="fa-solid fa-server" aria-hidden="true"></i> {{ plan.config.title }}</b>
                         <ul>
                             @for (part of plan.config.parts; track part.name) {
-                                <li><i class="fa-solid {{ part.icon }}" aria-hidden="true"></i> <span><b>{{ part.value }}</b> {{ part.unit }}</span> <small>{{ part.name }}</small></li>
+                                <li>
+                                    <i class="fa-solid {{ part.icon }}" aria-hidden="true"></i> <span><b>{{ part.value }}</b> {{ part.unit }}</span> <small>{{ part.name }}</small>
+                                    @if (part.part) {<span class="pr-config__bar" aria-hidden="true"><span [style.width.%]="part.part * 100"></span></span>}
+                                </li>
                             }
                         </ul>
+                        @if (plan.space) {<p class="pr-config__for">For code, websites and data</p>}
                         @if (perGb(plan.id); as price) {<p>{{ price }} for each GB of memory</p>}
                     </div>
                     <dl class="pr-facts">
                         @for (fact of plan.facts; track fact.name) {
-                            <div [class.is-no]="fact.value === 'No'">
-                                <dt><i class="fa-solid {{ fact.icon }}" aria-hidden="true"></i> @if (fact.name === accountNames[0]) {<ng-container *ngTemplateOutlet="accountLabel"/>} @else {{{ fact.name }}}</dt>
+                            <div [class.is-no]="isNo(fact.value)">
+                                <dt><i class="fa-solid {{ fact.icon }}" aria-hidden="true"></i> {{ fact.name }}</dt>
                                 <dd>
-                                    @if (fact.name === 'Your code') {
-                                        <span class="pr-grid" aria-hidden="true">
-                                            @for (logo of plan.logos; track logo.name) {<span class="pr-logo" [title]="logo.name"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}
-                                        </span>
-                                    }
                                     @if (fact.icon === 'fa-hard-drive' && plan.space; as space) {
                                         <!-- The disk of its server, then the S3 storage : each as long as it is large (the largest of the tab fills the line) -->
                                         <b class="pr-space__total">{{ amount(space.total) }}</b>
@@ -508,15 +567,30 @@
                                             <span class="pr-space__key pr-space__key--s3">{{ amount(space.s3) }} of S3 storage</span>
                                         } @else {<button type="button" class="pr-space__add" (click)="s3On.set(true)"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add S3 storage</button>}
                                         <span class="pr-space__more">Or your own S3 account</span>
-                                    } @else {
-                                        {{ fact.value }}
-                                    }
+                                    } @else {<ng-container *ngTemplateOutlet="factValue; context: { $implicit: fact.value }"/>}
                                 </dd>
                             </div>
                         }
                     </dl>
                 </article>
             }
+        </div>
+        @if (board().paid; as paid) {
+            <!-- On a wide screen this is the rest of the card of Free -->
+            <div class="pr-free" role="group" aria-labelledby="pr-free-title">
+                <h3 id="pr-free-title">What fits in Free</h3>
+                <dl class="pr-facts">
+                    @for (fact of board().free; track fact.name) {
+                        <div [class.is-no]="isNo(fact.value)">
+                            <dt><i class="fa-solid {{ fact.icon }}" aria-hidden="true"></i> @if (fact.name === accountNames[0]) {<ng-container *ngTemplateOutlet="accountLabel"/>} @else {{{ fact.name }}}</dt>
+                            <dd><ng-container *ngTemplateOutlet="factValue; context: { $implicit: fact.value }"/></dd>
+                        </div>
+                    }
+                </dl>
+            </div>
+            <ng-container *ngTemplateOutlet="sharedLayer; context: { $implicit: paid, id: 'pr-paid', title: 'Every paid plan has all of this' }"/>
+        }
+        <ng-container *ngTemplateOutlet="sharedLayer; context: { $implicit: board().all, id: 'pr-every', title: board().paid ? 'And every plan stands on this' : 'All three stand on this', all: true }"/>
         </div>
 
         <!-- What the plans above do not have -->
@@ -533,7 +607,6 @@
         </article>
 
         <p class="pr-all">
-            <a class="fo-btn" [href]="path + '#compare-plans'" (click)="jump($event, 'compare-plans')"><i class="fa-solid fa-table-list" aria-hidden="true"></i> Compare every plan</a>
             <a class="fo-btn" [href]="path + '#same-app'" (click)="jump($event, 'same-app')"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Next to Supabase and Appwrite</a>
         </p>
 
@@ -686,113 +759,6 @@
     </div>
 </section>
 
-<!-- What changes from plan to plan, on top of what all of them have -->
-<section class="en-band" id="compare-plans" aria-labelledby="pr-compare-plans">
-    <div class="container">
-        <header class="en-head">
-            <h2 id="pr-compare-plans" class="en-title">Compare every Cloud plan</h2>
-            <p class="en-sub">The table has only what changes from plan to plan. All of them stand on the same base, under it. Prices of {{ region().name }}, without S3 storage.</p>
-        </header>
-        <div class="pr-kinds pr-kinds--small" role="group" aria-label="The kind of server">
-            @for (one of kinds; track one.id) {
-                <button type="button" [class.is-on]="one.id === kind()" [attr.aria-pressed]="one.id === kind()" (click)="kind.set(one.id)">{{ one.name }}</button>
-            }
-        </div>
-        @if (compareCloud(); as cloud) {
-            <div class="pr-table pr-diff" tabindex="0" role="region" aria-label="What changes from plan to plan" [style.--columns]="cloud.columns.length" [style.--pro]="featuredAt()">
-                <table data-scrollwrap="1">
-                    <thead>
-                        <tr>
-                            <th scope="col"><span class="pr-diff__title">What changes</span></th>
-                            @for (column of cloud.columns; track column.id) {
-                                <th scope="col" [class.is-pro]="column.featured">
-                                    <span class="pr-table__name">{{ column.name }}</span> <span class="pr-table__price">{{ column.price }}</span> <small>{{ column.unit }}</small>
-                                </th>
-                            }
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @for (row of cloud.differences; track row.name) {
-                            <tr>
-                                <th scope="row">
-                                    <span class="pr-table__what">
-                                        <i class="fa-solid {{ row.icon }}" aria-hidden="true"></i>
-                                        <span>@if (row.name === accountNames[0]) {<ng-container *ngTemplateOutlet="accountLabel"/>} @else {{{ row.name }}} @if (row.hint) {<small>{{ row.hint }}</small>}</span>
-                                    </span>
-                                </th>
-                                @for (cell of row.cells; track $index) {
-                                    <td [attr.colspan]="cell.span > 1 ? cell.span : null">
-                                        <!-- One cell over several plans is a bar as long as they are -->
-                                        <div class="pr-diff__cell" [class.is-wide]="cell.span > 1 && cell.value !== false">
-                                            @if (cell.part !== undefined) {
-                                                <b class="pr-diff__number">{{ cell.value }}</b>
-                                                <span class="pr-diff__meter" aria-hidden="true"><span [style.width.%]="cell.part * 100"></span></span>
-                                            } @else if (cell.value === false || cell.value === 'No') {
-                                                <span class="pr-no"><i class="fa-solid fa-minus" aria-hidden="true"></i><span class="visually-hidden">No</span></span>
-                                            } @else if (row.items) {
-                                                <ul class="pr-diff__items">
-                                                    @for (item of row.items; track item.name) {<li><i class="fa-solid {{ item.icon }}" aria-hidden="true"></i> {{ item.name }}</li>}
-                                                </ul>
-                                            } @else {
-                                                @if (asLogos(cell.value); as part) {
-                                                    <span class="pr-diff__logos" aria-hidden="true">
-                                                        @for (logo of part.logos; track logo.name) {<span class="pr-logo" [title]="logo.name"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}
-                                                    </span>
-                                                    <span>{{ part.text }}</span>
-                                                } @else {<span>{{ cell.value }}</span>}
-                                            }
-                                            @if (cell.note) {<small>{{ cell.note }}</small>}
-                                        </div>
-                                    </td>
-                                }
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- The base : what every plan above has -->
-            <div class="pr-base" role="group" aria-labelledby="pr-base-title">
-                <header>
-                    <span class="pr-rocket" aria-hidden="true"></span>
-                    <div>
-                        <h3 id="pr-base-title">And every plan stands on this</h3>
-                        <p>The same in {{ planNames() }}.</p>
-                    </div>
-                </header>
-                <dl class="pr-base__values">
-                    @for (one of cloud.common.values; track one.name) {
-                        <div>
-                            <dt><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> @if (one.name === accountNames[0]) {<ng-container *ngTemplateOutlet="accountLabel"/>} @else {<span>{{ one.name }}</span>}</dt>
-                            <dd>{{ one.value }} @if (one.hint) {<small>{{ one.hint }}</small>}</dd>
-                        </div>
-                    }
-                    @for (one of cloud.common.logos; track one.name) {
-                        <div class="is-logos">
-                            <dt><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span>{{ one.name }}</span></dt>
-                            <dd>
-                                <span class="pr-diff__logos" aria-hidden="true">
-                                    @for (logo of one.logos; track logo.name) {<span class="pr-logo" [title]="logo.name"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}
-                                </span>
-                                {{ one.text }}
-                            </dd>
-                        </div>
-                    }
-                </dl>
-                @for (group of cloud.common.ticks; track group.name) {
-                    <div class="pr-base__ticks">
-                        <h4>{{ group.name }}</h4>
-                        <ul>
-                            @for (one of group.rows; track one.name) {
-                                <li><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span>{{ one.name }} @if (one.hint) {<small>{{ one.hint }}</small>}</span></li>
-                            }
-                        </ul>
-                    </div>
-                }
-            </div>
-        }
-    </div>
-</section>
 </div>
 
 <!-- What an admin account is -->

@@ -9,7 +9,7 @@ import { TOPIC_LOGOS } from '../topic-pages/topic-logos';
 import {
     ACCOUNT_EXAMPLES, ACCOUNT_NAMES, ACCOUNT_PARTS, ADMIN_ACCOUNT, ATLAS, CLOUD_URL, COMPARE_SELF,
     ENTERPRISE_LOGOS, ENTERPRISE_POINTS, ENTERPRISE_PRICE, MARKETPLACE_BENEFITS, MARKETPLACE_LIST, OPEN_SOURCE_LOGOS, OPEN_SOURCE_POINTS, PRICING_FAQS, PRICING_IS_PREVIEW, PLANS, PLAN_SERVERS, SERVICE_NAMES,
-    CUSTOM_POINTS, S3_STORAGE, WAYS, VPS_KINDS, cardsOf, compareCloud, coresOf,
+    CUSTOM_POINTS, S3_STORAGE, WAYS, VPS_KINDS, boardOf, coresOf,
     enterpriseMonthly, planPrice, planPriceIn, s3PriceOf, spaceOf, usd,
 } from './pricing.content';
 import type { CompareCell, Logo, VpsKind, WayId } from './pricing.content';
@@ -84,7 +84,8 @@ export class PricingComponent {
     // The kind of the servers of the Cloud, and where they are : every price of a plan follows them
     readonly kinds = VPS_KINDS;
     readonly kind = signal<VpsKind>('balanced');
-    readonly plans = computed(() => cardsOf(this.kind(), this.s3Gb()));
+    readonly board = computed(() => boardOf(this.kind(), this.region().zone, this.s3Gb()));
+    readonly plans = computed(() => this.board().cards);
     readonly mostSpace = computed(() => Math.max(...this.plans().map(plan => plan.space?.total ?? 0)));
     readonly kindText = computed(() => VPS_KINDS.find(one => one.id === this.kind())!.text);
     readonly regionCount = REGIONS.length;
@@ -157,10 +158,6 @@ export class PricingComponent {
     readonly language = signal<LibraryLanguage>(LIBRARY_LANGUAGES[0]);
     readonly copied = signal(false);
     readonly compareSelf = COMPARE_SELF;
-    readonly compareCloud = computed(() => compareCloud(this.kind(), this.region().zone));
-    // The column with the colour of the plan we suggest
-    readonly featuredAt = computed(() => this.compareCloud().columns.findIndex(column => column.featured));
-    readonly planNames = computed(() => this.plans().map(plan => plan.name).join(', ').replace(/, ([^,]+)$/, ' and $1'));
     readonly benefits = MARKETPLACE_BENEFITS;
     readonly accounts = ACCOUNT_EXAMPLES;
     readonly accountParts = ACCOUNT_PARTS;
@@ -216,6 +213,10 @@ export class PricingComponent {
             // Straight there, and after the site has set the scroll of a new page to its top
             if (id && this.openWayOf(id)) setTimeout(() => document.getElementById(this.shownAt(id))?.scrollIntoView({ behavior: 'instant', block: 'start' }), 250);
         });
+    }
+
+    isNo(cell: CompareCell): boolean {
+        return cell === false || cell === 'No';
     }
 
     // The words of a cell which has more than a yes or a no
