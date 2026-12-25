@@ -1,0 +1,862 @@
+<!-- Hero : the rule, and a bill to play with -->
+<section class="fo-hero" aria-labelledby="pr-title">
+    <div class="fo-hero__bg" aria-hidden="true"><span class="fo-hero__grid"></span></div>
+    <div class="container">
+        <nav class="fo-crumbs" aria-label="Breadcrumb">
+            <a routerLink="/" (click)="toTop()">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Pricing</span>
+        </nav>
+
+        <div class="pr-hero">
+            <div class="pr-words">
+                <h1 id="pr-title" class="fo-hero__title pr-title">
+                    <span class="pr-title__pay">Pay for servers,</span> <span class="pr-title__never" [class.is-odd]="services() % 2 === 1">never for microservices/projects</span>
+                </h1>
+                <!-- The line under the words is made of the microservices : a square for each one, and room for more -->
+                <svg class="pr-line" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="pr-line-fill" gradientUnits="userSpaceOnUse" x1="0" x2="100" y1="0" y2="0">
+                            <stop offset="0" class="pr-line__a"/><stop offset="0.6" class="pr-line__b"/><stop offset="1" class="pr-line__c"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="pr-line__room" [attr.d]="line(most.services)"/>
+                    <path fill="url(#pr-line-fill)" [attr.d]="line(services())"/>
+                </svg>
+                <!-- The price of one more hangs from the headline, and swings when one is added -->
+                <div class="pr-say">
+                    <p class="fo-hero__lead">
+                        API Maker is free and open source. Enterprise has one price for each server. More microservices, projects,
+                        APIs, users or developers never change it.
+                    </p>
+                    <p class="pr-tag" [class.is-odd]="services() % 2 === 1" aria-hidden="true"><span class="pr-tag__card"><b>$0</b> <span>each one</span></span></p>
+                </div>
+
+                <!-- Add some : the squares of the servers grow, the bill does not -->
+                <div class="pr-add">
+                    <button type="button" class="pr-add__button" [disabled]="services() >= most.services" (click)="addService()">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> Add a microservice
+                    </button>
+                    <span class="pr-add__chips" aria-hidden="true">
+                        @for (chip of chips(); track chip.id) {<span class="pr-chip">{{ chip.name }} <b>$0</b></span>}
+                        @if (services() > chips().length) {<span class="pr-add__more">and {{ services() - chips().length }} more</span>}
+                    </span>
+                </div>
+            </div>
+
+            <div class="en-box pr-bill" role="group" aria-labelledby="pr-bill-title">
+                <h2 id="pr-bill-title" class="pr-bill__title">Your bill for a month</h2>
+                <div class="pr-slide">
+                    <span class="pr-icon" data-cat="code" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span>
+                    <label for="pr-services">Microservices or projects <small>They never change the price</small></label>
+                    <b>{{ services() }}</b>
+                    <input id="pr-services" type="range" min="1" [max]="most.services" [value]="services()"
+                           [style.--fill]="filled(services(), most.services)" (input)="services.set(+$any($event.target).value)">
+                </div>
+                <div class="pr-slide">
+                    <span class="pr-icon" data-cat="data" aria-hidden="true"><i class="fa-solid fa-server"></i></span>
+                    <label for="pr-servers">Servers <small>They make the price</small></label>
+                    <b>{{ servers() }}</b>
+                    <input id="pr-servers" type="range" min="1" [max]="most.servers" [value]="servers()"
+                           [style.--fill]="filled(servers(), most.servers)" (input)="servers.set(+$any($event.target).value)">
+                </div>
+
+                <!-- Each server runs them all -->
+                <div class="pr-rack" [class.pr-rack--row]="oneRow()" [style.--n]="servers()" aria-hidden="true">
+                    @for (server of rack(); track server) {
+                        <span class="pr-rack__server">
+                            <span class="pr-rack__name">@if (servers() < 5) {Server }{{ server }}</span>
+                            <svg [attr.viewBox]="drawing().box" preserveAspectRatio="xMinYMin meet"><path [attr.d]="drawing().path"/></svg>
+                        </span>
+                    }
+                </div>
+
+                <dl class="pr-bill__lines" aria-live="polite">
+                    @for (line of bill(); track line.name) {
+                        <div>
+                            <dt>{{ line.name }} <small>{{ line.note }}</small></dt>
+                            <dd>{{ usd(line.month) }}</dd>
+                        </div>
+                    }
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- The logos of an edition, by group -->
+<ng-template #logoRows let-groups>
+    <dl class="pr-logos">
+        @for (group of groups; track group.name) {
+            <div>
+                <dt>{{ group.name }}</dt>
+                <dd>
+                    <ul>
+                        @for (logo of group.logos; track logo.name) {
+                            <li><span class="pr-logo" aria-hidden="true"><img [src]="logo.src" alt="" width="20" height="20" loading="lazy"></span> {{ logo.name }}</li>
+                        }
+                    </ul>
+                </dd>
+            </div>
+        }
+    </dl>
+</ng-template>
+
+<!-- The three ways to have API Maker. All of them are in the page, so a search engine reads them too : `hidden` shows one -->
+<section class="pr-ways" id="ways" aria-label="How do you want to run API Maker?">
+    <div class="container">
+        <div class="pr-ways__tabs" role="tablist" aria-label="How do you want to run API Maker?" [style.--at]="wayAt()" [style.--from]="wayMark().from" [style.--part]="wayMark().part" (keydown)="onWayKey($event)">
+            <span class="pr-ways__mark" aria-hidden="true"></span>
+            @for (one of ways; track one.id) {
+                <button type="button" role="tab" [id]="'pr-way-' + one.id" [attr.aria-controls]="'pr-panel-' + one.id" [attr.aria-selected]="one.id === way()"
+                        [attr.tabindex]="one.id === way() ? 0 : -1" [class.is-on]="one.id === way()" (click)="openWay(one.id)">
+                    <span class="pr-ways__logos" aria-hidden="true">
+                        @if (one.id === 'marketplace') {
+                            @for (place of marketplaces; track place.key) {
+                                <span>@if (place.logo) {<img [src]="place.logo" alt="" width="24" height="24">} @else {<i class="fa-brands fa-aws pr-aws"></i>}</span>
+                            }
+                        } @else {<span><i class="fa-solid {{ one.icon }}"></i></span>}
+                    </span>
+                    <span class="pr-ways__words">
+                        <b>@for (name of one.names; track name) {<span>{{ name }}</span>}</b>
+                        <small>{{ one.text }}</small>
+                    </span>
+                </button>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Self hosted : API Maker, and its library -->
+<div class="pr-panel" id="pr-panel-self" data-way="self" role="tabpanel" aria-labelledby="pr-way-self" [hidden]="way() !== 'self'">
+<section class="en-band" id="your-servers" aria-labelledby="pr-own-title">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="pr-own-title" class="en-title">Free on your own servers</h2>
+            <p class="en-sub">Your cloud, your data centre or your office. Your data stays there.</p>
+        </header>
+        <article class="en-box pr-edition pr-edition--wide" aria-labelledby="pr-open">
+            <div>
+                <header class="pr-edition__head">
+                    <span class="pr-icon pr-icon--large" data-cat="code" aria-hidden="true"><i class="fa-solid fa-code-fork"></i></span>
+                    <div>
+                        <h3 id="pr-open" class="pr-name">API Maker</h3>
+                        <p class="pr-text">Open source, under the {{ license }}.</p>
+                    </div>
+                </header>
+                <p class="pr-price"><b>$0</b> <span>on any number of servers</span></p>
+                <a class="fo-btn pr-go" routerLink="/api-maker-one-click-install-options" (click)="toTop()">Install API Maker</a>
+                <ng-container *ngTemplateOutlet="logoRows; context: { $implicit: openLogos }"></ng-container>
+            </div>
+                <ul class="en-ticks">
+                    @for (point of openPoints; track point) {
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ point }}</span></li>
+                    }
+                    <li class="pr-lib-line">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        <div>
+                            <a class="pr-lib-line__title" [href]="path + '#library'" (click)="jump($event, 'library')">{{ libraryTitle.start }} <b>{{ libraryTitle.end }}&nbsp;<i class="fa-solid fa-arrow-down" aria-hidden="true"></i></b></a>
+                            <ul class="pr-lib-line__logos" aria-label="The library, in the docs">
+                                @for (one of languages; track one.id) {
+                                    <li><a [href]="one.start" target="_blank" rel="noopener" [title]="one.name + ', in the docs'"><img [src]="one.src" alt="" width="22" height="22" loading="lazy"><span class="visually-hidden">{{ one.name }}, in the docs, in a new tab</span></a></li>
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+        </article>
+
+        <!-- Launchpad : the app which installs it. Its window shows one of the two places -->
+        <article class="en-box pr-launch" id="launchpad" aria-labelledby="pr-launch-title">
+            <div class="pr-launch__words">
+                <img class="pr-launch__logo" src="assets/images/local-run/app-icon.svg" alt="" width="76" height="76" loading="lazy">
+                <h3 id="pr-launch-title" class="pr-library__title">Launchpad installs it <span class="fo-grad">for you</span></h3>
+                <p>A free desktop app. Pick a folder or a server, press Start, and it does the rest: API Maker, its Redis and your databases.</p>
+                <div class="pr-launch__go">
+                    <a class="fo-btn fo-btn--primary" routerLink="/download" (click)="toTop()"><i class="fa-solid fa-download" aria-hidden="true"></i> Download Launchpad</a>
+                    <a class="fo-btn" routerLink="/videos/playlists/launchpad" (click)="toTop()"><i class="fa-solid fa-play" aria-hidden="true"></i> See it on video</a>
+                </div>
+                <p class="pr-launch__os">
+                    <i class="fa-brands fa-apple" aria-hidden="true"></i> macOS <i class="fa-brands fa-windows" aria-hidden="true"></i> Windows <i class="fa-brands fa-linux" aria-hidden="true"></i> Linux
+                    <span>Runs on Docker</span>
+                </p>
+            </div>
+
+            <div class="pr-launch__app">
+                <div class="pr-kinds pr-kinds--small" role="group" aria-label="Where Launchpad installs API Maker">
+                    @for (one of launchPlaces; track one.id) {
+                        <button type="button" [class.is-on]="one === launchAt()" [attr.aria-pressed]="one === launchAt()" (click)="launchAt.set(one)"><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> {{ one.name }}</button>
+                    }
+                </div>
+                <!-- Made again for each place, so its steps come in again -->
+                @for (one of [launchAt()]; track one.id) {
+                    <div class="pr-window">
+                        <div class="pr-app__bar">
+                            <span class="pr-app__dots" aria-hidden="true"></span>
+                            <b>API Maker Launchpad</b>
+                            <span class="pr-window__path">{{ one.path }}</span>
+                        </div>
+                        <div class="pr-window__top">
+                            <span class="pr-rocket" aria-hidden="true"></span>
+                            <div><span class="pr-window__on">Running</span> <b>{{ one.title }}</b></div>
+                        </div>
+                        <ol>
+                            @for (step of one.steps; track step; let i = $index) {<li [style.--i]="i"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ step }}</li>}
+                        </ol>
+                        <ul aria-label="Its databases">
+                            @for (db of launchDatabases; track db.name) {<li><span class="pr-logo" aria-hidden="true"><img [src]="db.src" alt="" width="20" height="20" loading="lazy"></span> {{ db.name }}</li>}
+                        </ul>
+                    </div>
+                }
+            </div>
+
+            <ul class="pr-launch__points">
+                @for (point of launchPoints; track point.name) {
+                    <li>
+                        <span class="pr-icon" data-cat="data" aria-hidden="true"><i class="fa-solid {{ point.icon }}"></i></span>
+                        <div><b>{{ point.name }}</b> <span>{{ point.text }}</span></div>
+                    </li>
+                }
+            </ul>
+        </article>
+
+        <!-- The library : a language, and the engine inside an app written in it -->
+        <aside class="en-box pr-library" id="library" aria-labelledby="pr-library-title">
+            <div class="pr-library__words">
+                <h3 id="pr-library-title" class="pr-library__title">{{ libraryTitle.start }} <span class="fo-grad">{{ libraryTitle.end }}</span></h3>
+                <p>The whole engine runs in the process of your app: no server beside it, no port, no network between the two.</p>
+                <div class="pr-langs" role="group" aria-label="The language of your app">
+                    @for (one of languages; track one.id) {
+                        <button type="button" [class.is-on]="one === language()" [attr.aria-pressed]="one === language()" (click)="pick(one)">
+                            <span class="pr-logo" aria-hidden="true"><img [src]="one.src" alt="" width="22" height="22" loading="lazy"></span> {{ one.name }}
+                        </button>
+                    }
+                </div>
+                <div class="pr-library__docs">
+                    <a class="fo-btn fo-btn--primary" [href]="language().start" target="_blank" rel="noopener"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Start with {{ language().name }}<span class="visually-hidden">, in the docs, in a new tab</span></a>
+                    <a class="fo-btn" [href]="language().calls" target="_blank" rel="noopener">See its calls<span class="visually-hidden"> in {{ language().name }}, in the docs, in a new tab</span></a>
+                </div>
+            </div>
+
+            <!-- Made again for each language, so it moves again -->
+            @for (one of [language()]; track one.id) {
+                <div class="pr-app">
+                    <div class="pr-app__bar">
+                        <span class="pr-app__dots" aria-hidden="true"></span>
+                        <b>Your app</b> <span class="pr-app__file"><img [src]="one.src" alt="" width="16" height="16"> {{ one.file }}</span>
+                        <span class="pr-app__process">One process</span>
+                    </div>
+                    <!-- One line of the template : the spaces inside pre are kept -->
+                    <pre class="pr-app__code" tabindex="0" [attr.aria-label]="'Ten rows of a table, in ' + one.name"><code>@for (line of one.lines; track $index) {<span class="pr-app__line">@for (token of line; track $index) {<span [class]="'tk tk--' + token.kind">{{ token.text }}</span>}{{ '\n' }}</span>}</code></pre>
+                    <p class="pr-app__call"><span>A function call, no network</span></p>
+                    <div class="pr-app__engine">
+                        <p><span class="pr-rocket" aria-hidden="true"></span> <b>The API Maker engine</b></p>
+                        <ul>
+                            @for (part of libraryParts; track part.name) {<li><i class="fa-solid {{ part.icon }}" aria-hidden="true"></i> {{ part.name }}</li>}
+                        </ul>
+                    </div>
+                    <div class="pr-app__install">
+                        <pre tabindex="0" [attr.aria-label]="'Install it for ' + one.name"><code>{{ one.install }}</code></pre>
+                        <button type="button" (click)="copyInstall()" [attr.aria-label]="copied() ? 'Copied' : 'Copy the install commands'">
+                            <i class="fa-solid" [class.fa-copy]="!copied()" [class.fa-check]="copied()" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            }
+        </aside>
+    </div>
+</section>
+
+<section class="en-band en-band--alt" id="compare-self" aria-labelledby="pr-compare-self">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="pr-compare-self" class="en-title">API Maker and Enterprise, side by side</h2>
+            <p class="en-sub">Both run on your own servers. The engine, the APIs and the admin panel are the same.</p>
+        </header>
+        <ng-container *ngTemplateOutlet="compareTable; context: { columns: compareSelf.columns, groups: compareSelf.groups, title: 'pr-compare-self' }"></ng-container>
+    </div>
+</section>
+</div>
+
+<!-- Enterprise from the marketplace of a cloud -->
+<div class="pr-panel" id="pr-panel-marketplace" data-way="marketplace" role="tabpanel" aria-labelledby="pr-way-marketplace" [hidden]="way() !== 'marketplace'">
+<section class="en-band" id="marketplaces" aria-labelledby="pr-market-title">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="pr-market-title" class="en-title">Get Enterprise where you already have your cloud</h2>
+            <p class="en-sub">
+                Buy it on the marketplace of your cloud, and it runs there, in your own account. {{ usd(price.month) }} a month for each server, on the
+                bill you pay already.
+            </p>
+        </header>
+        <div class="en-three pr-places">
+            @for (place of marketplaces; track place.key) {
+                <article class="en-box" [attr.aria-labelledby]="'pr-place-' + place.key">
+                    <span class="pr-place__logo" aria-hidden="true">
+                        @if (place.logo) {<img [src]="place.logo" alt="" width="52" height="42" loading="lazy">} @else {<i class="fa-brands fa-aws pr-aws"></i>}
+                    </span>
+                    <h3 class="pr-name" [id]="'pr-place-' + place.key">{{ place.name }}</h3>
+                    <p class="pr-text"><b>{{ place.pay }}.</b> {{ place.text }}</p>
+                    <a class="fo-btn pr-go" [href]="place.url" target="_blank" rel="noopener">Open {{ place.name }}<span class="visually-hidden">, in a new tab</span></a>
+                </article>
+            }
+        </div>
+        <article class="en-box pr-edition pr-edition--enterprise pr-edition--wide" id="enterprise" aria-labelledby="pr-enterprise">
+            <div>
+                <header class="pr-edition__head">
+                    <span class="pr-icon pr-icon--large" data-cat="data" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
+                    <div>
+                        <h3 id="pr-enterprise" class="pr-name">{{ enterprise.name }}</h3>
+                        <p class="pr-text">More features and support, on the bill of your cloud.</p>
+                    </div>
+                </header>
+                <p class="pr-price"><b>{{ usd(price.month) }}</b> <span>a month for each server, of any size</span></p>
+                <a class="fo-btn pr-go" [href]="path + '#compare-self'" (click)="jump($event, 'compare-self')">Compare it with API Maker</a>
+                <ng-container *ngTemplateOutlet="logoRows; context: { $implicit: enterpriseLogos }"></ng-container>
+            </div>
+                <ul class="en-ticks">
+                    @for (point of enterprisePoints; track point) {
+                        <li><i class="fa-solid fa-plus" aria-hidden="true"></i><span>{{ point }}</span></li>
+                    }
+                </ul>
+        </article>
+
+        <ul class="pr-benefits">
+            @for (benefit of benefits; track benefit.name) {
+                <li>
+                    <span class="pr-icon" data-cat="data" aria-hidden="true"><i class="fa-solid {{ benefit.icon }}"></i></span>
+                    <div><b>{{ benefit.name }}</b> <span>{{ benefit.text }}</span></div>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+</div>
+
+
+<!-- A comparison : its columns, and what each has. The one of the Cloud tab is .pr-diff -->
+<ng-template #compareTable let-columns="columns" let-groups="groups" let-title="title">
+    <div class="pr-table" [class.pr-table--two]="columns.length === 2" tabindex="0" role="region" [attr.aria-labelledby]="title" [style.--columns]="columns.length">
+        <table data-scrollwrap="1">
+            <thead>
+                <tr>
+                    <th scope="col"><span class="visually-hidden">What</span></th>
+                    @for (column of columns; track column.id) {
+                        <th scope="col" [class.is-pro]="column.featured">
+                            <span class="pr-table__name">{{ column.name }}</span> <span class="pr-table__price">{{ column.price }}</span> <small>{{ column.unit }}</small>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            @for (group of groups; track group.name) {
+                <tbody>
+                    <tr class="pr-table__group"><th scope="rowgroup" [attr.colspan]="columns.length + 1"><span>{{ group.name }}</span></th></tr>
+                    @for (row of group.rows; track row.name) {
+                        <tr>
+                            <th scope="row">
+                                <span class="pr-table__what">
+                                    <i class="fa-solid {{ row.icon }}" aria-hidden="true"></i>
+                                    <span>@if (row.name === accountNames[0]) {<ng-container *ngTemplateOutlet="accountLabel"/>} @else {{{ row.name }}} @if (row.hint) {<small>{{ row.hint }}</small>}</span>
+                                </span>
+                            </th>
+                            @for (cell of row.cells; track i; let i = $index) {
+                                <td [class.is-pro]="columns[i].featured">
+                                    @if (asLogos(cell); as part) {
+                                        <span class="pr-grid" aria-hidden="true">
+                                            @for (logo of part.logos; track logo.name) {<span class="pr-logo" [title]="logo.name"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}
+                                        </span>
+                                        {{ part.text }}
+                                    } @else if (cell === true) {
+                                        <span class="pr-yes"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="visually-hidden">Yes</span></span>
+                                    } @else if (cell === false || cell === 'No') {
+                                        <span class="pr-no"><i class="fa-solid fa-minus" aria-hidden="true"></i><span class="visually-hidden">No</span></span>
+                                    } @else {
+                                        {{ cell }}
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            }
+        </table>
+    </div>
+</ng-template>
+
+<!-- An admin account has three names. The icon opens the help on them -->
+<ng-template #accountLabel>
+    <span class="pr-names">
+        @for (name of accountNames; track name; let last = $last) {
+            <span>{{ name }}@if (last) {<button type="button" class="pr-ask" popovertarget="pr-help" (click)="placeHelp($event)" aria-label="What is an admin account?"><i class="fa-solid fa-question" aria-hidden="true"></i></button>}</span>
+        }
+    </span>
+</ng-template>
+
+<div #help id="pr-help" class="pr-help" popover role="dialog" aria-labelledby="pr-help-title" [class.is-above]="helpAt().above"
+     [style.left.px]="helpAt().left" [style.top.px]="helpAt().top" [style.--tip.px]="helpAt().tip">
+    <div class="pr-help__box">
+        <h3 id="pr-help-title">One admin account is one microservice, or one project</h3>
+        <!-- One server, and what runs on it side by side -->
+        <div class="pr-help__server" aria-hidden="true">
+            <b><i class="fa-solid fa-server"></i> Your server</b>
+            <ul>
+                @for (account of accounts; track account.name) {
+                    <li><i class="fa-solid {{ account.icon }}"></i> <b>{{ account.name }}</b> <small>{{ account.kind }}</small></li>
+                }
+                <li class="is-more"><i class="fa-solid fa-plus"></i> <b>One more</b> <small>$0</small></li>
+            </ul>
+        </div>
+        <p>Each one has its own APIs, database, code and Git repository. Nothing of one shows in another.</p>
+        <p>On a paid plan, add as many as you need: the price stays the same. Free has one.</p>
+        <a [href]="path + '#admin-accounts'" (click)="help.hidePopover(); jump($event, 'admin-accounts')">See what is inside <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+</div>
+
+<!-- API Maker Cloud -->
+<div class="pr-panel" id="pr-panel-cloud" data-way="cloud" role="tabpanel" aria-labelledby="pr-way-cloud" [hidden]="way() !== 'cloud'">
+<section class="en-band" id="cloud" aria-labelledby="pr-cloud-title">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="pr-cloud-title" class="en-title">We run it for you: API Maker Cloud</h2>
+            <p class="en-sub">We look after the servers, their updates and their certificates. No plan counts your APIs or your users.</p>
+        </header>
+        <!-- The kind and the place of the servers : the prices under them follow -->
+        <div class="pr-choose">
+            <div class="pr-kinds" role="group" aria-label="The kind of server">
+                @for (one of kinds; track one.id) {
+                    <button type="button" [class.is-on]="one.id === kind()" [attr.aria-pressed]="one.id === kind()" (click)="kind.set(one.id)">
+                        <i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> {{ one.name }}
+                        <small>from {{ usd(firstPrice(one)) }}</small>
+                    </button>
+                }
+            </div>
+            <p class="pr-choose__text" aria-live="polite">{{ kindText() }}</p>
+            <div class="pr-options">
+            <button type="button" class="pr-region" aria-haspopup="dialog" (click)="regionDialog.open()">
+                <span class="pr-region__map" aria-hidden="true"><span [style.mask-size]="mapAt().size" [style.mask-position]="mapAt().x + ' ' + mapAt().y"></span><i></i></span>
+                <span class="pr-region__words">
+                    <small>Server region</small>
+                    <b>{{ region().name }}, {{ region().country }}</b>
+                </span>
+                <span class="pr-region__go"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i> {{ regionCount }} cities</span>
+            </button>
+            <!-- S3 storage : not in the prices until it is ticked -->
+            <div class="pr-s3" [class.is-on]="s3On()">
+                <label class="pr-s3__tick">
+                    <input type="checkbox" [checked]="s3On()" (change)="s3On.set($any($event.target).checked)">
+                    <span><b>Add S3 storage</b> <small>Optional. {{ usd(s3.prices[s3City().zone]) }} a month for every {{ s3.block }} GB</small></span>
+                </label>
+                @if (s3On()) {
+                    <div class="pr-s3__size">
+                        <label for="pr-s3-size">{{ amount(s3Gb()) }} <small>in {{ s3City().name }}, for all your servers</small></label>
+                        <strong>{{ usd(s3Price()) }}</strong>
+                        <input id="pr-s3-size" type="range" min="0" [max]="s3.sizes.length - 1" [value]="s3At()" [attr.aria-valuetext]="amount(s3Gb())"
+                               [style.--fill]="filled(s3At() + 1, s3.sizes.length)" (input)="s3At.set(+$any($event.target).value)">
+                    </div>
+                    <ul class="pr-s3__net">
+                        <li><i class="fa-solid fa-upload" aria-hidden="true"></i> <span><b>Uploads</b> free</span></li>
+                        <li><i class="fa-solid fa-download" aria-hidden="true"></i> <span><b>Downloads</b>&ngsp;{{ usd(s3DownloadPrice()) }} for every TB</span></li>
+                    </ul>
+                }
+            </div>
+            </div>
+            @if (region() !== picked()) {
+                <p class="pr-choose__text" role="status">High Compute is not in {{ picked().name }}. {{ region().name }} is the nearest city which has it.</p>
+            }
+            <app-region-dialog #regionDialog [kind]="kind()" [region]="region()" (picked)="picked.set($event)"/>
+        </div>
+
+        <div class="pr-plans" [class.pr-plans--three]="plans().length === 3">
+            @for (plan of plans(); track plan.id) {
+                <article class="pr-plan" [class.pr-plan--featured]="plan.featured" [attr.aria-labelledby]="'pr-plan-' + plan.id">
+                    <h3 class="pr-name" [id]="'pr-plan-' + plan.id">{{ plan.name }}</h3>
+                    <p class="pr-text">{{ plan.text }}</p>
+                    <p class="pr-price"><b>{{ usd(planPriceHere(plan.id) + (plan.space ? s3Price() : 0)) }}</b> <span>{{ s3On() && plan.space ? 'a month' : plan.unit }}</span>
+                        @if (s3On() && plan.space) {<small>{{ usd(planPriceHere(plan.id)) }} server + {{ usd(s3Price()) }} S3 storage</small>}
+                    </p>
+                    <a class="fo-btn pr-go" [class.fo-btn--primary]="plan.featured" [href]="cloudUrl" target="_blank" rel="noopener">{{ plan.price ? 'Buy ' + plan.name : 'Start free' }}<span class="visually-hidden"> on API Maker Cloud, in a new tab</span></a>
+                    <!-- The server, in four numbers -->
+                    <div class="pr-config" [class.pr-config--part]="!plan.space">
+                        <b class="pr-config__title"><i class="fa-solid fa-server" aria-hidden="true"></i> {{ plan.config.title }}</b>
+                        <ul>
+                            @for (part of plan.config.parts; track part.name) {
+                                <li><i class="fa-solid {{ part.icon }}" aria-hidden="true"></i> <span><b>{{ part.value }}</b> {{ part.unit }}</span> <small>{{ part.name }}</small></li>
+                            }
+                        </ul>
+                        @if (perGb(plan.id); as price) {<p>{{ price }} for each GB of memory</p>}
+                    </div>
+                    <dl class="pr-facts">
+                        @for (fact of plan.facts; track fact.name) {
+                            <div [class.is-no]="fact.value === 'No'">
+                                <dt><i class="fa-solid {{ fact.icon }}" aria-hidden="true"></i> @if (fact.name === accountNames[0]) {<ng-container *ngTemplateOutlet="accountLabel"/>} @else {{{ fact.name }}}</dt>
+                                <dd>
+                                    @if (fact.name === 'Your code') {
+                                        <span class="pr-grid" aria-hidden="true">
+                                            @for (logo of plan.logos; track logo.name) {<span class="pr-logo" [title]="logo.name"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}
+                                        </span>
+                                    }
+                                    @if (fact.icon === 'fa-hard-drive' && plan.space; as space) {
+                                        <!-- The disk of its server, then the S3 storage : each as long as it is large (the largest of the tab fills the line) -->
+                                        <b class="pr-space__total">{{ amount(space.total) }}</b>
+                                        <span class="pr-space" aria-hidden="true">
+                                            <span class="pr-space__disk" [style.flex-grow]="space.disk"></span>
+                                            @if (space.s3) {<span class="pr-space__s3" [style.flex-grow]="space.s3"></span>}
+                                            <span [style.flex-grow]="mostSpace() - space.total"></span>
+                                        </span>
+                                        <span class="pr-space__key pr-space__key--disk">{{ space.disk }} GB of disk, with the database</span>
+                                        @if (space.s3) {
+                                            <span class="pr-space__key pr-space__key--s3">{{ amount(space.s3) }} of S3 storage</span>
+                                        } @else {<button type="button" class="pr-space__add" (click)="s3On.set(true)"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add S3 storage</button>}
+                                        <span class="pr-space__more">Or your own S3 account</span>
+                                    } @else {
+                                        {{ fact.value }}
+                                    }
+                                </dd>
+                            </div>
+                        }
+                    </dl>
+                </article>
+            }
+        </div>
+
+        <!-- What the plans above do not have -->
+        <article class="pr-custom" aria-labelledby="pr-custom-title">
+            <span class="pr-icon pr-icon--large" data-cat="team" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
+            <div>
+                <h3 id="pr-custom-title" class="pr-name">Custom</h3>
+                <p class="pr-text">Need something else? We plan it with you.</p>
+            </div>
+            <ul>
+                @for (point of customPoints; track point.text) {<li><i class="fa-solid {{ point.icon }}" aria-hidden="true"></i> {{ point.text }}</li>}
+            </ul>
+            <a class="fo-btn fo-btn--primary" routerLink="/contact" (click)="toTop()">Talk to us</a>
+        </article>
+
+        <p class="pr-all">
+            <a class="fo-btn" [href]="path + '#compare-plans'" (click)="jump($event, 'compare-plans')"><i class="fa-solid fa-table-list" aria-hidden="true"></i> Compare every plan</a>
+            <a class="fo-btn" [href]="path + '#same-app'" (click)="jump($event, 'same-app')"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Next to Supabase and Appwrite</a>
+        </p>
+
+        <aside class="en-box pr-atlas" aria-labelledby="pr-atlas-title">
+            <header>
+                <span class="pr-logo pr-logo--large" aria-hidden="true"><img [src]="mongodb.src" alt="" width="30" height="30" loading="lazy"></span>
+                <div>
+                    <h3 id="pr-atlas-title" class="pr-more__title">Need a free MongoDB? Link MongoDB Atlas</h3>
+                    <p>Your data stays in your own Atlas account, and API Maker gives it APIs. It works on every plan, Free too.</p>
+                </div>
+                <a class="fo-btn" [href]="atlas.docs" target="_blank" rel="noopener"><i class="fa-solid fa-book-open" aria-hidden="true"></i> How to connect Atlas<span class="visually-hidden">, in the docs, in a new tab</span></a>
+            </header>
+            <ol>
+                @for (step of atlas.steps; track step.name) {<li><b>{{ step.name }}</b> <span>{{ step.text }}</span></li>}
+            </ol>
+        </aside>
+    </div>
+</section>
+
+<!-- The same app at two others, next to their nearest size. Where one of them asks less, the page says so -->
+<section class="en-band en-band--alt" id="same-app" aria-labelledby="pr-same-app">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="pr-same-app" class="en-title">Next to Supabase and Appwrite</h2>
+            <p class="en-sub">Three clouds, one app, and the nearest server each of them sells. Choose what has to be the same.</p>
+        </header>
+        <!-- By memory, or by vCPU : every number under it follows -->
+        <div class="pr-match" role="group" aria-labelledby="pr-match-title">
+            <span id="pr-match-title">Compare servers with the</span>
+            <div class="pr-kinds">
+                @for (one of matches; track one.id) {
+                    <button type="button" [class.is-on]="one.id === match()" [attr.aria-pressed]="one.id === match()" (click)="matchPicked.set(one.id)">
+                        <i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> {{ one.name }} <small>{{ one.text }}</small>
+                    </button>
+                }
+            </div>
+        </div>
+
+        <!-- The four numbers of a server, and how each stands next to ours -->
+        <ng-template #specTiles let-specs>
+            <ul class="pr-specs">
+                @for (spec of specs; track spec.icon) {
+                    <li [class.is-same]="spec.than === 0" [class.is-less]="(spec.than ?? 0) < 0">
+                        <i class="fa-solid {{ spec.icon }}" aria-hidden="true"></i>
+                        <span><b>{{ spec.value }}</b> {{ spec.name }}</span>
+                        <small>@if (spec.than === 0) {<i class="fa-solid fa-equals" aria-hidden="true"></i>} {{ spec.says }}</small>
+                    </li>
+                }
+            </ul>
+        </ng-template>
+
+        <div class="en-box pr-bills" role="group" aria-labelledby="pr-bills-title">
+            <div class="pr-bills__app">
+                <h3 id="pr-bills-title" class="pr-library__title">The same app, <span class="fo-grad">three bills</span></h3>
+                <p>{{ app.database }} GB of database and {{ app.files }} GB of files, next to the nearest server of each.</p>
+                <div class="pr-kinds pr-kinds--small" role="group" aria-label="The plan">
+                    @for (one of billPlans(); track one.id; let i = $index) {
+                        <button type="button" [class.is-on]="one === billPlan()" [attr.aria-pressed]="one === billPlan()" (click)="billAt.set(i)">{{ one.name }}</button>
+                    }
+                </div>
+                <div class="pr-slide">
+                    <span class="pr-icon" data-cat="code" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span>
+                    <label for="pr-projects">Projects <small>Each one more is $0 here</small></label>
+                    <b>{{ projects() }}</b>
+                    <input id="pr-projects" type="range" min="1" [max]="mostOf.projects" [value]="projects()"
+                           [style.--fill]="filled(projects(), mostOf.projects)" (input)="projects.set(+$any($event.target).value)">
+                </div>
+                <div class="pr-slide">
+                    <span class="pr-icon" data-cat="data" aria-hidden="true"><i class="fa-solid fa-download"></i></span>
+                    <label for="pr-downloads">Downloads <small>Each month</small></label>
+                    <b>{{ downloads() }} <small>TB</small></b>
+                    <input id="pr-downloads" type="range" min="1" [max]="mostOf.downloads" [value]="downloads()"
+                           [style.--fill]="filled(downloads(), mostOf.downloads)" (input)="downloads.set(+$any($event.target).value)">
+                </div>
+            </div>
+            <div class="pr-bills__list">
+                <div class="pr-bills__one pr-bills__one--ours">
+                    <p><b>API Maker Cloud {{ billPlan().name }}</b> <strong>{{ usd(billPlan().total) }}</strong></p>
+                    <span class="pr-bills__bar" aria-hidden="true"><span [style.width.%]="billPlan().total / mostBill() * 100"></span></span>
+                    <ul class="pr-specs">
+                        <li><i class="fa-solid fa-microchip" aria-hidden="true"></i> <span><b>{{ billPlan().vcpu }} vCPU</b> {{ billPlan().cores }}</span></li>
+                        <li><i class="fa-solid fa-memory" aria-hidden="true"></i> <span><b>{{ gb(billPlan().memory) }}</b> memory</span></li>
+                        <li><i class="fa-solid fa-hard-drive" aria-hidden="true"></i> <span><b>{{ gb(billPlan().disk) }}</b> disk</span></li>
+                        <li><i class="fa-solid fa-download" aria-hidden="true"></i> <span><b>{{ billPlan().downloads }} TB</b> downloads</span></li>
+                    </ul>
+                    <details>
+                        <summary>What is in the bill <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                        <dl class="pr-lines">
+                            <div><dt>Server {{ billPlan().name }}: {{ billPlan().vcpu }} {{ billPlan().cores }} vCPU, {{ billPlan().memory }} GB of memory</dt><dd><b>{{ '$' + billPlan().server.toFixed(2) }}</b></dd></div>
+                            <div><dt>{{ app.files }} GB of S3 storage for the files</dt><dd><b>{{ '$' + oursS3().toFixed(2) }}</b></dd></div>
+                            @if (projects() > 1) {<div><dt>{{ projects() - 1 }} more {{ projects() === 2 ? 'project' : 'projects' }}, on the same server</dt><dd><b class="is-zero">$0</b></dd></div>}
+                            <div><dt>{{ downloads() }} TB of downloads from S3 storage</dt><dd><b>{{ '$' + oursDownloads().toFixed(2) }}</b></dd></div>
+                        </dl>
+                    </details>
+                </div>
+                @for (bill of bills(); track $index) {
+                    <div class="pr-bills__one">
+                        <p>
+                            <b>{{ bill.name }}</b>
+                            @if (bill.less > 0) {<span class="pr-bills__less">You save {{ usd(bill.less) }} a month{{ bill.onRequest ? ' or more' : '' }}</span>}
+                            @if (bill.less < 0) {<span class="pr-bills__more">{{ usd(-bill.less) }} less than here</span>}
+                            <strong>@if (bill.onRequest) {<small>from</small>} {{ usd(bill.total) }}</strong>
+                        </p>
+                        <span class="pr-bills__bar" aria-hidden="true"><span [style.width.%]="bill.total / mostBill() * 100"></span></span>
+                        <ng-container *ngTemplateOutlet="specTiles; context: { $implicit: bill.specs }"></ng-container>
+                        <details>
+                            <summary>Server {{ bill.server }}, and what is in the bill <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                            <dl class="pr-lines">
+                                @if (bill.onRequest) {<div><dt>A plan with this server. Its Pro plan stops at 4 vCPU and 8 GB</dt><dd><b>On request</b></dd></div>}
+                                @for (line of bill.lines; track line.name) {<div><dt>{{ line.name }}</dt><dd><b>{{ '$' + line.value.toFixed(2) }}</b></dd></div>}
+                            </dl>
+                        </details>
+                    </div>
+                }
+            </div>
+
+            <!-- Every plan, in one table : it follows the sliders, the region and the way of comparing -->
+            <div class="pr-near">
+                <header>
+                    <h4>Every plan, next to its nearest size</h4>
+                    <button type="button" (click)="saveCsv()"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Download as CSV</button>
+                </header>
+                <div class="pr-near__table" tabindex="0" role="region" aria-label="Every plan next to its nearest size at Supabase and Appwrite">
+                    <table>
+                        <thead><tr><th scope="col">API Maker Cloud</th><th scope="col">Supabase</th><th scope="col">Appwrite</th></tr></thead>
+                        <tbody>
+                            @for (row of compared(); track row.plan.id) {
+                                <tr [class.is-on]="row.plan.id === billPlan().id">
+                                    <th scope="row"><strong>{{ usd(row.plan.total) }}</strong> <b>{{ row.plan.name }}</b> <span>{{ row.plan.vcpu }} {{ row.plan.cores }} vCPU, {{ row.plan.memory }} GB</span></th>
+                                    @for (bill of row.bills; track $index) {
+                                        <td>
+                                            <strong [class.is-lower]="bill.less < 0">{{ bill.onRequest ? 'from ' : '' }}{{ usd(bill.total) }}</strong> <b>{{ bill.server }}</b>
+                                            <span>{{ bill.size.vcpu ? bill.size.vcpu + ' ' + bill.cores + ' vCPU' : 'Shared CPU' }}, {{ bill.size.memory }} GB</span>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="pr-bills__small">
+                <p><b>How we compare.</b> The nearest size which is not smaller in {{ match() === 'memory' ? 'memory' : 'vCPU' }}, and dedicated cores only next to dedicated cores. Every number which still differs is shown, and a price below ours is orange in the table.
+                    Supabase does not publish how many vCPU its shared sizes have. Appwrite calls its cores reserved: we count them as dedicated ones. Its docs say that its Pro plan has servers up to 4 vCPU and 8 GB: for a bigger one, we count the server without the plan.</p>
+                <p>Their server holds the database only. Ours runs the database, your code and your websites, so they share its memory. We counted their downloads at the lowest price, and nothing for users, functions or logs.</p>
+                <p>Read on {{ pricesRead }}: @for (one of sources; track one.url; let last = $last) {<a [href]="one.url" target="_blank" rel="noopener">{{ one.name }}<span class="visually-hidden">, in a new tab</span></a>{{ last ? '' : ' · ' }}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What changes from plan to plan, on top of what all of them have -->
+<section class="en-band" id="compare-plans" aria-labelledby="pr-compare-plans">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="pr-compare-plans" class="en-title">Compare every Cloud plan</h2>
+            <p class="en-sub">The table has only what changes from plan to plan. All of them stand on the same base, under it. Prices of {{ region().name }}, without S3 storage.</p>
+        </header>
+        <div class="pr-kinds pr-kinds--small" role="group" aria-label="The kind of server">
+            @for (one of kinds; track one.id) {
+                <button type="button" [class.is-on]="one.id === kind()" [attr.aria-pressed]="one.id === kind()" (click)="kind.set(one.id)">{{ one.name }}</button>
+            }
+        </div>
+        @if (compareCloud(); as cloud) {
+            <div class="pr-table pr-diff" tabindex="0" role="region" aria-label="What changes from plan to plan" [style.--columns]="cloud.columns.length" [style.--pro]="featuredAt()">
+                <table data-scrollwrap="1">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="pr-diff__title">What changes</span></th>
+                            @for (column of cloud.columns; track column.id) {
+                                <th scope="col" [class.is-pro]="column.featured">
+                                    <span class="pr-table__name">{{ column.name }}</span> <span class="pr-table__price">{{ column.price }}</span> <small>{{ column.unit }}</small>
+                                </th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (row of cloud.differences; track row.name) {
+                            <tr>
+                                <th scope="row">
+                                    <span class="pr-table__what">
+                                        <i class="fa-solid {{ row.icon }}" aria-hidden="true"></i>
+                                        <span>@if (row.name === accountNames[0]) {<ng-container *ngTemplateOutlet="accountLabel"/>} @else {{{ row.name }}} @if (row.hint) {<small>{{ row.hint }}</small>}</span>
+                                    </span>
+                                </th>
+                                @for (cell of row.cells; track $index) {
+                                    <td [attr.colspan]="cell.span > 1 ? cell.span : null">
+                                        <!-- One cell over several plans is a bar as long as they are -->
+                                        <div class="pr-diff__cell" [class.is-wide]="cell.span > 1 && cell.value !== false">
+                                            @if (cell.part !== undefined) {
+                                                <b class="pr-diff__number">{{ cell.value }}</b>
+                                                <span class="pr-diff__meter" aria-hidden="true"><span [style.width.%]="cell.part * 100"></span></span>
+                                            } @else if (cell.value === false || cell.value === 'No') {
+                                                <span class="pr-no"><i class="fa-solid fa-minus" aria-hidden="true"></i><span class="visually-hidden">No</span></span>
+                                            } @else if (row.items) {
+                                                <ul class="pr-diff__items">
+                                                    @for (item of row.items; track item.name) {<li><i class="fa-solid {{ item.icon }}" aria-hidden="true"></i> {{ item.name }}</li>}
+                                                </ul>
+                                            } @else {
+                                                @if (asLogos(cell.value); as part) {
+                                                    <span class="pr-diff__logos" aria-hidden="true">
+                                                        @for (logo of part.logos; track logo.name) {<span class="pr-logo" [title]="logo.name"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}
+                                                    </span>
+                                                    <span>{{ part.text }}</span>
+                                                } @else {<span>{{ cell.value }}</span>}
+                                            }
+                                            @if (cell.note) {<small>{{ cell.note }}</small>}
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- The base : what every plan above has -->
+            <div class="pr-base" role="group" aria-labelledby="pr-base-title">
+                <header>
+                    <span class="pr-rocket" aria-hidden="true"></span>
+                    <div>
+                        <h3 id="pr-base-title">And every plan stands on this</h3>
+                        <p>The same in {{ planNames() }}.</p>
+                    </div>
+                </header>
+                <dl class="pr-base__values">
+                    @for (one of cloud.common.values; track one.name) {
+                        <div>
+                            <dt><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> @if (one.name === accountNames[0]) {<ng-container *ngTemplateOutlet="accountLabel"/>} @else {<span>{{ one.name }}</span>}</dt>
+                            <dd>{{ one.value }} @if (one.hint) {<small>{{ one.hint }}</small>}</dd>
+                        </div>
+                    }
+                    @for (one of cloud.common.logos; track one.name) {
+                        <div class="is-logos">
+                            <dt><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span>{{ one.name }}</span></dt>
+                            <dd>
+                                <span class="pr-diff__logos" aria-hidden="true">
+                                    @for (logo of one.logos; track logo.name) {<span class="pr-logo" [title]="logo.name"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}
+                                </span>
+                                {{ one.text }}
+                            </dd>
+                        </div>
+                    }
+                </dl>
+                @for (group of cloud.common.ticks; track group.name) {
+                    <div class="pr-base__ticks">
+                        <h4>{{ group.name }}</h4>
+                        <ul>
+                            @for (one of group.rows; track one.name) {
+                                <li><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span>{{ one.name }} @if (one.hint) {<small>{{ one.hint }}</small>}</span></li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+</div>
+
+<!-- What an admin account is -->
+<section class="en-band" id="admin-accounts" aria-labelledby="pr-account-title">
+    <div class="container pr-account">
+        <div>
+            <h2 id="pr-account-title" class="en-title">What is an admin account?</h2>
+            <p class="en-sub">{{ adminAccount }}</p>
+            <p class="en-sub">One installation holds as many as you need. They share its servers, and nothing of one shows in another. The Cloud plan Free has one.</p>
+            <a class="fo-btn" routerLink="/architectures/microservices" (click)="toTop()">See how microservices work</a>
+        </div>
+        <div class="pr-install">
+            <p class="pr-install__name"><span class="pr-rocket" aria-hidden="true"></span> One installation of API Maker</p>
+            <ul class="pr-install__accounts">
+                @for (account of accounts; track account.name) {
+                    <li>
+                        <p><i class="fa-solid {{ account.icon }}" aria-hidden="true"></i> <b>{{ account.name }}</b> <small>{{ account.kind }}</small></p>
+                        <ul>
+                            @for (part of accountParts; track part.name) {<li><i class="fa-solid {{ part.icon }}" aria-hidden="true"></i> {{ part.name }}</li>}
+                        </ul>
+                    </li>
+                }
+                <li class="is-more"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span>As many more as you need, for <b>$0</b></span></li>
+            </ul>
+            <p class="pr-install__servers"><i class="fa-solid fa-server" aria-hidden="true"></i> On one server, or on many</p>
+        </div>
+    </div>
+</section>
+
+<!-- Questions, then help with the number of servers : both closed until they are asked for -->
+<section class="en-band en-band--alt" id="questions" aria-label="Questions, and help">
+    <div class="container pr-folds">
+        <details class="pr-fold">
+            <summary>
+                <span class="pr-icon pr-icon--large" data-cat="data" aria-hidden="true"><i class="fa-solid fa-circle-question"></i></span>
+                <span><h2>Questions</h2> <small>{{ faqs.length }} answers on plans, servers and prices</small></span>
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <div class="pr-fold__body en-faqs">
+                @for (faq of faqs; track faq.q) {
+                    <details class="en-faq">
+                        <summary>{{ faq.q }}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                        <p>{{ faq.a }}</p>
+                    </details>
+                }
+            </div>
+        </details>
+
+        <details class="pr-fold">
+            <summary>
+                <span class="pr-icon pr-icon--large" data-cat="team" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
+                <span><h2>Not sure how many servers?</h2> <small>We help you size it</small></span>
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <div class="pr-fold__body pr-size">
+                <p>Tell us your databases, your traffic and your services. Or see how many requests one server answers.</p>
+                <div class="en-actions">
+                    <a class="fo-btn fo-btn--primary" routerLink="/contact" (click)="toTop()">Talk to us</a>
+                    <a class="fo-btn" routerLink="/benchmarks" (click)="toTop()">What one server can do</a>
+                </div>
+            </div>
+        </details>
+        <p class="pr-foot">Prices are in US dollars, without taxes. On your own servers, your provider bills the servers.</p>
+    </div>
+</section>
+
+<app-footer></app-footer>

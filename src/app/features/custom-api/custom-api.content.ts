@@ -12,9 +12,9 @@ export const CUSTOM_API_PAGE: FeatureInfo = {
         + 'editor. It gets the request in g.req and every database, cache and system API in g.sys. Save it and it '
         + 'answers at /api/custom-api/<your path>, with tokens, validation, hooks and logs like every other API.',
     metaTitle: 'Custom API Development in TypeScript, Live on Save – API Maker',
-    metaDescription: 'Custom API development in one TypeScript function: live on save, run in a sandbox on Node.js or Bun, with your databases one call away. Open source.',
+    metaDescription: 'Custom API development in one TypeScript function: live on save, run in a sandbox on Node.js, Bun or Deno, with your databases one call away. Open source.',
     facts: [
-        { icon: 'fa-code', label: 'Language', value: 'TypeScript or JavaScript, on Node.js or Bun' },
+        { icon: 'fa-code', label: 'Language', value: 'TypeScript or JavaScript, on Node.js, Bun or Deno' },
         { icon: 'fa-route', label: 'Path', value: '/api/custom-api/<api path>/<your path>' },
         { icon: 'fa-arrows-left-right', label: 'Methods', value: 'GET, POST, PUT, PATCH, DELETE' },
         { icon: 'fa-box', label: 'Runs in', value: 'The sandbox, or the native process' },
@@ -114,7 +114,7 @@ export const CUSTOM_API_PAGE: FeatureInfo = {
         'runOnNativeProcess skips the sandbox: the code runs on the server itself, in one runner per runtime shared by every '
             + 'account. It is faster and not isolated, and the runtime must be installed on the server. Use it only for code you '
             + 'trust.',
-        'The code of an API and all its hooks run on one runtime, Node.js or Bun.',
+        'The code of an API and all its hooks run on one runtime, Node.js, Bun or Deno.',
         'A call that passes its time limit is answered with a timeout error. Raise customApiTimeoutInSeconds for long work, or '
             + 'move it to a scheduler.',
     ],
@@ -138,8 +138,8 @@ export const CUSTOM_API_PAGE: FeatureInfo = {
         },
         {
             q: 'Can I write a custom API in another language?',
-            a: 'API Maker runs TypeScript and JavaScript, on Node.js or Bun. API Maker Enterprise adds Python, PHP, C#, Go, Rust, Java '
-                + 'and Kotlin, with the same g in each one.',
+            a: 'API Maker runs TypeScript and JavaScript, on Node.js, Bun or Deno. API Maker Enterprise adds Python, PHP, C#, Go, Rust, '
+                + 'Java and Kotlin, with the same g in each one.',
         },
         {
             q: 'How do I test it?',

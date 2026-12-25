@@ -7,6 +7,7 @@ import { PrivacyComponent } from './privacy/privacy.component';
 import { DownloadComponent } from './download/download.component';
 import { PlatfromtreeComponent } from './platfromtree/platfromtree.component';
 import { PLAYLIST_SLUGS, VIDEO_SLUGS } from './videos/data/routes';
+import { PRICING_PATH } from './pricing/pricing-path';
 
 // Pages of src/app/architectures, in the order of the list, then the two of API Maker Enterprise, which start from /enterprise
 const ARCHITECTURE_SLUGS = [
@@ -101,6 +102,8 @@ export const routes: Routes = [
     { path: 'enterprise', loadComponent: loadEnterprisePage },
     { path: 'enterprise/compare', loadComponent: loadEnterpriseCompare },
     { path: 'enterprise/videos', loadComponent: loadEnterpriseVideos },
+    // The prices : a preview, opened by its address only (src/app/pricing/pricing.content.ts says what keeps it out of sight)
+    { path: PRICING_PATH.slice(1), loadComponent: () => import('./pricing/pricing.component').then(m => m.PricingComponent) },
     // Buy a license : opened by the "Buy a license" button of the admin panel (page Licenses). API Maker Enterprise is sold on
     // the marketplaces of AWS, Google Cloud and Azure only (owner's rule, 16 Dec 2026) : the address lands on /enterprise,
     // with public/license-buy/index.html for a browser which asks for the page itself.

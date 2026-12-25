@@ -28,7 +28,7 @@ export const OPEN_SOURCE = {
     // "MySQL | TiDB | Percona XtraDB")
     asMysql: ['TiDB', 'Percona XtraDB'],
     languages: 'TypeScript and JavaScript',
-    runtimes: 'Node.js or Bun',
+    runtimes: 'Node.js, Bun or Deno',
 } as const;
 
 export const ENTERPRISE = {

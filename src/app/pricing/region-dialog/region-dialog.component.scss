@@ -1,0 +1,260 @@
+// The cities on a map of the world. The colours are the ones of the page (--fo-*, features.component.scss)
+:host { display: contents; }
+
+@keyframes rd-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+@keyframes rd-fade { from { opacity: 0; } }
+@keyframes rd-pulse { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+
+.rd {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 1.2rem;
+    border: 0;
+    background: transparent;
+    color: var(--fo-text);
+    font-family: inherit;
+
+    &[open] { display: grid; place-items: center; }
+    &::backdrop { background: rgba(2, 6, 23, 0.6); backdrop-filter: blur(6px); }
+}
+
+.rd-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(980px, 100%);
+    max-height: 100%;
+    border: 1px solid var(--fo-border);
+    border-radius: 24px;
+    background: var(--fo-surface);
+    box-shadow: 0 40px 90px -30px rgba(2, 6, 23, 0.55);
+    overflow: hidden;
+}
+
+.rd-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.3rem 1.6rem 1rem;
+
+    h2 { margin: 0; color: var(--fo-text); font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+    p { margin: 0.2rem 0 0; color: var(--fo-text-2); font-size: 0.98rem; }
+}
+
+.rd-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--fo-border);
+    border-radius: 50%;
+    background: none;
+    color: var(--fo-text-2);
+    font-size: 1.05rem;
+    cursor: pointer;
+
+    &:hover { border-color: var(--fo-accent-2); color: var(--fo-text); }
+}
+
+.rd-body { flex: 1; min-height: 0; padding: 0 1.6rem 1.2rem; overflow: auto; }
+
+.rd-views {
+    display: flex;
+    gap: 0.15rem;
+    margin: 0.2rem 0 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    button {
+        flex: none;
+        min-height: 36px;
+        padding: 0.25rem 0.8rem;
+        border: 0;
+        border-radius: 999px;
+        background: none;
+        color: var(--fo-text-2);
+        font: inherit;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover { color: var(--fo-text); }
+        &.is-on { background: var(--fo-chip-bg); box-shadow: inset 0 0 0 1px var(--fo-chip-border); color: var(--fo-chip-text); }
+    }
+}
+
+// ── The map ───────────────────────────────────────────────────
+.rd-map {
+    position: relative;
+    width: 100%;
+    border-radius: 18px;
+    background: radial-gradient(120% 90% at 50% 0, color-mix(in srgb, var(--fo-accent-2) 13%, var(--fo-surface)), color-mix(in srgb, var(--fo-accent-2) 4%, var(--fo-surface)) 75%);
+    overflow: hidden;
+
+    &__world { position: absolute; inset: 0; transform-origin: 0 0; }
+    &__dots {
+        position: absolute;
+        inset: 0;
+        background: color-mix(in srgb, var(--fo-accent-2) 42%, var(--fo-text-3));
+        opacity: 0.55;
+        -webkit-mask: url('/assets/images/world-dots.svg') center / 100% 100% no-repeat;
+        mask: url('/assets/images/world-dots.svg') center / 100% 100% no-repeat;
+    }
+}
+
+// A pin keeps its size when the map comes closer
+.rd-pin {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: scale(calc(1 / var(--zoom, 1)));
+    cursor: pointer;
+
+    i {
+        position: absolute;
+        inset: 7px;
+        border: 2px solid var(--fo-surface);
+        border-radius: 50%;
+        background: var(--fo-accent-2);
+        box-shadow: 0 1px 4px rgba(2, 6, 23, 0.35);
+        transition: inset 0.15s ease;
+    }
+
+    span {
+        position: absolute;
+        top: 50%;
+        left: calc(100% - 2px);
+        padding: 0.12rem 0.5rem;
+        border-radius: 7px;
+        background: var(--fo-surface);
+        box-shadow: 0 2px 8px rgba(2, 6, 23, 0.2);
+        color: var(--fo-text);
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(-50%);
+        transition: opacity 0.15s ease;
+        pointer-events: none;
+    }
+
+    &.is-left span { right: calc(100% - 2px); left: auto; }
+    &.is-over,
+    &.is-on { z-index: 2; }
+    &.is-over { z-index: 3; }
+    &.is-over i { inset: 4px; }
+    &.is-over span,
+    &.is-on span { opacity: 1; }
+
+    &.is-on {
+        i { inset: 4px; background: var(--fo-code); }
+        span { background: var(--fo-code); color: var(--fo-on-cat, #ffffff); }
+        &::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--fo-code); }
+    }
+
+    // The kind of server is not there
+    &.is-off { cursor: default; }
+    &.is-off i { background: var(--fo-surface); border-color: var(--fo-text-3); }
+    &.is-off span { color: var(--fo-text-3); }
+}
+
+// Closer, there is room for every name
+.is-near .rd-pin span { opacity: 1; }
+
+// ── The list ──────────────────────────────────────────────────
+.rd-list { display: grid; gap: 0.5rem; margin-top: 0.9rem; }
+
+.rd-group {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 0.4rem 1rem;
+
+    > b { padding-top: 0.42rem; color: var(--fo-text-3); font-size: 0.86rem; font-weight: 600; }
+    > div { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+}
+
+.rd-city {
+    min-height: 34px;
+    padding: 0.2rem 0.85rem;
+    border: 1px solid var(--fo-border);
+    border-radius: 999px;
+    background: none;
+    color: var(--fo-text);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+
+    small { margin-left: 0.3rem; color: var(--fo-text-3); font-size: 0.8rem; }
+    &:hover { border-color: var(--fo-accent-2); }
+    &.is-on { border-color: var(--fo-code); background: color-mix(in srgb, var(--fo-code) 12%, transparent); box-shadow: inset 0 0 0 1px var(--fo-code); font-weight: 600; }
+    &:disabled { border-style: dashed; color: var(--fo-text-3); text-decoration: line-through; cursor: default; }
+}
+
+.rd-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.6rem;
+    border-top: 1px solid var(--fo-border);
+
+    p { display: flex; gap: 0.7rem; margin: 0; color: var(--fo-text-2); font-size: 0.95rem; line-height: 1.45; }
+    p i { margin-top: 0.25rem; color: var(--fo-code); }
+    b { display: block; color: var(--fo-text); font-weight: 700; }
+}
+
+.rd-use {
+    flex: none;
+    min-height: 46px;
+    padding: 0.5rem 1.5rem;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fo-grad-btn);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover { filter: brightness(1.08); }
+}
+
+.rd button:focus-visible { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .rd[open] .rd-panel { animation: rd-in 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .rd[open]::backdrop { animation: rd-fade 0.2s ease-out; }
+    .rd-map__world { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .rd-pin { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .rd-pin.is-on::before { animation: rd-pulse 2.2s ease-out infinite; }
+}
+
+@media (max-width: 991.98px) {
+    .rd-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .rd-views { grid-row: 2; grid-column: 1 / -1; margin: 0; }
+}
+
+@media (max-width: 767.98px) {
+    .rd { padding: 0; place-items: end center; }
+    .rd-panel { max-height: 94%; border-radius: 22px 22px 0 0; }
+    .rd-head { padding: 1.1rem 1.1rem 0.8rem; }
+    .rd-head h2 { font-size: 1.28rem; }
+    .rd-body { padding: 0 1.1rem 1rem; }
+    .rd-group { grid-template-columns: minmax(0, 1fr); }
+    .rd-foot { flex-wrap: wrap; padding: 0.8rem 1.1rem; }
+    .rd-use { flex: 1 1 100%; }
+    .rd-pin i { inset: 8px; }
+}

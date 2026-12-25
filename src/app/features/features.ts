@@ -114,7 +114,7 @@ const ALL: FeatureLink[] = [
     },
     {
         slug: 'typescript', name: 'TypeScript & Runtimes', icon: 'fa-laptop-code', category: 'code',
-        short: 'Your code in TypeScript or JavaScript, on Node.js or Bun, with your npm packages and typed tables.',
+        short: 'Your code in TypeScript or JavaScript, on Node.js, Bun or Deno, with your npm packages and typed tables.',
     },
     {
         slug: 'hooks', name: 'Pre & Post Hooks', icon: 'fa-link', category: 'code',

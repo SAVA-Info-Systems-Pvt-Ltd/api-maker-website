@@ -1,0 +1,66 @@
+<dialog #dialog class="rd" aria-labelledby="rd-title" (close)="onClosed()">
+    @if (drawn()) {
+        <div class="rd-panel">
+            <header class="rd-head">
+                <div>
+                    <h2 id="rd-title">Choose your region</h2>
+                    <p>{{ count }} cities. Pick the one nearest to your users.</p>
+                </div>
+                <div class="rd-views" role="group" aria-label="The part of the map">
+                    @for (one of views; track one.name) {
+                        <button type="button" [class.is-on]="one === view()" [attr.aria-pressed]="one === view()" (click)="view.set(one)">{{ one.name }}</button>
+                    }
+                </div>
+                <button type="button" class="rd-close" (click)="close()" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </header>
+
+            <div class="rd-body">
+                <!-- Every pin is in the list under the map too, so the map is for the eyes and the pointer only -->
+                <div class="rd-map" [style.aspect-ratio]="ratio" [class.is-near]="view().zoom > 1" aria-hidden="true">
+                    <div class="rd-map__world" [style.transform]="moved()" [style.--zoom]="view().zoom">
+                        <div class="rd-map__dots"></div>
+                        @for (pin of pins; track pin.region.id) {
+                            <button type="button" tabindex="-1" class="rd-pin" [style.left.%]="pin.x" [style.top.%]="pin.y"
+                                    [class.is-on]="pin.region === region()" [class.is-over]="pin.region === over()" [class.is-off]="!has(pin.region)"
+                                    [class.is-left]="pin.region.left" (click)="pick(pin.region)" (pointerenter)="over.set(pin.region)" (pointerleave)="over.set(null)">
+                                <i></i><span>{{ pin.region.name }}</span>
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="rd-list">
+                    @for (group of groups; track group.name) {
+                        <div class="rd-group" role="group" [attr.aria-label]="group.name">
+                            <b aria-hidden="true">{{ group.name }}</b>
+                            <div>
+                                @for (one of group.regions; track one.id) {
+                                    <button type="button" class="rd-city" [class.is-on]="one === region()" [attr.aria-pressed]="one === region()" [disabled]="!has(one)"
+                                            (click)="pick(one)" (pointerenter)="over.set(one)" (pointerleave)="over.set(null)" (focus)="over.set(one)" (blur)="over.set(null)">
+                                        {{ one.name }}
+                                        @if (one.zone && has(one)) {<small>from {{ from(one) }}</small>}
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <footer class="rd-foot">
+                <p>
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span>
+                        <b>{{ told().name }}, {{ told().country }}</b>
+                        @if (has(told())) {
+                            {{ kindName() }} from {{ from(told()) }} a month.@if (!told().s3) { S3 storage is in {{ storage(told()) }}.}
+                        } @else {
+                            {{ kindName() }} is not in this city.
+                        }
+                    </span>
+                </p>
+                <button type="button" class="rd-use" (click)="close()">Use {{ region().name }}</button>
+            </footer>
+        </div>
+    }
+</dialog>

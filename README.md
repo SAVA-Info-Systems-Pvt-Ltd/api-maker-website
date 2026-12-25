@@ -85,11 +85,11 @@ Level Security policies still decide who reads what.
   against it.
 - **One command moves a project, one brings it back.** `npx api-maker supabase import` makes a restore point first and works
   on its own copy of the database. `npx api-maker supabase restore` puts the project back as it was.
-- **Your Edge Functions run in real Deno.** The same files, at `/functions/v1`.
+- **Your Edge Functions run in real Deno.** The same files, at `/functions/v1`, in a sandbox of their own.
 - **Free and open source,** under the Apache License 2.0. You host it, so there is no plan and no meter: you pay for your
   server only.
 - **More than Supabase's APIs.** API Maker also gives ready APIs for every table of PostgreSQL, MySQL, MariaDB and MongoDB,
-  and runs your own logic in TypeScript.
+  and runs your own logic in TypeScript, on Node.js, Bun or Deno.
 
 The whole picture: [apimaker.dev/supabase-alternative](https://apimaker.dev/supabase-alternative).
 
@@ -130,7 +130,7 @@ Prefer buttons? The page **Supabase To API Maker** of API Maker Launchpad does t
 | Database | PostgreSQL with Supabase's schemas | The same database, as it is |
 | Row Level Security | Enforced by PostgreSQL | Enforced by PostgreSQL, for every request, as PostgREST does |
 | Migrations | `supabase/migrations` | Kept as they are, in `api_maker/migrations/` |
-| Edge Functions | Deno, Supabase's edge runtime | The same files in `api_maker/edge_functions/`, run in Deno |
+| Edge Functions | Deno, Supabase's edge runtime | The same files in `api_maker/edge_functions/`, run in a Deno sandbox |
 | Realtime, database webhooks | Supabase Realtime, pg_net | The same channels; each change is a WebSocket event too |
 | Mails and SMS of Auth | Your own provider (the built-in mail server is for tests) | Your own provider, set up with one command. On your computer, nothing to set up |
 | Studio | Supabase Studio | The admin panel of API Maker, with a Supabase section |
@@ -179,7 +179,7 @@ Every part, and how it was checked: [Compatibility](https://docs.apimaker.dev/v4
 
 - **Auth:** a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, CAPTCHA, and the rate limits of
   its settings.
-- **Edge Functions:** `Supabase.ai`, `Deno.openKv`, `Deno.cron`, and starting other programs.
+- **Edge Functions:** `Deno.openKv` and `Deno.cron`.
 - **supabase-js:** `explain()`, `geojson()` and `listV2()`.
 - **Platform:** branching, and Supabase's Management API.
 

@@ -247,7 +247,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "TypeScript & Runtimes",
         "path": "/typescript",
         "group": "Features",
-        "text": "Your code in TypeScript or JavaScript, on Node.js or Bun, with your npm packages and typed tables.",
+        "text": "Your code in TypeScript or JavaScript, on Node.js, Bun or Deno, with your npm packages and typed tables.",
         "icon": "fa-laptop-code",
         "words": "Your code"
     },
@@ -429,7 +429,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Your Edge Functions, as they are",
         "path": "/supabase-alternative/edge-functions",
         "group": "Supabase alternative",
-        "text": "Run your Supabase Edge Functions on your own server, in Deno, as they are : npm and jsr packages, streaming, WebSockets, secrets. No 2-second CPU limit.",
+        "text": "Run your Supabase Edge Functions on your own server, in a Deno sandbox, as they are : npm, jsr, streaming, WebSockets, Supabase.ai. No 2-second CPU limit.",
         "icon": "fa-right-left"
     },
     {

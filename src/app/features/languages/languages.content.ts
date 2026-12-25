@@ -72,7 +72,9 @@ export const LANGUAGES_PAGE: FeatureInfo = {
             lang: 'text',
             code: [
                 'Language     Runtime             Default image                        Packages from',
-                'TypeScript   Node.js or Bun      node:24-slim, oven/bun:1-slim        npm',
+                'TypeScript   Node.js             node:24-slim                         npm',
+                '             Bun                 oven/bun:1-slim                      npm',
+                '             Deno                denoland/deno:debian-2.9.9           npm, JSR',
                 'Python       Python              python:3.13-slim                     PyPI',
                 'PHP          PHP                 php:8.4-cli                          Packagist',
                 'C#           .NET                mcr.microsoft.com/dotnet/sdk:10.0    NuGet',
@@ -82,7 +84,7 @@ export const LANGUAGES_PAGE: FeatureInfo = {
                 'Kotlin       Kotlin on the JDK   eclipse-temurin:25-jdk               Maven Central',
             ].join('\n'),
             note: 'The default version of each runtime: choose another one in the sandbox settings. The oldest ones API Maker '
-                + 'runs are Node.js 20, Bun 1.0, Python 3.12, PHP 8.3, .NET 8, Go 1.21, Rust 1.88 and JDK 20.',
+                + 'runs are Node.js 20, Bun 1.0, Deno 2.6.8, Python 3.12, PHP 8.3, .NET 8, Go 1.21, Rust 1.88 and JDK 20.',
         },
         {
             title: 'TypeScript',
@@ -223,7 +225,8 @@ export const LANGUAGES_PAGE: FeatureInfo = {
         },
         {
             q: 'Which languages are part of the open source API Maker?',
-            a: 'TypeScript and JavaScript, on Node.js or Bun. Python, PHP, C#, Go, Rust, Java and Kotlin are part of API Maker Enterprise.',
+            a: 'TypeScript and JavaScript, on Node.js, Bun or Deno. Python, PHP, C#, Go, Rust, Java and Kotlin are part of API Maker '
+                + 'Enterprise.',
         },
         {
             q: 'Can code of one language call code of another?',

@@ -103,14 +103,14 @@ const FAQS: Faq[] = [
     },
     {
         q: 'Which programming languages can I write my code in?',
-        a: 'TypeScript and JavaScript, on Node.js or Bun. API Maker Enterprise adds Python, PHP, C#, Go, Rust, Java and Kotlin.',
+        a: 'TypeScript and JavaScript, on Node.js, Bun or Deno. API Maker Enterprise adds Python, PHP, C#, Go, Rust, Java and Kotlin.',
         link: { text: 'TypeScript and runtimes', url: '/typescript' },
     },
     {
         q: 'Is API Maker built in Rust? Do I need Node.js on my server?',
         a: 'API Maker is one program written in Rust, which runs as one process on each server and uses every CPU core. Nothing of '
-            + 'Node.js is installed on the server: code you write in TypeScript or JavaScript runs on Node.js or Bun inside Docker '
-            + 'sandbox containers, which API Maker builds by itself.',
+            + 'Node.js is installed on the server: code you write in TypeScript or JavaScript runs on Node.js, Bun or Deno inside '
+            + 'Docker sandbox containers, which API Maker builds by itself.',
     },
     {
         q: 'We use API Maker v3. How do we upgrade?',

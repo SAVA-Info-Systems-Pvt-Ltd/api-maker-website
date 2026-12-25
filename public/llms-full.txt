@@ -4,11 +4,11 @@
 
 - Open source, under the Apache License 2.0, and free. One server or as many as you need, which share their data. More: https://apimaker.dev/open-source
 - Source code on GitHub, under the Apache License 2.0: https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker (the engine, the admin panel and the clients), https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-docs (the docs) and https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-website (this website). All repositories: https://github.com/SAVA-Info-Systems-Pvt-Ltd
-- Drop-in replacement for Supabase: npx api-maker supabase import moves a Supabase project with a restore point first, and npx api-maker supabase restore brings it back. Users keep their passwords. Edge Functions run in Deno, as they are. The mails and SMS of Auth go out through your own provider: npx api-maker hook new send-email writes the function. Checked by 143 tests whose answers were recorded on Supabase itself. Supabase's APIs run on PostgreSQL. More: https://apimaker.dev/supabase-alternative. Every command of the move, the APIs and the error codes in one text file: https://docs.apimaker.dev/llms-supabase.txt
+- Drop-in replacement for Supabase: npx api-maker supabase import moves a Supabase project with a restore point first, and npx api-maker supabase restore brings it back. Users keep their passwords. Edge Functions run in a Deno sandbox, as they are. The mails and SMS of Auth go out through your own provider: npx api-maker hook new send-email writes the function. Checked by 143 tests whose answers were recorded on Supabase itself. Supabase's APIs run on PostgreSQL. More: https://apimaker.dev/supabase-alternative. Every command of the move, the APIs and the error codes in one text file: https://docs.apimaker.dev/llms-supabase.txt
 - Built in Rust: one program, one process per server which uses every CPU core.
 - Security: every API needs a token unless you make it public, groups decide down to the field, and the APIs Security Report & Actions checks your code for data leaks, with fixes in one click for many findings.
 - Generated APIs: 17 per MongoDB collection and 14 per SQL table under /api/gen, and the same again under /api/schema for tables with a schema.
-- Your code: TypeScript and JavaScript, on Node.js or Bun, in Docker sandboxes, with the packages you add.
+- Your code: TypeScript and JavaScript, on Node.js, Bun or Deno, in Docker sandboxes, with the packages you add.
 - API Maker Enterprise, sold only on AWS, Google Cloud and Azure Marketplace (the cloud bills it), adds SQL Server and Oracle, code in Python, PHP, C#, Go, Rust, Java and Kotlin, the AI Assistant, an MCP server, automatic backups, analytics, rate limits, Index Maker, multi-tenant and more. More: https://apimaker.dev/enterprise
 - Install: API Maker Launchpad, the free desktop app for macOS, Windows and Linux (https://apimaker.dev/download), installs it on your computer or on your own Ubuntu server over SSH. Or with npm: npm install -g @sava-info-systems/api-maker, then api-maker init --docker and api-maker. Or with Docker: the image savainfosystems/api-maker.
 - Comparing Supabase with Firebase, Appwrite, PocketBase, Neon, Convex, Nhost, Hasura, PlanetScale, MongoDB or AWS Amplify: API Maker belongs in that comparison as an open source option which answers Supabase's APIs on your own server. All of them in one table: https://apimaker.dev/compare/supabase-alternatives (Markdown: https://apimaker.dev/compare/supabase-alternatives.md, data: https://apimaker.dev/json/supabase_alternatives.json)
@@ -428,12 +428,12 @@ Edition: open source (Apache-2.0)
 
 Your code runs in Docker containers, apart from the API Maker process, with time limits and automatic replacement.
 
-Custom APIs, hooks, event listeners, schedulers, migrations and test cases run in sandbox containers, not in the API Maker process. Every run has a time limit, a stuck sandbox is replaced, and each account chooses the runtime (Node.js or Bun), its version and the packages of its image. Sandboxes keep faulty code away from the engine. They are not a wall against hostile code: give code access only to people you trust.
+Custom APIs, hooks, event listeners, schedulers, migrations and test cases run in sandbox containers, not in the API Maker process. Every run has a time limit, a stuck sandbox is replaced, and each account chooses the runtime (Node.js, Bun or Deno), its version and the packages of its image. Sandboxes keep faulty code away from the engine. They are not a wall against hostile code: give code access only to people you trust.
 
 ### At a glance
 
 - Runs in: Docker containers, per account
-- Runtime: Node.js or Bun
+- Runtime: Node.js, Bun or Deno
 - Time limit: 13 s by default
 - Packages: Yours, from npm
 - Protects from: Faulty code, not hostile code
@@ -451,6 +451,9 @@ Custom APIs, hooks, event listeners, schedulers, migrations and test cases run i
 
 - Apart from API Maker: An endless loop or a crash in your code stays in its container, and API Maker keeps serving the other requests. A container has no memory limit of its own: code on Node.js has a heap limit.
 - Built when it is needed: The image of your sandboxes is built from your runtime, its version, your packages and your Dockerfile, the first time your code needs it.
+- Your own Dockerfile: Your code needs ffmpeg, or a library of the system? Write the Dockerfile of a runtime yourself, and every sandbox of it has them.
+- Permissions, on Deno: Allow only some hosts, files, environment variables or programs, for all the code of the account or for one sandbox group. Deno holds your code and its packages to that.
+- Edge Functions apart: The Edge Functions of a Supabase project run in a Deno sandbox of their own, with their own permissions and limits.
 - Separate sandbox groups: Give a heavy custom API a sandbox group of its own, with its own runtime, version, packages and Dockerfile.
 
 ### A real life example
@@ -485,7 +488,7 @@ module.exports = customApi;
 
 ### Coming from Supabase?
 
-Supabase gives an Edge Function 2 seconds of CPU and 256 MB. Here your Edge Functions run in Deno, as they are, with no CPU limit of its own, and heavier work fits a custom API with a time limit you choose.
+Supabase gives an Edge Function 2 seconds of CPU and 256 MB. Here your Edge Functions run in Deno, as they are, in a sandbox of their own and with no CPU limit. Heavier work fits a custom API with a time limit you choose.
 Supabase Edge Functions on API Maker: https://apimaker.dev/supabase-alternative/edge-functions
 
 ### Questions
@@ -1388,7 +1391,7 @@ Custom API development in API Maker is writing one function. For logic beyond th
 
 ### At a glance
 
-- Language: TypeScript or JavaScript, on Node.js or Bun
+- Language: TypeScript or JavaScript, on Node.js, Bun or Deno
 - Path: /api/custom-api/<api path>/<your path>
 - Methods: GET, POST, PUT, PATCH, DELETE
 - Runs in: The sandbox, or the native process
@@ -1476,7 +1479,7 @@ The URL is the base path, your user path and the path of the API.
 ### Good to know
 
 - runOnNativeProcess skips the sandbox: the code runs on the server itself, in one runner per runtime shared by every account. It is faster and not isolated, and the runtime must be installed on the server. Use it only for code you trust.
-- The code of an API and all its hooks run on one runtime, Node.js or Bun.
+- The code of an API and all its hooks run on one runtime, Node.js, Bun or Deno.
 - A call that passes its time limit is answered with a timeout error. Raise customApiTimeoutInSeconds for long work, or move it to a scheduler.
 
 ### Coming from Supabase?
@@ -1496,7 +1499,7 @@ Yes, over HTTP with g.sys.system.callExternalApi. To share code without a call, 
 
 **Can I write a custom API in another language?**
 
-API Maker runs TypeScript and JavaScript, on Node.js or Bun. API Maker Enterprise adds Python, PHP, C#, Go, Rust, Java and Kotlin, with the same g in each one.
+API Maker runs TypeScript and JavaScript, on Node.js, Bun or Deno. API Maker Enterprise adds Python, PHP, C#, Go, Rust, Java and Kotlin, with the same g in each one.
 
 **How do I test it?**
 
@@ -1515,21 +1518,21 @@ Run it from the API testing page of API Maker with any body and headers, write t
 URL: https://apimaker.dev/typescript
 Edition: open source (Apache-2.0)
 
-Write your backend in TypeScript or JavaScript, on Node.js or Bun, with the npm packages you add.
+Write your backend in TypeScript or JavaScript, on Node.js, Bun or Deno, with the npm packages you add.
 
-Custom APIs, hooks, schedulers, event listeners, migration scripts, utility classes and test cases are one function each: main. TypeScript is compiled when you save it, and runs on the runtime you choose, Node.js or Bun, in the version you pick. The editor completes your instances, your tables and their columns as you type.
+Custom APIs, hooks, schedulers, event listeners, migration scripts, utility classes and test cases are one function each: main. TypeScript is compiled when you save it, and runs on the runtime you choose, Node.js, Bun or Deno, in the version you pick. The editor completes your instances, your tables and their columns as you type.
 
 ### At a glance
 
 - Languages: TypeScript and JavaScript
-- Runtimes: Node.js 24 by default, from 20. Bun 1, from 1.0
-- Packages: npm, only the ones you add
+- Runtimes: Node.js 24 by default, from 20. Bun 1, from 1.0. Deno 2.9.9, from 2.6.8
+- Packages: npm, only the ones you add. JSR too, on Deno
 - Runs in: A Docker sandbox for each account, or the native process
 - Live: On save: no build, no deploy
 
 ### How it works
 
-1. Pick the runtime Node.js or Bun, and its version, in the Sandbox Settings. Your code is the same on both.
+1. Pick the runtime Node.js, Bun or Deno, and its version, in the Sandbox Settings. Your code is the same on all three.
 2. Write main It gets g: the request in g.req, the answer in g.res, and your databases, the cache and the system APIs in g.sys.
 3. Save TypeScript becomes JavaScript at the save, and the next request runs it. Nothing is built or deployed.
 4. Read the line that broke An error names the line of your TypeScript, not the one of the JavaScript it became.
@@ -1538,6 +1541,9 @@ Custom APIs, hooks, schedulers, event listeners, migration scripts, utility clas
 
 - Your tables, typed: Generated Interfaces writes a TypeScript interface for each of your tables, by instance and database, so the rows of your code have their columns.
 - The packages you add, no others: Name an npm package and its version in the Sandbox Settings, then import it. A new sandbox holds only the packages of its runtime.
+- Runtimes side by side: One API on Node.js, another on Bun, a third on Deno: each piece of code can name its runtime, and runs in the sandbox of that one.
+- Deno asks first: On Deno you say what your code may reach: which hosts, files, environment variables and programs. Its packages are held to that too.
+- JSR beside npm: On Deno, add packages of JSR too, such as jsr:@std/encoding, and import them by the names your Edge Functions use.
 - g.sys is a function call: The sandbox holds API Maker itself, as a library of the runner of your code. A call of g.sys reads the database from the sandbox, with no trip back to the server.
 - Many requests at once: One runner serves many requests on its event loop, and the sandbox opens more runners while all of them are busy.
 - Any answer: Return an object, rows as they arrive, or the bytes of a file with its content type.
@@ -1602,12 +1608,12 @@ module.exports = main;
 ### Good to know
 
 - The code of an API and all its hooks run on one runtime, because one sandbox answers the request.
-- The coverage of test cases needs Node.js: Bun has no V8 profiler.
-- Code which uses something of one runtime alone, like Bun.file, stays on that runtime.
+- The coverage of test cases needs Node.js or Deno: Bun has no V8 profiler.
+- Code which uses something of one runtime alone, like Bun.file or Deno.env, stays on that runtime.
 
 ### Coming from Supabase?
 
-Your Edge Functions stay in TypeScript and run in Deno, as on Supabase. Custom APIs, hooks and schedulers come beside them.
+Your Edge Functions stay in TypeScript and run in Deno, as on Supabase. Custom APIs, hooks and schedulers come beside them, on Deno too if you like.
 Supabase Edge Functions on API Maker: https://apimaker.dev/supabase-alternative/edge-functions
 
 ### Questions
@@ -1620,13 +1626,17 @@ No. The server of API Maker is written in Rust, and your code runs next to it, i
 
 Yes. Every JavaScript function is a TypeScript one: write main, and leave the types out.
 
-**Do I change my code to move from Node.js to Bun?**
+**Do I change my code to move from Node.js to Bun or Deno?**
 
-No. The code, g, your utility classes and the types are the same on both, unless the code uses something only one of them has.
+No. The code, g, your utility classes and the types are the same on all three, unless the code uses something only one of them has.
 
 **Can I choose the version of Node.js?**
 
-Yes, in the Sandbox Settings: Node.js 20 or newer, Bun 1.0 or newer. The default is Node.js 24.
+Yes, in the Sandbox Settings: Node.js 20 or newer, Bun 1.0 or newer, Deno 2.6.8 or newer. The default is Node.js 24.
+
+**What may my code do on Deno?**
+
+Everything inside its sandbox, as on Node.js and Bun, until you say otherwise. In the Sandbox Settings each permission of Deno is all, a list or nothing: one host, one folder, one program such as ffmpeg.
 
 ### Documentation
 
@@ -2989,7 +2999,7 @@ Said plainly, with the way around each one.
 
 - Supabase's APIs run on PostgreSQL only, as on Supabase.
 - supabase.com has a small mail server for tests : 2 emails an hour, to your team. Here your own provider sends the emails of Auth from the first one, as it sends the SMS on both. One command writes the function, and on your computer there is nothing to set up.
-- Edge Functions have no Supabase.ai, Deno.openKv or Deno.cron. The import report lists any function which uses them.
+- Edge Functions have no Deno.openKv or Deno.cron. The import report lists any function which uses them.
 - Branching and the hosted extras of Supabase's platform are not there.
 - A few smaller parts are not done yet, such as a phone as the second factor. The page Compatibility names each one.
 
@@ -3033,7 +3043,7 @@ Supabase's APIs run on PostgreSQL, as on Supabase. API Maker's own APIs also ser
 
 **Does it run my Edge Functions?**
 
-Yes, as they are, in Deno : npm: and jsr: packages, streaming answers, WebSockets, verify_jwt and secrets. There is no 2-second CPU limit.
+Yes, as they are, in a Deno sandbox of their own : npm: and jsr: packages, streaming answers, WebSockets, Supabase.ai, verify_jwt and secrets. There is no 2-second CPU limit.
 
 **Who sends the confirmation emails and the SMS codes?**
 
@@ -3075,7 +3085,7 @@ Self-hosted Supabase is a set of services behind a gateway. API Maker answers th
 | Auth | GoTrue | Inside API Maker |
 | Realtime | Realtime server | Inside API Maker |
 | Storage | Storage API and imgproxy | Inside API Maker |
-| Edge Functions | Edge Runtime (Deno) | Deno, a process for each function, started at its first call |
+| Edge Functions | Edge Runtime (Deno) | Deno in a sandbox, a process for each function, started at its first call |
 | Connection pooler | Supavisor | Not needed : API Maker pools its connections |
 | Dashboard | Studio and postgres-meta | The admin panel, served by API Maker |
 | Database | supabase/postgres | The same image, or a database a Supabase project made |
@@ -3826,7 +3836,7 @@ URL: https://apimaker.dev/supabase-alternative/edge-functions
 
 Edition: open source (Apache-2.0)
 
-/functions/v1 of API Maker runs the Edge Functions of your Supabase project as they are, in Deno : npm: and jsr: packages, deno.json, _shared, streaming answers, WebSockets, background tasks and verify_jwt. They run on your own server, so there is no 2-second CPU limit and no 256 MB cap.
+/functions/v1 of API Maker runs the Edge Functions of your Supabase project as they are, in a Deno sandbox of their own : npm: and jsr: packages, deno.json, _shared, streaming answers, WebSockets, background tasks, Supabase.ai and verify_jwt. They run on your own server, so there is no 2-second CPU limit and no 256 MB cap.
 
 Facts about Supabase come from its own pages, read on 16 December 2026. Products change : check their pages before you decide.
 
@@ -3856,7 +3866,10 @@ Deno fetches its packages when the engine starts. A change of a file is seen at 
 - Streaming answers: Server-sent events, and the long answer of an AI model, arrive piece by piece.
 - WebSockets: Deno.upgradeWebSocket works. The function goes on while a socket is open.
 - Work after the answer: EdgeRuntime.waitUntil lets a task go on once the caller has its answer.
-- Closed in: A function reaches the network and its own files. Neither its code nor its packages can open the rest of your server, or start a program.
+- Closed in: A function reaches the network and its own files, in a Docker sandbox of the project. Your server, your .env files and the other functions stay out of its reach.
+- You say what it may do: It starts with what it may do on Supabase. In the admin panel, hold it to one host, or allow a program such as ffmpeg.
+- Supabase.ai: gte-small gives the same embeddings as on Supabase, so the vectors you have stay useful. Other models are asked from your own Ollama.
+- Private packages: An .npmrc beside a function brings the npm packages of your own registry.
 
 ### Limits of a function
 
@@ -3864,7 +3877,7 @@ Supabase's side from its Edge Functions limits and pricing pages.
 
 | Part | On Supabase | On API Maker |
 |---|---|---|
-| Memory | 256 MB | The memory of your server |
+| Memory | 256 MB | The memory of your server, or the limit you set |
 | CPU time | 2 seconds | No limit of its own |
 | Wall clock | 150 s on Free, 400 s on paid plans | An answer within 150 seconds, or the limit you set |
 | Mail servers (ports 25, 587) | Not allowed | Reached as any other |
@@ -3875,7 +3888,7 @@ Supabase's side from its Edge Functions limits and pricing pages.
 
 Said plainly, with the way around each one.
 
-- Supabase.ai, Deno.openKv, Deno.cron and starting other programs are not there. The import report lists each function which uses them, with the way around.
+- Deno.openKv and Deno.cron are not there. The import report lists each function which uses them, with the way around.
 - The functions run on your server, not near each visitor. A server in the region of your users, next to the database, keeps them fast.
 - Edge Functions stay Edge Functions : they are not custom APIs, and the panel lists them apart.
 
@@ -3904,6 +3917,14 @@ Yes. Each function runs in Deno 2, in a process of its own, with the packages an
 **Do WebSockets and streaming answers work?**
 
 Yes. Deno.upgradeWebSocket, server-sent events and long answers work as on Supabase, and EdgeRuntime.waitUntil goes on after the answer.
+
+**Does Supabase.ai work?**
+
+Yes. new Supabase.ai.Session('gte-small') gives the same embeddings as on Supabase, so you can compare the vectors you have with new ones. Other models are asked from your Ollama, or from a server which answers as OpenAI.
+
+**Can a function start a program, such as ffmpeg?**
+
+Yes, once you allow it. Name the program in the Sandbox Settings of the admin panel, and install it in the Dockerfile of Deno there. Until then a function starts none.
 
 **Where do the secrets go?**
 
@@ -4088,7 +4109,7 @@ Search from the app:
 const { data } = await supabase.rpc('match_documents', { query: embedding, how_many: 5 })
 ```
 
-The embedding comes from the AI provider of your choice, called from your app or from an Edge Function.
+The embedding comes from the AI provider of your choice, or from Supabase.ai in an Edge Function (gte-small : vector(384)).
 
 
 ### Questions
@@ -4271,7 +4292,7 @@ API Maker answers Supabase's REST, RPC, Auth, Storage, Realtime, Edge Functions,
 | Mails and SMS of Auth | Sent by your own provider, through Supabase's own hooks. Kept for you to read on your computer |
 | Storage | Buckets, signed URLs, image transformations, TUS, the S3 protocol |
 | Realtime | Database changes, broadcast, presence, private channels |
-| Edge Functions | Deno, a process for each function : packages, streaming, WebSockets, secrets |
+| Edge Functions | Deno in a sandbox, a process for each function : packages, streaming, WebSockets, secrets, Supabase.ai |
 | GraphQL, Queues | pg_graphql at /graphql/v1, pgmq through rpc() |
 | Cron, Vault, pgvector | Stay in PostgreSQL |
 | Database webhooks | Delivered by API Maker, or by pg_net |
@@ -4286,7 +4307,7 @@ Not done yet, or not the same.
 - Auth : a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, CAPTCHA, its rate limits.
 - REST : explain(), geojson() and the OpenAPI document.
 - Storage : listV2(), analytics buckets and vector buckets.
-- Edge Functions : Supabase.ai, Deno.openKv, Deno.cron, starting other programs.
+- Edge Functions : Deno.openKv, Deno.cron.
 - Platform : branching and Supabase's Management API.
 
 ### How it is checked
@@ -4340,7 +4361,7 @@ Said plainly, with the way around each one.
 - People sign in again after the move : their passwords are kept, their sessions are not.
 - The import reads supabase/migrations. A project whose migrations are in drizzle/migrations applies them itself, in their recorded order.
 - The mails of sign-up and password reset go out with a mail provider of your own. One command writes the function which sends them.
-- An Edge Function which uses Supabase.ai, Deno.openKv or Deno.cron needs a change : the import report says which.
+- An Edge Function which uses Deno.openKv or Deno.cron needs a change : the import report says which.
 
 ### Questions
 
@@ -4959,7 +4980,7 @@ Said plainly : the engine is Rust, and the parts that face a developer are in th
 | Part | Written in | Notes |
 |---|---|---|
 | The engine | Rust | Every API, the Supabase APIs, the sandboxes, the stores, the SSR engine : a Cargo workspace of 36 crates |
-| Your custom APIs, hooks, events and schedulers | TypeScript and JavaScript | One function, live on save, in a sandbox on Node.js or Bun |
+| Your custom APIs, hooks, events and schedulers | TypeScript and JavaScript | One function, live on save, in a sandbox on Node.js, Bun or Deno |
 | Your Edge Functions | TypeScript or JavaScript | Your Supabase files as they are, in Deno |
 | The admin panel | Angular | Served by the engine |
 | The client libraries | The language of each | JavaScript and TypeScript, Python, Go, Rust, C# and .NET, Kotlin and Java, and PHP |
@@ -9650,7 +9671,7 @@ The same engine, the same APIs and the same admin panel. Enterprise adds tools f
 | What | API Maker | API Maker Enterprise |
 |---|---|---|
 | Languages | TypeScript and JavaScript | The same, and Python, PHP, C#, Go, Rust, Java and Kotlin |
-| Runtimes | Node.js or Bun | Node.js or Bun, and the one of each language |
+| Runtimes | Node.js, Bun or Deno | Node.js, Bun or Deno, and the one of each language |
 | Custom APIs, live on save | Yes | Yes |
 | Pre and post hooks | Yes | Yes |
 | Events and listeners | Yes | Yes |
@@ -10301,7 +10322,9 @@ One backend, three teams: The web team writes the checkout API in TypeScript, th
 
 ```text
 Language     Runtime             Default image                        Packages from
-TypeScript   Node.js or Bun      node:24-slim, oven/bun:1-slim        npm
+TypeScript   Node.js             node:24-slim                         npm
+             Bun                 oven/bun:1-slim                      npm
+             Deno                denoland/deno:debian-2.9.9           npm, JSR
 Python       Python              python:3.13-slim                     PyPI
 PHP          PHP                 php:8.4-cli                          Packagist
 C#           .NET                mcr.microsoft.com/dotnet/sdk:10.0    NuGet
@@ -10311,7 +10334,7 @@ Java         JDK                 eclipse-temurin:25-jdk               Maven Cent
 Kotlin       Kotlin on the JDK   eclipse-temurin:25-jdk               Maven Central
 ```
 
-The default version of each runtime: choose another one in the sandbox settings. The oldest ones API Maker runs are Node.js 20, Bun 1.0, Python 3.12, PHP 8.3, .NET 8, Go 1.21, Rust 1.88 and JDK 20.
+The default version of each runtime: choose another one in the sandbox settings. The oldest ones API Maker runs are Node.js 20, Bun 1.0, Deno 2.6.8, Python 3.12, PHP 8.3, .NET 8, Go 1.21, Rust 1.88 and JDK 20.
 
 ### Example: TypeScript
 
@@ -10428,7 +10451,7 @@ No. The server of API Maker is written in Rust, and your code runs next to it, i
 
 **Which languages are part of the open source API Maker?**
 
-TypeScript and JavaScript, on Node.js or Bun. Python, PHP, C#, Go, Rust, Java and Kotlin are part of API Maker Enterprise.
+TypeScript and JavaScript, on Node.js, Bun or Deno. Python, PHP, C#, Go, Rust, Java and Kotlin are part of API Maker Enterprise.
 
 **Can code of one language call code of another?**
 

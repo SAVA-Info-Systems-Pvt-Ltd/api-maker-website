@@ -16,6 +16,7 @@ const { parseStringPromise, Builder } = require('xml2js');
 class Main {
     async start() {
         await this.createBackupFile();
+        await this.dropNoindexPages();
         const angularPages: ISitemapItem[] = await this.readAngularGeneratedSitemap(); // it will read sitemap_angular.xml file because it will be there always with original content
         await this.addVideoFiles(angularPages);
         await this.readRoutingFile(angularPages);
@@ -31,6 +32,16 @@ class Main {
     async createBackupFile() {
         if (fs.existsSync(sitemapAngularPath)) return;
         else await fs.promises.copyFile(sitemapPath, sitemapAngularPath);
+    }
+
+    /**
+     * sitemap_angular.xml goes online with the site : a page kept out of search engines must not be named there either.
+     */
+    async dropNoindexPages() {
+        const xml = await fs.promises.readFile(sitemapAngularPath, 'utf8');
+        const kept = xml.replace(/\s*<url>[\s\S]*?<\/url>/g, item =>
+            this.isNoindexPage((/<loc>\s*([^<\s]+)\s*<\/loc>/.exec(item)?.[1] ?? '').replace(/&amp;/g, '&')) ? '' : item);
+        if (kept !== xml) await fs.promises.writeFile(sitemapAngularPath, kept, 'utf8');
     }
 
     async readAngularGeneratedSitemap(): Promise<ISitemapItem[]> {

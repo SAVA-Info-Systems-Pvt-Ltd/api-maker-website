@@ -8,15 +8,15 @@ export const SECURE_SANDBOX_PAGE: FeatureInfo = {
     name: 'Sandboxes',
     tagline: 'Your code runs in Docker containers, apart from the API Maker process, with time limits and automatic replacement.',
     summary: 'Custom APIs, hooks, event listeners, schedulers, migrations and test cases run in sandbox containers, not in the API '
-        + 'Maker process. Every run has a time limit, a stuck sandbox is replaced, and each account chooses the runtime (Node.js or '
-        + 'Bun), its version and the packages of its image. Sandboxes keep faulty code away from the engine. They are not a wall '
+        + 'Maker process. Every run has a time limit, a stuck sandbox is replaced, and each account chooses the runtime (Node.js, '
+        + 'Bun or Deno), its version and the packages of its image. Sandboxes keep faulty code away from the engine. They are not a wall '
         + 'against hostile code: give code access only to people you trust.',
     metaTitle: 'Sandboxed Execution of Custom Code in Docker – API Maker',
-    metaDescription: 'API Maker runs your TypeScript in Docker sandboxes, on Node.js or Bun, with time limits, automatic replacement, '
+    metaDescription: 'API Maker runs your TypeScript in Docker sandboxes, on Node.js, Bun or Deno, with time limits, automatic replacement, '
         + 'your own npm packages and your own Dockerfile.',
     facts: [
         { icon: 'fa-box', label: 'Runs in', value: 'Docker containers, per account' },
-        { icon: 'fa-code', label: 'Runtime', value: 'Node.js or Bun' },
+        { icon: 'fa-code', label: 'Runtime', value: 'Node.js, Bun or Deno' },
         { icon: 'fa-stopwatch', label: 'Time limit', value: '13 s by default' },
         { icon: 'fa-cubes', label: 'Packages', value: 'Yours, from npm' },
         { icon: 'fa-user-shield', label: 'Protects from', value: 'Faulty code, not hostile code' },
@@ -34,6 +34,23 @@ export const SECURE_SANDBOX_PAGE: FeatureInfo = {
             title: 'Built when it is needed',
             text: 'The image of your sandboxes is built from your runtime, its version, your packages and your Dockerfile, the first '
                 + 'time your code needs it.',
+        },
+        {
+            icon: 'fa-screwdriver-wrench',
+            title: 'Your own Dockerfile',
+            text: 'Your code needs ffmpeg, or a library of the system? Write the Dockerfile of a runtime yourself, and every sandbox of it '
+                + 'has them.',
+        },
+        {
+            icon: 'fa-user-shield',
+            title: 'Permissions, on Deno',
+            text: 'Allow only some hosts, files, environment variables or programs, for all the code of the account or for one sandbox '
+                + 'group. Deno holds your code and its packages to that.',
+        },
+        {
+            icon: 'fa-bolt',
+            title: 'Edge Functions apart',
+            text: 'The Edge Functions of a Supabase project run in a Deno sandbox of their own, with their own permissions and limits.',
         },
         {
             icon: 'fa-object-ungroup',
@@ -78,8 +95,8 @@ export const SECURE_SANDBOX_PAGE: FeatureInfo = {
         'Sandbox containers need Docker on the server. API Maker Launchpad sets it up.',
     ],
     supabase: {
-        text: 'Supabase gives an Edge Function 2 seconds of CPU and 256 MB. Here your Edge Functions run in Deno, as they are, with no '
-            + 'CPU limit of its own, and heavier work fits a custom API with a time limit you choose.',
+        text: 'Supabase gives an Edge Function 2 seconds of CPU and 256 MB. Here your Edge Functions run in Deno, as they are, in a '
+            + 'sandbox of their own and with no CPU limit. Heavier work fits a custom API with a time limit you choose.',
         path: '/supabase-alternative/edge-functions',
         label: 'Supabase Edge Functions on API Maker',
     },

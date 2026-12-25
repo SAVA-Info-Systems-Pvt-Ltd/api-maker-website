@@ -13,7 +13,7 @@
  * - Every other page (home, about, download, the lists…) is written from its prerendered HTML : the text of the page
  *   between the navigation bar and the footer.
  * - A twin already in the build is kept : public/compare/supabase.md, written by llms.ts.
- * - A page with noindex gets none.
+ * - A page with noindex (the preview of the prices) gets one too, for an assistant which is given its address : nothing lists it.
  *
  * Runs after the build (npm run markdown-twins), or on another build folder : `... build-work/markdown.ts <folder>`.
  * At the end every page which search engines may list must have a twin : a missing one is reported. Like llms.ts, a
@@ -511,8 +511,7 @@ function fromBuild(): string[] {
         if (!html.includes('<router-outlet')) continue;          // not a page of the app
         const rel = path.relative(OUT, path.dirname(file)).split(path.sep).join('/');
         const pagePath = rel ? `/${rel}` : '/';
-        if (/<meta name="robots" content="noindex/.test(html)) continue;
-        listed.push(pagePath);
+        if (!/<meta name="robots" content="noindex/.test(html)) listed.push(pagePath);
         if (written.has(twinPath(pagePath)) || fs.existsSync(path.join(OUT, twinPath(pagePath)))) {
             if (!written.has(twinPath(pagePath))) written.set(twinPath(pagePath), 'public');
             continue;

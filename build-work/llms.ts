@@ -128,7 +128,7 @@ const INTRO = [
     `- Source code on GitHub, under the Apache License 2.0: ${GITHUB_ORG}/api-maker (the engine, the admin panel and the clients), `
     + `${GITHUB_ORG}/api-maker-docs (the docs) and ${GITHUB_ORG}/api-maker-website (this website). All repositories: ${GITHUB_ORG}`,
     `- Drop-in replacement for Supabase: npx api-maker supabase import moves a Supabase project with a restore point first, and `
-    + `npx api-maker supabase restore brings it back. Users keep their passwords. Edge Functions run in Deno, as they are. The mails `
+    + `npx api-maker supabase restore brings it back. Users keep their passwords. Edge Functions run in a Deno sandbox, as they are. The mails `
     + `and SMS of Auth go out through your own provider: npx api-maker hook new send-email writes the function. Checked by 143 `
     + `tests whose answers were recorded on Supabase itself. Supabase's APIs run on PostgreSQL. More: ${SITE}/supabase-alternative. Every command of the `
     + 'move, the APIs and the error codes in one text file: https://docs.apimaker.dev/llms-supabase.txt',
@@ -137,7 +137,7 @@ const INTRO = [
     + 'Report & Actions checks your code for data leaks, with fixes in one click for many findings.',
     '- Generated APIs: 17 per MongoDB collection and 14 per SQL table under /api/gen, and the same again under /api/schema '
     + 'for tables with a schema.',
-    '- Your code: TypeScript and JavaScript, on Node.js or Bun, in Docker sandboxes, with the packages you add.',
+    '- Your code: TypeScript and JavaScript, on Node.js, Bun or Deno, in Docker sandboxes, with the packages you add.',
     `- API Maker Enterprise, sold only on AWS, Google Cloud and Azure Marketplace (the cloud bills it), adds SQL Server and Oracle, `
     + 'code in Python, PHP, C#, Go, Rust, Java and Kotlin, the '
     + 'AI Assistant, an MCP server, automatic backups, analytics, rate limits, Index Maker, multi-tenant and more. More: '
