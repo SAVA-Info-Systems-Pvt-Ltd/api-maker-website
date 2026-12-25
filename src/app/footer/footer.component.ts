@@ -17,6 +17,8 @@ export class FooterComponent implements OnInit {
     showScrollButton: boolean = false;
     // The three public repositories (src/app/shared/editions.ts)
     readonly github: string = GITHUB.org;
+    // « Star on GitHub » always opens the repository of the engine : an organization cannot be given a star
+    readonly engineRepo: string = GITHUB.engine;
     readonly repos = GITHUB_REPOS;
     readonly licenseName = OPEN_SOURCE.licenseName;
     // /open-source never names Enterprise (owner's rule, 16 Dec 2026) : its link is left out there. The footer is made with
