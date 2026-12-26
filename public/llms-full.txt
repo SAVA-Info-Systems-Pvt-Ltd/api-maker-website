@@ -4476,7 +4476,7 @@ npx api-maker supabase import --start
 npm run dev
 ```
 
-The import took 15.1 s on a Mac : 423 of 423 parts of the project work as on Supabase. Use an API Maker newer than 4.8.0.
+The import took 15.1 s on a Mac : 423 of 423 parts of the project work as on Supabase. Use API Maker 4.8.1 or newer.
 
 
 ### What was tested, on both

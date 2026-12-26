@@ -46,7 +46,7 @@ const language = (logo: TopicLogo, tab: number, anchor: string, file: string, cl
         .map(line => line.map(token => MORE_KEYWORDS.has(token.text) ? { ...token, kind: 'keyword' } : token)),
 });
 
-const MAVEN = 'implementation("dev.apimaker:api-maker-client:4.8.0")';
+const MAVEN = 'implementation("dev.apimaker:api-maker-client:4.8.1")';
 
 export const LIBRARY_LANGUAGES: LibraryLanguage[] = [
     language('javascript', 1, 'first-call', 'app.js', `npm install ${PACKAGES.client}`,

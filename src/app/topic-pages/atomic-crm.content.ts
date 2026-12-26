@@ -165,7 +165,7 @@ const CODE: TopicSection = {
                 '',
                 'npm run dev',
             ].join('\n'),
-            note: `The import took ${secs(RUN.move.seconds)} on a Mac : ${RUN.move.working} of ${RUN.move.of} parts of the project work as on Supabase. Use an API Maker newer than 4.8.0.`,
+            note: `The import took ${secs(RUN.move.seconds)} on a Mac : ${RUN.move.working} of ${RUN.move.of} parts of the project work as on Supabase. Use API Maker 4.8.1 or newer.`,
         },
     ],
 };

@@ -2,7 +2,8 @@
  * Who looks at a complaint, and where it stands when money goes back : the one place the pages read them from, so another
  * person is one change. The law of India wants the name, the designation and a way to reach them on a website which sells
  * (Consumer Protection (E-Commerce) Rules 2020, rule 4). API Maker Cloud, where licenses are bought, names the same person :
- * SITE.grievance in src/website/site/site.ts of api_maker_cloud. Change both.
+ * SITE.grievance in src/website/site/site.ts of api_maker_cloud. Change both. src/index.html names the contact person of the
+ * company for search engines ("#contact-person") : today the same one.
  *
  * build-work/policies.ts stops the build when a page which has to say this does not.
  */

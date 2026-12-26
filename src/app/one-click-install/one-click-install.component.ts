@@ -143,7 +143,7 @@ const DOCKER_FACTS: Labelled[] = [
 const DOCKER_TAGS: { tags: string[]; text: string }[] = [
     { tags: ['4', 'latest'], text: 'The newest release of v4' },
     { tags: ['4.8'], text: 'The newest fix of 4.8' },
-    { tags: ['4.8.0'], text: 'One release. It never moves.' },
+    { tags: ['4.8.1'], text: 'One release. It never moves.' },
     { tags: ['beta'], text: 'Prereleases. Never latest.' },
 ];
 
@@ -198,7 +198,7 @@ const DOCKER_TABS: DockerTab[] = [
             'docker compose pull',
             'docker compose up -d',
             '',
-            `# To stay on one version, name it in docker-compose.yml: ${DOCKER_IMAGE}:4.8.0`,
+            `# To stay on one version, name it in docker-compose.yml: ${DOCKER_IMAGE}:4.8.1`,
         ],
     },
     {

@@ -10,9 +10,10 @@ import {
     ACCOUNT_EXAMPLES, ACCOUNT_NAMES, ACCOUNT_PARTS, ADMIN_ACCOUNT, ATLAS, CLOUD_URL, COMPARE_SELF,
     ENTERPRISE_LOGOS, ENTERPRISE_POINTS, ENTERPRISE_PRICE, MARKETPLACE_BENEFITS, MARKETPLACE_LIST, OPEN_SOURCE_LOGOS, OPEN_SOURCE_POINTS, PRICING_FAQS, PRICING_IS_PREVIEW, PLANS, PLAN_SERVERS, SERVICE_NAMES,
     CUSTOM_POINTS, HELP_OF_ROW, S3_STORAGE, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, coresOf,
-    enterpriseMonthly, planPrice, planPriceIn, s3PriceOf, spaceOf, ssdPriceOf, storageHelpOf, usd,
+    enterpriseMonthly, planPrice, planPriceIn, pricingFaqs, s3PriceOf, spaceOf, ssdPriceOf, storageHelpOf, usd,
 } from './pricing.content';
 import type { CompareCell, Logo, StorageHelpId, VpsKind, WayId } from './pricing.content';
+import { FREE_PLAN, askFreePlan } from './free-plan';
 import { MAP_RATIO, REGIONS, nearest, place, s3CityOf } from './pricing-regions';
 import type { Region } from './pricing-regions';
 import { RegionDialogComponent } from './region-dialog/region-dialog.component';
@@ -84,7 +85,9 @@ export class PricingComponent {
     // The kind of the servers of the Cloud, and where they are : every price of a plan follows them
     readonly kinds = VPS_KINDS;
     readonly kind = signal<VpsKind>('balanced');
-    readonly board = computed(() => boardOf(this.kind(), this.region().zone, this.ssdGb(), this.s3Gb()));
+    // What the plan Free gives : the team sets it in the Cloud, so the page asks for the numbers of now
+    private readonly free = signal(FREE_PLAN);
+    readonly board = computed(() => boardOf(this.kind(), this.region().zone, this.ssdGb(), this.s3Gb(), this.free()));
     readonly plans = computed(() => this.board().cards);
     readonly mostSpace = computed(() => Math.max(...this.plans().map(plan => plan.space?.total ?? 0)));
     readonly kindText = computed(() => VPS_KINDS.find(one => one.id === this.kind())!.text);
@@ -104,8 +107,12 @@ export class PricingComponent {
     readonly s3At = signal(0);
     readonly s3Gb = computed(() => this.s3On() ? S3_STORAGE.sizes[this.s3At()] : 0);
     readonly s3City = computed(() => s3CityOf(this.region()));
-    readonly s3DownloadPrice = computed(() => S3_STORAGE.downloadPrices[this.s3City().zone]);
-    readonly s3Price = computed(() => s3PriceOf(this.s3Gb(), this.s3City().zone));
+    readonly s3Price = computed(() => s3PriceOf(this.s3Gb()));
+    // The storage which is ticked, as a part of the server on every card
+    readonly added = computed(() => [
+        ...(this.ssdGb() ? [{ icon: 'fa-hard-drive', size: this.amount(this.ssdGb()), name: 'SSD storage, for its data', price: this.ssdPrice() }] : []),
+        ...(this.s3Gb() ? [{ icon: 'fa-box-archive', size: this.amount(this.s3Gb()), name: 'S3 storage, for files', price: this.s3Price() }] : []),
+    ]);
     // A small map around the city, on the button of the regions
     readonly mapAt = computed(() => {
         const { x, y } = place(this.region());
@@ -133,9 +140,9 @@ export class PricingComponent {
     readonly matchPicked = signal<MatchBy | null>(null);
     readonly match = computed<MatchBy>(() => this.matchPicked() ?? (this.kind() === 'compute' ? 'vcpu' : 'memory'));
     // The files of the app are in S3 storage, so its price is in our bill, ticked or not
-    readonly oursS3 = computed(() => s3PriceOf(EXAMPLE_APP.files, this.s3City().zone));
+    readonly oursS3 = s3PriceOf(EXAMPLE_APP.files);
     // Its downloads are those files, so all of them are priced
-    readonly oursDownloads = computed(() => this.downloads() * this.s3DownloadPrice());
+    readonly oursDownloads = computed(() => this.downloads() * S3_STORAGE.downloadPrice);
     // The plans with a server of its own, each with its bill and the two others. Where the disk has no room for the database of the app, it has SSD storage
     private readonly fitting = computed(() => VPS_KINDS.flatMap(({ id: kind }) => PLANS[kind])
         .filter(plan => PLAN_SERVERS[plan.id])
@@ -144,7 +151,7 @@ export class PricingComponent {
             const ssd = spaceOf(id)!.disk < EXAMPLE_APP.database ? EXAMPLE_APP.database : 0;
             const oursSsd = ssdPriceOf(ssd, this.region().zone);
             const server = this.planPriceHere(id);
-            return { id, name, ...has, disk: has.disk + ssd, ssd, oursSsd, cores: coresOf(has.kind), server, total: server + oursSsd + this.oursS3() + this.oursDownloads() };
+            return { id, name, ...has, disk: has.disk + ssd, ssd, oursSsd, cores: coresOf(has.kind), server, total: server + oursSsd + this.oursS3 + this.oursDownloads() };
         }));
     readonly compared = computed(() => this.fitting().map(plan => ({
         plan,
@@ -174,9 +181,9 @@ export class PricingComponent {
     // Where the help on admin accounts opens, in px of the page : under the icon which was pressed, or above it where there is no room
     readonly helpAt = signal({ left: 0, top: 0, tip: 0, above: false });
     readonly helpOn = signal<StorageHelpId>('ssd');
-    readonly storageHelp = computed(() => storageHelpOf(this.helpOn(), this.region().zone, this.s3City().zone));
+    readonly storageHelp = computed(() => storageHelpOf(this.helpOn(), this.region().zone));
     readonly helpOfRow = HELP_OF_ROW;
-    readonly faqs = PRICING_FAQS;
+    readonly faqs = computed(() => pricingFaqs(this.free()));
     readonly usd = usd;
 
     // The bill of the hero
@@ -224,6 +231,10 @@ export class PricingComponent {
             const id = location.hash.slice(1);
             // Straight there, and after the site has set the scroll of a new page to its top
             if (id && this.openWayOf(id)) setTimeout(() => document.getElementById(this.shownAt(id))?.scrollIntoView({ behavior: 'instant', block: 'start' }), 250);
+            // When there is nothing else to do
+            const ask = () => void askFreePlan().then(free => free && this.free.set(free));
+            if ('requestIdleCallback' in window) window.requestIdleCallback(ask, { timeout: 4000 });
+            else setTimeout(ask, 2000);
         });
     }
 

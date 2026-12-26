@@ -4,7 +4,8 @@ import type { Zone } from './pricing.content';
  * The cities a server of API Maker Cloud can be in, for the dialog of the pricing page. Read from the provider's own list on 25 December 2026 :
  * read it again before a change. Balanced and High Memory are in all of them, High Compute where `compute` is true.
  * A server costs the same in every city but two : zone 1 is Jakarta, zone 2 is São Paulo.
- * `s3` : the city has the S3 storage too. The others use the one of s3CityOf.
+ * `s3` : the S3 storage can be there too. The others use the one of s3CityOf. The data centers in Jakarta, São Paulo, Paris and Seattle have such
+ * storage as well, and do not count what is downloaded from it, so it is not offered there (tried with real storage on 26 December 2026).
  */
 export type Area = 'North America' | 'South America' | 'Europe' | 'Asia Pacific';
 export interface Region { id: string; name: string; country: string; area: Area; lat: number; lon: number; zone: Zone; compute: boolean; s3: boolean; left?: boolean }
@@ -24,11 +25,11 @@ export const REGIONS: Region[] = [
     city('Dallas', 'United States', 'North America', 32.8, -96.8, '', { left: true }),
     city('Los Angeles', 'United States', 'North America', 34.1, -118.2),
     city('Fremont', 'United States', 'North America', 37.5, -122.0, ''),
-    city('Seattle', 'United States', 'North America', 47.6, -122.3),
+    city('Seattle', 'United States', 'North America', 47.6, -122.3, 'compute'),
     city('Toronto', 'Canada', 'North America', 43.7, -79.4, ''),
-    city('São Paulo', 'Brazil', 'South America', -23.6, -46.6, 'compute s3', { zone: 2 }),
+    city('São Paulo', 'Brazil', 'South America', -23.6, -46.6, 'compute', { zone: 2 }),
     city('London', 'United Kingdom', 'Europe', 51.5, -0.1, 'compute s3', { left: true }),
-    city('Paris', 'France', 'Europe', 48.9, 2.4, 'compute s3', { left: true }),
+    city('Paris', 'France', 'Europe', 48.9, 2.4, 'compute', { left: true }),
     city('Amsterdam', 'Netherlands', 'Europe', 52.4, 4.9, 'compute'),
     city('Frankfurt', 'Germany', 'Europe', 50.1, 8.7),
     city('Milan', 'Italy', 'Europe', 45.5, 9.2, 'compute'),
@@ -37,7 +38,7 @@ export const REGIONS: Region[] = [
     city('Mumbai', 'India', 'Asia Pacific', 19.1, 72.9, 'compute', { left: true }),
     city('Chennai', 'India', 'Asia Pacific', 13.1, 80.3),
     city('Singapore', 'Singapore', 'Asia Pacific', 1.4, 103.8),
-    city('Jakarta', 'Indonesia', 'Asia Pacific', -6.2, 106.8, 'compute s3', { zone: 1 }),
+    city('Jakarta', 'Indonesia', 'Asia Pacific', -6.2, 106.8, 'compute', { zone: 1 }),
     city('Tokyo', 'Japan', 'Asia Pacific', 35.7, 139.7),
     city('Osaka', 'Japan', 'Asia Pacific', 34.7, 135.5, 'compute s3', { left: true }),
     city('Sydney', 'Australia', 'Asia Pacific', -33.9, 151.2, ''),
@@ -52,8 +53,8 @@ const far = (a: Region, b: Region): number =>
 export const nearest = (to: Region, has: (one: Region) => boolean): Region =>
     REGIONS.filter(has).sort((a, b) => far(to, a) - far(to, b))[0];
 
-// The S3 storage of a city : its own, or the nearest one at the same prices. So Sydney has the one of Singapore, not the one of Jakarta, which costs more
-export const s3CityOf = (region: Region): Region => nearest(region, one => one.s3 && one.zone === region.zone);
+// The S3 storage of a city : its own, or the nearest one. Jakarta and Sydney have the one of Singapore
+export const s3CityOf = (region: Region): Region => nearest(region, one => one.s3);
 
 // Where a city is on world-dots.svg, in % : Miller's projection, from 170° W once around, from 78° N to 56° S (build-work/world-dots.js)
 const miller = (lat: number): number => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * RAD)) / RAD;
