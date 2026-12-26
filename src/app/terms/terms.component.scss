@@ -138,6 +138,9 @@
 }
 
 // ── Dark theme ─────────────────────────────────────────────────
+// The blue of the links of the site is too dark on a dark card
+:host-context([data-theme='dark']) .term-card__body a { color: #60a5fa; }
+
 [data-theme="dark"] {
     .term-card {
         &--intro {

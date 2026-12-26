@@ -1,15 +1,18 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FooterComponent } from '../footer/footer.component';
+import { GRIEVANCE_OFFICER } from '../shared/company';
 import { SeoService } from '../shared/seo.service';
 
 @Component({
     selector: 'app-privacy',
     standalone: true,
-    imports: [FooterComponent],
+    imports: [FooterComponent, RouterLink],
     templateUrl: './privacy.component.html',
     styleUrl: './privacy.component.scss'
 })
 export class PrivacyComponent {
+    readonly officer = GRIEVANCE_OFFICER;
 
     constructor() {
         inject(SeoService).set({

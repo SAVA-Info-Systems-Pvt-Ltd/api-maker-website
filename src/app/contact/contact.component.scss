@@ -404,6 +404,21 @@
     strong { color: var(--text-heading); }
 }
 
+.ct-complaints {
+    scroll-margin-top: 90px;     // the bar of the site
+
+    .ct-office__link { margin: 0.35rem 1.1rem 0 0; }
+}
+
+.ct-complaints__who {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--text-medium);
+
+    strong { display: block; color: var(--text-heading); }
+}
+
 // ── Dark theme ──────────────────────────────────────────────
 :host-context([data-theme='dark']) {
     .ct-quick__card {

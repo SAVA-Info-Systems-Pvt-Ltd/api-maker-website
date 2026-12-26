@@ -100,7 +100,8 @@ export function linkKind(href: string, siteHost: string, downloadName?: string |
     if (host === 'calendly.com') return { kind: 'demo' };
     if (host === 'wa.me' || host === 'api.whatsapp.com') return { kind: 'contact', method: 'whatsapp' };
     if (host === 'docs.apimaker.dev') return { kind: 'docs' };
-    if (host === 'cloud.apimaker.dev') return { kind: 'buy' };
+    // Its policies are read, not bought
+    if (host === 'cloud.apimaker.dev') return url.pathname.endsWith('-policy') ? { kind: 'other' } : { kind: 'buy' };
 
     const file = launchpadFile(url);
     if (file) return { kind: 'launchpad', file };

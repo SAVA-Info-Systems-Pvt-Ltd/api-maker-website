@@ -412,6 +412,27 @@
     </div>
 </div>
 
+<!-- SSD storage, S3 storage and the backups : what the question marks beside them explain, with an example -->
+<div id="pr-about" class="pr-help pr-help--about" popover role="dialog" aria-labelledby="pr-about-title" [class.is-above]="helpAt().above"
+     [style.left.px]="helpAt().left" [style.top.px]="helpAt().top" [style.--tip.px]="helpAt().tip">
+    <div class="pr-help__box">
+        <h3 id="pr-about-title">{{ storageHelp().title }}</h3>
+        <p>{{ storageHelp().text }}</p>
+        <ul class="pr-help__places">
+            @for (place of storageHelp().places; track place.name) {
+                <li [class.is-missing]="place.isMissing"><i class="fa-solid {{ place.icon }}" aria-hidden="true"></i> <span><b>{{ place.name }}</b> {{ place.text }}</span></li>
+            }
+        </ul>
+        <div class="pr-help__example">
+            <b>{{ storageHelp().example.title }}</b>
+            <ol>
+                @for (step of storageHelp().example.steps; track step) {<li>{{ step }}</li>}
+            </ol>
+        </div>
+        <p class="pr-help__watch"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>{{ storageHelp().watch }}</span></p>
+    </div>
+</div>
+
 <!-- What a plan has of one thing : no, words, or logos with words under them -->
 <ng-template #factValue let-value>
     @if (asLogos(value); as part) {
@@ -440,8 +461,8 @@
                 </div>
             }
             @for (one of has.values; track one.name) {
-                <div [style.--span]="has.spans.values">
-                    <dt><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span>{{ one.name }}</span></dt>
+                <div [style.--span]="has.spans.values[$index]">
+                    <dt><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span>{{ one.name }}@if (helpOfRow[one.name]; as help) {<button type="button" class="pr-ask" popovertarget="pr-about" (click)="explain($event, help)" [attr.aria-label]="'How it works: ' + one.name"><i class="fa-solid fa-question" aria-hidden="true"></i></button>}</span></dt>
                     <dd>{{ one.value }} @if (one.hint) {<small>{{ one.hint }}</small>}</dd>
                 </div>
             }
@@ -498,20 +519,40 @@
                 </span>
                 <span class="pr-region__go"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i> {{ regionCount }} cities</span>
             </button>
-            <!-- S3 storage : not in the prices until it is ticked -->
-            <div class="pr-s3" [class.is-on]="s3On()">
-                <label class="pr-s3__tick">
+            <!-- SSD storage and S3 storage : not in the prices until they are ticked -->
+            <div class="pr-extra" [class.is-on]="ssdOn()">
+                <label class="pr-extra__tick">
+                    <input type="checkbox" [checked]="ssdOn()" (change)="ssdOn.set($any($event.target).checked)">
+                    <span><b>Add SSD storage</b> <small>Optional. {{ usd(ssd.prices[region().zone]) }} a month for every GB</small></span>
+                </label>
+                <button type="button" class="pr-ask" popovertarget="pr-about" (click)="explain($event, 'ssd')" aria-label="How SSD storage works"><i class="fa-solid fa-question" aria-hidden="true"></i></button>
+                @if (ssdOn()) {
+                    <div class="pr-extra__size">
+                        <label for="pr-ssd-size">{{ amount(ssdGb()) }} <small>for one server, in {{ region().name }}</small></label>
+                        <strong>{{ usd(ssdPrice()) }}</strong>
+                        <input id="pr-ssd-size" type="range" min="0" [max]="ssd.sizes.length - 1" [value]="ssdAt()" [attr.aria-valuetext]="amount(ssdGb())"
+                               [style.--fill]="filled(ssdAt() + 1, ssd.sizes.length)" (input)="ssdAt.set(+$any($event.target).value)">
+                    </div>
+                    <ul class="pr-extra__net">
+                        <li><i class="fa-solid fa-database" aria-hidden="true"></i> <span><b>Holds</b> your databases, websites and files</span></li>
+                        <li><i class="fa-solid fa-hard-drive" aria-hidden="true"></i> <span><b>Grows</b> at any time, up to {{ amount(ssd.most) }}</span></li>
+                    </ul>
+                }
+            </div>
+            <div class="pr-extra" [class.is-on]="s3On()">
+                <label class="pr-extra__tick">
                     <input type="checkbox" [checked]="s3On()" (change)="s3On.set($any($event.target).checked)">
                     <span><b>Add S3 storage</b> <small>Optional. {{ usd(s3.prices[s3City().zone]) }} a month for every {{ s3.block }} GB</small></span>
                 </label>
+                <button type="button" class="pr-ask" popovertarget="pr-about" (click)="explain($event, 's3')" aria-label="How S3 storage works"><i class="fa-solid fa-question" aria-hidden="true"></i></button>
                 @if (s3On()) {
-                    <div class="pr-s3__size">
+                    <div class="pr-extra__size">
                         <label for="pr-s3-size">{{ amount(s3Gb()) }} <small>in {{ s3City().name }}, for all your servers</small></label>
                         <strong>{{ usd(s3Price()) }}</strong>
                         <input id="pr-s3-size" type="range" min="0" [max]="s3.sizes.length - 1" [value]="s3At()" [attr.aria-valuetext]="amount(s3Gb())"
                                [style.--fill]="filled(s3At() + 1, s3.sizes.length)" (input)="s3At.set(+$any($event.target).value)">
                     </div>
-                    <ul class="pr-s3__net">
+                    <ul class="pr-extra__net">
                         <li><i class="fa-solid fa-upload" aria-hidden="true"></i> <span><b>Uploads</b> free</span></li>
                         <li><i class="fa-solid fa-download" aria-hidden="true"></i> <span><b>Downloads</b>&ngsp;{{ usd(s3DownloadPrice()) }} for every TB</span></li>
                     </ul>
@@ -531,8 +572,8 @@
                 <article class="pr-plan" [class.pr-plan--featured]="plan.featured" [class.pr-plan--free]="!plan.space" [attr.aria-labelledby]="'pr-plan-' + plan.id">
                     <h3 class="pr-name" [id]="'pr-plan-' + plan.id">{{ plan.name }}</h3>
                     <p class="pr-text">{{ plan.text }}</p>
-                    <p class="pr-price"><b>{{ usd(planPriceHere(plan.id) + (plan.space ? s3Price() : 0)) }}</b> <span>{{ s3On() && plan.space ? 'a month' : plan.unit }}</span>
-                        @if (s3On() && plan.space) {<small>{{ usd(planPriceHere(plan.id)) }} server + {{ usd(s3Price()) }} S3 storage</small>}
+                    <p class="pr-price"><b>{{ usd(planPriceHere(plan.id) + (plan.space ? ssdPrice() + s3Price() : 0)) }}</b> <span>{{ (ssdOn() || s3On()) && plan.space ? 'a month' : plan.unit }}</span>
+                        @if ((ssdOn() || s3On()) && plan.space) {<small>{{ usd(planPriceHere(plan.id)) }} server{{ ssdOn() ? ' + ' + usd(ssdPrice()) + ' SSD storage' : '' }}{{ s3On() ? ' + ' + usd(s3Price()) + ' S3 storage' : '' }}</small>}
                     </p>
                     <a class="fo-btn pr-go" [class.fo-btn--primary]="plan.featured" [href]="cloudUrl" target="_blank" rel="noopener">{{ plan.price ? 'Buy ' + plan.name : 'Start free' }}<span class="visually-hidden"> on API Maker Cloud, in a new tab</span></a>
                     <!-- The server, in four numbers -->
@@ -555,14 +596,19 @@
                                 <dt><i class="fa-solid {{ fact.icon }}" aria-hidden="true"></i> {{ fact.name }}</dt>
                                 <dd>
                                     @if (fact.icon === 'fa-hard-drive' && plan.space; as space) {
-                                        <!-- The disk of its server, then the S3 storage : each as long as it is large (the largest of the tab fills the line) -->
-                                        <b class="pr-space__total">{{ amount(space.total) }}</b>
-                                        <span class="pr-space" aria-hidden="true">
-                                            <span class="pr-space__disk" [style.flex-grow]="space.disk"></span>
-                                            @if (space.s3) {<span class="pr-space__s3" [style.flex-grow]="space.s3"></span>}
-                                            <span [style.flex-grow]="mostSpace() - space.total"></span>
-                                        </span>
-                                        <span class="pr-space__key pr-space__key--disk">{{ space.disk }} GB of disk, with the database</span>
+                                        <!-- The disk of its server or its SSD storage, then the S3 storage : each as long as it is large (the largest of the tab fills the line) -->
+                                        @if (space.total) {
+                                            <b class="pr-space__total">{{ amount(space.total) }}</b>
+                                            <span class="pr-space" aria-hidden="true">
+                                                @if (space.disk || space.ssd) {<span class="pr-space__disk" [style.flex-grow]="space.disk || space.ssd"></span>}
+                                                @if (space.s3) {<span class="pr-space__s3" [style.flex-grow]="space.s3"></span>}
+                                                <span [style.flex-grow]="mostSpace() - space.total"></span>
+                                            </span>
+                                        }
+                                        @if (space.disk || space.ssd) {
+                                            <span class="pr-space__key pr-space__key--disk">{{ space.ssd ? amount(space.ssd) + ' of SSD storage' : space.disk + ' GB of disk' }}, with the database</span>
+                                        } @else {<span class="pr-space__more">Its disk is for the system. Add SSD storage for your data</span>}
+                                        @if (!space.ssd) {<button type="button" class="pr-space__add" (click)="ssdOn.set(true)"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add SSD storage</button>}
                                         @if (space.s3) {
                                             <span class="pr-space__key pr-space__key--s3">{{ amount(space.s3) }} of S3 storage</span>
                                         } @else {<button type="button" class="pr-space__add" (click)="s3On.set(true)"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add S3 storage</button>}
@@ -696,6 +742,7 @@
                         <summary>What is in the bill <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
                         <dl class="pr-lines">
                             <div><dt>Server {{ billPlan().name }}: {{ billPlan().vcpu }} {{ billPlan().cores }} vCPU, {{ billPlan().memory }} GB of memory</dt><dd><b>{{ '$' + billPlan().server.toFixed(2) }}</b></dd></div>
+                            @if (billPlan().ssd) {<div><dt>{{ billPlan().ssd }} GB of SSD storage for the database</dt><dd><b>{{ '$' + billPlan().oursSsd.toFixed(2) }}</b></dd></div>}
                             <div><dt>{{ app.files }} GB of S3 storage for the files</dt><dd><b>{{ '$' + oursS3().toFixed(2) }}</b></dd></div>
                             @if (projects() > 1) {<div><dt>{{ projects() - 1 }} more {{ projects() === 2 ? 'project' : 'projects' }}, on the same server</dt><dd><b class="is-zero">$0</b></dd></div>}
                             <div><dt>{{ downloads() }} TB of downloads from S3 storage</dt><dd><b>{{ '$' + oursDownloads().toFixed(2) }}</b></dd></div>
@@ -752,7 +799,7 @@
             <div class="pr-bills__small">
                 <p><b>How we compare.</b> The nearest size which is not smaller in {{ match() === 'memory' ? 'memory' : 'vCPU' }}, and dedicated cores only next to dedicated cores. Every number which still differs is shown, and a price below ours is orange in the table.
                     Supabase does not publish how many vCPU its shared sizes have. Appwrite calls its cores reserved: we count them as dedicated ones. Its docs say that its Pro plan has servers up to 4 vCPU and 8 GB: for a bigger one, we count the server without the plan.</p>
-                <p>Their server holds the database only. Ours runs the database, your code and your websites, so they share its memory. We counted their downloads at the lowest price, and nothing for users, functions or logs.</p>
+                <p>Their server holds the database only. Ours runs the database, your code and your websites, so they share its memory. Where the disk of our server has no room for the database, SSD storage for it is in our bill. We counted their downloads at the lowest price, and nothing for users, functions or logs.</p>
                 <p>Read on {{ pricesRead }}: @for (one of sources; track one.url; let last = $last) {<a [href]="one.url" target="_blank" rel="noopener">{{ one.name }}<span class="visually-hidden">, in a new tab</span></a>{{ last ? '' : ' · ' }}}</p>
             </div>
         </div>

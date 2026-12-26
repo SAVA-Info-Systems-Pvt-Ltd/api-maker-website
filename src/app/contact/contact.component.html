@@ -168,6 +168,21 @@
                         <li><span>3</span><p><strong>We show API Maker</strong> on your use case in a demo.</p></li>
                     </ol>
                 </div>
+
+                <!-- Who looks at a complaint : src/app/shared/company.ts -->
+                <div class="ct-office ct-complaints" id="grievance">
+                    <div class="ct-office__head">
+                        <span class="ct-office__icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+                        <div>
+                            <h2>Complaints</h2>
+                            <p>Please write to us first. If that did not help, our grievance officer looks at it. We confirm a complaint within 48 hours,
+                                and settle it within one month.</p>
+                        </div>
+                    </div>
+                    <p class="ct-complaints__who"><strong>{{ officer.name }}</strong> {{ officer.role }}, SAVA Info Systems Private Limited</p>
+                    <a class="ct-office__link" [href]="officerCall"><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ officer.phone }}</a>
+                    <a class="ct-office__link" [href]="'mailto:' + officer.email"><i class="fa-regular fa-envelope" aria-hidden="true"></i> {{ officer.email }}</a>
+                </div>
             </aside>
         </div>
     </div>

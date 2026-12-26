@@ -737,9 +737,9 @@ function sitePages(data: ReturnType<typeof load>): SitePage[] {
         { title: 'Platform tree', path: '/platform-tree', group: 'Pages', text: 'The structure of the generated REST APIs', icon: 'fa-folder-tree', words: 'urls endpoints paths api tree' },
         { title: 'FAQ', path: '/faq', group: 'Pages', text: 'Common questions', icon: 'fa-circle-question', words: 'questions answers help' },
         { title: 'About', path: '/about', group: 'Pages', text: 'Who makes API Maker', icon: 'fa-circle-info', words: 'company team sava' },
-        { title: 'Contact', path: '/contact', group: 'Pages', text: 'Write to the team', icon: 'fa-envelope', words: 'email support sales demo' },
+        { title: 'Contact', path: '/contact', group: 'Pages', text: 'Write to the team', icon: 'fa-envelope', words: 'email support sales demo complaint grievance officer' },
         { title: 'Privacy policy', path: '/privacy-policy', group: 'Pages', text: 'What is collected, and why', icon: 'fa-user-lock', words: 'privacy data cookies' },
-        { title: 'Terms', path: '/terms', group: 'Pages', text: 'The terms of use', icon: 'fa-file-lines', words: 'terms conditions legal' },
+        { title: 'Terms', path: '/terms', group: 'Pages', text: 'The terms of use', icon: 'fa-file-lines', words: 'terms conditions legal refund money back cancel' },
     ];
     for (const category of data.categories) {
         for (const feature of data.features.filter(item => item.category === category.id)) {

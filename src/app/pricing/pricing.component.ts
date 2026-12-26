@@ -9,10 +9,10 @@ import { TOPIC_LOGOS } from '../topic-pages/topic-logos';
 import {
     ACCOUNT_EXAMPLES, ACCOUNT_NAMES, ACCOUNT_PARTS, ADMIN_ACCOUNT, ATLAS, CLOUD_URL, COMPARE_SELF,
     ENTERPRISE_LOGOS, ENTERPRISE_POINTS, ENTERPRISE_PRICE, MARKETPLACE_BENEFITS, MARKETPLACE_LIST, OPEN_SOURCE_LOGOS, OPEN_SOURCE_POINTS, PRICING_FAQS, PRICING_IS_PREVIEW, PLANS, PLAN_SERVERS, SERVICE_NAMES,
-    CUSTOM_POINTS, S3_STORAGE, WAYS, VPS_KINDS, boardOf, coresOf,
-    enterpriseMonthly, planPrice, planPriceIn, s3PriceOf, spaceOf, usd,
+    CUSTOM_POINTS, HELP_OF_ROW, S3_STORAGE, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, coresOf,
+    enterpriseMonthly, planPrice, planPriceIn, s3PriceOf, spaceOf, ssdPriceOf, storageHelpOf, usd,
 } from './pricing.content';
-import type { CompareCell, Logo, VpsKind, WayId } from './pricing.content';
+import type { CompareCell, Logo, StorageHelpId, VpsKind, WayId } from './pricing.content';
 import { MAP_RATIO, REGIONS, nearest, place, s3CityOf } from './pricing-regions';
 import type { Region } from './pricing-regions';
 import { RegionDialogComponent } from './region-dialog/region-dialog.component';
@@ -84,7 +84,7 @@ export class PricingComponent {
     // The kind of the servers of the Cloud, and where they are : every price of a plan follows them
     readonly kinds = VPS_KINDS;
     readonly kind = signal<VpsKind>('balanced');
-    readonly board = computed(() => boardOf(this.kind(), this.region().zone, this.s3Gb()));
+    readonly board = computed(() => boardOf(this.kind(), this.region().zone, this.ssdGb(), this.s3Gb()));
     readonly plans = computed(() => this.board().cards);
     readonly mostSpace = computed(() => Math.max(...this.plans().map(plan => plan.space?.total ?? 0)));
     readonly kindText = computed(() => VPS_KINDS.find(one => one.id === this.kind())!.text);
@@ -92,6 +92,12 @@ export class PricingComponent {
     readonly picked = signal<Region>(REGIONS[0]);
     // High Compute is not in every city : the nearest one which has it stands in
     readonly region = computed(() => this.kind() !== 'compute' || this.picked().compute ? this.picked() : nearest(this.picked(), one => one.compute));
+    // SSD storage, an option : for one server, in its city
+    readonly ssd = SSD_STORAGE;
+    readonly ssdOn = signal(false);
+    readonly ssdAt = signal(1);
+    readonly ssdGb = computed(() => this.ssdOn() ? SSD_STORAGE.sizes[this.ssdAt()] : 0);
+    readonly ssdPrice = computed(() => ssdPriceOf(this.ssdGb(), this.region().zone));
     // S3 storage, an option : in the city of the servers, or in the one which stands in (s3CityOf)
     readonly s3 = S3_STORAGE;
     readonly s3On = signal(false);
@@ -114,7 +120,7 @@ export class PricingComponent {
     readonly pricesRead = PRICES_READ;
     readonly sources = [...SUPABASE.sources, ...APPWRITE.sources];
     readonly billPlans = computed(() => this.fitting().filter(plan => plan.kind === this.kind()));
-    readonly billAt = signal(0);
+    readonly billAt = signal(1);
     readonly billPlan = computed(() => this.billPlans()[this.billAt()] ?? this.billPlans()[0]);
     readonly projects = signal(1);
     readonly downloads = signal(1);
@@ -130,12 +136,15 @@ export class PricingComponent {
     readonly oursS3 = computed(() => s3PriceOf(EXAMPLE_APP.files, this.s3City().zone));
     // Its downloads are those files, so all of them are priced
     readonly oursDownloads = computed(() => this.downloads() * this.s3DownloadPrice());
-    // The plans with room for the database of the app, each with its bill and the two others
+    // The plans with a server of its own, each with its bill and the two others. Where the disk has no room for the database of the app, it has SSD storage
     private readonly fitting = computed(() => VPS_KINDS.flatMap(({ id: kind }) => PLANS[kind])
-        .filter(plan => (spaceOf(plan.id)?.disk ?? 0) >= EXAMPLE_APP.database)
+        .filter(plan => PLAN_SERVERS[plan.id])
         .map(({ id, name }) => {
             const has = PLAN_SERVERS[id];
-            return { id, name, ...has, cores: coresOf(has.kind), server: this.planPriceHere(id), total: this.planPriceHere(id) + this.oursS3() + this.oursDownloads() };
+            const ssd = spaceOf(id)!.disk < EXAMPLE_APP.database ? EXAMPLE_APP.database : 0;
+            const oursSsd = ssdPriceOf(ssd, this.region().zone);
+            const server = this.planPriceHere(id);
+            return { id, name, ...has, disk: has.disk + ssd, ssd, oursSsd, cores: coresOf(has.kind), server, total: server + oursSsd + this.oursS3() + this.oursDownloads() };
         }));
     readonly compared = computed(() => this.fitting().map(plan => ({
         plan,
@@ -164,6 +173,9 @@ export class PricingComponent {
     readonly accountNames = ACCOUNT_NAMES;
     // Where the help on admin accounts opens, in px of the page : under the icon which was pressed, or above it where there is no room
     readonly helpAt = signal({ left: 0, top: 0, tip: 0, above: false });
+    readonly helpOn = signal<StorageHelpId>('ssd');
+    readonly storageHelp = computed(() => storageHelpOf(this.helpOn(), this.region().zone, this.s3City().zone));
+    readonly helpOfRow = HELP_OF_ROW;
     readonly faqs = PRICING_FAQS;
     readonly usd = usd;
 
@@ -250,7 +262,7 @@ export class PricingComponent {
     // The table of the comparison, as it is on the page, for a spreadsheet
     saveCsv(): void {
         const rows = this.compared().flatMap(({ plan, bills }) => [
-            { name: `API Maker Cloud ${plan.name}`, server: plan.name, vcpu: plan.vcpu as number | null, cores: plan.cores as string, memory: plan.memory, disk: plan.disk, price: plan.server, total: plan.total, note: '', url: SITE_URL },
+            { name: `API Maker Cloud ${plan.name}`, server: plan.name, vcpu: plan.vcpu as number | null, cores: plan.cores as string, memory: plan.memory, disk: plan.disk, price: plan.server, total: plan.total, note: plan.ssd ? `With ${plan.ssd} GB of SSD storage for the database` : '', url: SITE_URL },
             ...bills.map(bill => ({
                 name: bill.name, server: bill.server, vcpu: bill.size.vcpu, cores: bill.cores, memory: bill.size.memory, disk: Math.max(bill.size.disk, EXAMPLE_APP.database),
                 price: bill.size.price, total: bill.total, note: bill.onRequest ? 'Without the price of the plan, which is on request' : '', url: bill.sources.map(one => one.url).join(' '),
@@ -293,14 +305,20 @@ export class PricingComponent {
     }
 
     // Runs before the browser opens the help (popovertarget)
-    placeHelp(event: Event): void {
+    placeHelp(event: Event, most = 360, height = 400): void {
         const icon = (event.currentTarget as HTMLElement).getBoundingClientRect();
         const page = document.documentElement.clientWidth;
-        const width = Math.min(360, page - 24); // .pr-help
+        const width = Math.min(most, page - 24); // .pr-help
         const middle = icon.left + icon.width / 2;
         const left = Math.max(12, Math.min(middle - width / 2, page - width - 12));
-        const above = icon.bottom + 400 > window.innerHeight && icon.top > 480; // its height, and the bar of the site
+        const above = icon.bottom + height > window.innerHeight && icon.top > height + 80; // the bar of the site
         this.helpAt.set({ left: left + window.scrollX, top: (above ? icon.top - 10 : icon.bottom + 10) + window.scrollY, tip: middle - left, above });
+    }
+
+    // One panel explains the SSD storage, the S3 storage and the backups
+    explain(event: Event, id: StorageHelpId): void {
+        this.helpOn.set(id);
+        this.placeHelp(event, 440, id === 'backups' ? 640 : 520);
     }
 
     toTop(): void {

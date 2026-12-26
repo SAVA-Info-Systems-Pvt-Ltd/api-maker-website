@@ -129,6 +129,9 @@
 }
 
 // ── Dark theme ─────────────────────────────────────────────────
+// The blue of the links of the site is too dark on a dark card
+:host-context([data-theme='dark']) .prv-card__body a { color: #60a5fa; }
+
 [data-theme="dark"] {
     .prv-card {
         &--intro {

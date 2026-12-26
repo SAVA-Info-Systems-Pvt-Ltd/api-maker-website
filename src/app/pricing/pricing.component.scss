@@ -261,7 +261,7 @@
 }
 
 .pr-slide,
-.pr-s3__size {
+.pr-extra__size {
     input {
         --track: linear-gradient(to right, var(--fo-accent-2) var(--fill, 0%), var(--fo-border) var(--fill, 0%));
         grid-column: 1 / -1;
@@ -1067,6 +1067,7 @@
     overflow: visible;
 
     &:popover-open { display: block; }
+    &--about { width: min(440px, calc(100vw - 24px)); }
     &.is-above { transform: translateY(-100%); }
 
     &__box {
@@ -1118,6 +1119,45 @@
         .is-more i,
         .is-more small { color: var(--fo-code); font-weight: 700; }
     }
+
+    // Of the storage and the backups : where things are, and an example
+    &__places {
+        display: grid;
+        gap: 0.55rem;
+        margin: 0 0 0.8rem;
+        padding: 0;
+        font-size: 0.88rem;
+        line-height: 1.45;
+        list-style: none;
+
+        li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); column-gap: 0.55rem; }
+        i { margin-top: 0.2rem; color: var(--fo-accent-2); text-align: center; }
+        b { display: block; color: var(--fo-text); font-weight: 700; }
+        .is-missing i { color: var(--fo-code); }
+    }
+
+    &__example {
+        margin-bottom: 0.8rem;
+        padding: 0.7rem 0.85rem;
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--fo-accent-2) 9%, var(--fo-surface));
+        font-size: 0.86rem;
+        line-height: 1.45;
+
+        b { color: var(--fo-text); font-weight: 700; }
+        ol { display: grid; gap: 0.35rem; margin: 0.4rem 0 0; padding-left: 1.1rem; }
+        li::marker { color: var(--fo-text-3); }
+    }
+
+    & &__watch {
+        display: grid;
+        grid-template-columns: 1.3rem minmax(0, 1fr);
+        column-gap: 0.55rem;
+        margin: 0;
+        font-size: 0.86rem;
+
+        i { margin-top: 0.2rem; color: var(--fo-text-3); text-align: center; }
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1155,7 +1195,7 @@
     &--part { background: color-mix(in srgb, var(--fo-text-3) 8%, var(--fo-surface)); }
 }
 
-// The space of a plan : its disk, then its S3 storage
+// The space of a plan : its disk or SSD storage, then its S3 storage
 .pr-space {
     display: flex;
     height: 10px;
@@ -1177,7 +1217,7 @@
     &__more { margin-top: 0.3rem; color: var(--fo-text-3); }
 
     &__add {
-        margin: 0.3rem 0 0;
+        margin: 0.3rem 0.4rem 0 0;
         padding: 0.25rem 0.8rem;
         border: 1px dashed var(--fo-accent-2);
         border-radius: 999px;
@@ -1239,10 +1279,10 @@
     &--small button { min-height: 38px; padding: 0.25rem 1.2rem; font-size: 0.94rem; }
 }
 
-// The city, and S3 storage
+// The city, and the options : SSD storage and S3 storage
 .pr-options { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 0.7rem; }
 
-.pr-s3 {
+.pr-extra {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1283,7 +1323,7 @@
         strong { color: var(--fo-text); font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     }
 
-    // What may go in and out of it, on a line of its own
+    // What it holds, or what goes in and out of it, on a line of its own
     &__net {
         display: flex;
         flex: none;
@@ -1987,7 +2027,7 @@
     .pr-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pr-options { width: 100%; }
     .pr-options > * { width: 100%; }
-    .pr-s3__size { width: 100%; padding-bottom: 0.3rem; }
+    .pr-extra__size { width: 100%; padding-bottom: 0.3rem; }
     .pr-region { gap: 0.6rem; }
     .pr-region__go { margin-left: auto; padding-inline: 0.7rem; }
     .pr-region__go i { display: none; }

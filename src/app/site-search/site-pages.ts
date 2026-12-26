@@ -113,7 +113,7 @@ export const SITE_PAGES: SitePage[] = [
         "group": "Pages",
         "text": "Write to the team",
         "icon": "fa-envelope",
-        "words": "email support sales demo"
+        "words": "email support sales demo complaint grievance officer"
     },
     {
         "title": "Privacy policy",
@@ -129,7 +129,7 @@ export const SITE_PAGES: SitePage[] = [
         "group": "Pages",
         "text": "The terms of use",
         "icon": "fa-file-lines",
-        "words": "terms conditions legal"
+        "words": "terms conditions legal refund money back cancel"
     },
     {
         "title": "APIs Security Report & Actions",

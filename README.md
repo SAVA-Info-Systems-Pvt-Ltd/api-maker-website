@@ -343,6 +343,7 @@ of Bootstrap and Font Awesome, so a new class works at once.
 | `pnpm run generate-llms` | Writes `public/llms.txt`, `public/llms-full.txt` and the list the site search reads, from the pages themselves. |
 | `pnpm run purge-css` | Writes the trimmed Bootstrap and Font Awesome stylesheets to `src/vendor/purged/` (not in git). |
 | `pnpm run enterprise-door` | Checks the links of the built pages against the rules of `src/app/shared/editions.ts`. |
+| `pnpm run policies` | Checks that the built pages say when money goes back, and name the grievance officer of `src/app/shared/company.ts`. |
 | `pnpm run markdown-twins` | Writes the Markdown copy of each built page. |
 | `pnpm run precompress` | Writes `.br` and `.gz` copies of the built text files. It is not part of `build`: use it only with a web server that serves precompressed files correctly. |
 | `pnpm run indexnow` | Lists the pages that changed (add `-- --send` to send them to the IndexNow search engines). Run it after a deploy. |
@@ -367,9 +368,10 @@ pnpm exec ng build --configuration production --output-path /tmp/api-maker-websi
    of the Angular SSR builder).
 4. `purge-css --check`: stops the build if a class was added after step 2 and its rule was purged.
 5. `enterprise-door`: checks which page links to which page.
-6. `prerendered-html` (`build-work/html.ts`): last changes to the prerendered pages.
-7. `generate-sitemap` and `sitemap-add-assets`: write `sitemap.xml` with the dates of the last change of each page.
-8. `markdown-twins`: writes the Markdown copy of each page.
+6. `policies`: checks what `/terms`, `/contact` and `/privacy-policy` have to say about refunds and complaints.
+7. `prerendered-html` (`build-work/html.ts`): last changes to the prerendered pages.
+8. `generate-sitemap` and `sitemap-add-assets`: write `sitemap.xml` with the dates of the last change of each page.
+9. `markdown-twins`: writes the Markdown copy of each page.
 
 The result is a folder of static files. Put it behind any web server.
 
@@ -381,7 +383,8 @@ src/app/            The pages: one folder per section (home, features, architect
 src/app/topic-pages/
                     The pages of the move from Supabase, the comparisons, the REST API of each database,
                     the guides, the open source page and the install options
-src/app/shared/     Code and data shared by many pages; editions.ts says which pages exist for which edition
+src/app/shared/     Code and data shared by many pages; editions.ts says which pages exist for which edition,
+                    company.ts who the grievance officer is
 src/markdowns/      Long texts written in Markdown
 src/vendor/         Bootstrap and Font Awesome (the notice of each stays at the head of its file)
 public/             Copied as they are to the root of the site: robots.txt, llms.txt, sitemaps, assets/, v4/install.sh
@@ -399,8 +402,8 @@ server.ts           Entry of the Angular SSR builder
 ## Tests
 
 The Angular app has no unit tests. A change is checked by the production build (it fails on a template error, on a
-broken link rule and on a purged class) and by looking at the page in the development server, in the light and the dark
-theme and on a phone width.
+broken link rule, on a purged class and on a policy which lost a sentence) and by looking at the page in the
+development server, in the light and the dark theme and on a phone width.
 
 The installer script has its own tests:
 

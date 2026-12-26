@@ -1,9 +1,13 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, PLATFORM_ID, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FooterComponent } from '../footer/footer.component';
 import { FormsModule, NgForm } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { UserService } from '../user.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { AnalyticsService } from '../shared/analytics.service';
+import { GRIEVANCE_OFFICER } from '../shared/company';
 import { SeoService } from '../shared/seo.service';
 
 type SendState = 'idle' | 'sending' | 'sent' | 'failed';
@@ -22,6 +26,8 @@ export class ContactComponent {
 
     mapUrl: SafeResourceUrl;
     state: SendState = 'idle';
+    readonly officer = GRIEVANCE_OFFICER;
+    readonly officerCall = `tel:${GRIEVANCE_OFFICER.phone.replace(/ /g, '')}`;
 
     // A topic fills the subject, which stays editable
     readonly topics: [string, string][] = [
@@ -64,6 +70,12 @@ export class ContactComponent {
                 mainEntity: { '@id': 'https://apimaker.dev/#contact-person' },
                 about: { '@id': 'https://apimaker.dev/#organization' },
             }],
+        });
+
+        // /contact#grievance, which the policies link : the router does not scroll to a fragment by itself
+        const browser = isPlatformBrowser(inject(PLATFORM_ID));
+        inject(ActivatedRoute).fragment.pipe(takeUntilDestroyed()).subscribe(id => {
+            if (browser && id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' }), 250);
         });
 
         this.mapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
