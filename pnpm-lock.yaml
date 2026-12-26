@@ -48,8 +48,8 @@ importers:
         specifier: 10.9.2
         version: 10.9.2(@types/node@18.18.0)(typescript@5.4.2)
       tslib:
-        specifier: 2.3.0
-        version: 2.3.0
+        specifier: 2.9.1
+        version: 2.9.1
       xml2js:
         specifier: 0.6.2
         version: 0.6.2
@@ -3667,11 +3667,11 @@ packages:
       '@swc/wasm':
         optional: true
 
-  tslib@2.3.0:
-    resolution: {integrity: sha512-N82ooyxVNm6h1riLCoyS9e3fuJ3AMG2zIZs2Gd1ATcSFjSA23Q0fzjjZeh0jbJvWVDZ0cJT8yaNNaaXHzueNjg==}
-
   tslib@2.6.2:
     resolution: {integrity: sha512-AEYxH93jGFPn/a2iVAwW87VuUIkR1FVUKB77NwMF7nBTDkDrrT/Hpt/IrCJ0QXhW27jTBDcf5ZY7w6RiqTMw2Q==}
+
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
   tuf-js@2.2.1:
     resolution: {integrity: sha512-GwIJau9XaA8nLVbUXsN3IlFi7WmQ48gBUrl3FTkkL/XLu/POhBzfmX9hd33FNMX1qAsfl6ozO1iMmW9NC8YniA==}
@@ -4094,7 +4094,7 @@ snapshots:
   '@angular/animations@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))':
     dependencies:
       '@angular/core': 17.3.12(rxjs@7.8.0)(zone.js@0.14.3)
-      tslib: 2.3.0
+      tslib: 2.9.1
 
   '@angular/cli@17.3.11(chokidar@3.6.0)':
     dependencies:
@@ -4125,7 +4125,7 @@ snapshots:
     dependencies:
       '@angular/core': 17.3.12(rxjs@7.8.0)(zone.js@0.14.3)
       rxjs: 7.8.0
-      tslib: 2.3.0
+      tslib: 2.9.1
 
   '@angular/compiler-cli@17.3.12(@angular/compiler@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(typescript@5.4.2)':
     dependencies:
@@ -4136,7 +4136,7 @@ snapshots:
       convert-source-map: 1.9.0
       reflect-metadata: 0.2.2
       semver: 7.8.6
-      tslib: 2.3.0
+      tslib: 2.9.1
       typescript: 5.4.2
       yargs: 17.7.3
     transitivePeerDependencies:
@@ -4144,14 +4144,14 @@ snapshots:
 
   '@angular/compiler@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))':
     dependencies:
-      tslib: 2.3.0
+      tslib: 2.9.1
     optionalDependencies:
       '@angular/core': 17.3.12(rxjs@7.8.0)(zone.js@0.14.3)
 
   '@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)':
     dependencies:
       rxjs: 7.8.0
-      tslib: 2.3.0
+      tslib: 2.9.1
       zone.js: 0.14.3
 
   '@angular/forms@17.3.12(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(@angular/platform-browser@17.3.12(@angular/animations@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(rxjs@7.8.0)':
@@ -4160,7 +4160,7 @@ snapshots:
       '@angular/core': 17.3.12(rxjs@7.8.0)(zone.js@0.14.3)
       '@angular/platform-browser': 17.3.12(@angular/animations@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))
       rxjs: 7.8.0
-      tslib: 2.3.0
+      tslib: 2.9.1
 
   '@angular/platform-browser-dynamic@17.3.12(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/compiler@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(@angular/platform-browser@17.3.12(@angular/animations@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))':
     dependencies:
@@ -4168,13 +4168,13 @@ snapshots:
       '@angular/compiler': 17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))
       '@angular/core': 17.3.12(rxjs@7.8.0)(zone.js@0.14.3)
       '@angular/platform-browser': 17.3.12(@angular/animations@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))
-      tslib: 2.3.0
+      tslib: 2.9.1
 
   '@angular/platform-browser@17.3.12(@angular/animations@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))':
     dependencies:
       '@angular/common': 17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0)
       '@angular/core': 17.3.12(rxjs@7.8.0)(zone.js@0.14.3)
-      tslib: 2.3.0
+      tslib: 2.9.1
     optionalDependencies:
       '@angular/animations': 17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))
 
@@ -4185,7 +4185,7 @@ snapshots:
       '@angular/compiler': 17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))
       '@angular/core': 17.3.12(rxjs@7.8.0)(zone.js@0.14.3)
       '@angular/platform-browser': 17.3.12(@angular/animations@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))
-      tslib: 2.3.0
+      tslib: 2.9.1
       xhr2: 0.2.1
 
   '@angular/router@17.3.12(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(@angular/platform-browser@17.3.12(@angular/animations@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(rxjs@7.8.0)':
@@ -4194,14 +4194,14 @@ snapshots:
       '@angular/core': 17.3.12(rxjs@7.8.0)(zone.js@0.14.3)
       '@angular/platform-browser': 17.3.12(@angular/animations@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3)))(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))
       rxjs: 7.8.0
-      tslib: 2.3.0
+      tslib: 2.9.1
 
   '@angular/ssr@17.3.11(@angular/common@17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0))(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))':
     dependencies:
       '@angular/common': 17.3.12(@angular/core@17.3.12(rxjs@7.8.0)(zone.js@0.14.3))(rxjs@7.8.0)
       '@angular/core': 17.3.12(rxjs@7.8.0)(zone.js@0.14.3)
       critters: 0.0.22
-      tslib: 2.3.0
+      tslib: 2.9.1
 
   '@babel/code-frame@7.29.17':
     dependencies:
@@ -6744,7 +6744,7 @@ snapshots:
     dependencies:
       copy-anything: 2.0.6
       parse-node-version: 1.0.1
-      tslib: 2.3.0
+      tslib: 2.9.1
     optionalDependencies:
       errno: 0.1.8
       graceful-fs: 4.2.12
@@ -7447,11 +7447,11 @@ snapshots:
 
   rxjs@7.8.0:
     dependencies:
-      tslib: 2.3.0
+      tslib: 2.9.1
 
   rxjs@7.8.1:
     dependencies:
-      tslib: 2.3.0
+      tslib: 2.9.1
 
   safe-buffer@5.1.2: {}
 
@@ -7817,9 +7817,9 @@ snapshots:
       v8-compile-cache-lib: 3.0.1
       yn: 3.1.1
 
-  tslib@2.3.0: {}
-
   tslib@2.6.2: {}
+
+  tslib@2.9.1: {}
 
   tuf-js@2.2.1:
     dependencies:
@@ -8113,4 +8113,4 @@ snapshots:
 
   zone.js@0.14.3:
     dependencies:
-      tslib: 2.3.0
+      tslib: 2.9.1
