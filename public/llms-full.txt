@@ -4502,7 +4502,7 @@ Each check ran on Supabase first, then on API Maker, with the same code. Call by
 | Referral campaigns, call by call | 8 passed (recorded) | 8 passed |
 | Studios, projects and documents, call by call | 14 passed (recorded) | 14 passed |
 | The library of pictures, searched by meaning, call by call | 7 passed (recorded) | 7 passed |
-| Every page which uses the backend, opened in a browser : 1,156 requests | 63 pages | 63 pages |
+| Every page which uses the backend, opened in a browser : 1,159 requests | 63 pages | 63 pages |
 | A working day in the browser : draw, upload, answer a form, export, two people in one design | 14 passed | 14 passed |
 | The same pages and the same day, with API Maker's client in the place of supabase-js | Not run | 63 pages, 14 passed |
 
@@ -4606,7 +4606,7 @@ Grida keeps its work in its Supabase project : designs, forms, answers, customer
 2. Supabase answers first. Its Supabase project ran on Supabase's own local stack. The calls Grida makes were sent to it, and its answers recorded in 349 files.
 3. One command. api-maker supabase import moved the project : settings, 88 migrations, policies, functions, buckets. 25 s on a Mac.
 4. Grida's own tests. 674 tests of its database, the proofs its own team runs on every pull request, and its browser tests. Not one line of them changed.
-5. Every page, in a browser. 63 pages of its production build, on Supabase and on API Maker : 1,156 requests. API Maker refused what Supabase refuses, and nothing else.
+5. Every page, in a browser. 63 pages of its production build, on Supabase and on API Maker : 1,159 requests. API Maker refused what Supabase refuses, and nothing else.
 6. What the tests found. Grida reaches corners of Supabase few apps do : relations across 15 schemas, the OpenAPI document of the Data API, upload links for people without an account. What API Maker did not do yet was added, with tests of its own.
 7. A studio with years of work. 160 documents, 2,000 answers with 20,000 fields, 1,500 customers, 2,000 pictures, the same on both sides.
 8. Two equal small machines. Supabase on one, API Maker on the other, 2 vCPUs and 4 GB each, showing the same screens in turns.
