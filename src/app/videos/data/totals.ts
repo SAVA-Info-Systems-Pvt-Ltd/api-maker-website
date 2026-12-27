@@ -2,8 +2,8 @@
 
 // The course : how many videos, how long they are in all (the Short apart), and how many parts it has
 export const VIDEO_TOTALS = {
-    videos: 75,
-    seconds: 29972,
+    videos: 76,
+    seconds: 30082,
     parts: 12
 };
 

@@ -2260,6 +2260,38 @@
         </video:video>
     </url>
     <url>
+        <loc>https://apimaker.dev/videos/grida-on-api-maker</loc>
+        <lastmod>2026-12-27</lastmod>
+        <video:video>
+            <video:thumbnail_loc>https://apimaker.dev/assets/videos/grida-on-api-maker.webp</video:thumbnail_loc>
+            <video:title>Grida with API Maker: Drop-In Replacement for Supabase</video:title>
+            <video:description>Run Grida with API Maker. API Maker is an open source, drop-in replacement for Supabase: it answers the same calls, so Grida, the open source design canvas built on Supabase, runs with 24 import lines changed, or none if it keeps supabase-js. Live cursors, forms, files and the picture search with pgvector all work. One command moves it. 886 checks passed, none failed, and the same ones ran on Supabase first. On two equal small servers (2 vCPUs, 4 GB) API Maker showed up to 10.7× as many screens a second as self-hosted Supabase v0.8.7, and used 489 MB of memory at rest instead of 892 MB. The screens are real pictures of Grida, with a made-up studio. Every step and every number: https://apimaker.dev/supabase-compatible-projects/grida</video:description>
+            <video:player_loc>https://www.youtube.com/embed/idiOc9g_KSI</video:player_loc>
+            <video:duration>110</video:duration>
+            <video:publication_date>2026-12-27T09:58:04+00:00</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:requires_subscription>no</video:requires_subscription>
+            <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
+            <video:live>no</video:live>
+            <video:tag>Grida</video:tag>
+            <video:tag>Grida self hosted</video:tag>
+            <video:tag>Grida Supabase</video:tag>
+            <video:tag>open source design tool</video:tag>
+            <video:tag>open source canvas</video:tag>
+            <video:tag>open source form builder</video:tag>
+            <video:tag>Supabase alternative</video:tag>
+            <video:tag>Supabase replacement</video:tag>
+            <video:tag>drop-in replacement for Supabase</video:tag>
+            <video:tag>open source Supabase alternative</video:tag>
+            <video:tag>self-hosted Supabase</video:tag>
+            <video:tag>migrate from Supabase</video:tag>
+            <video:tag>supabase-js</video:tag>
+            <video:tag>Supabase Realtime</video:tag>
+            <video:tag>pgvector</video:tag>
+            <video:tag>Supabase compatible</video:tag>
+        </video:video>
+    </url>
+    <url>
         <loc>https://apimaker.dev/videos/midday-on-api-maker</loc>
         <lastmod>2026-12-21</lastmod>
         <video:video>

@@ -496,6 +496,34 @@ export const SITE_PAGES: SitePage[] = [
         "icon": "fa-right-left"
     },
     {
+        "title": "Supabase Compatible Projects With API Maker",
+        "path": "/supabase-compatible-projects",
+        "group": "Supabase alternative",
+        "text": "Open source apps built on Supabase, running on API Maker with their own code : their own tests passed, their calls to Supabase checked, both measured.",
+        "icon": "fa-plug"
+    },
+    {
+        "title": "Grida, a Supabase compatible project with API Maker",
+        "path": "/supabase-compatible-projects/grida",
+        "group": "Supabase alternative",
+        "text": "Grida, the open source design canvas, runs on API Maker in place of Supabase with 24 import lines changed. 886 tests pass, 403 MB less memory.",
+        "icon": "fa-plug"
+    },
+    {
+        "title": "Atomic CRM, a Supabase compatible project with API Maker",
+        "path": "/supabase-compatible-projects/atomic-crm",
+        "group": "Supabase alternative",
+        "text": "Atomic CRM, the open source React CRM, runs on API Maker in place of Supabase with 2 import lines changed. 665 tests pass, 185 MB less memory.",
+        "icon": "fa-plug"
+    },
+    {
+        "title": "Midday, a Supabase compatible project with API Maker",
+        "path": "/supabase-compatible-projects/midday",
+        "group": "Supabase alternative",
+        "text": "Midday, the open source finance app built on Supabase, runs on API Maker with 1 line changed : 1,389 tests pass, every call is faster, 501 MB less memory.",
+        "icon": "fa-plug"
+    },
+    {
         "title": "Compare API Maker",
         "path": "/compare",
         "group": "Compare",
@@ -1113,7 +1141,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "API Maker v4: the complete course",
         "path": "/videos/playlists/complete-course",
         "group": "Videos",
-        "text": "75 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you…",
+        "text": "76 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you…",
         "icon": "fa-list-ul",
         "words": "playlist course videos"
     },
@@ -1804,6 +1832,14 @@ export const SITE_PAGES: SitePage[] = [
         "text": "Supabase compatible · 1:54",
         "icon": "fa-circle-play",
         "words": "video Run Atomic CRM with API Maker. API Maker is an open source, drop-in replacement for Supabase: it answers the same calls, so Atomic CRM, the open source CRM built on Supabase, runs with 2 import lines changed, or none if it keeps…"
+    },
+    {
+        "title": "Grida with API Maker: Drop-In Replacement for Supabase",
+        "path": "/videos/grida-on-api-maker",
+        "group": "Videos",
+        "text": "Supabase compatible · 1:50",
+        "icon": "fa-circle-play",
+        "words": "video Run Grida with API Maker. API Maker is an open source, drop-in replacement for Supabase: it answers the same calls, so Grida, the open source design canvas built on Supabase, runs with 24 import lines changed, or none if it keeps…"
     },
     {
         "title": "Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster",

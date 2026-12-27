@@ -140,6 +140,7 @@ const SLUGS: Record<string, string> = {
     '90_vs_directus': 'api-maker-vs-directus',
     '1_midday_on_api_maker': 'midday-on-api-maker',
     '1_atomic_crm_on_api_maker': 'atomic-crm-on-api-maker',
+    '1_grida_on_api_maker': 'grida-on-api-maker',
     '48_ssr_first_steps': 'ssr-first-steps',
     '49_ssr_data_forms_auth': 'ssr-data-forms-and-sign-in',
     '50_ssr_cache_seo_live': 'ssr-cache-and-seo',
@@ -247,6 +248,7 @@ const LABELS: Record<string, string> = {
     '60_cloud_run_day_two': 'Day two',
     '1_midday_on_api_maker': 'Supabase compatible',
     '1_atomic_crm_on_api_maker': 'Supabase compatible',
+    '1_grida_on_api_maker': 'Supabase compatible',
 };
 
 // The page of this website about the topic of a video : a feature (its name comes from features.ts) or another page. A feature of
@@ -334,6 +336,7 @@ const SITE_PAGES: Record<string, string | { path: string; label: string }> = {
     '90_vs_directus': { path: '/compare/directus', label: 'API Maker vs Directus' },
     '1_midday_on_api_maker': { path: '/supabase-compatible-projects/midday', label: 'Midday on API Maker' },
     '1_atomic_crm_on_api_maker': { path: '/supabase-compatible-projects/atomic-crm', label: 'Atomic CRM on API Maker' },
+    '1_grida_on_api_maker': { path: '/supabase-compatible-projects/grida', label: 'Grida on API Maker' },
 };
 
 // A video in no playlist of YouTube which is not a lesson for the start (a story told for YouTube) : its part of the course on
@@ -341,6 +344,7 @@ const SITE_PAGES: Record<string, string | { path: string; label: string }> = {
 const SITE_PARTS: Record<string, { playlist: string; after: string }> = {
     '1_midday_on_api_maker': { playlist: 'performance', after: '90_vs_directus' },
     '1_atomic_crm_on_api_maker': { playlist: 'performance', after: '1_midday_on_api_maker' },
+    '1_grida_on_api_maker': { playlist: 'performance', after: '1_atomic_crm_on_api_maker' },
 };
 
 // The page of the docs of a video, where its src/youtube.ts names a page which says less about it

@@ -252,6 +252,7 @@ You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.o
 
 ## Read next
 
+- [Grida](https://apimaker.dev/supabase-compatible-projects/grida): An open source design canvas, on API Maker with 24 import lines changed.
 - [Midday](https://apimaker.dev/supabase-compatible-projects/midday): A finance app for freelancers, on API Maker with 1 line changed.
 - [The move, step by step](https://apimaker.dev/supabase-alternative/migrate): One command moves a Supabase project, and one brings it back.
 - [Edge Functions](https://apimaker.dev/supabase-alternative/edge-functions): The functions of a Supabase project, run as they are.

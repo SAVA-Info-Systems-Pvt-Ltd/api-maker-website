@@ -54,11 +54,12 @@ export function duel(icon: string, label: string, unit: string, better: 'more' |
     };
 }
 
-// The parts of a side at rest ; engineMb : what API Maker itself held, a process and no container, with what it answers
-export const blockSide = (name: string, side: RestOfRun, engineMb = 0, role = ''): TopicBlockSide => {
+// The parts of a side at rest ; engineMb : what API Maker itself held, a process and no container, with what it answers ;
+// postgres : the version of the database, where it is not the one of PARTS
+export const blockSide = (name: string, side: RestOfRun, engineMb = 0, role = '', postgres?: string): TopicBlockSide => {
     const parts = side.rest.containers.map(container => {
         const part = partOf(container.name);
-        return { name: part.name, role: part.role, tone: part.tone, mb: Math.round(toMb(container.memory)) };
+        return { name: postgres && part.role === 'database' ? postgres : part.name, role: part.role, tone: part.tone, mb: Math.round(toMb(container.memory)) };
     });
     if (engineMb) parts.unshift({ name: 'API Maker', role, tone: 0, mb: Math.round(engineMb) });
     parts.sort((a, b) => (a.tone === 0 ? -1 : b.tone === 0 ? 1 : b.mb - a.mb));

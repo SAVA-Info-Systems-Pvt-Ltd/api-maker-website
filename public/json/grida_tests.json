@@ -1,0 +1,242 @@
+{
+  "name": "Grida on API Maker and on Supabase : tests passed",
+  "page": "https://apimaker.dev/supabase-compatible-projects/grida",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "grida": {
+    "repository": "https://github.com/gridaco/grida",
+    "commit": "acf2f0e7ad13398fdc43dca47d7bff0f0b4598f8",
+    "license": "Apache-2.0"
+  },
+  "date": "2026-12-27",
+  "codeChanged": {
+    "withSupabaseJs": 0,
+    "withApiMakerClient": {
+      "files": 24,
+      "lines": 24,
+      "dependencyLines": 4,
+      "testLines": 2
+    }
+  },
+  "import": {
+    "seconds": 25,
+    "working": 2187,
+    "of": 2187,
+    "migrations": 88
+  },
+  "suites": [
+    {
+      "system": "API Maker",
+      "suite": "Grida's own database tests (pgTAP)",
+      "passed": 674,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Grida's own proofs : Forms API, OAuth sign-in, command line (steps)",
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Grida's own browser tests (Playwright)",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 2
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : A Supabase project connected to a form",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Accounts and sign-in",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Customers and their tags",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Files",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Forms and their answers",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Live updates",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Referral campaigns",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : Studios, projects and documents",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Calls to Supabase, recorded answers : The library of pictures, searched by meaning",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Pages opened in a browser",
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "A working day in the browser",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Grida's own database tests (pgTAP)",
+      "passed": 674,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Grida's own proofs : Forms API, OAuth sign-in, command line (steps)",
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Grida's own browser tests (Playwright)",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 2
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : A Supabase project connected to a form",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Accounts and sign-in",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Customers and their tags",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Files",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Forms and their answers",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Live updates",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Referral campaigns",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : Studios, projects and documents",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Calls to Supabase, recorded answers : The library of pictures, searched by meaning",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Pages opened in a browser",
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "A working day in the browser",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Pages opened in a browser, with API Maker's client in the place of supabase-js",
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "A working day in the browser, with API Maker's client in the place of supabase-js",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  ]
+}

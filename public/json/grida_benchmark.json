@@ -1,0 +1,673 @@
+{
+  "name": "Grida on API Maker and on Supabase : screens a second, requests a second, latency, live cursors and memory",
+  "page": "https://apimaker.dev/supabase-compatible-projects/grida",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "grida": {
+    "repository": "https://github.com/gridaco/grida",
+    "commit": "acf2f0e7ad13398fdc43dca47d7bff0f0b4598f8",
+    "license": "Apache-2.0"
+  },
+  "date": "2026-12-27",
+  "machine": {
+    "vcpus": 2,
+    "memoryMb": 4096,
+    "os": "Ubuntu 24.04.5 LTS",
+    "hypervisor": "QEMU with Apple Hypervisor.framework (HVF)"
+  },
+  "settings": {
+    "secondsPerRound": 15,
+    "rounds": 3,
+    "warmupSeconds": 5,
+    "tool": "autocannon",
+    "postgrestPool": 10
+  },
+  "rows": {
+    "public.document": 160,
+    "public.customer": 1500,
+    "grida_forms.form": 60,
+    "grida_forms.response": 2000,
+    "grida_forms.response_field": 20000,
+    "grida_canvas.canvas_document": 96,
+    "grida_library.object": 2000,
+    "grida_library.object_embedding": 2000,
+    "grida_west_referral.referrer": 400,
+    "grida_west_referral.invitation": 1000,
+    "storage.objects": 2402,
+    "auth.users": 8
+  },
+  "versions": {
+    "apiMaker": "api_maker_be 4.8.1",
+    "supabase": "self-hosted/v0.8.7 : envoy v1.39.6, gotrue v2.200.0, imgproxy v4.0.25, postgres 15.8.1.085, postgrest v14.18, realtime v2.190.20, storage-api v1.112.8"
+  },
+  "calls": [
+    {
+      "system": "API Maker",
+      "call": "screen-workspace",
+      "description": "The workspace : 160 documents, a week of numbers",
+      "requestsPerScreen": 9,
+      "connections": 50,
+      "screensPerSecond": 28.8,
+      "requestsPerSecond": 258.9,
+      "p50Ms": 173,
+      "p99Ms": 424,
+      "cpuBusyPercent": 100.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        259.2,
+        258.9,
+        256.1
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-form",
+      "description": "A form in the editor",
+      "requestsPerScreen": 18,
+      "connections": 50,
+      "screensPerSecond": 38.7,
+      "requestsPerSecond": 696.7,
+      "p50Ms": 45,
+      "p99Ms": 329,
+      "cpuBusyPercent": 100.1,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        700.5,
+        696.7,
+        665.5
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-answers",
+      "description": "The answers of a form, 100 of 2,000",
+      "requestsPerScreen": 21,
+      "connections": 50,
+      "screensPerSecond": 16.9,
+      "requestsPerSecond": 354.8,
+      "p50Ms": 105,
+      "p99Ms": 561,
+      "cpuBusyPercent": 100.1,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        357.6,
+        354.8,
+        336.1
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-customers",
+      "description": "The customers, 100 of 1,500",
+      "requestsPerScreen": 9,
+      "connections": 50,
+      "screensPerSecond": 9.2,
+      "requestsPerSecond": 83,
+      "p50Ms": 543,
+      "p99Ms": 1197,
+      "cpuBusyPercent": 100.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        83.9,
+        83,
+        82.5
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-design",
+      "description": "A design on the canvas",
+      "requestsPerScreen": 14,
+      "connections": 50,
+      "screensPerSecond": 38.3,
+      "requestsPerSecond": 536.1,
+      "p50Ms": 56,
+      "p99Ms": 430,
+      "cpuBusyPercent": 100.2,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        544.8,
+        536.1,
+        529.7
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-files",
+      "description": "A drive of files",
+      "requestsPerScreen": 43,
+      "connections": 50,
+      "screensPerSecond": 33.5,
+      "requestsPerSecond": 1442.3,
+      "p50Ms": 18,
+      "p99Ms": 313,
+      "cpuBusyPercent": 100.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1452.1,
+        1442.3,
+        1420.5
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-campaign",
+      "description": "A referral campaign, its 400 people",
+      "requestsPerScreen": 10,
+      "connections": 50,
+      "screensPerSecond": 18.2,
+      "requestsPerSecond": 182.1,
+      "p50Ms": 251,
+      "p99Ms": 530,
+      "cpuBusyPercent": 100.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        183,
+        182.1,
+        176.7
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-library",
+      "description": "The library, 60 of 2,000 pictures",
+      "requestsPerScreen": 44,
+      "connections": 50,
+      "screensPerSecond": 198.3,
+      "requestsPerSecond": 8726.7,
+      "p50Ms": 5,
+      "p99Ms": 11,
+      "cpuBusyPercent": 97.7,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        8766.1,
+        8726.7,
+        8123.9
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "screen-picture",
+      "description": "One picture, and the ones like it",
+      "requestsPerScreen": 14,
+      "connections": 50,
+      "screensPerSecond": 97,
+      "requestsPerSecond": 1357.9,
+      "p50Ms": 32,
+      "p99Ms": 97,
+      "cpuBusyPercent": 99.9,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1374.9,
+        1357.9,
+        1295.7
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "visitor-answers",
+      "description": "A visitor sends a form (15 requests of Grida's Forms API)",
+      "requestsPerScreen": 15,
+      "connections": 10,
+      "screensPerSecond": 390.5,
+      "requestsPerSecond": 5856.9,
+      "p50Ms": 0,
+      "p99Ms": 9,
+      "cpuBusyPercent": 89.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        5952.4,
+        5856.9,
+        5721.7
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "library-search",
+      "description": "A search of the library by meaning (pgvector, 1,536 numbers)",
+      "requestsPerScreen": null,
+      "connections": 20,
+      "screensPerSecond": null,
+      "requestsPerSecond": 417.8,
+      "p50Ms": 46,
+      "p99Ms": 68,
+      "cpuBusyPercent": 100,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        421.6,
+        417.8,
+        411.4
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "design-save",
+      "description": "The canvas saves a design (as it does after each change)",
+      "requestsPerScreen": null,
+      "connections": 20,
+      "screensPerSecond": null,
+      "requestsPerSecond": 2321.5,
+      "p50Ms": 8,
+      "p99Ms": 13,
+      "cpuBusyPercent": 96.7,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        2367.3,
+        2321.5,
+        2279.5
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "auth-user",
+      "description": "Who is signed in (getUser, before every page)",
+      "requestsPerScreen": null,
+      "connections": 50,
+      "screensPerSecond": null,
+      "requestsPerSecond": 3869.3,
+      "p50Ms": 12,
+      "p99Ms": 17,
+      "cpuBusyPercent": 99.5,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        4075.8,
+        3869.3,
+        3856.5
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "file-download",
+      "description": "A picture of the library, 67 KB",
+      "requestsPerScreen": null,
+      "connections": 50,
+      "screensPerSecond": null,
+      "requestsPerSecond": 1524.3,
+      "p50Ms": 32,
+      "p99Ms": 65,
+      "cpuBusyPercent": 36.1,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1568.2,
+        1524.3,
+        1480.9
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "file-upload",
+      "description": "A visitor attaches a picture : a signed link, then 40 KB",
+      "requestsPerScreen": 2,
+      "connections": 20,
+      "screensPerSecond": 2377.9,
+      "requestsPerSecond": 4755.7,
+      "p50Ms": 3,
+      "p99Ms": 9,
+      "cpuBusyPercent": 91.7,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        5067.6,
+        4755.7,
+        4586.9
+      ]
+    },
+    {
+      "system": "API Maker",
+      "call": "auth-sign-in",
+      "description": "A sign-in with a password (bcrypt)",
+      "requestsPerScreen": null,
+      "connections": 10,
+      "screensPerSecond": null,
+      "requestsPerSecond": 44.3,
+      "p50Ms": 219,
+      "p99Ms": 386,
+      "cpuBusyPercent": 98.7,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        44.5,
+        44.3,
+        43.1
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-workspace",
+      "description": "The workspace : 160 documents, a week of numbers",
+      "requestsPerScreen": 9,
+      "connections": 50,
+      "screensPerSecond": 26.7,
+      "requestsPerSecond": 240.3,
+      "p50Ms": 97,
+      "p99Ms": 1325,
+      "cpuBusyPercent": 100.1,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        241.5,
+        240.3,
+        236.7
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-form",
+      "description": "A form in the editor",
+      "requestsPerScreen": 18,
+      "connections": 50,
+      "screensPerSecond": 33.2,
+      "requestsPerSecond": 597.3,
+      "p50Ms": 29,
+      "p99Ms": 478,
+      "cpuBusyPercent": 100.1,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        599.1,
+        597.3,
+        559.8
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-answers",
+      "description": "The answers of a form, 100 of 2,000",
+      "requestsPerScreen": 21,
+      "connections": 50,
+      "screensPerSecond": 15.2,
+      "requestsPerSecond": 318.5,
+      "p50Ms": 63,
+      "p99Ms": 907,
+      "cpuBusyPercent": 100,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        328.5,
+        318.5,
+        302.7
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-customers",
+      "description": "The customers, 100 of 1,500",
+      "requestsPerScreen": 9,
+      "connections": 50,
+      "screensPerSecond": 9.2,
+      "requestsPerSecond": 82.5,
+      "p50Ms": 264,
+      "p99Ms": 3312,
+      "cpuBusyPercent": 100.5,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        82.9,
+        82.5,
+        78.2
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-design",
+      "description": "A design on the canvas",
+      "requestsPerScreen": 14,
+      "connections": 50,
+      "screensPerSecond": 35,
+      "requestsPerSecond": 490,
+      "p50Ms": 32,
+      "p99Ms": 572,
+      "cpuBusyPercent": 100.4,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        492.8,
+        490,
+        483.9
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-files",
+      "description": "A drive of files",
+      "requestsPerScreen": 43,
+      "connections": 50,
+      "screensPerSecond": 25.4,
+      "requestsPerSecond": 1092.3,
+      "p50Ms": 18,
+      "p99Ms": 360,
+      "cpuBusyPercent": 99.7,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1110.9,
+        1092.3,
+        1040.1
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-campaign",
+      "description": "A referral campaign, its 400 people",
+      "requestsPerScreen": 10,
+      "connections": 50,
+      "screensPerSecond": 17.3,
+      "requestsPerSecond": 172.8,
+      "p50Ms": 148,
+      "p99Ms": 1653,
+      "cpuBusyPercent": 100.1,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        174.5,
+        172.8,
+        169.9
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-library",
+      "description": "The library, 60 of 2,000 pictures",
+      "requestsPerScreen": 44,
+      "connections": 50,
+      "screensPerSecond": 18.6,
+      "requestsPerSecond": 818.5,
+      "p50Ms": 60,
+      "p99Ms": 75,
+      "cpuBusyPercent": 65.5,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        820.2,
+        818.5,
+        816.5
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "screen-picture",
+      "description": "One picture, and the ones like it",
+      "requestsPerScreen": 14,
+      "connections": 50,
+      "screensPerSecond": 36.5,
+      "requestsPerSecond": 511.2,
+      "p50Ms": 89,
+      "p99Ms": 180,
+      "cpuBusyPercent": 84.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        513.3,
+        511.2,
+        505.2
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "visitor-answers",
+      "description": "A visitor sends a form (15 requests of Grida's Forms API)",
+      "requestsPerScreen": 15,
+      "connections": 10,
+      "screensPerSecond": 207.6,
+      "requestsPerSecond": 3113.8,
+      "p50Ms": 3,
+      "p99Ms": 7,
+      "cpuBusyPercent": 93,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        3251.3,
+        3113.8,
+        3081.5
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "library-search",
+      "description": "A search of the library by meaning (pgvector, 1,536 numbers)",
+      "requestsPerScreen": null,
+      "connections": 20,
+      "screensPerSecond": null,
+      "requestsPerSecond": 388.8,
+      "p50Ms": 41,
+      "p99Ms": 155,
+      "cpuBusyPercent": 99.1,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        394,
+        388.8,
+        388.3
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "design-save",
+      "description": "The canvas saves a design (as it does after each change)",
+      "requestsPerScreen": null,
+      "connections": 20,
+      "screensPerSecond": null,
+      "requestsPerSecond": 1265.9,
+      "p50Ms": 15,
+      "p99Ms": 24,
+      "cpuBusyPercent": 82.1,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1334.8,
+        1265.9,
+        1252.8
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "auth-user",
+      "description": "Who is signed in (getUser, before every page)",
+      "requestsPerScreen": null,
+      "connections": 50,
+      "screensPerSecond": null,
+      "requestsPerSecond": 3407.3,
+      "p50Ms": 13,
+      "p99Ms": 30,
+      "cpuBusyPercent": 93.9,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        3423.5,
+        3407.3,
+        3381.1
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "file-download",
+      "description": "A picture of the library, 67 KB",
+      "requestsPerScreen": null,
+      "connections": 50,
+      "screensPerSecond": null,
+      "requestsPerSecond": 1242.9,
+      "p50Ms": 38,
+      "p99Ms": 69,
+      "cpuBusyPercent": 92.4,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1259,
+        1242.9,
+        1149.5
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "file-upload",
+      "description": "A visitor attaches a picture : a signed link, then 40 KB",
+      "requestsPerScreen": 2,
+      "connections": 20,
+      "screensPerSecond": 620.6,
+      "requestsPerSecond": 1241.3,
+      "p50Ms": 12,
+      "p99Ms": 54,
+      "cpuBusyPercent": 92.8,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        1248.8,
+        1241.3,
+        1234.2
+      ]
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "call": "auth-sign-in",
+      "description": "A sign-in with a password (bcrypt)",
+      "requestsPerScreen": null,
+      "connections": 10,
+      "screensPerSecond": null,
+      "requestsPerSecond": 37.1,
+      "p50Ms": 257,
+      "p99Ms": 618,
+      "cpuBusyPercent": 98.3,
+      "failedRequests": 0,
+      "roundsRequestsPerSecond": [
+        37.4,
+        37.1,
+        36.9
+      ]
+    }
+  ],
+  "liveCursors": [
+    {
+      "system": "API Maker",
+      "people": 10,
+      "deliveredMoves": 10818,
+      "expectedMoves": 10818,
+      "p50Ms": 0.7,
+      "p99Ms": 1.4
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "people": 10,
+      "deliveredMoves": 10845,
+      "expectedMoves": 10845,
+      "p50Ms": 1.6,
+      "p99Ms": 3.1
+    }
+  ],
+  "atRest": [
+    {
+      "system": "API Maker",
+      "startSeconds": 0.441318568,
+      "memoryUsedMb": 489,
+      "cpuBusyPercent": 1.7,
+      "containers": 2
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "startSeconds": 10.308896653,
+      "memoryUsedMb": 892,
+      "cpuBusyPercent": 3.2,
+      "containers": 7
+    }
+  ],
+  "namedColumns": {
+    "columns": 35,
+    "requestsPerSecond": [
+      {
+        "system": "API Maker",
+        "columnsNamed": 12471.7,
+        "star": 13087.7
+      },
+      {
+        "system": "Supabase (self-hosted)",
+        "columnsNamed": 662.5,
+        "star": 4012.3
+      }
+    ]
+  }
+}

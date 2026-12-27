@@ -390,6 +390,7 @@ export const ATOMIC_CRM_PAGE: TopicPage = {
         { label: 'autocannon', url: 'https://github.com/mcollina/autocannon' },
     ],
     related: [
+        { label: 'Grida', path: '/supabase-compatible-projects/grida', text: 'An open source design canvas, on API Maker with 24 import lines changed.', icon: 'fa-pen-nib' },
         { label: 'Midday', path: '/supabase-compatible-projects/midday', text: 'A finance app for freelancers, on API Maker with 1 line changed.', icon: 'fa-file-invoice-dollar' },
         { label: 'The move, step by step', path: '/supabase-alternative/migrate', text: 'One command moves a Supabase project, and one brings it back.', icon: 'fa-route' },
         { label: 'Edge Functions', path: '/supabase-alternative/edge-functions', text: 'The functions of a Supabase project, run as they are.', icon: 'fa-bolt' },

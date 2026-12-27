@@ -6,6 +6,7 @@
  *
  * - atomic_crm_benchmark.json and .csv : /supabase-compatible-projects/atomic-crm, the screens and calls of Atomic CRM on both
  * - atomic_crm_tests.json and .csv : the same page, the tests which passed on both
+ * - grida_benchmark.json and .csv, grida_tests.json and .csv : /supabase-compatible-projects/grida, the same two for Grida
  * - midday_benchmark.json   : /supabase-compatible-projects/midday, API Maker and Supabase answering the calls of Midday
  * - midday_tests.json       : the same page, the tests which passed on both
  * - rest_benchmark.json     : /benchmarks, requests a second of every API on every Linode server
@@ -17,6 +18,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { ATOMIC_CRM } from '../src/app/shared/atomic-crm-data';
+import { GRIDA } from '../src/app/shared/grida-data';
 import { MIDDAY } from '../src/app/shared/midday-data';
 import { SUPABASE_ALTERNATIVES } from '../src/app/shared/supabase-alternatives-data';
 import { BENCH_RUN, BENCH_SERVERS } from '../src/app/shared/benchmark-data';
@@ -146,6 +148,58 @@ write('atomic_crm_tests.json', {
     suites: crmTests,
 });
 writeCsv('atomic_crm_tests.csv', crmTests);
+
+// ── Grida : its screens and calls, its tests ──
+
+const G = GRIDA.benchmark as any;
+if (!G) throw new Error('datasets.ts : grida-data.ts has no benchmark');
+const grida = {
+    page: 'https://apimaker.dev/supabase-compatible-projects/grida',
+    license: LICENSE,
+    credit: CREDIT,
+    grida: { repository: GRIDA.app.repository, commit: GRIDA.app.commit, license: GRIDA.app.license },
+};
+const gridaCalls = SIDES.flatMap(({ system, key }) => Object.entries(G[key].scenarios).map(([call, s]: [string, any]) => ({
+    system, call, description: s.title, requestsPerScreen: s.screens === null ? null : s.requestCount, connections: s.connections,
+    screensPerSecond: s.screens, requestsPerSecond: s.rps, p50Ms: s.p50, p99Ms: s.p99, cpuBusyPercent: s.cpuBusyPercent, failedRequests: s.failed,
+})));
+write('grida_benchmark.json', {
+    name: 'Grida on API Maker and on Supabase : screens a second, requests a second, latency, live cursors and memory',
+    ...grida,
+    date: G.apiMaker.at.slice(0, 10),
+    machine: { vcpus: G.machine.given.cpus, memoryMb: G.machine.given.memoryMb, os: G.machine.os, hypervisor: G.machine.hypervisor },
+    settings: { secondsPerRound: G.settings.duration, rounds: G.settings.rounds, warmupSeconds: G.settings.warmup, tool: 'autocannon', postgrestPool: G.pool.best },
+    rows: G.apiMaker.seeded,
+    versions: { apiMaker: G.apiMaker.version, supabase: G.supabase.version },
+    calls: gridaCalls.map((call, index) => ({ ...call, roundsRequestsPerSecond: (Object.values(G[index < gridaCalls.length / 2 ? 'apiMaker' : 'supabase'].scenarios) as any[])[index % (gridaCalls.length / 2)].rounds })),
+    liveCursors: SIDES.map(({ system, key }) => ({ system, people: G[key].cursors.people, deliveredMoves: G[key].cursors.delivered, expectedMoves: G[key].cursors.expected, p50Ms: G[key].cursors.p50, p99Ms: G[key].cursors.p99 })),
+    atRest: SIDES.map(({ system, key }) => ({ system, startSeconds: G[key].startedSeconds, memoryUsedMb: G[key].rest.usedMb, cpuBusyPercent: G[key].rest.cpuBusyPercent, containers: G[key].rest.containers.length })),
+    // One row of one table, 50 connections : its columns named in `select`, as Grida asks, and `*`
+    namedColumns: { columns: G.columns.named, requestsPerSecond: SIDES.map(({ system, key }) => ({ system, columnsNamed: G.columns[key].named, star: G.columns[key].star })) },
+});
+writeCsv('grida_benchmark.csv', gridaCalls);
+
+const GT = GRIDA.tests as any;
+const gridaTests = SIDES.flatMap(({ system, key }) => [
+    { system, suite: "Grida's own database tests (pgTAP)", passed: GT.database[key].passed, failed: GT.database[key].failed, skipped: 0 },
+    { system, suite: "Grida's own proofs : Forms API, OAuth sign-in, command line (steps)", passed: GT.proofs[key].groups, failed: GT.proofs[key].passed ? 0 : 1, skipped: 0 },
+    { system, suite: "Grida's own browser tests (Playwright)", passed: GT.browser[key].passed, failed: GT.browser[key].failed, skipped: GT.browser[key].skipped },
+    ...GT.conformance[key].areas.map((area: any) => ({ system, suite: `Calls to Supabase, recorded answers : ${area.name}`, passed: area.passed, failed: area.failed, skipped: 0 })),
+    { system, suite: 'Pages opened in a browser', passed: GT.pages[key].pages, failed: 0, skipped: 0 },
+    { system, suite: 'A working day in the browser', passed: GT.acts[key].passed, failed: GT.acts[key].failed, skipped: 0 },
+]).concat([
+    { system: 'API Maker', suite: "Pages opened in a browser, with API Maker's client in the place of supabase-js", passed: GT.client.pages.pages, failed: 0, skipped: 0 },
+    { system: 'API Maker', suite: "A working day in the browser, with API Maker's client in the place of supabase-js", passed: GT.client.acts.passed, failed: GT.client.acts.failed, skipped: 0 },
+]);
+write('grida_tests.json', {
+    name: 'Grida on API Maker and on Supabase : tests passed',
+    ...grida,
+    date: GRIDA.checked,
+    codeChanged: { withSupabaseJs: 0, withApiMakerClient: { files: GRIDA.change.files, lines: GRIDA.change.lines, dependencyLines: GRIDA.change.dependencyLines, testLines: GRIDA.change.testLines } },
+    import: GRIDA.move,
+    suites: gridaTests,
+});
+writeCsv('grida_tests.csv', gridaTests);
 
 // ── Midday : the tests ──
 

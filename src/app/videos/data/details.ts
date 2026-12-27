@@ -97,5 +97,6 @@ export const VIDEO_DETAILS: Record<string, () => Promise<VideoDetails>> = {
     'upgrade-from-v3': () => import('./details/upgrade-from-v3').then(m => m.default),
     'move-a-v3-server-with-launchpad': () => import('./details/move-a-v3-server-with-launchpad').then(m => m.default),
     'atomic-crm-on-api-maker': () => import('./details/atomic-crm-on-api-maker').then(m => m.default),
+    'grida-on-api-maker': () => import('./details/grida-on-api-maker').then(m => m.default),
     'midday-on-api-maker': () => import('./details/midday-on-api-maker').then(m => m.default),
 };

@@ -748,11 +748,12 @@ function sitePages(data: ReturnType<typeof load>): SitePage[] {
     }
     const families: Record<string, { group: string; icon: string }> = {
         'Supabase alternative': { group: 'Supabase alternative', icon: 'fa-right-left' },
+        'Supabase Compatible Projects': { group: 'Supabase alternative', icon: 'fa-plug' },
         'Comparisons': { group: 'Compare', icon: 'fa-scale-balanced' },
         'REST API by database': { group: 'REST API by database', icon: 'fa-database' },
         'Guides': { group: 'Guides', icon: 'fa-book-open' },
     };
-    for (const name of ['Supabase alternative', 'Comparisons', 'REST API by database', 'Guides']) {
+    for (const name of Object.keys(families)) {
         const family = data.topics.find(item => item.name === name);
         for (const page of family?.pages ?? []) {
             pages.push({ title: page.title, path: page.path, group: families[name].group, text: oneLine(page.metaDescription), icon: families[name].icon });

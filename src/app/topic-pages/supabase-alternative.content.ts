@@ -161,6 +161,21 @@ const ATOMIC_CRM_LINK: TopicLink = {
     icon: 'fa-plug',
 };
 
+// The three of them
+const PROJECTS_LINK: TopicLink = {
+    label: 'Supabase Compatible Projects',
+    path: '/supabase-compatible-projects',
+    text: 'Grida, Atomic CRM and Midday on API Maker : their own tests passed, all measured',
+    icon: 'fa-plug',
+};
+// The third one, a design canvas : grida.content.ts
+const GRIDA_LINK: TopicLink = {
+    label: 'Grida, Supabase compatible',
+    path: '/supabase-compatible-projects/grida',
+    text: 'An open source design canvas on API Maker, 24 import lines changed : tested and measured',
+    icon: 'fa-plug',
+};
+
 // The benchmark of 8 Dec 2026, as the pages of the move quote it : what was measured, said first
 const BENCH_WORDS = `On ${NUM.date}, on two identical servers of ${NUM.vcpus} vCPUs, API Maker's own REST APIs answered ${NUM.readsTimes} times `
     + 'as many requests a second as self-hosted Supabase for a whole table, and every API both serve ran '
@@ -331,7 +346,7 @@ const PILLAR_PAGE: TopicPage = {
         },
     ],
     sources: [SUPABASE_SOURCE.github, SUPABASE_SOURCE.pricing, SUPABASE_SOURCE.selfHosting, SUPABASE_SOURCE.docker],
-    related: [part('migrate'), MIDDAY_LINK, COMPARE_LINK, part('self-hosted')],
+    related: [part('migrate'), PROJECTS_LINK, COMPARE_LINK, part('self-hosted')],
     markdown: true,
 };
 
@@ -566,7 +581,7 @@ const MIGRATE: TopicPage = {
         },
     ],
     sources: [SUPABASE_SOURCE.restore],
-    related: [ATOMIC_CRM_LINK, part('compatibility'), part('lovable'), PILLAR_LINK],
+    related: [GRIDA_LINK, ATOMIC_CRM_LINK, part('compatibility'), part('lovable'), PILLAR_LINK],
 };
 
 // ── Pricing ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -759,7 +774,7 @@ const REST_API: TopicPage = {
             }],
         },
         notSame([
-            'explain() and geojson() of supabase-js, and the OpenAPI document at /rest/v1/, are not there.',
+            'explain() and geojson() of supabase-js are not there.',
             'PostgREST\'s hint "Perhaps you meant…" for a function it does not find is not given.',
             'The schema cache is read at start, and again when a request names a table or a function it does not know.',
         ]),
@@ -1207,7 +1222,7 @@ const REALTIME: TopicPage = {
         { q: 'Does it work with several processes?', a: 'Yes. What the clients and the feed of one process make reaches the clients of every process, through Redis.' },
     ],
     sources: [SUPABASE_SOURCE.realtime, SUPABASE_SOURCE.realtimePricing],
-    related: [part('row-level-security'), { label: 'WebSockets', path: '/websockets', text: 'API Maker\'s own live updates', icon: 'fa-tower-broadcast' }, part('pricing'), PILLAR_LINK],
+    related: [part('row-level-security'), { label: 'WebSockets', path: '/websockets', text: 'API Maker\'s own live updates', icon: 'fa-tower-broadcast' }, { ...GRIDA_LINK, label: 'Grida, live cursors on a canvas', text: 'An open source design canvas on API Maker : ten people in one design, measured' }, PILLAR_LINK],
 };
 
 // ── Edge Functions ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -1554,7 +1569,7 @@ const VECTOR: TopicPage = {
         { q: 'Do policies apply to searches?', a: 'Yes. The function runs as the role of the caller, unless you make it security definer.' },
     ],
     sources: [{ label: 'Supabase AI and Vectors', url: 'https://supabase.com/docs/guides/ai' }],
-    related: [part('rest-api'), part('edge-functions'), part('row-level-security'), PILLAR_LINK],
+    related: [part('rest-api'), part('edge-functions'), { ...GRIDA_LINK, label: 'Grida, pictures found by meaning', text: 'An open source design canvas on API Maker, its picture search with pgvector' }, PILLAR_LINK],
 };
 
 // ── Studio ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -1801,7 +1816,7 @@ const COMPATIBILITY: TopicPage = {
         notSame([
             'Emails of Auth : supabase.com has a small mail server for tests, 2 an hour to your team. Here your own provider sends every one.',
             'Auth : a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, CAPTCHA, its rate limits.',
-            'REST : explain(), geojson() and the OpenAPI document.',
+            'REST : explain() and geojson().',
             'Storage : listV2(), analytics buckets and vector buckets.',
             'Edge Functions : Deno.openKv, Deno.cron.',
             'Platform : branching and Supabase\'s Management API.',
@@ -1826,7 +1841,7 @@ const COMPATIBILITY: TopicPage = {
         { q: 'Which versions of Supabase were checked?', a: 'Supabase CLI 3.6.0 with supabase-js 2.120.0, Postgres 17.12, GoTrue 2.199, PostgREST 16.7, Realtime 2.190 and Storage 1.106.' },
     ],
     sources: [SUPABASE_SOURCE.github],
-    related: [MIDDAY_LINK, part('migrate'), part('auth'), PILLAR_LINK],
+    related: [GRIDA_LINK, MIDDAY_LINK, part('migrate'), PILLAR_LINK],
 };
 
 // ── Lovable ────────────────────────────────────────────────────────────────────────────────────────────────────

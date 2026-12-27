@@ -6,21 +6,23 @@
 - This file: https://apimaker.dev/supabase-compatible-projects.md
 - Edition: open source (Apache-2.0)
 
-Open source apps built on Supabase, running on API Maker with their own code : one or two lines change in each. Their own tests run on both, the calls they make to Supabase are compared with the answers Supabase gave, and both are measured on the same small machine.
+Open source apps built on Supabase, running on API Maker with their own code : a few lines change in each, most of them the name of one library. Their own tests run on both, the calls they make to Supabase are compared with the answers Supabase gave, and both are measured on small machines of the same size.
 
 ## At a glance
 
-- Projects: 2 : Atomic CRM, Midday
-- Code changed: Atomic CRM : 2 import lines, Midday : 1 line
-- Tests passed: 2,054
+- Projects: 3 : Grida, Atomic CRM, Midday
+- Code changed: Grida : 24 import lines, Atomic CRM : 2 import lines, Midday : 1 line
+- Tests passed: 2,940
 
 ## Videos
 
+- Grida with API Maker: Drop-In Replacement for Supabase: https://apimaker.dev/videos/grida-on-api-maker
 - Atomic CRM with API Maker: Drop-In Replacement for Supabase: https://apimaker.dev/videos/atomic-crm-on-api-maker
 - Run Midday Without Supabase: 1 Line Changed, Up to 6.6× Faster: https://apimaker.dev/videos/midday-on-api-maker
 
 ## The apps so far
 
+- Grida: A canvas for design, with forms, customers and a library of pictures. 24 import lines changed, 886 tests passed. On 2 vCPUs API Maker showed 9 of its 10 screens more often than Supabase, up to 10.7×, and the other one as often. (API Maker: 24 import lines changed, 886 tests passed, 403 MB less memory) (https://apimaker.dev/supabase-compatible-projects/grida)
 - Atomic CRM: Contacts, companies, deals and tasks, with AI assistants. 2 import lines changed, 665 tests passed. On 2 vCPUs it showed its screens 1.2× to 2.4× as often as on Supabase. (API Maker: 2 import lines changed, 665 tests passed, 185 MB less memory) (https://apimaker.dev/supabase-compatible-projects/atomic-crm)
 - Midday: Invoices, time tracking, receipts and a Vault for freelancers. 1 line changed, 1,389 tests passed. On 2 vCPUs : 1.1× to 6.6× Supabase's answers a second. (API Maker: 1 line changed, 1,389 tests passed, 501 MB less memory) (https://apimaker.dev/supabase-compatible-projects/midday)
 
@@ -30,7 +32,7 @@ Open source apps built on Supabase, running on API Maker with their own code : o
 2. Supabase answers first. The calls the app makes are sent to Supabase and its answers recorded. The app's own tests run on Supabase.
 3. One command. npx api-maker supabase import moves the project : settings, migrations, policies, buckets and files.
 4. The same tests. The recorded answers, then the app's own tests, on API Maker.
-5. The same machine. Supabase, then API Maker, each alone on one small virtual machine, the same data, the same calls.
+5. Equal machines. Supabase and API Maker, each alone on a small virtual machine of the same size, with the same data and the same calls.
 
 ## Read next
 
