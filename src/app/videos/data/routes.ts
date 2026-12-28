@@ -97,7 +97,8 @@ export const VIDEO_SLUGS: string[] = [
     "move-a-v3-server-with-launchpad",
     "atomic-crm-on-api-maker",
     "grida-on-api-maker",
-    "midday-on-api-maker"
+    "midday-on-api-maker",
+    "zola-on-api-maker"
 ];
 
 export const PLAYLIST_SLUGS: string[] = [

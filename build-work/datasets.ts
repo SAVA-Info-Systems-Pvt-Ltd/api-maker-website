@@ -7,6 +7,7 @@
  * - atomic_crm_benchmark.json and .csv : /supabase-compatible-projects/atomic-crm, the screens and calls of Atomic CRM on both
  * - atomic_crm_tests.json and .csv : the same page, the tests which passed on both
  * - grida_benchmark.json and .csv, grida_tests.json and .csv : /supabase-compatible-projects/grida, the same two for Grida
+ * - zola_benchmark.json and .csv, zola_tests.json and .csv : /supabase-compatible-projects/zola, the same two for Zola
  * - midday_benchmark.json   : /supabase-compatible-projects/midday, API Maker and Supabase answering the calls of Midday
  * - midday_tests.json       : the same page, the tests which passed on both
  * - rest_benchmark.json     : /benchmarks, requests a second of every API on every Linode server
@@ -21,6 +22,7 @@ import { ATOMIC_CRM } from '../src/app/shared/atomic-crm-data';
 import { GRIDA } from '../src/app/shared/grida-data';
 import { MIDDAY } from '../src/app/shared/midday-data';
 import { SUPABASE_ALTERNATIVES } from '../src/app/shared/supabase-alternatives-data';
+import { ZOLA } from '../src/app/shared/zola-data';
 import { BENCH_RUN, BENCH_SERVERS } from '../src/app/shared/benchmark-data';
 import { WS_BENCH_CLUSTERS, WS_BENCH_RUN, WS_BENCH_SERVERS } from '../src/app/shared/websocket-benchmark-data';
 
@@ -200,6 +202,63 @@ write('grida_tests.json', {
     suites: gridaTests,
 });
 writeCsv('grida_tests.csv', gridaTests);
+
+// ── Zola : its screens and calls, Zola itself beside its backend, its tests ──
+
+const Z = ZOLA.benchmark as any;
+if (!Z) throw new Error('datasets.ts : zola-data.ts has no benchmark');
+const zola = {
+    page: 'https://apimaker.dev/supabase-compatible-projects/zola',
+    license: LICENSE,
+    credit: CREDIT,
+    zola: { repository: ZOLA.app.repository, commit: ZOLA.app.commit, license: ZOLA.app.license },
+};
+const zolaCall = (system: string, part: string, call: string, s: any) => ({
+    system, part, call, description: s.title, requestsPerScreen: s.screens === null ? null : s.requestCount, connections: s.connections,
+    screensPerSecond: s.screens, requestsPerSecond: s.rps, p50Ms: s.p50, p99Ms: s.p99, cpuBusyPercent: s.cpuBusyPercent, memoryUsedMb: s.memoryMb ?? null, failedRequests: s.failed,
+});
+const zolaRuns = SIDES.flatMap(({ system, key }) => [
+    ...Object.entries(Z[key].scenarios).map(([call, s]: [string, any]) => ({ row: zolaCall(system, 'the backend alone', call, s), rounds: s.rounds })),
+    // Zola's own server beside its backend, on the same two processors
+    ...Object.entries(Z[key].zola).flatMap(([library, list]: [string, any]) => Object.entries(list).map(([call, s]: [string, any]) => ({
+        row: zolaCall(system, library === 'client' ? "Zola on the same machine, with API Maker's client" : 'Zola on the same machine, with supabase-js', call, s), rounds: s.rounds,
+    }))),
+]);
+write('zola_benchmark.json', {
+    name: 'Zola on API Maker and on Supabase : screens a second, requests a second, latency, live updates and memory',
+    ...zola,
+    date: Z.apiMaker.at.slice(0, 10),
+    machine: { vcpus: Z.machine.given.cpus, memoryMb: Z.machine.given.memoryMb, os: Z.machine.os, hypervisor: Z.machine.hypervisor },
+    settings: { secondsPerRound: Z.settings.duration, rounds: Z.settings.rounds, warmupSeconds: Z.settings.warmup, tool: 'autocannon', postgrestPool: Z.pool.rest.best, authPool: Z.pool.auth.best },
+    rows: Z.apiMaker.seeded,
+    versions: { apiMaker: Z.apiMaker.version, supabase: Z.supabase.version },
+    calls: zolaRuns.map(({ row, rounds }) => ({ ...row, roundsRequestsPerSecond: rounds })),
+    liveUpdates: SIDES.map(({ system, key }) => ({ system, openWindows: Z[key].live.windows, delivered: Z[key].live.delivered, expected: Z[key].live.expected, p50Ms: Z[key].live.p50, p99Ms: Z[key].live.p99 })),
+    atRest: SIDES.map(({ system, key }) => ({ system, startSeconds: Z[key].startedSeconds, memoryUsedMb: Z[key].rest.usedMb, cpuBusyPercent: Z[key].rest.cpuBusyPercent, containers: Z[key].rest.containers.length })),
+    // Counted while its pages were opened in a browser : what its server and the browser sent to the backend over HTTP
+    requestsOfThePages: { pages: ZOLA.tests.pages.supabase.pages, withSupabaseJs: ZOLA.tests.pages.supabase.requests, withApiMakerClient: ZOLA.tests.client.pages.requests },
+});
+writeCsv('zola_benchmark.csv', zolaRuns.map(({ row }) => row));
+
+const ZT = ZOLA.tests as any;
+const zolaTests = SIDES.flatMap(({ system, key }) => [
+    ...ZT.conformance[key].areas.map((area: any) => ({ system, suite: `Functions of Zola, recorded answers : ${area.name}`, passed: area.passed, failed: area.failed, skipped: 0 })),
+    { system, suite: 'Pages opened in a browser', passed: ZT.pages[key].pages, failed: ZT.pages[key].failed, skipped: 0 },
+    { system, suite: 'A day of use in the browser', passed: ZT.acts[key].passed, failed: ZT.acts[key].failed, skipped: 0 },
+]).concat([
+    { system: 'API Maker', suite: "Pages opened in a browser, with API Maker's client in the place of supabase-js", passed: ZT.client.pages.pages, failed: ZT.client.pages.failed, skipped: 0 },
+    { system: 'API Maker', suite: "A day of use in the browser, with API Maker's client in the place of supabase-js", passed: ZT.client.acts.passed, failed: ZT.client.acts.failed, skipped: 0 },
+]);
+write('zola_tests.json', {
+    name: 'Zola on API Maker and on Supabase : tests passed',
+    ...zola,
+    date: ZOLA.checked,
+    codeChanged: { withSupabaseJs: 0, withApiMakerClient: { files: ZOLA.change.files, lines: ZOLA.change.lines, dependencyLines: ZOLA.change.dependencyLines } },
+    recordedAnswers: { compared: ZT.goldens, different: 0 },
+    import: ZOLA.move,
+    suites: zolaTests,
+});
+writeCsv('zola_tests.csv', zolaTests);
 
 // ── Midday : the tests ──
 

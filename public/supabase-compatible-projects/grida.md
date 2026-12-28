@@ -279,6 +279,7 @@ You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.o
 
 ## Read next
 
+- [Zola](https://apimaker.dev/supabase-compatible-projects/zola): An open source AI chat on API Maker, 9 import lines changed.
 - [Atomic CRM](https://apimaker.dev/supabase-compatible-projects/atomic-crm): An open source CRM on API Maker, 2 import lines changed.
 - [Midday](https://apimaker.dev/supabase-compatible-projects/midday): A finance app for freelancers, on API Maker with 1 line changed.
 - [The move, step by step](https://apimaker.dev/supabase-alternative/migrate): One command moves a Supabase project, and one brings it back.

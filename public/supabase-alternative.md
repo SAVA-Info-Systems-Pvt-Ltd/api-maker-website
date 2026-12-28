@@ -185,7 +185,7 @@ Atomic CRM with API Maker: Drop-In Replacement for Supabase: https://apimaker.de
 ## Read next
 
 - [Move, and go back](https://apimaker.dev/supabase-alternative/migrate): One command each way, a restore point first
-- [Supabase Compatible Projects](https://apimaker.dev/supabase-compatible-projects): Grida, Atomic CRM and Midday on API Maker : their own tests passed, all measured
+- [Supabase Compatible Projects](https://apimaker.dev/supabase-compatible-projects): Zola, Grida, Atomic CRM and Midday on API Maker : tested, all measured
 - [API Maker vs Supabase](https://apimaker.dev/compare/supabase): The benchmark on the same server, and every feature side by side
 - [Self-hosted](https://apimaker.dev/supabase-alternative/self-hosted): One program, with PostgreSQL and Redis, on your server
 

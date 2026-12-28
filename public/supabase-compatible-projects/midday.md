@@ -206,6 +206,7 @@ You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.o
 - [API Maker vs Supabase](https://apimaker.dev/compare/supabase): The two on identical servers of the cloud, every API measured.
 - [Atomic CRM](https://apimaker.dev/supabase-compatible-projects/atomic-crm): An open source CRM on API Maker, 2 import lines changed.
 - [Grida](https://apimaker.dev/supabase-compatible-projects/grida): An open source design canvas on API Maker, 24 import lines changed.
+- [Zola](https://apimaker.dev/supabase-compatible-projects/zola): An open source AI chat on API Maker, 9 import lines changed.
 
 ## About API Maker
 

@@ -2319,4 +2319,36 @@
             <video:tag>API benchmark</video:tag>
         </video:video>
     </url>
+    <url>
+        <loc>https://apimaker.dev/videos/zola-on-api-maker</loc>
+        <lastmod>2026-12-28</lastmod>
+        <video:video>
+            <video:thumbnail_loc>https://apimaker.dev/assets/videos/zola-on-api-maker.webp</video:thumbnail_loc>
+            <video:title>Zola with API Maker: Drop-In Supabase Replacement for AI Chat</video:title>
+            <video:description>Run Zola with API Maker. API Maker is an open source, drop-in replacement for Supabase: it answers the same calls, so Zola, the open source AI chat built on Supabase, runs with 9 import lines changed, or none if it keeps supabase-js. Guests, Google sign-in, chats, projects, shared chats and pictures all work. The language models stay Zola's own: OpenAI, Claude, Gemini, Mistral, or yours in Ollama. One command moves it. 158 checks passed, none failed: the ones Supabase passed first, then the pages once more with API Maker's client. On two equal small servers (2 vCPUs, 4 GB) API Maker answered what Zola's screens ask 4.1× to 4.8× as often as self-hosted Supabase v0.8.7, and used 497 MB of memory at rest instead of 915 MB. The screens are real pictures of Zola, with made-up people and a stand-in for the language model. Every step and every number: https://apimaker.dev/supabase-compatible-projects/zola</video:description>
+            <video:player_loc>https://www.youtube.com/embed/p62TJ2qTsrg</video:player_loc>
+            <video:duration>118</video:duration>
+            <video:publication_date>2026-12-28T00:16:57+00:00</video:publication_date>
+            <video:family_friendly>yes</video:family_friendly>
+            <video:requires_subscription>no</video:requires_subscription>
+            <video:uploader info="https://apimaker.dev">API Maker</video:uploader>
+            <video:live>no</video:live>
+            <video:tag>Zola</video:tag>
+            <video:tag>Zola AI chat</video:tag>
+            <video:tag>Zola self hosted</video:tag>
+            <video:tag>open source AI chat</video:tag>
+            <video:tag>self-hosted AI chat</video:tag>
+            <video:tag>open source ChatGPT alternative</video:tag>
+            <video:tag>Ollama chat UI</video:tag>
+            <video:tag>Supabase alternative</video:tag>
+            <video:tag>Supabase replacement</video:tag>
+            <video:tag>drop-in replacement for Supabase</video:tag>
+            <video:tag>open source Supabase alternative</video:tag>
+            <video:tag>self-hosted Supabase</video:tag>
+            <video:tag>migrate from Supabase</video:tag>
+            <video:tag>supabase-js</video:tag>
+            <video:tag>Supabase Next.js</video:tag>
+            <video:tag>Supabase compatible</video:tag>
+        </video:video>
+    </url>
 </urlset>

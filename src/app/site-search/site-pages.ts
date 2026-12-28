@@ -499,7 +499,14 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Supabase Compatible Projects With API Maker",
         "path": "/supabase-compatible-projects",
         "group": "Supabase alternative",
-        "text": "Open source apps built on Supabase, running on API Maker with their own code : their own tests passed, their calls to Supabase checked, both measured.",
+        "text": "Open source apps built on Supabase, running on API Maker with their own code : their tests passed, their calls to Supabase checked, both measured.",
+        "icon": "fa-plug"
+    },
+    {
+        "title": "Zola, a Supabase compatible project with API Maker",
+        "path": "/supabase-compatible-projects/zola",
+        "group": "Supabase alternative",
+        "text": "Zola, the open source AI chat, runs on API Maker in place of Supabase with 9 import lines changed. 158 checks pass, 418 MB less memory.",
         "icon": "fa-plug"
     },
     {
@@ -1141,7 +1148,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "API Maker v4: the complete course",
         "path": "/videos/playlists/complete-course",
         "group": "Videos",
-        "text": "76 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you…",
+        "text": "77 videos. API Maker v4, one video for each feature, on the real admin panel with the data of Calm Home, an online shop. Follow it in order, or jump to the topic you…",
         "icon": "fa-list-ul",
         "words": "playlist course videos"
     },
@@ -1848,5 +1855,13 @@ export const SITE_PAGES: SitePage[] = [
         "text": "Supabase compatible · 4:39",
         "icon": "fa-circle-play",
         "words": "video Midday, the open source finance app built on Supabase, runs on API Maker with 1 line of code changed. 1,389 tests passed, none failed, and every call got faster: 1.1× to 6.6× more answers a second, with 464 MB instead of 965 MB of…"
+    },
+    {
+        "title": "Zola with API Maker: Drop-In Supabase Replacement for AI Chat",
+        "path": "/videos/zola-on-api-maker",
+        "group": "Videos",
+        "text": "Supabase compatible · 1:58",
+        "icon": "fa-circle-play",
+        "words": "video Run Zola with API Maker. API Maker is an open source, drop-in replacement for Supabase: it answers the same calls, so Zola, the open source AI chat built on Supabase, runs with 9 import lines changed, or none if it keeps supabase-js.…"
     }
 ];

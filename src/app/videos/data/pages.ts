@@ -113,4 +113,5 @@ export const VIDEO_PAGE_FILES = {
     'https://apimaker.dev/videos/atomic-crm-on-api-maker': 'src/app/videos/watch-page/watch-page.component.html | src/app/videos/data/videos/atomic-crm-on-api-maker.ts | src/app/videos/data/details/atomic-crm-on-api-maker.ts',
     'https://apimaker.dev/videos/grida-on-api-maker': 'src/app/videos/watch-page/watch-page.component.html | src/app/videos/data/videos/grida-on-api-maker.ts | src/app/videos/data/details/grida-on-api-maker.ts',
     'https://apimaker.dev/videos/midday-on-api-maker': 'src/app/videos/watch-page/watch-page.component.html | src/app/videos/data/videos/midday-on-api-maker.ts | src/app/videos/data/details/midday-on-api-maker.ts',
+    'https://apimaker.dev/videos/zola-on-api-maker': 'src/app/videos/watch-page/watch-page.component.html | src/app/videos/data/videos/zola-on-api-maker.ts | src/app/videos/data/details/zola-on-api-maker.ts',
 };

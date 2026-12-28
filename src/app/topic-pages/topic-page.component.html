@@ -520,7 +520,7 @@
                                         <span class="tp-mark" aria-hidden="true">{{ path.name.charAt(0) }}</span>
                                     }
                                     {{ path.name }}
-                                    <span class="tp-path__count">{{ path.hops.length - 1 }} steps to the data</span>
+                                    <span class="tp-path__count">{{ path.hops.length - 1 }} {{ path.hops.length === 2 ? 'step' : 'steps' }} to the data</span>
                                 </h3>
                                 <p class="tp-path__cost"><strong>{{ path.cost }}</strong> {{ path.costLabel }}</p>
                             </header>

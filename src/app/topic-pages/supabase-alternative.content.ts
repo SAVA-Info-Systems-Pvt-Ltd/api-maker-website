@@ -2,6 +2,7 @@ import type { TopicAction, TopicFact, TopicLink, TopicPage, TopicRow, TopicSecti
 import { V_ATOMIC_CRM_ON_API_MAKER } from '../videos/data/videos/atomic-crm-on-api-maker';
 import { BENCH_SERVERS } from '../shared/benchmark-data';
 import { ENTERPRISE, MARKETPLACE_WORDS, OPEN_SOURCE, PACKAGES } from '../shared/editions';
+import { ZOLA } from '../shared/zola-data';
 import { SUPABASE_BENCH, SUPABASE_NUMBERS as NUM } from './supabase-benchmark.content';
 
 /*
@@ -161,11 +162,11 @@ const ATOMIC_CRM_LINK: TopicLink = {
     icon: 'fa-plug',
 };
 
-// The three of them
+// The four of them
 const PROJECTS_LINK: TopicLink = {
     label: 'Supabase Compatible Projects',
     path: '/supabase-compatible-projects',
-    text: 'Grida, Atomic CRM and Midday on API Maker : their own tests passed, all measured',
+    text: 'Zola, Grida, Atomic CRM and Midday on API Maker : tested, all measured',
     icon: 'fa-plug',
 };
 // The third one, a design canvas : grida.content.ts
@@ -173,6 +174,13 @@ const GRIDA_LINK: TopicLink = {
     label: 'Grida, Supabase compatible',
     path: '/supabase-compatible-projects/grida',
     text: 'An open source design canvas on API Maker, 24 import lines changed : tested and measured',
+    icon: 'fa-plug',
+};
+// The fourth one, an AI chat on Next.js : zola.content.ts
+const ZOLA_LINK: TopicLink = {
+    label: 'Zola, Supabase compatible',
+    path: '/supabase-compatible-projects/zola',
+    text: `An open source AI chat on API Maker, ${ZOLA.change.lines} import lines changed : tested and measured`,
     icon: 'fa-plug',
 };
 
@@ -449,7 +457,7 @@ const SELF_HOSTED: TopicPage = {
         },
     ],
     sources: [SUPABASE_SOURCE.selfHosting, SUPABASE_SOURCE.docker, SUPABASE_SOURCE.blocks],
-    related: [part('migrate'), part('pricing'), COMPARE_LINK, PILLAR_LINK],
+    related: [part('migrate'), part('pricing'), { ...ZOLA_LINK, label: 'Zola, an AI chat of your own', text: 'An open source AI chat and its backend on one small server : tested and measured' }, PILLAR_LINK],
 };
 
 // ── Move, and go back ──────────────────────────────────────────────────────────────────────────────────────────
@@ -581,7 +589,7 @@ const MIGRATE: TopicPage = {
         },
     ],
     sources: [SUPABASE_SOURCE.restore],
-    related: [GRIDA_LINK, ATOMIC_CRM_LINK, part('compatibility'), part('lovable'), PILLAR_LINK],
+    related: [ZOLA_LINK, GRIDA_LINK, part('compatibility'), part('lovable'), PILLAR_LINK],
 };
 
 // ── Pricing ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -903,7 +911,7 @@ const AUTH: TopicPage = {
         { q: 'Do my Auth hooks work?', a: 'Yes. A hook written for Supabase works as it is : the same settings, the same payload, the same signature. It may be a function of the database or a URL.' },
     ],
     sources: [SUPABASE_SOURCE.pricing, SUPABASE_SOURCE.keys, SUPABASE_SOURCE.authHooks, SUPABASE_SOURCE.smtp],
-    related: [part('emails-and-sms'), part('row-level-security'), { label: 'Single sign-on', path: '/single-sign', text: 'API Maker\'s own sign-in : Google, Azure AD, AWS Cognito', icon: 'fa-id-badge' }, PILLAR_LINK],
+    related: [part('emails-and-sms'), { ...ZOLA_LINK, label: 'Zola, guests without an account', text: 'An open source AI chat on API Maker : people ask before they sign up' }, { label: 'Single sign-on', path: '/single-sign', text: 'API Maker\'s own sign-in : Google, Azure AD, AWS Cognito', icon: 'fa-id-badge' }, PILLAR_LINK],
 };
 
 // ── Emails and SMS of Auth ─────────────────────────────────────────────────────────────────────────────────────
@@ -1753,6 +1761,24 @@ const CLIENTS: TopicPage = {
                 ].join('\n'),
             }],
         },
+        {
+            kind: 'code',
+            title: 'Next.js,',
+            accent: 'with the engine inside',
+            intro: 'Apps which render on their server keep the session in cookies, with @supabase/ssr. The client brings it under its own name : one import changes.',
+            snippets: [{
+                title: 'The client of the server',
+                file: 'lib/supabase/server.ts',
+                code: [
+                    '// Before',
+                    'import { createServerClient } from "@supabase/ssr"',
+                    '',
+                    '// After : the same function',
+                    'import { createServerClient } from "@sava-info-systems/api-maker-client/ssr"',
+                ].join('\n'),
+                note: `On your own server the engine then runs in the process of the app. Zola, an open source AI chat, sent ${ZOLA.tests.pages.supabase.requests} requests over HTTP for ${ZOLA.tests.pages.supabase.pages} of its pages, and ${ZOLA.tests.client.pages.requests} with this client. Needs version 4.8.2 or newer.`,
+            }],
+        },
         notSame([
             'Flutter and Swift have no api-maker-client : their Supabase SDK points at the URL of the engine.',
             'In a browser, a worker or an edge runtime the client is plain supabase-js against the URL it is given.',
@@ -1763,7 +1789,7 @@ const CLIENTS: TopicPage = {
         { q: 'Which versions were checked?', a: 'supabase-js 2.120 with 191 tests, supabase-py 2.34, supabase-csharp 8.17, supabase-kt 3.9, and the adapters of Go, Rust and PHP.' },
     ],
     sources: [SUPABASE_SOURCE.clients],
-    related: [part('local-development'), part('compatibility'), part('migrate'), PILLAR_LINK],
+    related: [ZOLA_LINK, part('local-development'), part('compatibility'), PILLAR_LINK],
 };
 
 // ── Compatibility ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -1838,10 +1864,10 @@ const COMPATIBILITY: TopicPage = {
     ],
     faqs: [
         { q: 'Is API Maker fully compatible with Supabase?', a: 'With the APIs of Supabase an app calls, yes, for what the table above lists. The list under it says what is not done yet.' },
-        { q: 'Which versions of Supabase were checked?', a: 'Supabase CLI 3.6.0 with supabase-js 2.120.0, Postgres 17.12, GoTrue 2.199, PostgREST 16.7, Realtime 2.190 and Storage 1.106.' },
+        { q: 'Which versions of Supabase were checked?', a: `Supabase CLI 3.6.0 with supabase-js 2.120.0, Postgres 17.12, GoTrue 2.199, PostgREST 16.7, Realtime 2.190 and Storage 1.106. The newest app moved, Zola, was checked against CLI 3.8.0, with GoTrue 2.200, PostgREST 16.8 and Storage 1.112.` },
     ],
     sources: [SUPABASE_SOURCE.github],
-    related: [GRIDA_LINK, MIDDAY_LINK, part('migrate'), PILLAR_LINK],
+    related: [PROJECTS_LINK, ZOLA_LINK, part('migrate'), PILLAR_LINK],
 };
 
 // ── Lovable ────────────────────────────────────────────────────────────────────────────────────────────────────

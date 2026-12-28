@@ -98,6 +98,7 @@ import { V_MOVE_A_V3_SERVER_WITH_LAUNCHPAD } from './videos/move-a-v3-server-wit
 import { V_ATOMIC_CRM_ON_API_MAKER } from './videos/atomic-crm-on-api-maker';
 import { V_GRIDA_ON_API_MAKER } from './videos/grida-on-api-maker';
 import { V_MIDDAY_ON_API_MAKER } from './videos/midday-on-api-maker';
+import { V_ZOLA_ON_API_MAKER } from './videos/zola-on-api-maker';
 
 // Every video, in the order of the channel
 export const VIDEOS: VideoEntry[] = [
@@ -197,6 +198,7 @@ export const VIDEOS: VideoEntry[] = [
     V_ATOMIC_CRM_ON_API_MAKER,
     V_GRIDA_ON_API_MAKER,
     V_MIDDAY_ON_API_MAKER,
+    V_ZOLA_ON_API_MAKER,
 ];
 
 // The playlists, in the order of the channel : "Start here", the complete course, then one per topic. On the website,
@@ -279,6 +281,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "midday-on-api-maker",
             "atomic-crm-on-api-maker",
             "grida-on-api-maker",
+            "zola-on-api-maker",
             "scale-out",
             "api-testing",
             "test-cases",
@@ -307,7 +310,7 @@ export const PLAYLISTS: VideoPlaylist[] = [
             "launchpad-day-two",
             "move-a-v3-server-with-launchpad"
         ],
-        seconds: 30082
+        seconds: 30200
     },
     {
         slug: "databases",
@@ -606,9 +609,10 @@ export const COURSE: CoursePart[] = [
             "midday-on-api-maker",
             "atomic-crm-on-api-maker",
             "grida-on-api-maker",
+            "zola-on-api-maker",
             "scale-out"
         ],
-        seconds: 3404
+        seconds: 3522
     },
     {
         playlist: "testing",

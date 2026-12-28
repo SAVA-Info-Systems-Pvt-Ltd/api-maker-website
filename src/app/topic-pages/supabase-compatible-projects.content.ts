@@ -1,17 +1,19 @@
 import { MIDDAY as RUN } from '../shared/midday-data';
 import { ATOMIC_CRM_CARD, ATOMIC_CRM_PAGE } from './atomic-crm.content';
 import { GRIDA_CARD, GRIDA_PAGE } from './grida.content';
+import { ZOLA_CARD, ZOLA_PAGE } from './zola.content';
 import { BENCH_LICENSE, blockSide, day, duel, mb, ms, n, secs } from './compatible-parts';
 import type { TopicPage, TopicRaceRow, TopicSection } from './topic-page.types';
 import MIDDAY_VIDEO from '../videos/data/details/midday-on-api-maker';
 import { V_ATOMIC_CRM_ON_API_MAKER } from '../videos/data/videos/atomic-crm-on-api-maker';
 import { V_GRIDA_ON_API_MAKER } from '../videos/data/videos/grida-on-api-maker';
 import { V_MIDDAY_ON_API_MAKER } from '../videos/data/videos/midday-on-api-maker';
+import { V_ZOLA_ON_API_MAKER } from '../videos/data/videos/zola-on-api-maker';
 
 /*
  * /supabase-compatible-projects : open source apps built on Supabase, running on API Maker with their own code, checked with their own
  * tests and with the answers Supabase gave to the calls they make, measured on the same small machine. This file holds the
- * list page and Midday (github.com/midday-ai/midday) ; Atomic CRM is in atomic-crm.content.ts, Grida in grida.content.ts.
+ * list page and Midday (github.com/midday-ai/midday) ; Atomic CRM is in atomic-crm.content.ts, Grida in grida.content.ts, Zola in zola.content.ts.
  *
  * Every number comes from src/app/shared/midday-data.ts, which the work of the move writes
  * (api_maker_internal_work/OS_project_migration/supabase_to_api_maker/midday/scripts/website-data.mjs) : never type one here.
@@ -445,6 +447,7 @@ const MIDDAY: TopicPage = {
         { label: 'API Maker vs Supabase', path: '/compare/supabase', text: 'The two on identical servers of the cloud, every API measured.', icon: 'fa-scale-balanced' },
         { label: 'Atomic CRM', path: '/supabase-compatible-projects/atomic-crm', text: `An open source CRM on API Maker, ${ATOMIC_CRM_CARD.lines} changed.`, icon: 'fa-address-book' },
         { label: 'Grida', path: GRIDA_PAGE.path, text: `An open source design canvas on API Maker, ${GRIDA_CARD.lines} changed.`, icon: 'fa-pen-nib' },
+        { label: 'Zola', path: ZOLA_PAGE.path, text: `An open source AI chat on API Maker, ${ZOLA_CARD.lines} changed.`, icon: 'fa-comments' },
     ],
     markdown: true,
     jsonLd: [MIDDAY_DATASET, MIDDAY_TESTS_DATASET, MIDDAY_ARTICLE],
@@ -452,24 +455,25 @@ const MIDDAY: TopicPage = {
 };
 
 // The apps of the family, as their pages name them
-const APPS = [GRIDA_PAGE.name, ATOMIC_CRM_PAGE.name, MIDDAY.name];
+const APPS = [ZOLA_PAGE.name, GRIDA_PAGE.name, ATOMIC_CRM_PAGE.name, MIDDAY.name];
 
 const INDEX: TopicPage = {
     path: '/supabase-compatible-projects',
     name: 'Supabase Compatible Projects',
     metaTitle: 'Supabase Compatible Projects With API Maker, Tested',
-    metaDescription: 'Open source apps built on Supabase, running on API Maker with their own code : their own tests passed, their calls to Supabase checked, both measured.',
+    metaDescription: 'Open source apps built on Supabase, running on API Maker with their own code : their tests passed, their calls to Supabase checked, both measured.',
     chip: { icon: 'fa-plug', label: 'Supabase compatible' },
     edition: 'open',
     title: 'Supabase Compatible Projects With API Maker',
-    answer: 'Open source apps built on Supabase, running on API Maker with their own code : a few lines change in each, most of them the name of one library. Their own tests run on both, '
+    answer: 'Open source apps built on Supabase, running on API Maker with their own code : a few lines change in each, most of them the name of one library. Their own tests, or ones written for them, run on both, '
         + 'the calls they make to Supabase are compared with the answers Supabase gave, and both are measured on small machines of the same size.',
     facts: [
         { icon: 'fa-plug', label: 'Projects', value: `${APPS.length} : ${APPS.join(', ')}` },
-        { icon: 'fa-code-compare', label: 'Code changed', value: `Grida : ${GRIDA_CARD.lines}, Atomic CRM : ${ATOMIC_CRM_CARD.lines}, ${MIDDAY.name} : ${LINES} line` },
-        { icon: 'fa-vial', label: 'Tests passed', value: n(GRIDA_CARD.tests + ATOMIC_CRM_CARD.tests + ALL_PASSED) },
+        { icon: 'fa-code-compare', label: 'Code changed', value: `Zola : ${ZOLA_CARD.lines}, Grida : ${GRIDA_CARD.lines}, Atomic CRM : ${ATOMIC_CRM_CARD.lines}, ${MIDDAY.name} : ${LINES} line` },
+        { icon: 'fa-vial', label: 'Tests passed', value: n(ZOLA_CARD.tests + GRIDA_CARD.tests + ATOMIC_CRM_CARD.tests + ALL_PASSED) },
     ],
     actions: [
+        { label: 'Zola', icon: 'fa-comments', path: ZOLA_PAGE.path },
         { label: 'Grida', icon: 'fa-pen-nib', path: GRIDA_PAGE.path },
         { label: 'Atomic CRM', icon: 'fa-address-book', path: ATOMIC_CRM_PAGE.path },
         { label: 'Midday', icon: 'fa-file-invoice-dollar', path: '/supabase-compatible-projects/midday' },
@@ -482,6 +486,7 @@ const INDEX: TopicPage = {
             title: 'The apps',
             accent: 'so far',
             cards: [
+                { icon: 'fa-comments', title: ZOLA_PAGE.name, text: ZOLA_CARD.text, path: ZOLA_PAGE.path, leads: ZOLA_CARD.leads },
                 { icon: 'fa-pen-nib', title: GRIDA_PAGE.name, text: GRIDA_CARD.text, path: GRIDA_PAGE.path, leads: GRIDA_CARD.leads },
                 { icon: 'fa-address-book', title: ATOMIC_CRM_PAGE.name, text: ATOMIC_CRM_CARD.text, path: ATOMIC_CRM_PAGE.path, leads: ATOMIC_CRM_CARD.leads },
                 {
@@ -501,9 +506,9 @@ const INDEX: TopicPage = {
             accent: 'set up and checked',
             steps: [
                 { title: 'The app as it is', text: 'Its newest commit, cloned from GitHub : nothing of it is rewritten for API Maker.' },
-                { title: 'Supabase answers first', text: 'The calls the app makes are sent to Supabase and its answers recorded. The app\'s own tests run on Supabase.' },
+                { title: 'Supabase answers first', text: 'The calls the app makes are sent to Supabase and its answers recorded. The app\'s own tests, where it has some, run on Supabase.' },
                 { title: 'One command', text: 'npx api-maker supabase import moves the project : settings, migrations, policies, buckets and files.' },
-                { title: 'The same tests', text: 'The recorded answers, then the app\'s own tests, on API Maker.' },
+                { title: 'The same tests', text: 'The recorded answers, then the app\'s own tests and its pages in a browser, on API Maker.' },
                 { title: 'Equal machines', text: 'Supabase and API Maker, each alone on a small virtual machine of the same size, with the same data and the same calls.' },
             ],
         },
@@ -513,6 +518,12 @@ const INDEX: TopicPage = {
         accent: 'on API Maker',
         sub: 'API Maker as a drop-in replacement for Supabase, shown on real apps.',
         items: [
+            {
+                video: V_ZOLA_ON_API_MAKER,
+                name: ZOLA_PAGE.name,
+                text: 'An open source AI chat : one conversation, begun on Supabase, continued on API Maker.',
+                path: ZOLA_PAGE.path,
+            },
             {
                 video: V_GRIDA_ON_API_MAKER,
                 name: GRIDA_PAGE.name,
@@ -535,7 +546,7 @@ const INDEX: TopicPage = {
     },
     related: [
         { label: 'Supabase alternative', path: '/supabase-alternative', text: 'What API Maker answers of Supabase, part by part.', icon: 'fa-right-left' },
-        ...MIDDAY.related.filter(link => !['/supabase-alternative', ATOMIC_CRM_PAGE.path, GRIDA_PAGE.path].includes(link.path)),
+        ...MIDDAY.related.filter(link => !['/supabase-alternative', ATOMIC_CRM_PAGE.path, GRIDA_PAGE.path, ZOLA_PAGE.path].includes(link.path)),
         { label: 'Open source', path: '/open-source', text: 'API Maker is free and open source, under the Apache License 2.0.', icon: 'fa-code-fork' },
     ],
     markdown: true,
@@ -543,6 +554,7 @@ const INDEX: TopicPage = {
 
 export const COMPATIBLE_PAGES: Record<string, TopicPage> = {
     index: INDEX,
+    zola: ZOLA_PAGE,
     grida: GRIDA_PAGE,
     'atomic-crm': ATOMIC_CRM_PAGE,
     midday: MIDDAY,

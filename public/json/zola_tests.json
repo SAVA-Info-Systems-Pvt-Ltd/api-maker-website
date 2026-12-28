@@ -1,0 +1,175 @@
+{
+  "name": "Zola on API Maker and on Supabase : tests passed",
+  "page": "https://apimaker.dev/supabase-compatible-projects/zola",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "zola": {
+    "repository": "https://github.com/ibelick/zola",
+    "commit": "a1390f0f75481ae94a01d06d197e5e7bd83414f4",
+    "license": "Apache-2.0"
+  },
+  "date": "2026-12-28",
+  "codeChanged": {
+    "withSupabaseJs": 0,
+    "withApiMakerClient": {
+      "files": 9,
+      "lines": 9,
+      "dependencyLines": 5
+    }
+  },
+  "recordedAnswers": {
+    "compared": 175,
+    "different": 0
+  },
+  "import": {
+    "seconds": 13.4,
+    "working": 46,
+    "of": 46,
+    "migrations": 2
+  },
+  "suites": [
+    {
+      "system": "API Maker",
+      "suite": "Functions of Zola, recorded answers : Accounts and sign-in",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Functions of Zola, recorded answers : Attached files and pictures",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Functions of Zola, recorded answers : Chats and projects",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Functions of Zola, recorded answers : Guests without an account",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Functions of Zola, recorded answers : Live updates of the profile",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Functions of Zola, recorded answers : Profile, settings and API keys",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Functions of Zola, recorded answers : Questions, answers and the daily limits",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Pages opened in a browser",
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "A day of use in the browser",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Functions of Zola, recorded answers : Accounts and sign-in",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Functions of Zola, recorded answers : Attached files and pictures",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Functions of Zola, recorded answers : Chats and projects",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Functions of Zola, recorded answers : Guests without an account",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Functions of Zola, recorded answers : Live updates of the profile",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Functions of Zola, recorded answers : Profile, settings and API keys",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Functions of Zola, recorded answers : Questions, answers and the daily limits",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "Pages opened in a browser",
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "suite": "A day of use in the browser",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "Pages opened in a browser, with API Maker's client in the place of supabase-js",
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "system": "API Maker",
+      "suite": "A day of use in the browser, with API Maker's client in the place of supabase-js",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    }
+  ]
+}

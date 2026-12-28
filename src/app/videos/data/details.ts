@@ -99,4 +99,5 @@ export const VIDEO_DETAILS: Record<string, () => Promise<VideoDetails>> = {
     'atomic-crm-on-api-maker': () => import('./details/atomic-crm-on-api-maker').then(m => m.default),
     'grida-on-api-maker': () => import('./details/grida-on-api-maker').then(m => m.default),
     'midday-on-api-maker': () => import('./details/midday-on-api-maker').then(m => m.default),
+    'zola-on-api-maker': () => import('./details/zola-on-api-maker').then(m => m.default),
 };

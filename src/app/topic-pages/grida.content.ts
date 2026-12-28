@@ -418,6 +418,7 @@ export const GRIDA_PAGE: TopicPage = {
         { label: 'autocannon', url: 'https://github.com/mcollina/autocannon' },
     ],
     related: [
+        { label: 'Zola', path: '/supabase-compatible-projects/zola', text: 'An open source AI chat on API Maker, 9 import lines changed.', icon: 'fa-comments' },
         { label: 'Atomic CRM', path: '/supabase-compatible-projects/atomic-crm', text: 'An open source CRM on API Maker, 2 import lines changed.', icon: 'fa-address-book' },
         { label: 'Midday', path: '/supabase-compatible-projects/midday', text: 'A finance app for freelancers, on API Maker with 1 line changed.', icon: 'fa-file-invoice-dollar' },
         { label: 'The move, step by step', path: '/supabase-alternative/migrate', text: 'One command moves a Supabase project, and one brings it back.', icon: 'fa-route' },
