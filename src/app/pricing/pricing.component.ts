@@ -9,8 +9,8 @@ import { TOPIC_LOGOS } from '../topic-pages/topic-logos';
 import {
     ACCOUNT_EXAMPLES, ACCOUNT_NAMES, ACCOUNT_PARTS, ADMIN_ACCOUNT, ATLAS, COMPARE_SELF,
     ENTERPRISE_LOGOS, ENTERPRISE_POINTS, ENTERPRISE_PRICE, MARKETPLACE_BENEFITS, MARKETPLACE_LIST, OPEN_SOURCE_LOGOS, OPEN_SOURCE_POINTS, PRICING_FAQS, PRICING_IS_PREVIEW, PLANS, PLAN_SERVERS, SERVICE_NAMES,
-    FREE, IN_EVERY_PLAN, LITE_NOTES, S3_STORAGE, SSD_OF, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, buyUrl, copyPriceIn, coresOf, gbText,
-    enterpriseMonthly, firstPriceIn, planPrice, planPriceIn, pricingFaqs, s3PriceOf, spaceOf, ssdPriceOf, storageHelpOf, usd,
+    FREE, IN_EVERY_PLAN, LITE_NOTES, S3_STORAGE, SSD_OF, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, buyUrl, copyPriceIn, gbText,
+    enterpriseMonthly, firstPriceIn, planPrice, planPriceIn, pricingFaqs, s3PriceOf, ssdPriceOf, storageHelpOf, usd,
 } from './pricing.content';
 import type { CompareCell, Logo, StorageHelpId, VpsKind, WayId } from './pricing.content';
 import { FREE_PLAN, askFreePlan } from './free-plan';
@@ -21,8 +21,7 @@ import { LAUNCH_DATABASES, LAUNCH_PLACES, LAUNCH_POINTS } from './pricing-launch
 import { LIBRARY_LANGUAGES, LIBRARY_PARTS, LIBRARY_TITLE } from './pricing-library';
 import type { LibraryLanguage } from './pricing-library';
 import { PRICING_PATH } from './pricing-path';
-import { APPWRITE, APP_STOPS, FIRST_APP, PRICES_READ, SUPABASE, billsOf, gb, matchesOf } from './pricing-dataset';
-import type { App, Bills, Match } from './pricing-dataset';
+import { PRICES_READ, SOURCES, storiesIn } from './pricing-stories';
 
 // The same prices for search engines and AI assistants : schema.org offers
 const offer = (name: string, price: number, description: string, unit: string, unitCode = 'MON') => ({
@@ -136,37 +135,11 @@ export class PricingComponent {
         return `translate(${-x}%, ${-y}%)`;
     });
 
-    // As much memory, here, at Supabase and at Appwrite : only the plans which have such a server at both (pricing-dataset.ts)
+    // Everyday apps, and their bills here, at Supabase and at Appwrite (pricing-stories.ts)
     readonly pricesRead = PRICES_READ;
-    readonly sources = [...SUPABASE.sources, ...APPWRITE.sources];
-    readonly matches = matchesOf(VPS_KINDS.flatMap(({ id }) => PLANS[id]).map(({ id, name }) => ({ id, name, ours: PLAN_SERVERS[id] })));
-    readonly coresOf = coresOf;
-    // The one a visitor chose. At first the plan most people take, or the first one of the kind which is open
-    private readonly matchPicked = signal<Match | null>(null);
-    readonly match = computed(() => this.matchPicked() ?? this.matches.find(one => one.kind === this.kind() && one.kind !== 'balanced') ?? this.matches.find(one => one.plan === 'pro') ?? this.matches[0]);
-    readonly app = signal<App>(FIRST_APP);
-    readonly appParts: { id: keyof App; icon: string; name: string }[] = [
-        { id: 'projects', icon: 'fa-cubes', name: 'Projects' },
-        { id: 'database', icon: 'fa-database', name: 'Database' },
-        { id: 'files', icon: 'fa-image', name: 'Files' },
-        { id: 'downloads', icon: 'fa-download', name: 'Downloads' },
-    ];
-    readonly stops = APP_STOPS;
-    readonly bills = computed(() => this.billsFor(this.app()));
-    readonly matchCity = computed(() => this.regionFor(this.match().kind).name);
-    readonly least = computed(() => Math.min(...this.bills().totals));
-    // The names over the bills, ours first
-    readonly billNames = computed(() => ['API Maker Cloud', ...this.match().rivals.map(one => one.from.name)]);
-    // What each of the two asks more than we do (below 0 : less), and from how many projects on that turns
-    readonly verdicts = computed(() => {
-        const more = ({ totals }: Bills, at: number) => Math.round((totals[at + 1] - totals[0]) * 100) / 100;
-        return this.match().rivals.map((_, at) => {
-            const now = more(this.bills(), at);
-            const turns = now > 0 ? undefined : this.stops.projects.find(projects => projects > this.app().projects && more(this.billsFor({ ...this.app(), projects }), at) > 0);
-            return { more: now, turnsAt: turns ?? 0 };
-        });
-    });
-    readonly gb = gb;
+    readonly sources = SOURCES;
+    readonly stories = computed(() => storiesIn(this.picked().zone));
+    readonly story = signal(this.stories()[0].id);
 
     readonly openLogos = OPEN_SOURCE_LOGOS;
     readonly enterpriseLogos = ENTERPRISE_LOGOS;
@@ -303,22 +276,6 @@ export class PricingComponent {
     // "$89 server + $15 SSD"
     sumOf(id: string): string {
         return [`${usd(this.planPriceHere(id))} server`, ...this.addedTo(id).map(one => `${usd(one.price)} ${one.short}`)].join(' + ');
-    }
-
-    // The bills of an app, on the servers of the plan which is open
-    private billsFor(app: App): Bills {
-        const match = this.match();
-        const region = this.regionFor(match.kind);
-        const free = spaceOf(match.plan)!.disk;
-        return billsOf(match, app, { free, price: planPriceIn(match.plan, region.zone), zone: region.zone, s3: s3CityOf(region).zone });
-    }
-
-    pickMatch(match: Match): void {
-        this.matchPicked.set(match);
-    }
-
-    setApp(part: keyof App, at: number): void {
-        this.app.update(app => ({ ...app, [part]: APP_STOPS[part][at] }));
     }
 
     // What a GB of memory costs on a high memory plan

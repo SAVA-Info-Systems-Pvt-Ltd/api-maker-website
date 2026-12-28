@@ -740,93 +740,81 @@
             </div>
         </details>
 
-        <!-- As much memory at two others. A plan of ours without such a server at both is not here. Where one of them asks less, the page says so -->
+        <!-- Everyday apps, each with three bills (pricing-stories.ts). Where one of the two others has a cheaper way, its bill says so -->
         <details class="pr-fold" id="same-app" data-way="cloud" [hidden]="way() !== 'cloud'">
             <summary>
                 <span class="pr-icon pr-icon--large" data-cat="code" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></span>
-                <span><h2>Compare pricing with Supabase and Appwrite</h2> <small>The same memory, the same app, three bills</small></span>
+                <span><h2>Compare pricing with Supabase and Appwrite</h2> <small>Five everyday apps, and what each one costs a month</small></span>
                 <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </summary>
-            <div class="pr-fold__body pr-match">
-                <!-- 1. The server -->
-                <div class="pr-match__step">
-                    <h3><span aria-hidden="true">1</span> Pick a server</h3>
-                    <div class="pr-match__plans" role="group" aria-label="The plan of API Maker Cloud">
-                        @for (one of matches; track one.plan) {
-                            <button type="button" [class.is-on]="one === match()" [attr.aria-pressed]="one === match()" (click)="pickMatch(one)">
-                                <b>{{ one.name }}</b> <span>{{ gb(one.ours.memory) }}</span>
-                            </button>
-                        }
-                    </div>
+            <div class="pr-fold__body pr-real">
+                <div class="pr-real__apps" role="group" aria-label="The app">
+                    @for (one of stories(); track one.id) {
+                        <button type="button" [attr.data-cat]="one.cat" [class.is-on]="one.id === story()" [attr.aria-pressed]="one.id === story()" (click)="story.set(one.id)">
+                            <i class="fa-solid {{ one.icon }}" aria-hidden="true"></i>
+                            <span>{{ one.name }} <small><b>{{ usd(one.bills[0].total) }}</b>, not {{ usd(one.next.total) }}{{ one.next.isOpen ? '+' : '' }}</small></span>
+                        </button>
+                    }
                 </div>
 
-                <!-- 2. The app -->
-                <div class="pr-match__step">
-                    <h3><span aria-hidden="true">2</span> Describe your app</h3>
-                    <div class="pr-match__app">
-                        @for (part of appParts; track part.id) {
-                            <div class="pr-slide">
-                                <label [attr.for]="'pr-app-' + part.id"><i class="fa-solid {{ part.icon }}" aria-hidden="true"></i> {{ part.name }}</label>
-                                <b>{{ part.id === 'projects' ? app().projects : gb(app()[part.id]) }}</b>
-                                <input [id]="'pr-app-' + part.id" type="range" min="0" [max]="stops[part.id].length - 1" [value]="stops[part.id].indexOf(app()[part.id])"
-                                       [attr.aria-valuetext]="part.id === 'projects' ? app().projects : gb(app()[part.id])"
-                                       [style.--fill]="filled(stops[part.id].indexOf(app()[part.id]) + 1, stops[part.id].length)" (input)="setApp(part.id, +$any($event.target).value)">
+                @for (one of stories(); track one.id) {
+                    <article class="pr-tale" [hidden]="one.id !== story()" [attr.data-cat]="one.cat" [attr.aria-labelledby]="'pr-tale-' + one.id">
+                        <header class="pr-tale__head">
+                            <span class="pr-tale__icon" aria-hidden="true"><i class="fa-solid {{ one.icon }}"></i></span>
+                            <div>
+                                <h3 [id]="'pr-tale-' + one.id">{{ one.title }}</h3>
+                                <p>{{ one.text }}</p>
                             </div>
-                        }
-                    </div>
-                </div>
+                            <ul>
+                                @for (fact of one.facts; track fact.name) {<li><b>{{ fact.value }}</b> <span>{{ fact.name }}</span></li>}
+                            </ul>
+                        </header>
 
-                <!-- 3. Three bills, line by line -->
-                <div class="pr-match__step">
-                    <h3><span aria-hidden="true">3</span> See the three bills</h3>
-                    <div class="pr-match__sides">
-                        <div class="pr-match__side pr-match__side--ours" [class.is-less]="bills().totals[0] === least()">
-                            <p>API Maker Cloud <small>{{ match().name }}</small></p>
-                            <strong>{{ usd(bills().totals[0]) }} <small>/month</small></strong>
-                            <span class="pr-match__server">{{ gb(match().ours.memory) }} of memory, {{ match().ours.vcpu }} {{ coresOf(match().kind) }} CPU</span>
-                        </div>
-                        @for (rival of match().rivals; track rival.from.id; let at = $index) {
-                            <div class="pr-match__side" [class.is-less]="bills().totals[at + 1] === least()">
-                                <p>{{ rival.from.name }} <small>{{ rival.size.name }}</small></p>
-                                <strong>{{ usd(bills().totals[at + 1]) }} <small>/month</small></strong>
-                                <span class="pr-match__server">{{ gb(rival.size.memory) }} of memory, {{ rival.cpu }}</span>
-                            </div>
-                        }
-                    </div>
-                    <!-- Next to each of the two -->
-                    <ul class="pr-match__verdict" role="status">
-                        @for (one of verdicts(); track $index) {
-                            <li [class.is-ours]="one.more > 0">
-                                @if (one.more > 0) {<i class="fa-solid fa-piggy-bank" aria-hidden="true"></i> <span><b>You save {{ usd(one.more) }} a month</b> next to {{ billNames()[$index + 1] }}</span>}
-                                @else {<i class="fa-solid {{ one.more ? 'fa-circle-info' : 'fa-equals' }}" aria-hidden="true"></i> <span>@if (one.more) {<b>{{ billNames()[$index + 1] }} costs {{ usd(-one.more) }} less</b> for this app} @else {<b>{{ billNames()[$index + 1] }} costs the same</b> for this app}@if (one.turnsAt) {. From {{ one.turnsAt }} projects on, API Maker Cloud costs less}</span>}
-                            </li>
-                        }
-                    </ul>
-                    <table class="pr-match__bill">
-                        <caption class="visually-hidden">The three bills, line by line</caption>
-                        <thead><tr><td></td>@for (name of billNames(); track name) {<th scope="col">{{ name }}</th>}</tr></thead>
-                        <tbody>
-                            @for (line of bills().lines; track line.icon) {
-                                <tr>
-                                    <th scope="row"><i class="fa-solid {{ line.icon }}" aria-hidden="true"></i> {{ line.name }}</th>
-                                    @for (side of line.sides; track $index) {
-                                        <td [attr.data-who]="billNames()[$index]"><b [class.is-zero]="!side.price">{{ usd(side.price) }}</b> <small>{{ side.text }}</small></td>
-                                    }
-                                </tr>
+                        <!-- The three bills. The same line is at the same height in each of them -->
+                        <div class="pr-receipts" [style.--lines]="one.bills[0].lines.length">
+                            @for (bill of one.bills; track bill.id) {
+                                <section class="pr-receipt" [class.pr-receipt--ours]="$first" [attr.aria-label]="bill.name">
+                                    <h4>
+                                        @if ($first) {<span class="pr-rocket" aria-hidden="true"></span>} @else {<span class="pr-receipt__letter" aria-hidden="true">{{ bill.name[0] }}</span>}
+                                        <span>{{ bill.name }}</span> <small>{{ bill.plan }}</small>
+                                    </h4>
+                                    <ul>
+                                        @for (line of bill.lines; track line.name) {
+                                            <li><span>{{ line.name }}</span> <b [class.is-zero]="!line.price">{{ usd(line.price) }}</b> <small>{{ line.text }}</small></li>
+                                        }
+                                    </ul>
+                                    <p class="pr-receipt__total"><span>A month</span> <strong>{{ usd(bill.total) }}{{ bill.isOpen ? '+' : '' }}</strong> @if (bill.note) {<small>{{ bill.note }}</small>}</p>
+                                </section>
                             }
-                            <tr class="pr-match__runs">
-                                <th scope="row"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> What this server runs</th>
-                                @for (name of billNames(); track name) {<td [attr.data-who]="name">{{ $first ? 'Your database, code and websites' : 'Your database only' }}</td>}
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                        </div>
 
-                <div class="pr-match__small">
-                    <p><b>How we compare.</b> Servers with the same memory. Their CPUs differ, so each bill names its own. Supabase does not publish how many its shared servers have, and Appwrite calls those for you alone reserved.
-                        On our server, the database, your code and your websites share the memory. We count nothing for their users, functions or logs, and their downloads at the lowest price. Our prices are for {{ matchCity() }}, without the daily copy of the server.</p>
-                    <p>Read on {{ pricesRead }}: @for (one of sources; track one.url; let last = $last) {<a [href]="one.url" target="_blank" rel="noopener">{{ one.name }}<span class="visually-hidden">, in a new tab</span></a>{{ last ? '' : ' · ' }}}</p>
-                </div>
+                        <!-- A year of it -->
+                        <div class="pr-keep">
+                            <i class="fa-solid fa-piggy-bank" aria-hidden="true"></i>
+                            <p>
+                                @if (one.saves.length) {
+                                    In a year, {{ one.who }} saves
+                                    @for (save of one.saves; track save.next) {<ng-container>{{ $first ? '' : ' and ' }}{{ save.isLeast ? 'at least ' : '' }}<b>{{ usd(save.amount) }}</b> next to {{ save.next }}</ng-container>}.
+                                }
+                                <small>{{ one.why }}</small>
+                            </p>
+                        </div>
+                    </article>
+                }
+
+                <p class="pr-real__free"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Only trying an idea? All three have a free plan. The open source API Maker is also free on your own server.</p>
+
+                <details class="pr-how">
+                    <summary>How we counted <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                    <ul>
+                        <li>The apps are examples. Each one gets the plan of ours which suits it, and the cheapest plan and server at Supabase and at Appwrite.</li>
+                        <li>Where a price depends on use, we counted in their favour: downloads over the plan of Supabase at its lowest price, and nothing for functions, messages, logs, or the reads and writes of a database.</li>
+                        <li>Supabase asks $10 a month more for a domain of your own, for each app. It is not in these bills. Our plans have it in the price.</li>
+                        <li>What differs: Supabase gives each app a database server of its own, and both send files from many cities. Ours is one server in {{ picked().name }}, and its apps, databases and websites share it.</li>
+                        <li>Only the servers of “Fast reports” have CPUs for you alone, at all three. A daily copy of our whole server is an option, and not in these prices. Each database has a daily backup.</li>
+                        <li>Read on {{ pricesRead }}: @for (source of sources; track source.url; let last = $last) {<a [href]="source.url" target="_blank" rel="noopener">{{ source.name }}<span class="visually-hidden">, in a new tab</span></a>{{ last ? '' : ' · ' }}}</li>
+                    </ul>
+                </details>
             </div>
         </details>
 
