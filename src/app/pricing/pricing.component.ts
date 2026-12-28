@@ -232,7 +232,8 @@ export class PricingComponent {
         afterNextRender(() => {
             const id = location.hash.slice(1);
             // Straight there, and after the site has set the scroll of a new page to its top
-            if (id && this.openWayOf(id)) setTimeout(() => document.getElementById(this.shownAt(id))?.scrollIntoView({ behavior: 'instant', block: 'start' }), 250);
+            const isHere = [this.openWayOf(id), this.unfold(id)].some(Boolean);
+            if (isHere) setTimeout(() => this.land(this.shownAt(id)), 250);
             // When there is nothing else to do
             const ask = () => void askFreePlan().then(free => free && this.free.set(free));
             if ('requestIdleCallback' in window) window.requestIdleCallback(ask, { timeout: 4000 });
@@ -338,6 +339,7 @@ export class PricingComponent {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         this.openWayOf(id);
+        this.unfold(id);
         if (WAYS.some(one => one.part === id)) this.openWay(this.way());
         setTimeout(() => showPart(this.shownAt(id))); // once its tab is drawn
     }
@@ -345,6 +347,15 @@ export class PricingComponent {
     // A link to a whole tab shows the tabs too, so one sees which is open
     private shownAt(id: string): string {
         return WAYS.some(one => one.part === id) ? 'ways' : id;
+    }
+
+    // The browser goes to the part of the address too, slowly (scroll-behavior), and to where it was before its tab or its fold opened.
+    // That movement can still run and carry on past the part : once it ends, there again
+    private land(id: string): void {
+        const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+        go();
+        document.addEventListener('scrollend', go, { once: true });
+        setTimeout(() => document.removeEventListener('scrollend', go), 1200); // from here on, the visitor moves the page
     }
 
     // The tab, and its part in the address of the page, so a copied link opens it
@@ -358,6 +369,13 @@ export class PricingComponent {
         const way = document.getElementById(part)?.closest<HTMLElement>('[data-way]')?.dataset['way'] as WayId | undefined;
         if (way) this.way.set(way);
         return !!way;
+    }
+
+    // A part which is closed until it is asked for : a link to it asks for it
+    private unfold(part: string): boolean {
+        const fold = document.getElementById(part);
+        if (!(fold instanceof HTMLDetailsElement)) return false;
+        return fold.open = true;
     }
 
     // The arrows, Home and End move between the tabs

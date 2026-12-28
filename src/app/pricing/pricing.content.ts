@@ -332,7 +332,7 @@ const freePlan = (has: FreePlan): CloudPlan => ({
     facts: facts({
         'Server': 'One server for many projects',
         'Admin accounts': '1',
-        'Sandboxes': `${has.sandboxes}, with ${sizeText(has.sandboxMemoryMB)} of memory and ${sizeText(has.sandboxDiskMB)} of disk`,
+        'Sandboxes': `${has.sandboxes}, with ${sizeText(has.sandboxDiskMB)} of disk`,
         'Your code': 'Node.js, Bun or Deno',
         'Database': `PostgreSQL, ${sizeText(has.databaseMB)}, or your own on MongoDB Atlas`,
         'API calls': `${has.apiCalls.toLocaleString('en-US')} a month`,
@@ -443,7 +443,7 @@ const configOf = (id: string, free: FreePlan): { title: string; parts: ConfigPar
     const has = PLAN_SERVERS[id];
     if (!has) return {
         title: 'A part of one server',
-        parts: [part('fa-cube', free.sandboxes, '', free.sandboxes === 1 ? 'sandbox' : 'sandboxes'), part('fa-memory', ...sizeParts(free.sandboxMemoryMB), 'memory'), part('fa-database', ...sizeParts(free.databaseMB), 'database'), part('fa-hard-drive', ...sizeParts(free.storageMB), 'for files')],
+        parts: [part('fa-cube', free.sandboxes, '', free.sandboxes === 1 ? 'sandbox' : 'sandboxes'), part('fa-database', ...sizeParts(free.databaseMB), 'database'), part('fa-hard-drive', ...sizeParts(free.storageMB), 'for files')],
     };
     const most = (of: 'vcpu' | 'memory' | 'disk' | 'downloads') => has[of] / Math.max(...PLANS[has.kind].map(plan => PLAN_SERVERS[plan.id]?.[of] ?? 0));
     return {
@@ -576,7 +576,7 @@ export const COMPARE_SELF: { columns: CompareColumn[]; groups: CompareGroup[] } 
 };
 
 /*
- * The plans of the Cloud tab, for a kind of server, as layers. First the two to begin with (`begin`) : Free, and the smallest server. Then a card for each of the
+ * The plans of the Cloud tab, for a kind of server, as layers. First Free, on a line of its own (`free`). Then a card for each of the
  * others, with only what changes between the plans you pay for. What these share stands under them (`paid`), and what every plan has stands under all of them
  * (`all`). A row goes to its layer by its cells, so a change of a plan moves it by itself. A plan on high memory or high compute has the cells of Business, so
  * there only the server changes, and `all` has the rest.
@@ -627,22 +627,14 @@ const shared = (plans: CloudPlan[], groups: CompareGroup[], zone: Zone): Shared 
     return has;
 };
 
-// The two to begin with, each in a few lines. The website of the Cloud says the same (api_maker_cloud : website/content/board.ts)
-const BEGIN = ['free', 'lite'];
-const fewWords = (id: string, gives: FreePlan, space: CloudSpace | null): { icon: string; name: string }[] => id === 'free' ? [
+// Free in a few lines. The website of the Cloud says the same (api_maker_cloud : website/content/board.ts)
+const freeWords = (gives: FreePlan): { icon: string; name: string }[] => [
     { icon: FACTS['Admin accounts'], name: 'One admin account, for one project' },
     { icon: FACTS['Your code'], name: 'Your code in Node.js, Bun or Deno' },
     { icon: FACTS['Websites'], name: `One website${gives.domains ? ' on your own domain' : ''}, with SSL` },
     { icon: FACTS['Emails'], name: gives.emails ? `${gives.emails.toLocaleString('en-US')} emails a month` : 'Emails by your own provider' },
     ...(gives.pauseAfterDays ? [{ icon: FACTS['If you do not use it'], name: `Disabled after ${gives.pauseAfterDays} days without use${gives.deleteAfterDays ? `, removed after ${gives.deleteAfterDays}` : ''}` }] : []),
     { icon: FACTS['Support'], name: 'Help in the docs and videos. No backups' },
-] : [
-    { icon: FACTS['Features'], name: 'All of Enterprise, without the settings of the server' },
-    { icon: FACTS['API calls'], name: 'API calls, websites and projects are not counted' },
-    { icon: FACTS['If you do not use it'], name: 'It stays on, and never pauses' },
-    { icon: FACTS['Space for websites and files'], name: space?.ssd ? `${gbText(space.ssd)} for data, on SSD storage` : `${space?.disk ?? 0} GB for data, and more with SSD storage` },
-    { icon: FACTS['Backups'], name: 'Backups every day' },
-    { icon: FACTS['Support'], name: 'Support by email' },
 ];
 
 // `ssd` and `s3` : so many GB of SSD storage and of S3 storage, on every plan with a server of its own. `gives` : what Free gives now
@@ -663,13 +655,9 @@ export const boardOf = (kind: VpsKind, zone: Zone, ssd = 0, s3 = 0, gives: FreeP
     const inAll = (one: CompareRow) => isSame(plans.map(plan => cellOf(one, plan)));
     const inPaid = (one: CompareRow) => !inAll(one) && isSame(paid.map(plan => cellOf(one, plan)));
     const own = groups.flatMap(group => group.rows).filter(one => !inAll(one) && !inPaid(one));
-    const begin = plans.filter(plan => BEGIN.includes(plan.id)).map(plan => {
-        const space = spaceOf(plan.id, ssd, s3);
-        return { ...plan, config: configOf(plan.id, gives), space, has: fewWords(plan.id, gives, space), isFull: plan === free && gives.hasPlace === false };
-    });
     return {
-        begin,
-        cards: plans.filter(plan => !BEGIN.includes(plan.id)).map(plan => ({
+        free: free ? { ...free, config: configOf(free.id, gives), has: freeWords(gives), isFull: gives.hasPlace === false } : null,
+        cards: paid.map(plan => ({
             ...plan,
             config: configOf(plan.id, gives),
             space: spaceOf(plan.id, ssd, s3)!,
@@ -776,7 +764,7 @@ export const pricingFaqs = (free: FreePlan): { q: string; a: string }[] => [
     {
         q: 'What can I run on the Cloud plan Free?',
         a: `One admin account: APIs for your tables, your own code in ${free.sandboxes === 1 ? 'one sandbox' : `${free.sandboxes} sandboxes`} on Node.js, Bun or Deno, and one website${free.domains ? ' on your own domain' : ''} with SSL. Its pages and `
-            + `your files share ${sizeText(free.storageMB)}, or you attach your own S3 account. ${free.sandboxes === 1 ? 'The' : 'Each'} sandbox has ${sizeText(free.sandboxMemoryMB)} of memory and ${sizeText(free.sandboxDiskMB)} of disk. `
+            + `your files share ${sizeText(free.storageMB)}, or you attach your own S3 account. ${free.sandboxes === 1 ? 'The' : 'Each'} sandbox has ${sizeText(free.sandboxDiskMB)} of disk. `
             + 'At a limit it stops until the next month, or until you take a paid plan. It never sends a bill.',
     },
     {

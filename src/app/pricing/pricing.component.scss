@@ -233,7 +233,6 @@
     .is-zero { color: var(--fo-code); }
 }
 
-.pr-more__title { margin: 0 0 0.3rem; color: var(--fo-text); font-size: 1.12rem; font-weight: 700; line-height: 1.35; }
 
 // ── The bill of the hero ──────────────────────────────────────
 .pr-bill { padding: 1.6rem; }
@@ -949,55 +948,40 @@
 
 @keyframes pr-panel { from { opacity: 0; transform: translateY(10px); } }
 
-// ── To begin with : Free, and the smallest server ─────────────
-// Each is as wide as half of the page
-.pr-begin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-bottom: 1.1rem; }
-
-.pr-small {
+// ── Free, as wide as the page ─────────────────────────────────
+.pr-free {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    align-items: start;
-    gap: 1.1rem 1.4rem;
-    padding: 1.5rem 1.35rem 1.3rem;
-    border: 1px solid var(--fo-border);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 1.1rem 2rem;
+    margin-bottom: 1.1rem;
+    padding: 1.5rem 1.6rem;
+    border: 1px solid color-mix(in srgb, var(--fo-code) 45%, var(--fo-border));
     border-radius: 20px;
-    background: var(--fo-surface);
+    background: linear-gradient(100deg, color-mix(in srgb, var(--fo-code) 13%, var(--fo-surface)), var(--fo-surface) 60%);
     box-shadow: var(--fo-shadow);
 
     .pr-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem; }
-    .pr-price { flex-direction: column; }
-    .pr-price small { color: var(--fo-chip-text); font-size: 0.86rem; font-weight: 600; }
-    .pr-config { margin-top: 0; }
+    .pr-config { align-self: center; margin-top: 0; background: color-mix(in srgb, var(--fo-code) 10%, var(--fo-surface)); }
+    .pr-config__title i,
+    .pr-config li > i { color: var(--fo-code); }
+    .pr-config ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-    &__tag { padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--fo-chip-bg); color: var(--fo-chip-text); font-size: 0.8rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+    &__tag { padding: 0.2rem 0.7rem; border-radius: 999px; background: color-mix(in srgb, var(--fo-code) 16%, transparent); color: var(--fo-code); font-size: 0.8rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
     &__tag i { margin-right: 0.15rem; font-size: 0.86em; }
 
     &__has {
         display: grid;
-        grid-column: 1 / -1;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.45rem 1.2rem;
         margin: 0;
-        padding: 0.95rem 0 0;
-        border-top: 1px solid var(--fo-border);
+        padding: 0;
         list-style: none;
 
         li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline; color: var(--fo-text); font-size: 0.92rem; line-height: 1.45; }
-        i { color: var(--fo-accent-2); font-size: 0.8rem; text-align: center; }
+        i { color: var(--fo-code); font-size: 0.8rem; text-align: center; }
     }
 
     &__wait { grid-column: 1 / -1; margin: 0; color: var(--fo-text-2); font-size: 0.9rem; line-height: 1.5; }
-
-    &--free {
-        border-color: color-mix(in srgb, var(--fo-code) 45%, var(--fo-border));
-        background: linear-gradient(180deg, color-mix(in srgb, var(--fo-code) 11%, var(--fo-surface)) 0, var(--fo-surface) 240px);
-
-        .pr-config { background: color-mix(in srgb, var(--fo-code) 10%, var(--fo-surface)); }
-        .pr-config__title i,
-        .pr-config li > i,
-        .pr-small__has i { color: var(--fo-code); }
-        .pr-small__tag { background: color-mix(in srgb, var(--fo-code) 16%, transparent); color: var(--fo-code); }
-    }
 }
 
 // ── The other plans of the Cloud, as layers ───────────────────
@@ -1008,6 +992,8 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap);
+
+    &--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .pr-plans { display: contents; }
@@ -1629,16 +1615,11 @@
 
 // The idea of a free database, under the plans
 .pr-atlas {
-    margin-top: 1.3rem;
-
-    header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.1rem; }
-    p { margin: 0; font-size: 0.96rem; }
-
     ol {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1rem 2rem;
-        margin: 1.3rem 0 0;
+        margin: 0 0 1.3rem;
         padding: 1.3rem 0 0;
         border-top: 1px solid var(--fo-border);
         list-style: none;
@@ -1648,6 +1629,7 @@
     li {
         position: relative;
         padding-left: 2.6rem;
+        color: var(--fo-text-2);
         font-size: 0.94rem;
         line-height: 1.5;
         counter-increment: step;
@@ -1891,10 +1873,11 @@
     &__servers i { margin-right: 0.35rem; color: var(--fo-accent-2); }
 }
 
-// ── Questions, and help : closed until they are asked for ─────
+// ── A free database, the bills of others, an admin account, questions, and help : closed until they are asked for
 .pr-folds { display: grid; gap: 1rem; }
 
 .pr-fold {
+    scroll-margin-top: 90px;
     border: 1px solid var(--fo-border);
     border-radius: 22px;
     background: var(--fo-surface);
@@ -1921,6 +1904,9 @@
 
     &[open] > summary > i { transform: rotate(180deg); }
     &__body { padding: 0.2rem 1.5rem 1.5rem; }
+    > summary .pr-logo { width: 48px; height: 48px; } // as its icons
+    // The fold is the box
+    .pr-bills { padding: 0; border: 0; box-shadow: none; }
 }
 
 .pr-size {
@@ -1937,8 +1923,10 @@
 
 // ── Smaller screens ───────────────────────────────────────────
 @media (max-width: 1199.98px) {
-    // The numbers of Free and of Lite stand under their price
-    .pr-small { grid-template-columns: minmax(0, 1fr); align-content: start; }
+    // What Free has goes under its price and its numbers. Four plans stand two by two
+    .pr-free { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-free__has { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0.95rem; border-top: 1px solid var(--fo-border); }
+    .pr-board--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .pr-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -2006,8 +1994,9 @@
     .pr-edition { padding: 1.3rem 1.2rem; }
 
     // One plan after the other, moved with a finger : the next one shows its edge
-    .pr-begin,
-    .pr-small__has { grid-template-columns: minmax(0, 1fr); }
+    .pr-free,
+    .pr-free__has { grid-template-columns: minmax(0, 1fr); }
+    .pr-free { padding: 1.3rem 1.2rem; }
     .pr-board { display: block; }
 
     .pr-plans {
@@ -2036,12 +2025,7 @@
     .pr-layer dl > div { grid-column: 1 / -1; padding: 0.7rem 0.85rem; }
     .pr-layer dl > .is-open { grid-column: span 6; }
 
-    .pr-atlas {
-        header { grid-template-columns: auto minmax(0, 1fr); }
-        header p { grid-column: 1 / -1; }
-        header .fo-btn { grid-column: 1 / -1; justify-content: center; }
-        ol { grid-template-columns: minmax(0, 1fr); }
-    }
+    .pr-atlas ol { grid-template-columns: minmax(0, 1fr); }
 
     .pr-library ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -2072,6 +2056,9 @@
     .pr-choose .pr-kinds button { flex: 1; padding-inline: 0.3rem; border-radius: 18px; font-size: 0.9rem; }
     .pr-choose .pr-kinds i,
     .pr-match i { display: none; }
+    // Four plans in one line
+    .pr-bills__app .pr-kinds { display: flex; }
+    .pr-bills__app .pr-kinds button { flex: 1 1 auto; padding-inline: 0.4rem; }
     .pr-match .pr-kinds { width: 100%; border-radius: 22px; }
     .pr-match .pr-kinds button { flex: 1 1 auto; padding-inline: 0.5rem; border-radius: 18px; }
     .pr-match small { font-size: 0.78rem; }
