@@ -3,7 +3,7 @@
 
 .abt-h2 {
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.25;
     color: var(--clr-primary);
     margin: 0 0 1rem;
@@ -33,7 +33,7 @@
     }
 
     a {
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: #0380d0;
 
         &:hover { color: #0380d0; text-decoration: underline; }
@@ -70,7 +70,7 @@
 
     footer {
         font-size: 0.82rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-sub);
     }
 }
@@ -203,7 +203,7 @@
 
     h3 {
         font-size: 1.1rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
         margin: 0.35rem 0 0.45rem;
     }
@@ -235,7 +235,7 @@
 .abt-milestone__when {
     display: block;
     font-size: 0.8rem;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: #0380d0;
@@ -268,7 +268,7 @@
 
     h3 {
         font-size: 1.02rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
         margin: 0 0 0.45rem;
     }
@@ -317,7 +317,7 @@
 
     h2 {
         font-size: 1.55rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
         color: #ffffff;
         margin: 0 0 0.4rem;
     }
@@ -339,7 +339,7 @@
     padding: 0.75rem 1.3rem;
     border-radius: 999px;
     font-size: 0.92rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: #e2e8f0;
     text-decoration: none;
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -455,7 +455,7 @@
 // The link to the organization on GitHub, in the list of reasons to trust API Maker
 .abt-trust__link {
     color: inherit;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: underline;
     text-decoration-color: currentColor;
     text-underline-offset: 3px;

@@ -4,7 +4,7 @@
 // ── Shared ──────────────────────────────────────────────────
 .lb-h2 {
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.25;
     color: var(--clr-primary);
     margin: 0 0 0.75rem;
@@ -33,7 +33,7 @@
     padding: 0.8rem 1.4rem;
     border-radius: 999px;
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
@@ -146,7 +146,7 @@
     padding: 0.32rem 0.95rem;
     border-radius: 999px;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: #ffffff;
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.32);
@@ -156,7 +156,7 @@
 .lb-hero__copy {
     h1 {
         font-size: 2.6rem;
-        font-weight: 800;
+        font-weight: var(--fw-display);
         line-height: 1.15;
         letter-spacing: -0.5px;
         color: #ffffff;
@@ -260,7 +260,7 @@
     padding: 0.22rem 0.7rem;
     border-radius: 999px;
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     white-space: nowrap;
 
     &--brand {
@@ -304,7 +304,7 @@
     padding: 0.25rem 0.6rem;
     border-radius: 8px;
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: #ffffff;
     background: #0c53a4;
 }
@@ -325,8 +325,8 @@
         &:last-child { border-bottom: 0; padding-bottom: 0; }
     }
 
-    dt { font-size: 0.8rem; font-weight: 600; color: #64748b; }
-    dd { margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; font-weight: 700; color: #0f172a; }
+    dt { font-size: 0.8rem; font-weight: var(--fw-semibold); color: #64748b; }
+    dd { margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; font-weight: var(--fw-bold); color: #0f172a; }
 }
 
 .lb-dot {
@@ -419,7 +419,7 @@
 
     h3 {
         font-size: 1.7rem;
-        font-weight: 800;
+        font-weight: var(--fw-title);
         color: #ffffff;
         margin: 0 0 0.3rem;
     }
@@ -439,7 +439,7 @@
     padding: 0.28rem 0.75rem;
     border-radius: 999px;
     font-size: 0.74rem;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: #0b1f3a;
@@ -474,7 +474,7 @@
 
     h3 {
         font-size: 1.35rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
         color: var(--text-heading);
         margin: 0 0 0.3rem;
     }
@@ -501,8 +501,8 @@
     background: var(--page-bg-alt);
 }
 
-.lb-term__value { font-size: 1.5rem; font-weight: 800; line-height: 1.1; color: var(--clr-primary); }
-.lb-term__unit { font-size: 0.74rem; font-weight: 600; color: var(--text-sub); }
+.lb-term__value { font-size: 1.5rem; font-weight: var(--fw-title); line-height: 1.1; color: var(--clr-primary); }
+.lb-term__unit { font-size: 0.74rem; font-weight: var(--fw-semibold); color: var(--text-sub); }
 
 .lb-term-box__note {
     margin: 0;
@@ -512,7 +512,7 @@
     color: var(--text-medium);
 
     i { color: var(--clr-secondary-dark); margin-right: 0.25rem; }
-    a { font-weight: 700; color: #0380d0; }
+    a { font-weight: var(--fw-bold); color: #0380d0; }
 }
 
 // ── How it works ────────────────────────────────────────────
@@ -548,7 +548,7 @@
 
     h3 {
         font-size: 1.02rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
         margin: 0 0 0.4rem;
     }
@@ -566,7 +566,7 @@
     top: 1.1rem;
     right: 1.25rem;
     font-size: 2.2rem;
-    font-weight: 800;
+    font-weight: var(--fw-display);
     line-height: 1;
     color: rgba(3, 128, 208, 0.12);
 }
@@ -611,7 +611,7 @@
 
     h3 {
         font-size: 1.08rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
         margin: 0 0 0.35rem;
     }
@@ -654,7 +654,7 @@
 
     h2 {
         font-size: 1.2rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
         color: var(--text-heading);
         margin: 0 0 0.3rem;
     }
@@ -702,7 +702,7 @@
         position: relative;
         padding: 1rem 3rem 1rem 1.25rem;
         font-size: 1rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
         cursor: pointer;
         list-style: none;
@@ -756,7 +756,7 @@
 
     h2 {
         font-size: 1.55rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
         color: #ffffff;
         margin: 0 0 0.4rem;
     }

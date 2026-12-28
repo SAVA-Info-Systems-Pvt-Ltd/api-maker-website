@@ -28,7 +28,7 @@
     box-shadow: var(--fo-shadow);
     color: var(--fo-text-2);
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     transform: translate(-50%, -50%);
 }
 
@@ -55,8 +55,8 @@
         border-top: 1px solid var(--fo-border);
     }
 
-    dt { color: var(--fo-text-3); font-size: 0.88rem; font-weight: 500; }
-    dd { margin: 0; color: var(--fo-text); font-size: 0.94rem; font-weight: 500; line-height: 1.5; }
+    dt { color: var(--fo-text-3); font-size: 0.88rem; font-weight: var(--fw-medium); }
+    dd { margin: 0; color: var(--fo-text); font-size: 0.94rem; font-weight: var(--fw-medium); line-height: 1.5; }
 }
 
 .ec-side__go { align-self: flex-start; margin-top: auto; }
@@ -92,7 +92,7 @@
     min-height: 42px;
     color: var(--fo-text);
     font-size: 0.94rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     cursor: pointer;
 
     input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -136,11 +136,11 @@
     grid-template-columns: var(--ec-columns);
     color: var(--fo-text);
     font-size: 0.92rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
 
     span { padding: 0.6rem 1.1rem; }
 
-    &__what { padding-left: 0 !important; color: var(--fo-text-3); font-weight: 600; }
+    &__what { padding-left: 0 !important; color: var(--fo-text-3); font-weight: var(--fw-semibold); }
 
     &__enterprise {
         border-radius: 12px 12px 0 0;
@@ -159,7 +159,7 @@
     padding: 2.2rem 0 0.8rem;
     color: var(--fo-text);
     font-size: 1.15rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
 
     i { width: 1.3rem; color: var(--fo-accent-2); font-size: 1rem; text-align: center; }
 }
@@ -184,7 +184,7 @@
         padding: 0.72rem 1.1rem;
         color: var(--fo-text-2);
         font-size: 0.95rem;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
         line-height: 1.5;
         text-align: left;
     }
@@ -192,7 +192,7 @@
     th {
         padding-left: 0;
         color: var(--fo-text);
-        font-weight: 500;
+        font-weight: var(--fw-medium);
     }
 
     small {
@@ -200,7 +200,7 @@
         margin-top: 0.1rem;
         color: var(--fo-text-3);
         font-size: 0.84rem;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
     }
 
     a {
@@ -221,7 +221,7 @@
     td:last-child { background: var(--ec-tint); }
 
     // What Enterprise has more of reads first
-    .is-more td:last-child { color: var(--fo-text); font-weight: 500; }
+    .is-more td:last-child { color: var(--fo-text); font-weight: var(--fw-medium); }
 }
 
 .ec-yes,
@@ -277,7 +277,7 @@
         display: block;
         margin-bottom: 0.3rem;
         color: var(--fo-text-3);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         line-height: 1.5;
 
         a {

@@ -93,7 +93,7 @@
 
 .ct-form__title {
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
     color: var(--text-heading);
     margin: 0 0 0.3rem;
 
@@ -127,7 +127,7 @@
     border: 1px solid var(--border-light);
     background: var(--bg-light);
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--text-slate);
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -164,7 +164,7 @@
 
 .ct-field__label {
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--text-slate);
 }
 
@@ -228,7 +228,7 @@
 
 .ct-field__err {
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: #dc2626;
 }
 
@@ -245,7 +245,7 @@
     border: 1px solid #fecaca;
 
     i { margin-top: 0.18rem; }
-    a { font-weight: 700; color: inherit; text-decoration: underline; }
+    a { font-weight: var(--fw-bold); color: inherit; text-decoration: underline; }
 }
 
 .ct-form__foot {
@@ -272,7 +272,7 @@
     border: none;
     border-radius: 999px;
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: #ffffff;
     background: linear-gradient(90deg, #00893f 0%, #0380d0 100%);
     box-shadow: 0 10px 24px -10px rgba(3, 128, 208, 0.6);
@@ -298,7 +298,7 @@
     text-align: center;
     padding: 2.5rem 1rem;
 
-    h2 { font-size: 1.4rem; font-weight: 700; color: var(--text-heading); margin: 1rem 0 0.45rem; }
+    h2 { font-size: 1.4rem; font-weight: var(--fw-title); color: var(--text-heading); margin: 1rem 0 0.45rem; }
     p { font-size: 0.95rem; color: var(--text-medium); margin: 0 0 1.4rem; }
 }
 
@@ -336,7 +336,7 @@
     gap: 0.85rem;
     margin-bottom: 1rem;
 
-    h2 { font-size: 1.05rem; font-weight: 700; color: var(--text-heading); margin: 0 0 0.25rem; }
+    h2 { font-size: 1.05rem; font-weight: var(--fw-bold); color: var(--text-heading); margin: 0 0 0.25rem; }
     p { font-size: 0.86rem; line-height: 1.55; color: var(--text-medium); margin: 0; }
 }
 
@@ -366,7 +366,7 @@
     gap: 0.45rem;
     margin-top: 0.85rem;
     font-size: 0.86rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: #0380d0;
     text-decoration: none;
 
@@ -374,7 +374,7 @@
 }
 
 .ct-next {
-    h2 { font-size: 1.05rem; font-weight: 700; color: var(--text-heading); margin: 0 0 0.9rem; }
+    h2 { font-size: 1.05rem; font-weight: var(--fw-bold); color: var(--text-heading); margin: 0 0 0.9rem; }
 
     ol {
         list-style: none;
@@ -395,7 +395,7 @@
         align-items: center;
         justify-content: center;
         font-size: 0.78rem;
-        font-weight: 800;
+        font-weight: var(--fw-heavy);
         color: #ffffff;
         background: linear-gradient(135deg, #00893f, #0380d0);
     }

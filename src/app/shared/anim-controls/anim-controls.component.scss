@@ -97,7 +97,7 @@
 
 .ac__btn-text {
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     white-space: nowrap;
 }
 
@@ -147,7 +147,7 @@
     background: transparent;
     color: var(--ac-muted);
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     font-variant-numeric: tabular-nums;
     line-height: 1.3;
     cursor: pointer;
@@ -186,7 +186,7 @@
         background: transparent;
         color: var(--ac-strong);
         font: inherit;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         cursor: pointer;
 
         &:focus-visible {
@@ -229,7 +229,7 @@
     margin: 0 0 0.55rem;
     color: var(--ac-muted);
     font-size: 0.66rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.09em;
     text-transform: uppercase;
 }
@@ -253,7 +253,7 @@
 .ac__row-text {
     color: var(--ac-strong);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.3;
 
     small {
@@ -261,7 +261,7 @@
         margin-top: 0.1rem;
         color: var(--ac-muted);
         font-size: 0.68rem;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
     }
 }
 
@@ -318,7 +318,7 @@
         background: transparent;
         color: var(--ac-muted);
         font-size: 0.74rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         cursor: pointer;
         transition: background 0.2s ease, color 0.2s ease;
 
@@ -347,7 +347,7 @@
     background: transparent;
     color: var(--ac-muted);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     cursor: pointer;
 
     &:hover { color: var(--ac-strong); }

@@ -187,7 +187,7 @@
 
     span {
         color: var(--fx-text);
-        font-weight: 500;
+        font-weight: var(--fw-medium);
     }
 }
 
@@ -215,7 +215,7 @@
     border: 1px solid var(--fx-chip-border);
     color: var(--fx-chip-text);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 
     &--ext {
         background: color-mix(in srgb, var(--fx-ext) 10%, transparent);
@@ -261,7 +261,7 @@
 
     a {
         color: var(--fx-ext);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-decoration: none;
 
         &:hover { text-decoration: underline; }
@@ -272,7 +272,7 @@
     margin: 0 0 0.7rem;
     color: var(--fx-text);
     font-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.3rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.08;
     letter-spacing: -0.025em;
 }
@@ -280,7 +280,7 @@
 .fx-hero__tagline {
     margin: 0 0 0.9rem;
     font-size: clamp(1.12rem, 0.98rem + 0.55vw, 1.4rem);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.38;
     background: var(--fx-grad-text);
     -webkit-background-clip: text;
@@ -311,7 +311,7 @@
     padding: 0.6rem 1.25rem;
     border-radius: 12px;
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
     white-space: nowrap;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -361,7 +361,7 @@
     margin: 0 0 0.5rem;
     color: var(--fx-text-3);
     font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -386,7 +386,7 @@
         gap: 0.5rem;
         color: var(--fx-text-2);
         font-size: 0.85rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
 
         i {
             flex: none;
@@ -401,7 +401,7 @@
         margin: 0;
         color: var(--fx-text);
         font-size: 0.87rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         line-height: 1.45;
         text-align: right;
         overflow-wrap: anywhere;
@@ -434,7 +434,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0 0 0.55rem;
     color: var(--fx-text);
     font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.3rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.2;
     letter-spacing: -0.02em;
 }
@@ -497,7 +497,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     background: var(--fx-grad);
     color: #ffffff;
     font-size: 1.02rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     box-shadow: 0 0 0 5px var(--fx-section-alt), 0 10px 20px -10px rgba(3, 128, 208, 0.7);
 }
 
@@ -516,7 +516,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0 0 0.4rem;
     color: var(--fx-text);
     font-size: 1.08rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.4;
 
     i {
@@ -544,7 +544,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     background: var(--fx-chip-bg);
     color: var(--fx-chip-text);
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     cursor: pointer;
     transition: transform 0.2s ease;
 
@@ -596,7 +596,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0 0 0.45rem;
     color: var(--fx-text);
     font-size: 1.06rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.35;
 }
 
@@ -636,7 +636,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0.15rem 0 0.35rem;
     color: var(--fx-text);
     font-size: 1.02rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .fx-usecase__text {
@@ -660,7 +660,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin-top: 0.65rem;
     color: var(--fx-accent);
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
 
     &:hover { text-decoration: underline; }
@@ -693,7 +693,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 
     i { color: var(--fx-accent-2); }
 }
@@ -720,7 +720,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
         background: var(--fx-surface-2);
         color: var(--fx-text-3);
         font-size: 0.72rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.08em;
         text-align: left;
         text-transform: uppercase;
@@ -750,7 +750,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
 .fx-apis__name {
     color: var(--fx-text);
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     line-height: 1.35;
 
     > span:first-child { display: block; }
@@ -765,7 +765,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     background: var(--fx-tip-bg);
     color: var(--fx-accent);
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .fx-apis__req code {
@@ -787,7 +787,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     border-radius: 6px;
     font-family: var(--fx-mono);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.04em;
     text-align: center;
 
@@ -915,7 +915,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
         margin-bottom: 0.3rem;
         color: var(--fx-text-3);
         font-size: 0.68rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.08em;
         text-transform: uppercase;
     }
@@ -962,7 +962,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     overflow: hidden;
     color: var(--fx-code-title);
     font-size: 0.86rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -989,7 +989,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     background: transparent;
     color: var(--fx-code-btn-text);
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
 
@@ -1040,7 +1040,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
 .tk--number { color: var(--tk-number); }
 .tk--key { color: var(--tk-key); }
 .tk--fn { color: var(--tk-fn); }
-.tk--method { color: var(--tk-method); font-weight: 700; }
+.tk--method { color: var(--tk-method); font-weight: var(--fw-bold); }
 
 .fx-code__note {
     display: flex;
@@ -1085,7 +1085,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
 
 .fx-watch__title {
     color: var(--fx-text);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.4;
 }
 
@@ -1095,7 +1095,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     gap: 0.4rem;
     color: var(--fx-accent-2);
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
     white-space: nowrap;
 
@@ -1129,7 +1129,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0.2rem 0.4rem 0;
     color: var(--fx-text-3);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -1150,7 +1150,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0.2rem 0.45rem 0.2rem;
     color: var(--fx-accent-2);
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
 
     &:hover { color: var(--fx-accent-2); text-decoration: underline; }
@@ -1165,7 +1165,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
 // The length of the video, inside the hero button
 .fx-btn__note {
     color: var(--fx-text-3);
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     font-variant-numeric: tabular-nums;
 }
 
@@ -1190,7 +1190,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0 0 0.75rem;
     color: var(--fx-text);
     font-size: 1.15rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
 
     i { color: var(--fx-warn-icon); }
 }
@@ -1229,7 +1229,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
         padding: 1rem 1.2rem;
         color: var(--fx-text);
         font-size: 1rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         line-height: 1.45;
         cursor: pointer;
         list-style: none;
@@ -1281,7 +1281,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0 0 0.8rem;
     color: var(--fx-text-3);
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 
@@ -1306,7 +1306,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
         border: 1px solid var(--fx-border);
         color: var(--fx-text);
         font-size: 0.93rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
         text-decoration: none;
         transition: border-color 0.2s ease, transform 0.2s ease;
 
@@ -1382,7 +1382,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
 .fx-related__name {
     color: var(--fx-text);
     font-size: 0.97rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .fx-related__text {
@@ -1413,7 +1413,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0;
     color: var(--fx-text);
     font-size: 1.35rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
 }
 
 .fx-all__index {
@@ -1422,7 +1422,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     gap: 0.4rem;
     color: var(--fx-accent-2);
     font-size: 0.92rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
 
     i { font-size: 0.75rem; }
@@ -1443,7 +1443,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
     margin: 0 0 0.6rem;
     color: var(--fx-text);
     font-size: 0.86rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
 
     i {
         width: 1rem;
@@ -1477,7 +1477,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
         &.is-current {
             background: var(--fx-chip-bg);
             color: var(--fx-chip-text);
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
         }
 
         &:focus-visible {
@@ -1522,7 +1522,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
 .fx-pager__dir {
     color: var(--fx-text-3);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 
     i { font-size: 0.7rem; }
 }
@@ -1530,7 +1530,7 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
 .fx-pager__name {
     color: var(--fx-text);
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 // ── Smaller screens ───────────────────────────────────────────

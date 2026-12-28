@@ -147,7 +147,7 @@
 
     span {
         color: var(--fo-text);
-        font-weight: 500;
+        font-weight: var(--fw-medium);
     }
 }
 
@@ -162,7 +162,7 @@
     border: 1px solid var(--fo-chip-border);
     color: var(--fo-chip-text);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .fo-chip__dot {
@@ -178,7 +178,7 @@
     text-wrap: balance;
     color: var(--fo-text);
     font-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.3rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.08;
     letter-spacing: -0.025em;
 }
@@ -211,7 +211,7 @@
         box-shadow: var(--fo-shadow);
         color: var(--fo-text);
         font-size: 0.88rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-decoration: none;
         transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 
@@ -285,7 +285,7 @@
     border: 1px solid color-mix(in srgb, var(--fo-cat) 24%, transparent);
     color: var(--fo-cat);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     white-space: nowrap;
 }
 
@@ -293,7 +293,7 @@
     margin: 0 0 0.2rem;
     color: var(--fo-text);
     font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem);
-    font-weight: 700;
+    font-weight: var(--fw-title);
     letter-spacing: -0.015em;
 }
 
@@ -436,13 +436,13 @@
     border: 1px solid color-mix(in srgb, var(--fo-extensions) 34%, transparent);
     color: var(--fo-extensions);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .fo-card__title {
     color: var(--fo-text);
     font-size: 1.05rem;
-    font-weight: 650;
+    font-weight: var(--fw-bold);
     line-height: 1.3;
 }
 
@@ -460,7 +460,7 @@
     margin-top: 0.45rem;
     color: var(--fo-cat);
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .fo-card__arrow {
@@ -493,7 +493,7 @@
     margin: 0 0 0.35rem;
     color: var(--fo-text);
     font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
-    font-weight: 700;
+    font-weight: var(--fw-title);
     line-height: 1.25;
 }
 
@@ -522,7 +522,7 @@
         background: var(--fo-surface);
         color: var(--fo-text);
         font-size: 0.88rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-decoration: none;
         transition: border-color 0.2s ease;
 
@@ -567,7 +567,7 @@
     margin: 0 0 0.4rem;
     color: var(--fo-text);
     font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
-    font-weight: 700;
+    font-weight: var(--fw-title);
 }
 
 .fo-next__text p {
@@ -595,7 +595,7 @@
     border: 1px solid var(--fo-border);
     color: var(--fo-text);
     font-size: 0.92rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
     transition: border-color 0.2s ease, transform 0.2s ease;
 

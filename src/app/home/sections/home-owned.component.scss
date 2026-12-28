@@ -12,7 +12,7 @@
     &__title {
         margin: 0.75rem 0 0.75rem;
         font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.4rem);
-        font-weight: 700;
+        font-weight: var(--fw-display);
         color: var(--text-heading);
 
         span { color: var(--clr-secondary-dark); }
@@ -89,7 +89,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--clr-primary);
         text-decoration: none;
 
@@ -109,14 +109,14 @@
 
     &__value {
         font-size: 2.1rem;
-        font-weight: 700;
+        font-weight: var(--fw-display);
         line-height: 1.1;
         color: var(--text-heading);
 
         small {
             margin-left: 0.35rem;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             color: var(--clr-secondary-dark);
         }
     }

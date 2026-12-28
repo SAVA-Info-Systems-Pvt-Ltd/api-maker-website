@@ -92,7 +92,7 @@ export class VideoViewService {
             background: transparent;
             color: var(--vx-text-3);
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             cursor: pointer;
             transition: background 0.2s ease, color 0.2s ease;
 

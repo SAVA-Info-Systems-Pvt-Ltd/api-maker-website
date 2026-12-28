@@ -265,7 +265,7 @@
         border: 1px solid var(--dlh-chip-border);
         color: var(--dlh-chip-text);
         font-size: 0.8rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
         backdrop-filter: blur(8px);
     }
 
@@ -300,7 +300,7 @@
         margin: 0 0 1.2rem;
         color: var(--dlh-title);
         font-size: clamp(2.3rem, 4.6vw, 3.7rem);
-        font-weight: 700;
+        font-weight: var(--fw-display);
         line-height: 1.08;
         letter-spacing: -0.02em;
     }
@@ -461,7 +461,7 @@
 
     &__title {
         font-size: 1.06rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     &__meta {
@@ -493,7 +493,7 @@
     border: 1px solid rgba(255, 255, 255, 0.18);
     color: #e2e8f0;
     font-size: 0.92rem;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     text-decoration: none;
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -662,7 +662,7 @@
             border-color: var(--dlh-pill-border);
             color: var(--dlh-pill-text);
             font-size: 0.66rem;
-            font-weight: 700;
+            font-weight: var(--fw-bold);
             letter-spacing: 0.08em;
             white-space: nowrap;
         }
@@ -815,7 +815,7 @@
         background: var(--dl-grad-btn);
         color: #ffffff;
         font-size: 0.7rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         letter-spacing: 0.02em;
         white-space: nowrap;
         box-shadow: 0 8px 18px -8px rgba(3, 128, 208, 0.7);
@@ -855,7 +855,7 @@
         margin: 0 0 0.15rem;
         color: var(--dl-text);
         font-size: 1.35rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
     }
 
     &__req {
@@ -883,7 +883,7 @@
         gap: 0.45rem;
         color: var(--dl-text-2);
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
 
         i { color: var(--dl-accent); }
     }
@@ -943,7 +943,7 @@
     border: 1px solid var(--dl-border);
     color: var(--dl-text-2);
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 // Segmented control with a sliding thumb
@@ -980,7 +980,7 @@
         background: transparent;
         color: var(--dl-text-3);
         font-size: 0.78rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         cursor: pointer;
         transition: color 0.2s ease;
 
@@ -1068,7 +1068,7 @@
 
     &__label {
         font-size: 0.95rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     &__meta {
@@ -1164,7 +1164,7 @@
     &__title {
         color: var(--dl-text);
         font-size: 1rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     &__sub {
@@ -1228,7 +1228,7 @@
     &__name {
         color: var(--dl-text);
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         overflow-wrap: anywhere;
 
         a {
@@ -1245,7 +1245,7 @@
     &__size {
         margin-left: 0.3rem;
         color: var(--dl-text-3);
-        font-weight: 400;
+        font-weight: var(--fw-regular);
     }
 
     &__hash {
@@ -1324,7 +1324,7 @@
         background: transparent;
         color: var(--dl-text-2);
         font-size: 0.92rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         cursor: pointer;
         transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 
@@ -1386,7 +1386,7 @@
         background: var(--dl-grad-btn);
         color: #ffffff;
         font-size: 1.1rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         box-shadow: 0 0 0 6px var(--dl-section-alt), 0 12px 24px -10px rgba(3, 128, 208, 0.85);
     }
 
@@ -1406,7 +1406,7 @@
         margin: 0 0 0.45rem;
         color: var(--dl-text);
         font-size: 1.08rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
 
         i {
             color: var(--dl-accent);
@@ -1424,7 +1424,7 @@
 
         strong {
             color: var(--dl-text);
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
         }
 
         em {
@@ -1448,7 +1448,7 @@
     border: 1px solid var(--dl-border);
     color: var(--dl-text-2);
     font-size: 0.78rem;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
 }
 
 .dl-link {
@@ -1457,7 +1457,7 @@
     gap: 0.4rem;
     color: var(--dl-accent-2);
     font-size: 0.86rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
 
     i { font-size: 0.7rem; }
@@ -1502,7 +1502,7 @@
         flex: 1;
         color: var(--dl-term-title);
         font-size: 0.72rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
         letter-spacing: 0.02em;
     }
 
@@ -1592,7 +1592,7 @@
         margin: 0 0 0.25rem;
         color: var(--dl-text);
         font-size: 0.98rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     &__text {
@@ -1696,7 +1696,7 @@
     &__name {
         color: #334155;
         font-size: 0.74rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         line-height: 1.1;
         text-align: center;
     }
@@ -1747,7 +1747,7 @@
         margin: 0 0 0.4rem;
         color: #ffffff;
         font-size: 1.65rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
         line-height: 1.25;
     }
 

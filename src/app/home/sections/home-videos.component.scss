@@ -19,7 +19,7 @@
     margin: 0.75rem 0;
     color: var(--text-heading);
     font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.4rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
 
     span { color: var(--clr-secondary-dark); }
 }
@@ -96,7 +96,7 @@
     margin: 0 0 0.25rem 0.45rem;
     color: var(--text-sub);
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -154,7 +154,7 @@
     min-width: 0;
 }
 
-.hv__all-title { font-weight: 700; }
+.hv__all-title { font-weight: var(--fw-bold); }
 
 .hv__all-text {
     color: rgba(255, 255, 255, 0.82);

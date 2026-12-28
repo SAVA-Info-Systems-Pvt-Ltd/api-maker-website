@@ -19,7 +19,7 @@
 
 .bmk__title {
     font-size: 2.1rem;
-    font-weight: 700;
+    font-weight: var(--fw-display);
     color: var(--clr-primary);
     margin: 0 0 0.6rem;
 }
@@ -73,8 +73,8 @@
     }
 
     span { display: flex; flex-direction: column; line-height: 1.25; }
-    b { font-size: 0.98rem; font-weight: 800; color: var(--text-heading); }
-    small { font-size: 0.74rem; font-weight: 600; color: var(--text-sub); }
+    b { font-size: 0.98rem; font-weight: var(--fw-heavy); color: var(--text-heading); }
+    small { font-size: 0.74rem; font-weight: var(--fw-semibold); color: var(--text-sub); }
 
     &:hover { background: var(--bg-white); }
 
@@ -111,7 +111,7 @@
     gap: 0.4rem;
     padding-left: 0.2rem;
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-sub);
@@ -179,9 +179,9 @@
     gap: 0.05rem;
     line-height: 1.25;
 
-    b { font-size: 0.92rem; font-weight: 800; color: var(--text-heading); }
-    small { font-size: 0.72rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; }
-    em { font-style: normal; font-size: 0.74rem; font-weight: 700; color: var(--bmk-cached); white-space: nowrap; }
+    b { font-size: 0.92rem; font-weight: var(--fw-heavy); color: var(--text-heading); }
+    small { font-size: 0.72rem; font-weight: var(--fw-semibold); color: var(--text-sub); white-space: nowrap; }
+    em { font-style: normal; font-size: 0.74rem; font-weight: var(--fw-bold); color: var(--bmk-cached); white-space: nowrap; }
 }
 
 .bmk-tabs__note {
@@ -240,7 +240,7 @@
         border-radius: 999px;
         background: transparent;
         font-size: 0.8rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-sub);
         cursor: pointer;
         transition: background 0.2s ease, color 0.2s ease;
@@ -262,7 +262,7 @@
     padding: 0;
     margin: 0.9rem 0 0.4rem;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--text-medium);
 
     li { display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -294,7 +294,7 @@
     right: 8px;
     transform: translateY(50%);
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--text-sub);
 }
 
@@ -367,7 +367,7 @@
     bottom: 100%;
     transform: translate(-50%, -3px);
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--text-medium);
     white-space: nowrap;
     pointer-events: none;
@@ -380,7 +380,7 @@
 .bmk-legend__scale {
     margin-left: auto;
     font-size: 0.74rem;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     color: var(--text-sub);
 }
 
@@ -414,7 +414,7 @@
     display: flex;
     align-items: flex-end;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--text-slate);
 }
 
@@ -427,7 +427,7 @@
     border: none;
     background: none;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: #0380d0;
     cursor: pointer;
 
@@ -453,7 +453,7 @@
 
     th:first-child, td:first-child { text-align: left; white-space: nowrap; }
     td small { display: block; font-size: 0.7rem; color: var(--bmk-cached); }
-    tr.is-active td { background: rgba(12, 83, 164, 0.06); font-weight: 700; }
+    tr.is-active td { background: rgba(12, 83, 164, 0.06); font-weight: var(--fw-bold); }
     th { font-size: 0.74rem; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; }
 }
 
@@ -475,7 +475,7 @@
     align-items: center;
     gap: 0.55rem;
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--text-heading);
     margin: 0 0 1rem;
 
@@ -504,7 +504,7 @@
         color: var(--bmk-plain);
     }
 
-    b { color: var(--text-heading); font-weight: 600; }
+    b { color: var(--text-heading); font-weight: var(--fw-semibold); }
 }
 
 .bmk-how__code {
@@ -532,7 +532,7 @@
     display: block;
     padding: 0.45rem 0.8rem;
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--text-sub);
     border-bottom: 1px solid var(--border-light);
 }
@@ -596,7 +596,7 @@
     span {
         margin-left: 0.4rem;
         font-size: 0.72rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: #8193ab;
         white-space: nowrap;
         overflow: hidden;
@@ -610,7 +610,7 @@
     gap: 0.4rem;
     margin: 0 1rem 0.9rem;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: #60a5fa;
 
     &:hover { color: #93c5fd; }
@@ -634,7 +634,7 @@
     padding: 0.55rem 0.95rem;
     border-radius: 999px;
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--text-slate);
     text-decoration: none;
     border: 1px solid #cbd5e1;
@@ -663,7 +663,7 @@
 .bmk-ws__big {
     margin: 1.1rem 0 0.2rem;
     font-size: 3.1rem;
-    font-weight: 800;
+    font-weight: var(--fw-display);
     line-height: 1.05;
     letter-spacing: -0.02em;
     color: var(--bmk-plain);
@@ -673,7 +673,7 @@
         display: block;
         margin-top: 0.35rem;
         font-size: 0.86rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         letter-spacing: 0;
         color: var(--text-sub);
     }
@@ -682,7 +682,7 @@
 .bmk-ws__why {
     margin: 0.5rem 0 1.2rem;
     font-size: 0.84rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--bmk-cached);
 
     i { margin-right: 0.4rem; }
@@ -720,11 +720,11 @@
     padding: 0;
     margin: 0.7rem 0 1.1rem;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--text-sub);
 
     li { display: inline-flex; align-items: center; gap: 0.4rem; }
-    b { font-weight: 800; color: var(--text-dark); font-variant-numeric: tabular-nums; }
+    b { font-weight: var(--fw-heavy); color: var(--text-dark); font-variant-numeric: tabular-nums; }
 }
 
 .bmk-ws__key {
@@ -745,7 +745,7 @@
 .bmk-ws__all-title {
     margin-bottom: 0.25rem;
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-sub);
@@ -771,11 +771,11 @@
 
 .bmk-ws__row-label {
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--text-dark);
     white-space: nowrap;
 
-    small { margin-left: 0.4rem; font-size: 0.7rem; font-weight: 600; color: var(--text-sub); }
+    small { margin-left: 0.4rem; font-size: 0.7rem; font-weight: var(--fw-semibold); color: var(--text-sub); }
 }
 
 .bmk-ws__row-track {
@@ -795,7 +795,7 @@
 
 .bmk-ws__row-value {
     font-size: 0.8rem;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     text-align: right;
     color: var(--text-dark);
     font-variant-numeric: tabular-nums;
@@ -810,8 +810,8 @@
     gap: 0.5rem 1.5rem;
 
     div { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
-    dt { font-size: 0.82rem; font-weight: 500; color: var(--text-sub); }
-    dd { margin: 0; font-size: 0.86rem; font-weight: 800; color: var(--text-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    dt { font-size: 0.82rem; font-weight: var(--fw-medium); color: var(--text-sub); }
+    dd { margin: 0; font-size: 0.86rem; font-weight: var(--fw-heavy); color: var(--text-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
 }
 
 // Two terminals, one under the other
@@ -855,33 +855,33 @@
     padding: 0.25rem 0.65rem;
     border-radius: 999px;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: #0c53a4;
     background: rgba(12, 83, 164, 0.08);
 }
 
 .bmk-server__plan {
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     color: var(--text-heading);
 
-    small { font-size: 0.72rem; font-weight: 600; color: var(--text-sub); margin-left: 1px; }
+    small { font-size: 0.72rem; font-weight: var(--fw-semibold); color: var(--text-sub); margin-left: 1px; }
 }
 
 .bmk-server__value {
     margin: 0;
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: var(--fw-display);
     line-height: 1.1;
     color: var(--bmk-plain);
 
-    small { font-size: 0.8rem; font-weight: 600; color: var(--text-sub); margin-left: 0.3rem; }
+    small { font-size: 0.8rem; font-weight: var(--fw-semibold); color: var(--text-sub); margin-left: 0.3rem; }
 }
 
 .bmk-server__cached {
     margin: 0.3rem 0 0.8rem;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--bmk-cached);
 
     i { margin-right: 0.3rem; }
@@ -895,8 +895,8 @@
     gap: 0.35rem;
 
     div { display: flex; justify-content: space-between; gap: 0.5rem; }
-    dt { font-size: 0.8rem; font-weight: 500; color: var(--text-sub); }
-    dd { margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--text-dark); }
+    dt { font-size: 0.8rem; font-weight: var(--fw-medium); color: var(--text-sub); }
+    dd { margin: 0; font-size: 0.8rem; font-weight: var(--fw-bold); color: var(--text-dark); }
 }
 
 // ── Dark theme ──────────────────────────────────────────────

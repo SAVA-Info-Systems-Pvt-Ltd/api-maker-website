@@ -166,13 +166,13 @@
         display: grid;
         gap: 0.12rem;
         font-size: 0.75rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
         line-height: 1.2;
 
         strong {
             color: var(--ph-strong);
             font-size: 1.02rem;
-            font-weight: 700;
+            font-weight: var(--fw-bold);
             letter-spacing: -0.005em;
         }
 
@@ -186,7 +186,7 @@
         margin: 0 0 1rem;
         color: var(--ph-title);
         font-size: clamp(2rem, 1.1rem + 2.4vw, 3.2rem);
-        font-weight: 700;
+        font-weight: var(--fw-display);
         line-height: 1.08;
         letter-spacing: -0.025em;
     }
@@ -208,7 +208,7 @@
         margin-bottom: 0.55rem;
         color: var(--ph-muted);
         font-size: clamp(1.1rem, 0.95rem + 0.45vw, 1.4rem);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         line-height: 1.3;
         letter-spacing: 0.01em;
         animation: ph-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -219,7 +219,7 @@
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-        font-weight: 800;
+        font-weight: var(--fw-heavy);
     }
 
     .ph__title-rule {
@@ -272,7 +272,7 @@
 
         strong {
             color: var(--ph-strong);
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
         }
     }
 
@@ -298,7 +298,7 @@
             color: var(--ph-text);
             font-family: inherit;
             font-size: 0.82rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             line-height: 1.2;
             text-decoration: none;
             transition: border-color 0.2s, color 0.2s, transform 0.2s;
@@ -333,7 +333,7 @@
             border-color: var(--ph-chip-border);
             background: transparent;
             color: var(--ph-chip-text);
-            font-weight: 700;
+            font-weight: var(--fw-bold);
             cursor: pointer;
 
             svg {
@@ -388,7 +388,7 @@
         gap: 0.45rem;
         color: var(--ph-strong);
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
 
         i { color: var(--ph-chip-text); }
     }
@@ -399,7 +399,7 @@
         background: var(--ph-ins-bg);
         color: var(--ph-ins);
         font-size: 0.7rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         white-space: nowrap;
     }
 
@@ -434,7 +434,7 @@
             display: inline-block;
             width: 1.1rem;
             text-indent: 0;
-            font-weight: 700;
+            font-weight: var(--fw-bold);
         }
     }
 
@@ -448,7 +448,7 @@
     ins.ph-diff__line {
         background: var(--ph-ins-bg);
         color: var(--ph-ins);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
 
         &::before { content: '+'; }
     }
@@ -460,7 +460,7 @@
         margin: 0.15rem 0.9rem 0.7rem;
         color: var(--ph-chip-text);
         font-size: 0.82rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         text-decoration: none;
 
         i {
@@ -497,7 +497,7 @@
         padding: 0.7rem 1.3rem;
         border-radius: 12px;
         font-size: 0.98rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-decoration: none;
         white-space: nowrap;
         transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, border-color 0.2s ease;
@@ -617,7 +617,7 @@
         border-radius: 999px;
         background: var(--ph-tool-bg);
         color: var(--ph-title);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-decoration: none;
         cursor: pointer;
         transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -676,7 +676,7 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            font-weight: 800;
+            font-weight: var(--fw-heavy);
         }
     }
 
@@ -693,7 +693,7 @@
         border-radius: 999px;
         color: var(--ph-ent);
         font-size: 0.62rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         line-height: 1.35;
         white-space: nowrap;
     }
@@ -788,7 +788,7 @@
         margin: 0;
         color: var(--band);
         font-size: 1.05rem;
-        font-weight: 800;
+        font-weight: var(--fw-heavy);
         line-height: 1.2;
         letter-spacing: 0.02em;
         text-transform: uppercase;
@@ -903,7 +903,7 @@
         line-height: 1.25;
         color: var(--ph-strong);
         font-size: 0.92rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
     }
 
     // The tools which mail you when something changes : a bell after the name, which rings when the card is pointed at.
@@ -943,14 +943,14 @@
         line-height: 1.35;
         color: var(--ph-was);
         font-size: 0.78rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
     }
 
     .ph-tool__was-label {
         margin-right: 0.4rem;
         color: var(--ph-muted);
         font-size: 0.62rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.06em;
         text-transform: uppercase;
     }
@@ -987,7 +987,7 @@
         background: var(--ph-server-bg);
         color: var(--ph-server-text);
         font-size: 0.62rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         line-height: 1.3;
         letter-spacing: 0.05em;
         text-transform: uppercase;
@@ -1039,7 +1039,7 @@
             box-shadow: 0 0 0 1px var(--ph-card-border);
             color: var(--ph-muted);
             font-size: 0.62rem;
-            font-weight: 700;
+            font-weight: var(--fw-bold);
             letter-spacing: 0.06em;
         }
     }
@@ -1056,7 +1056,7 @@
         color: var(--ph-server-text);
         font: inherit;
         font-size: 0.8rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         line-height: 1.2;
         white-space: nowrap;
         cursor: pointer;
@@ -1153,7 +1153,7 @@
             background: var(--ph-card-bg);
             color: var(--ph-text);
             font-size: 0.74rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             white-space: nowrap;
         }
 
@@ -1171,7 +1171,7 @@
         margin-left: auto;
         color: var(--ph-chip-text);
         font-size: 0.88rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         text-decoration: none;
         white-space: nowrap;
 
@@ -1457,7 +1457,7 @@
         color: var(--ph-muted);
         font: inherit;
         font-size: 0.82rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         line-height: 1.2;
         white-space: nowrap;
         cursor: pointer;
@@ -1487,7 +1487,7 @@
 
     .ph-switch__len {
         color: var(--ph-muted);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         font-variant-numeric: tabular-nums;
     }
 
@@ -1538,7 +1538,7 @@
         color: var(--ph-muted);
         font: inherit;
         font-size: 0.66rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         line-height: 1.3;
         font-variant-numeric: tabular-nums;
         text-decoration: none;
@@ -1570,7 +1570,7 @@
     .ph-watch__time {
         margin-left: auto;
         padding-left: 0.35rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     // Its own video : a screen with a play button, in the colour of its band

@@ -44,7 +44,7 @@
     border: 1px solid color-mix(in srgb, var(--kind) 32%, transparent);
     color: var(--kind);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 
     &[data-kind="talk"] { --kind: var(--ap-level-3); }
     &[data-kind="reliable"] { --kind: var(--ap-level-4); }
@@ -130,7 +130,7 @@
     margin: 0;
     color: var(--ap-text);
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     line-height: 1.25;
 }
 
@@ -138,7 +138,7 @@
     color: var(--tone);
     font-family: var(--ap-mono);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .ms-svc__role {
@@ -165,7 +165,7 @@
         margin-bottom: 0.1rem;
         color: var(--ap-text-3);
         font-size: 0.66rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.08em;
         text-transform: uppercase;
 
@@ -176,7 +176,7 @@
         margin: 0;
         color: var(--ap-text);
         font-size: 0.88rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 }
 
@@ -211,7 +211,7 @@
     margin: 3rem 0 1.2rem;
     color: var(--ap-text);
     font-size: 1.3rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
 
     i {
         color: var(--ap-accent-2);
@@ -263,7 +263,7 @@
     border: 1px solid color-mix(in srgb, var(--talk) 30%, transparent);
     color: var(--talk);
     font-size: 0.76rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     white-space: nowrap;
 }
 
@@ -271,7 +271,7 @@
     grid-area: ends;
     color: var(--ap-text);
     font-size: 0.92rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.4;
 
     i {

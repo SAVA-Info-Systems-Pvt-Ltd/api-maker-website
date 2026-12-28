@@ -1,6 +1,6 @@
 .faq-page-title {
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: var(--fw-display);
     margin-bottom: 2.5rem !important;
 }
 
@@ -28,7 +28,7 @@
     padding: 1rem 1.25rem;
     cursor: pointer;
     list-style: none;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     font-size: 1.02rem;
     color: var(--text-heading);
 
@@ -59,7 +59,7 @@
 }
 
 .faq-item__link {
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--clr-primary);
     text-decoration: none;
 

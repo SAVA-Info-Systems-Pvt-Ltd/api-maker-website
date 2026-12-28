@@ -83,7 +83,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 .oc-h2 {
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.25;
     color: var(--clr-primary);
     margin: 0.4rem 0 0.75rem;
@@ -106,7 +106,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     padding: 0.8rem 1.4rem;
     border-radius: 999px;
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
@@ -173,7 +173,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     border: 0;
     background: none;
     font-size: 0.92rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--oc-accent);
     text-decoration: none;
     cursor: pointer;
@@ -201,7 +201,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     align-items: center;
     justify-content: center;
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: var(--fw-title);
     letter-spacing: -0.02em;
     line-height: 1;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
@@ -282,7 +282,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
         i { font-size: 0.6rem; opacity: 0.7; }
 
-        span { color: var(--oc-text); font-weight: 500; }
+        span { color: var(--oc-text); font-weight: var(--fw-medium); }
     }
 
     &__layout {
@@ -303,7 +303,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         border: 1px solid var(--oc-chip-border);
         color: var(--oc-chip-text);
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
 
         i { color: #f59e0b; }
     }
@@ -313,7 +313,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         text-wrap: balance;
         color: var(--oc-text);
         font-size: clamp(2.1rem, 1.35rem + 2.6vw, 3.2rem);
-        font-weight: 700;
+        font-weight: var(--fw-display);
         line-height: 1.1;
         letter-spacing: -0.025em;
     }
@@ -345,7 +345,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         gap: 0.45rem;
         margin-bottom: 0.45rem;
         font-size: 0.8rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.02em;
         color: var(--oc-text-2);
 
@@ -358,7 +358,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         border: 0;
         background: none;
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--oc-accent);
         cursor: pointer;
 
@@ -398,7 +398,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
     &__line-prompt {
         font-family: $mono;
-        font-weight: 800;
+        font-weight: var(--fw-heavy);
         color: #34d399;
     }
 
@@ -413,7 +413,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         background: linear-gradient(135deg, #00893f, #0380d0);
         color: #ffffff;
         font-size: 0.8rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         cursor: pointer;
         transition: filter 0.2s ease;
 
@@ -470,7 +470,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         border: 1px solid var(--oc-card-border);
         box-shadow: var(--oc-card-shadow);
         font-size: 0.78rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--oc-text);
         animation: oc-rise 0.6s ease both, oc-bob 6s ease-in-out infinite;
         animation-delay: calc(var(--i, 0) * 0.12s + 0.4s), calc(var(--i, 0) * 0.5s + 1s);
@@ -534,11 +534,11 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         animation: oc-line 0.35s ease both;
         animation-delay: calc(var(--i, 0) * 0.32s + 0.3s);
 
-        &[data-kind='head'] { color: #ffffff; font-weight: 700; }
+        &[data-kind='head'] { color: #ffffff; font-weight: var(--fw-bold); }
         &[data-kind='ok'] { color: #86efac; }
         &[data-kind='dim'] { color: #64748b; }
         &[data-kind='url'] { color: #7dd3fc; }
-        &[data-kind='done'] { color: #fde68a; font-weight: 700; }
+        &[data-kind='done'] { color: #fde68a; font-weight: var(--fw-bold); }
     }
 
     &__prompt { color: #34d399; margin-right: 0.35rem; }
@@ -593,7 +593,7 @@ $docker: #1d63ed;
 
     h3 {
         font-size: 1.25rem;
-        font-weight: 800;
+        font-weight: var(--fw-title);
         color: var(--text-heading);
         margin: 0 0 0.2rem;
     }
@@ -624,7 +624,7 @@ $docker: #1d63ed;
     top: 1.1rem;
     right: 1.3rem;
     font-size: 2.4rem;
-    font-weight: 800;
+    font-weight: var(--fw-display);
     line-height: 1;
     color: rgba(3, 128, 208, 0.12);
 }
@@ -645,7 +645,7 @@ $docker: #1d63ed;
 .oc-way__who {
     margin: 0 0 0.75rem;
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.02em;
     color: var(--oc-green);
 }
@@ -720,7 +720,7 @@ $docker: #1d63ed;
     color: var(--text-medium);
 
     i { color: var(--oc-accent); margin-right: 0.35rem; }
-    a { font-weight: 700; color: var(--oc-accent); }
+    a { font-weight: var(--fw-bold); color: var(--oc-accent); }
     a:hover { color: var(--oc-accent); text-decoration: underline; }
 }
 
@@ -771,7 +771,7 @@ $docker: #1d63ed;
 
 .oc-tile__name {
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     line-height: 1.25;
     color: var(--text-heading);
 }
@@ -792,7 +792,7 @@ $docker: #1d63ed;
     padding: 0.1rem 0.5rem;
     border-radius: 999px;
     font-size: 0.66rem;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: #0b1f3a;
@@ -823,7 +823,7 @@ $docker: #1d63ed;
     h3 {
         margin: 0;
         font-size: 1.3rem;
-        font-weight: 800;
+        font-weight: var(--fw-title);
         color: var(--text-heading);
     }
 
@@ -849,7 +849,7 @@ $docker: #1d63ed;
         color: var(--text-medium);
     }
 
-    :deep(b) { color: var(--text-heading); font-weight: 700; }
+    :deep(b) { color: var(--text-heading); font-weight: var(--fw-bold); }
 }
 
 .oc-steps__num {
@@ -862,7 +862,7 @@ $docker: #1d63ed;
     align-items: center;
     justify-content: center;
     font-size: 0.78rem;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     color: var(--oc-accent);
     background: var(--oc-blue-soft);
 }
@@ -935,7 +935,7 @@ $docker: #1d63ed;
     h4 {
         margin: 0 0 0.25rem;
         font-size: 1.1rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: #ffffff;
     }
 
@@ -967,7 +967,7 @@ $docker: #1d63ed;
         border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    dt { font-size: 0.8rem; font-weight: 700; color: #ffffff; }
+    dt { font-size: 0.8rem; font-weight: var(--fw-bold); color: #ffffff; }
     dd { margin: 0.1rem 0 0; font-size: 0.76rem; color: #94a3b8; }
 }
 
@@ -1012,7 +1012,7 @@ $docker: #1d63ed;
     background: rgba(255, 255, 255, 0.06);
     color: #e2e8f0;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease;
 
@@ -1045,7 +1045,7 @@ $docker: #1d63ed;
     > .fa-sliders { color: #7dd3fc; }
 }
 
-.oc-settings-toggle__label { font-weight: 700; color: #ffffff; }
+.oc-settings-toggle__label { font-weight: var(--fw-bold); color: #ffffff; }
 
 .oc-settings-toggle__sub {
     flex: 1;
@@ -1061,7 +1061,7 @@ $docker: #1d63ed;
     flex: 1;
     min-width: 0;
     font-size: 0.76rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: #fde68a;
 }
 
@@ -1099,7 +1099,7 @@ $docker: #1d63ed;
     label,
     .oc-field__label {
         font-size: 0.8rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: #0f172a;
     }
 
@@ -1135,7 +1135,7 @@ $docker: #1d63ed;
 .oc-field__problem {
     font-size: 0.74rem;
     line-height: 1.45;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: #b91c1c;
 }
 
@@ -1156,7 +1156,7 @@ $docker: #1d63ed;
         background: transparent;
         color: #334155;
         font-size: 0.8rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         cursor: pointer;
         transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 
@@ -1265,18 +1265,18 @@ $docker: #1d63ed;
         overflow-wrap: anywhere;
     }
 
-    [data-kind='cmd'] { color: #7dd3fc; font-weight: 700; }
+    [data-kind='cmd'] { color: #7dd3fc; font-weight: var(--fw-bold); }
     [data-kind='flag'] { color: #94a3b8; }
     [data-kind='url'] { color: #86efac; }
     [data-kind='arg'] { color: #e2e8f0; }
-    [data-kind='op'] { color: #f472b6; font-weight: 700; }
+    [data-kind='op'] { color: #f472b6; font-weight: var(--fw-bold); }
     [data-kind='var'] { color: #fde68a; }
     [data-kind='val'] { color: #fdba74; }
 }
 
 .oc-console__prompt {
     flex: none;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     color: #34d399;
 }
 
@@ -1290,7 +1290,7 @@ $docker: #1d63ed;
     background: linear-gradient(135deg, #00893f, #0380d0);
     color: #ffffff;
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     cursor: pointer;
     box-shadow: 0 14px 30px -14px rgba(3, 128, 208, 0.8);
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -1341,7 +1341,7 @@ $docker: #1d63ed;
     h3 {
         margin: 0.75rem 0 0.25rem;
         font-size: 0.92rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
     }
 
@@ -1394,7 +1394,7 @@ $docker: #1d63ed;
         gap: 0.55rem;
         margin: 0 0 1rem;
         font-size: 1.05rem;
-        font-weight: 800;
+        font-weight: var(--fw-heavy);
         color: var(--text-heading);
 
         i { color: var(--oc-green); }
@@ -1420,7 +1420,7 @@ $docker: #1d63ed;
     b {
         display: block;
         font-size: 0.7rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--oc-text-3);
@@ -1541,7 +1541,7 @@ $docker: #1d63ed;
     gap: 0.5rem;
     margin: 0 0 0.15rem;
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: $docker;
@@ -1560,11 +1560,11 @@ $docker: #1d63ed;
     margin: 0 0 0.55rem;
     font-family: $mono;
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: var(--fw-title);
     color: var(--text-heading);
     overflow-wrap: anywhere;
 
-    span { font-weight: 500; color: var(--oc-text-3); }
+    span { font-weight: var(--fw-medium); color: var(--oc-text-3); }
 }
 
 .oc-hub__badges {
@@ -1580,7 +1580,7 @@ $docker: #1d63ed;
         border-radius: 999px;
         font-family: $mono;
         font-size: 0.7rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--oc-text-2);
         background: var(--oc-soft);
         border: 1px solid var(--oc-card-border);
@@ -1625,7 +1625,7 @@ $docker: #1d63ed;
 
     dt {
         font-size: 0.7rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.05em;
         text-transform: uppercase;
         color: var(--oc-text-3);
@@ -1668,7 +1668,7 @@ $docker: #1d63ed;
     h4 {
         margin: 0;
         font-size: 0.95rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
 
         i { margin-right: 0.3rem; color: $docker; }
@@ -1687,7 +1687,7 @@ $docker: #1d63ed;
     border-radius: 6px;
     font-family: $mono;
     font-size: 0.76rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: $docker;
     background: rgba(29, 99, 237, 0.1);
     border: 1px solid rgba(29, 99, 237, 0.22);
@@ -1720,7 +1720,7 @@ $docker: #1d63ed;
     background: none;
     color: #94a3b8;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
@@ -1770,7 +1770,7 @@ $docker: #1d63ed;
 .oc-needs__title {
     margin: 1.4rem 0 0.75rem;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--text-heading);
 }
 
@@ -1798,7 +1798,7 @@ $docker: #1d63ed;
     h4 {
         margin: 0 0 0.2rem;
         font-size: 0.88rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
     }
 
@@ -1847,7 +1847,7 @@ $docker: #1d63ed;
         color: var(--text-heading);
     }
 
-    a { font-weight: 700; color: var(--oc-accent); }
+    a { font-weight: var(--fw-bold); color: var(--oc-accent); }
     a:hover { color: var(--oc-accent); text-decoration: underline; }
 }
 
@@ -1873,7 +1873,7 @@ $docker: #1d63ed;
 
     h3 {
         font-size: 1.05rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
         margin: 0 0 0.4rem;
     }
@@ -1931,7 +1931,7 @@ $docker: #1d63ed;
     h3 {
         margin: 0.35rem 0 0.3rem;
         font-size: 1.05rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
     }
 
@@ -1953,7 +1953,7 @@ $docker: #1d63ed;
         overflow-wrap: anywhere;
     }
 
-    a { font-weight: 700; color: var(--oc-accent); margin-left: 0.25rem; }
+    a { font-weight: var(--fw-bold); color: var(--oc-accent); margin-left: 0.25rem; }
     a:hover { color: var(--oc-accent); text-decoration: underline; }
     a i { font-size: 0.75em; }
 }
@@ -1967,7 +1967,7 @@ $docker: #1d63ed;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
+    font-weight: var(--fw-heavy);
     color: #ffffff;
     background: linear-gradient(135deg, #00893f, #0380d0);
     box-shadow: 0 0 0 5px var(--oc-band-alt);
@@ -1994,7 +1994,7 @@ $docker: #1d63ed;
 
     h2 {
         font-size: 1.35rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
         color: var(--text-heading);
         margin: 0 0 0.35rem;
     }
@@ -2020,7 +2020,7 @@ $docker: #1d63ed;
         position: relative;
         padding: 1rem 3rem 1rem 1.25rem;
         font-size: 1rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
         cursor: pointer;
         list-style: none;
@@ -2073,7 +2073,7 @@ $docker: #1d63ed;
 
     h2 {
         font-size: 1.55rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
         color: #ffffff;
         margin: 0 0 0.4rem;
     }

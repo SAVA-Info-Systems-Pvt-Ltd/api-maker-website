@@ -59,9 +59,14 @@ export const RUNTIMES: Logo[] = [
 const LANGUAGES: Logo[] = [...RUNTIMES, ...logos('python', 'php', 'csharp', 'go', 'rust', 'java', 'kotlin')];
 const DATABASES = logos('postgresql', 'mysql', 'mariadb', 'mongodb');
 const EVERY_DATABASE = [...DATABASES, ...logos('sqlserver', 'oracle')];
-// On API Maker Cloud : those we host. The others have a license which does not let us, or which their maker sells, so a customer brings the connection string
-const HOSTED = logos('postgresql', 'mysql', 'mariadb');
-const CONNECTED = EVERY_DATABASE.filter(one => !HOSTED.includes(one));
+// On API Maker Cloud : those we install, and those a customer brings by connection string. The website of the Cloud says the same (api_maker_cloud : src/website/content/board.ts)
+const INSTALLED: Logo[] = [
+    ...logos('postgresql', 'mysql', 'mariadb'),
+    { ...TOPIC_LOGOS.percona, name: 'Percona Server' },
+    { ...TOPIC_LOGOS.sqlserver, name: 'SQL Server Express' },
+    TOPIC_LOGOS.tidb,
+];
+const CONNECTED = logos('mongodb', 'oracle');
 
 // API Maker as a library of an app (pricing-library.ts)
 const LIBRARY_LOGOS: Logo[] = LIBRARY_LANGUAGES.map(({ name, src }) => ({ name, src }));
@@ -454,8 +459,8 @@ export const IN_EVERY_PLAN: {
     ],
     logos: [
         { name: 'Your code', text: `Node.js, Bun, Deno and ${ENTERPRISE.languages.length} more languages`, logos: LANGUAGES },
-        { name: 'Databases we host', text: 'On your server, ready to use', logos: HOSTED, hasNames: true },
-        { name: 'Databases you connect', text: 'With a connection string. We do not host these', logos: CONNECTED, hasNames: true },
+        { name: 'Databases we install', text: 'On your server, ready to use', logos: INSTALLED, hasNames: true },
+        { name: 'Databases you connect', text: 'With a connection string, wherever they run', logos: CONNECTED, hasNames: true },
     ],
 };
 

@@ -158,7 +158,7 @@
     background: var(--fd-live-bg);
     color: var(--fd-live-text);
     font-size: 0.66rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -289,7 +289,7 @@
         padding: 0;
         color: var(--fd-text-3);
         font-size: 0.72rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
         line-height: 1.4;
         white-space: nowrap;
 
@@ -362,7 +362,7 @@
         overflow: hidden;
         color: var(--fd-text-3);
         font-size: 0.64rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         letter-spacing: 0.08em;
         text-overflow: ellipsis;
         text-transform: uppercase;
@@ -381,7 +381,7 @@
 .fd__value {
     color: var(--fd-text);
     font-size: 1.08rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
     line-height: 1.2;
@@ -391,7 +391,7 @@
     overflow: hidden;
     color: var(--fd-text-3);
     font-size: 0.7rem;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     text-overflow: ellipsis;
 }
 
@@ -420,7 +420,7 @@
     background: transparent;
     color: var(--fd-text-3);
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.15;
     cursor: pointer;
     transition: color 0.25s ease, background 0.25s ease;
@@ -501,7 +501,7 @@
     padding: 0 0.4rem;
     color: var(--fd-text-2);
     font-size: 0.9rem;
-    font-weight: 400;
+    font-weight: var(--fw-regular);
     line-height: 1.55;
     text-align: center;
     text-wrap: balance;
@@ -512,7 +512,7 @@
 
     strong {
         color: var(--fd-text);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     &.is-active {

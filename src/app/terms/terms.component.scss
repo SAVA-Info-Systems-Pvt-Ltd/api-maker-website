@@ -1,6 +1,6 @@
 .terms-h2 {
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: var(--fw-display);
     color: var(--text-dark);
 }
 
@@ -81,7 +81,7 @@
         height: 28px;
         padding: 0 0.55rem;
         font-size: 0.7rem;
-        font-weight: 800;
+        font-weight: var(--fw-heavy);
         letter-spacing: 0.05em;
         color: #ffffff !important;
         background: linear-gradient(135deg, #00893f 0%, #0380d0 100%);
@@ -91,7 +91,7 @@
 
     &__title {
         font-size: 1.05rem !important;
-        font-weight: 700 !important;
+        font-weight: var(--fw-bold) !important;
         color: var(--text-dark) !important;
         margin: 0 !important;
     }
@@ -115,7 +115,7 @@
             li {
                 color: var(--text-medium) !important;
                 font-size: 0.925rem !important;
-                font-weight: 400 !important;
+                font-weight: var(--fw-regular) !important;
                 line-height: 1.7 !important;
                 padding-left: 1.75rem !important;
                 margin-bottom: 0.4rem !important;

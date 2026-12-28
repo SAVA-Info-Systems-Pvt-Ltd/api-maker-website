@@ -78,7 +78,7 @@
     background: rgba(2, 6, 23, 0.8);
     color: #ffffff;
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     font-variant-numeric: tabular-nums;
 }
 
@@ -95,7 +95,7 @@
     background: rgba(2, 6, 23, 0.82);
     color: #ffffff;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 
     i { color: #4ade80; }
@@ -119,12 +119,12 @@
 
 .vc__left {
     color: var(--vx-text-2);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .vc__done {
     color: var(--vx-watched);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 // What is left : above the red line, in a darker red (white text stays readable)
@@ -162,7 +162,7 @@
     border: 1px solid var(--vx-chip-border);
     color: var(--vx-chip-text);
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }
@@ -170,7 +170,7 @@
 .vc__label {
     color: var(--vx-accent);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -178,7 +178,7 @@
 .vc__note {
     color: var(--vx-text-3);
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 
     &::before {
         content: '·';
@@ -192,7 +192,7 @@
     overflow: hidden;
     color: var(--vx-text);
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.38;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;

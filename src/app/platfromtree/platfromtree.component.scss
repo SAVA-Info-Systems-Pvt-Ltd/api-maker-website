@@ -100,7 +100,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
         span {
             color: var(--pth-text);
-            font-weight: 500;
+            font-weight: var(--fw-medium);
         }
     }
 
@@ -115,7 +115,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         border: 1px solid var(--pth-chip-border);
         color: var(--pth-chip-text);
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     &__title {
@@ -123,7 +123,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         text-wrap: balance;
         color: var(--pth-text);
         font-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.3rem);
-        font-weight: 700;
+        font-weight: var(--fw-display);
         line-height: 1.08;
         letter-spacing: -0.025em;
     }
@@ -174,7 +174,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --pt-section: #ffffff;
     --pt-section-alt: #f8fafc;
 
-    font-weight: 400;
+    font-weight: var(--fw-regular);
     padding: 0;
     background: var(--pt-section);
 
@@ -189,7 +189,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     &__kicker {
         margin: 0 0 0.2rem;
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--pt-kicker);
@@ -198,7 +198,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     &__h2 {
         margin: 0 0 0.6rem;
         font-size: 1.65rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
         line-height: 1.3;
         color: var(--text-heading);
     }
@@ -210,7 +210,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         gap: 0.5rem;
         margin: 0 0 0.65rem;
         font-size: 1.08rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--text-heading);
 
         > i { color: var(--pt-accent); }
@@ -249,7 +249,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--pt-accent);
         text-decoration: none;
 
@@ -268,7 +268,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         display: flex;
         align-items: center;
         gap: 0.55rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--text-heading);
 
         i { color: var(--pt-accent); }
@@ -335,7 +335,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         overflow-wrap: break-word;
 
         b {
-            font-weight: 700;
+            font-weight: var(--fw-bold);
             color: var(--k-family);
         }
     }
@@ -353,7 +353,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         background: var(--pt-soft);
         color: var(--pt-accent);
         font-size: 0.76rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         white-space: nowrap;
     }
 
@@ -384,7 +384,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         align-items: center;
         gap: 0.4rem;
         font-size: 0.78rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--text-sub);
     }
 
@@ -443,7 +443,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             background: transparent;
             color: var(--text-sub);
             font-size: 0.88rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             cursor: pointer;
             transition: background-color 0.15s ease, color 0.15s ease;
 
@@ -474,7 +474,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     &__result-name {
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--text-heading);
     }
 
@@ -486,7 +486,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
         a {
             margin-left: 0.25rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             color: var(--pt-accent);
             text-decoration: none;
             white-space: nowrap;
@@ -514,7 +514,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             border-bottom: 3px solid var(--k);
             font-family: $mono;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             color: var(--k);
             overflow-wrap: anywhere;
         }
@@ -549,7 +549,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         background: var(--bg-white);
         color: var(--text-heading);
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         cursor: pointer;
 
         &:hover { border-color: var(--pt-accent); color: var(--pt-accent); }
@@ -610,7 +610,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
         dt {
             font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             color: var(--text-heading);
 
             code {
@@ -643,7 +643,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         background: var(--bg-light-alt);
         color: var(--text-sub);
         font-size: 0.74rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
 
         &--blue {
             background: var(--pt-soft);
@@ -735,7 +735,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         thead th {
             background: var(--bg-light);
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             color: var(--text-sub);
         }
 
@@ -746,14 +746,14 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         padding-top: 0.75rem;
         background: var(--bg-light-alt);
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--text-heading);
 
         span {
             margin-left: 0.5rem;
-            font-weight: 400;
+            font-weight: var(--fw-regular);
             letter-spacing: 0;
             text-transform: none;
             color: var(--text-sub);
@@ -764,7 +764,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         white-space: nowrap;
 
         a {
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             color: var(--text-heading);
             text-decoration: none;
 
@@ -799,7 +799,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         background: transparent;
         color: var(--pt-accent);
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         cursor: pointer;
 
         i { font-size: 0.7rem; }
@@ -820,7 +820,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         border: 1px solid var(--accent-chip-border);
         color: var(--accent-chip-clr);
         font-size: 0.72rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     &__method {
@@ -833,7 +833,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         color: var(--m-get);
         font-family: $mono;
         font-size: 0.72rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         text-align: center;
 
         &[data-method="POST"] { background: var(--m-post-bg); color: var(--m-post); }
@@ -854,7 +854,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
         a {
             margin-left: 0.3rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             color: var(--pt-accent);
             text-decoration: none;
             white-space: nowrap;
@@ -913,7 +913,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         }
 
         a {
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             color: var(--pt-accent);
             text-decoration: none;
 
@@ -938,7 +938,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         background: var(--bg-light-alt);
         color: var(--text-sub);
         font-size: 0.75rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     &__sys-list {
@@ -1001,7 +1001,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         text-align: center;
         color: var(--text-medium);
 
-        a { font-weight: 600; color: var(--pt-accent); }
+        a { font-weight: var(--fw-semibold); color: var(--pt-accent); }
     }
 }
 

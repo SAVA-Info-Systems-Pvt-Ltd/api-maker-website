@@ -97,6 +97,22 @@
     @include vx.dark-tokens;
 }
 
+// ── Font weights ──────────────────────────────────────────────
+// Every page takes its weights from here (no numbers in the components). Small text needs weight to stand out, big text
+// does not : its size does it. So labels, buttons and names of cards go up to 800, and a title stays at 600. To try another
+// weight for the titles alone, change the last two. Icons keep the 900 of Font Awesome.
+:root {
+    // Text under 18 px
+    --fw-regular:  400;
+    --fw-medium:   500;
+    --fw-semibold: 600;
+    --fw-bold:     700;
+    --fw-heavy:    800;
+
+    --fw-title:    600; // Titles and numbers from 18 to 28 px
+    --fw-display:  600; // Above 28 px
+}
+
 html {
     background-color: var(--page-bg);
     transition: background-color 0.3s ease;
@@ -109,6 +125,13 @@ body {
     background-color: var(--page-bg);
     color: var(--text-main);
     transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// macOS thickens text unless it is told not to. Good for small text, too much for the big titles.
+h1,
+h2 {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 img {
@@ -226,7 +249,7 @@ a:hover {
     border: 1px solid #059669;
     color: var(--clr-white);
     font-size: 18px;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     position: relative;
     display: inline-block;
 
@@ -276,7 +299,7 @@ a:hover {
         line-height: 22px;
         color: var(--clr-white);
         font-size: 15px;
-        font-weight: 300;
+        font-weight: var(--fw-regular);
 
         & ul {
             margin: 15px 10px 15px 15px;
@@ -354,7 +377,7 @@ a:hover {
             }
 
             & .nav-link {
-                font-weight: 300;
+                font-weight: var(--fw-regular);
                 font-size: 16px;
                 padding: 0;
                 border-bottom: 1px solid transparent;
@@ -396,7 +419,7 @@ a:hover {
         line-height: 1.2;
         text-align: center;
         font-size: 2.2rem;
-        font-weight: 700;
+        font-weight: var(--fw-display);
     }
 }
 
@@ -464,7 +487,7 @@ a:hover {
 
 .logo-grid__caption {
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     line-height: 1.1;
     color: #0f172a;
     text-align: center;
@@ -478,7 +501,7 @@ a:hover {
     background: #0f172a;
     color: var(--clr-white);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     white-space: nowrap;
     padding: 0.3rem 0.7rem;
     border-radius: 6px;
@@ -604,7 +627,7 @@ a:hover {
     border: 1px solid rgba(3, 128, 208, 0.22);
     border-radius: 50px;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: #0380d0;
     margin-bottom: 0.75rem;
 
@@ -621,7 +644,7 @@ a:hover {
         color: var(--clr-white);
         border: 1px solid #1e3a3a;
         border-radius: 10px;
-        font-weight: 200;
+        font-weight: var(--fw-regular);
         min-height: 50px;
 
         &:hover {
@@ -663,7 +686,7 @@ a:hover {
     & .freeware-short-info {
         color: var(--clr-white);
         font-size: 13px;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
         font-style: italic;
     }
 
@@ -683,7 +706,7 @@ a:hover {
         line-height: normal;
         text-align: center;
         font-size: 35px;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
 
         & .light-text {
             color: var(--clr-green);
@@ -697,7 +720,7 @@ a:hover {
         line-height: normal;
         text-align: left;
         font-size: 20px;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
     }
 }
 
@@ -711,7 +734,7 @@ a:hover {
     font-size: 20px;
     padding: 15px;
     text-align: center;
-    font-weight: 400;
+    font-weight: var(--fw-regular);
 
     & .light-text {
         color: var(--clr-green);
@@ -776,7 +799,7 @@ a:hover {
         line-height: normal;
         text-align: center;
         font-size: 35px;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
 
     }
 
@@ -809,7 +832,7 @@ a:hover {
         }
 
         & .video-name {
-            font-weight: 400;
+            font-weight: var(--fw-regular);
             font-size: 17px;
             text-align: left;
             display: block;
@@ -847,7 +870,7 @@ a:hover {
         line-height: normal;
         text-align: center;
         font-size: 35px;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
 
         & .light-text {
             color: var(--clr-green);
@@ -884,7 +907,7 @@ a:hover {
                 & .review-name {
                     color: var(--clr-white);
                     font-size: 16px;
-                    font-weight: 400;
+                    font-weight: var(--fw-regular);
                     overflow: hidden;
                     white-space: nowrap;
                     display: inline-block;
@@ -895,14 +918,14 @@ a:hover {
                 & .review-company {
                     font-size: 12px;
                     color: var(--clr-white);
-                    font-weight: 100;
+                    font-weight: var(--fw-regular);
                     margin-top: 3px;
                 }
 
                 & .review-position {
                     font-size: 12px;
                     color: #cccccc;
-                    font-weight: 100;
+                    font-weight: var(--fw-regular);
                     margin-top: 5px;
                 }
             }
@@ -926,7 +949,7 @@ a:hover {
                 width: 60%;
                 font-size: 15px;
                 color: var(--clr-white);
-                font-weight: 200;
+                font-weight: var(--fw-regular);
                 text-align: left;
                 padding-left: 15px;
             }
@@ -937,7 +960,7 @@ a:hover {
             overflow: auto;
             font-size: 15px;
             color: var(--clr-white);
-            font-weight: 200;
+            font-weight: var(--fw-regular);
             line-height: 25px;
             padding-right: 20px;
         }
@@ -1004,7 +1027,7 @@ a:hover {
             background: var(--bg-white);
             color: var(--text-dark);
             font-size: 0.975rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             padding: 1.1rem 1.4rem;
             border-radius: 12px;
             box-shadow: none;
@@ -1058,7 +1081,7 @@ a:hover {
         & h4 {
             color: var(--clr-white);
             font-size: 18px;
-            font-weight: 400;
+            font-weight: var(--fw-regular);
             position: relative;
             padding-bottom: 10px;
             margin: 0 0 10px 0;
@@ -1207,7 +1230,7 @@ a:hover {
         border-radius: 20px;
         color: rgba(255,255,255,0.80);
         font-size: 0.82rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
         padding: 5px 16px;
         cursor: pointer;
         transition: all 0.2s;
@@ -1227,7 +1250,7 @@ a:hover {
         & h1, & h2 {
             color: var(--clr-white);
             font-size: 2rem;
-            font-weight: 700;
+            font-weight: var(--fw-display);
             margin-bottom: 1rem;
             line-height: 1.25;
             letter-spacing: -0.5px;
@@ -1243,7 +1266,7 @@ a:hover {
             border: 1px solid rgba(255, 255, 255, 0.35);
             color: var(--clr-white);
             font-size: 0.78rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             margin-bottom: 1.1rem;
         }
 
@@ -1267,7 +1290,7 @@ a:hover {
     padding: 50px 0;
     color: var(--text-medium);
     font-size: 15px;
-    font-weight: 200;
+    font-weight: var(--fw-regular);
     line-height: 25px;
 
     h2 {
@@ -1277,7 +1300,7 @@ a:hover {
         line-height: normal;
         text-align: left;
         font-size: 1.75rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
 
         & .light-text {
             color: var(--clr-secondary);
@@ -1291,7 +1314,7 @@ a:hover {
         line-height: normal;
         text-align: left;
         font-size: 25px;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
 
         & .light-text {
             color: var(--clr-green);
@@ -1305,7 +1328,7 @@ a:hover {
         line-height: normal;
         text-align: left;
         font-size: 20px;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
 
         & .light-text {
             color: var(--clr-green);
@@ -1319,7 +1342,7 @@ a:hover {
         line-height: normal;
         text-align: left;
         font-size: 17px;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
 
         & .light-text {
             color: var(--clr-green);
@@ -1411,13 +1434,13 @@ a:hover {
                 background: #2c2c30;
                 padding: 10px;
                 font-size: 22px;
-                font-weight: 400;
+                font-weight: var(--fw-regular);
                 border-radius: 10px 10px 0 0;
                 line-height: 27px;
 
                 & .header-chip {
                     font-size: 14px;
-                    font-weight: 200;
+                    font-weight: var(--fw-regular);
                     padding: 5px;
                     border-radius: 5px;
                     line-height: normal;
@@ -1426,31 +1449,31 @@ a:hover {
                     &.green-bg {
                         background-color: #198754;
                         color: var(--clr-white);
-                        font-weight: 400;
+                        font-weight: var(--fw-regular);
                     }
 
                     &.yellow-bg {
                         background-color: #f1c40f;
                         color: #000000;
-                        font-weight: 400;
+                        font-weight: var(--fw-regular);
                     }
 
                     &.orange-bg {
                         background-color: #e38b08;
                         color: #000000;
-                        font-weight: 400;
+                        font-weight: var(--fw-regular);
                     }
 
                     &.red-bg {
                         background-color: #dc3545;
                         color: var(--clr-white);
-                        font-weight: 400;
+                        font-weight: var(--fw-regular);
                     }
                 }
 
                 &.small-header {
                     font-size: 15px;
-                    font-weight: 200;
+                    font-weight: var(--fw-regular);
                     padding-right: 15px;
                 }
             }
@@ -1555,7 +1578,7 @@ a:hover {
                             white-space: pre;
                             overflow: auto;
                             font-size: 12px;
-                            font-weight: 200;
+                            font-weight: var(--fw-regular);
                             font-family: monospace;
                             line-height: 19px;
 
@@ -1671,7 +1694,7 @@ a:hover {
                         line-height: 22px;
                         color: var(--text-medium);
                         font-size: 15px;
-                        font-weight: 300;
+                        font-weight: var(--fw-regular);
                         display: block;
 
                         &:after {
@@ -1807,7 +1830,7 @@ a:hover {
                         display: inline-block;
                         color: var(--clr-white);
                         text-decoration: none;
-                        font-weight: 200;
+                        font-weight: var(--fw-regular);
                         font-size: 13px;
                         border: 1px solid #ffffff;
                         border-radius: 5px;
@@ -1854,7 +1877,7 @@ a:hover {
 
         & h3 {
             color: var(--clr-white);
-            font-weight: 400;
+            font-weight: var(--fw-regular);
             margin-bottom: 0;
             font-size: 22px;
             line-height: 29px;
@@ -1880,7 +1903,7 @@ a:hover {
                     width: calc(100% - 30px);
                     color: var(--clr-white);
                     padding-left: 9px;
-                    font-weight: 200;
+                    font-weight: var(--fw-regular);
                     font-size: 16px;
                 }
             }
@@ -1897,7 +1920,7 @@ a:hover {
             & .custom-input {
                 min-height: 50px;
                 border-radius: 5px;
-                font-weight: 200;
+                font-weight: var(--fw-regular);
                 color: #000000;
                 font-size: 16px;
             }
@@ -1977,7 +2000,7 @@ a:hover {
             & .number-box {
                 font-size: 60px;
                 position: relative;
-                font-weight: 600;
+                font-weight: var(--fw-semibold);
                 color: var(--clr-green);
 
                 &::before {
@@ -1998,7 +2021,7 @@ a:hover {
             font-size: 22px;
             color: var(--clr-white);
             text-align: center;
-            font-weight: 300;
+            font-weight: var(--fw-regular);
             margin-top: 10px;
         }
     }
@@ -2025,7 +2048,7 @@ a:hover {
 
             & .leaders-name {
                 font-size: 20px;
-                font-weight: 400;
+                font-weight: var(--fw-regular);
                 color: var(--clr-white);
                 padding-top: 10px;
                 line-height: normal;
@@ -2065,7 +2088,7 @@ a:hover {
         line-height: normal;
         text-align: center;
         font-size: 35px;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
 
         & .light-text {
             color: var(--clr-green);
@@ -2079,7 +2102,7 @@ a:hover {
         line-height: normal;
         text-align: left;
         font-size: 23px;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
 
         & .light-text {
             color: var(--clr-green);
@@ -2170,7 +2193,7 @@ a:hover {
 
             & .cloud-title {
                 font-size: 16px;
-                font-weight: 100;
+                font-weight: var(--fw-regular);
                 color: var(--clr-white);
                 text-align: center;
                 width: 100%;
@@ -2227,7 +2250,7 @@ a:hover {
         padding:6px 15px;
         border-radius:999px;
         color:#ffb86b;
-        font-weight:600;
+        font-weight: var(--fw-semibold);
         font-size:13px;
         letter-spacing:0.6px;
         margin-bottom:12px;
@@ -2612,7 +2635,7 @@ a:hover {
   border-radius: 10px;
   padding: 0.7rem 1.6rem;
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   letter-spacing: 0.01em;
   box-shadow: 0 4px 18px rgba(5, 150, 105, 0.35);
   transition: var(--transition);
@@ -2662,7 +2685,7 @@ a:hover {
 .section-h2 {
   color: var(--clr-primary);
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: var(--fw-display);
   line-height: 1.25;
 
   .light-text {
@@ -2722,7 +2745,7 @@ a:hover {
 .cloud-benefit-body {
   h4 {
     font-size: 0.975rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--text-heading);
     margin: 0 0 0.25rem;
     line-height: 1.3;
@@ -2775,7 +2798,7 @@ a:hover {
 
   &__title {
     font-size: 1.6rem;
-    font-weight: 800;
+    font-weight: var(--fw-title);
     color: var(--clr-white);
     margin: 0 0 0.75rem;
     line-height: 1.25;
@@ -2783,7 +2806,7 @@ a:hover {
     span {
       display: block;
       font-size: 1.1rem;
-      font-weight: 500;
+      font-weight: var(--fw-medium);
       color: rgba(255,255,255,0.75);
     }
   }
@@ -2816,14 +2839,14 @@ a:hover {
 
     strong {
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: var(--fw-title);
       color: var(--clr-white);
       line-height: 1;
     }
     span {
       font-size: 0.75rem;
       color: rgba(255,255,255,0.65);
-      font-weight: 500;
+      font-weight: var(--fw-medium);
     }
   }
 
@@ -2842,7 +2865,7 @@ a:hover {
     color: var(--clr-primary);
     border-radius: 50px;
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     text-decoration: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     box-shadow: 0 4px 20px rgba(0,0,0,0.15);
@@ -2922,7 +2945,7 @@ a:hover {
         inset 0 1px 0 rgba(255, 255, 255, 0.95),
         inset 0 -1px 0 rgba(0, 0, 0, 0.04);
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--text-heading);
     text-decoration: none;
     letter-spacing: 0.1px;
@@ -2987,7 +3010,7 @@ a:hover {
 
   h2 {
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: var(--fw-display);
     text-align: center;
     line-height: 1.25;
     margin-bottom: 0.5rem;
@@ -3097,7 +3120,7 @@ a:hover {
 
   &__name {
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--text-heading);
     white-space: nowrap;
     overflow: hidden;
@@ -3192,7 +3215,7 @@ a:hover {
 
     &__title, h3 {
         font-size: 1.05rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--clr-white);
         margin: 0 0 0.15rem;
     }
@@ -3277,7 +3300,7 @@ a:hover {
 
     &__title {
         font-size: 0.875rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--text-heading);
         margin: 0;
         line-height: 1.45;
@@ -3365,7 +3388,7 @@ a:hover {
     &__title {
         color: var(--clr-primary);
         font-size: 0.975rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         margin: 0;
         line-height: 1.4;
         padding-bottom: 0;
@@ -3575,8 +3598,8 @@ a:hover {
   color: var(--text-medium);
 
   h2 { color: var(--clr-secondary); }
-  h3 { color: var(--clr-primary); font-size: 1.15rem; font-weight: 500; }
-  h4 { color: var(--text-dark); font-size: 1rem; font-weight: 500; }
+  h3 { color: var(--clr-primary); font-size: 1.15rem; font-weight: var(--fw-medium); }
+  h4 { color: var(--text-dark); font-size: 1rem; font-weight: var(--fw-medium); }
   h5 { color: var(--text-dark); }
 
   // Plain ul in left-section (no common-listing class) — same style as common-listing
@@ -3592,7 +3615,7 @@ a:hover {
       padding-left: 28px;
       color: var(--text-medium);
       font-size: 1rem;
-      font-weight: 400;
+      font-weight: var(--fw-regular);
       margin-bottom: 0.5rem;
 
       &::after {
@@ -3633,7 +3656,7 @@ a:hover {
       line-height: 1.7;
       color: var(--text-medium);
 
-      strong { color: var(--text-dark); font-weight: 600; }
+      strong { color: var(--text-dark); font-weight: var(--fw-semibold); }
     }
   }
 
@@ -3643,7 +3666,7 @@ a:hover {
     padding-left: 16px;
     border-left: 4px solid var(--clr-secondary);
     font-size: 1.45rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
     line-height: 1.35;
     color: var(--text-dark);
     margin-bottom: 1.5rem;
@@ -3716,7 +3739,7 @@ a:hover {
         flex: 1;
         text-align: left;
         font-size: 0.9rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--clr-white);
         text-decoration: none;
         white-space: nowrap;
@@ -3732,7 +3755,7 @@ a:hover {
       color: rgba(255,255,255,0.55);
       padding: 9px 14px;
       font-size: 0.76rem;
-      font-weight: 500;
+      font-weight: var(--fw-medium);
       letter-spacing: 0.03em;
       border-bottom: 1px solid rgba(255,255,255,0.07);
       border-radius: 0;
@@ -3881,7 +3904,7 @@ a:hover {
         padding: 0.42rem 0.6rem;
         border-radius: 7px;
         font-size: 0.855rem;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
         line-height: 1.4;
         color: var(--text-medium);
         text-decoration: none;
@@ -3908,7 +3931,7 @@ a:hover {
         &.active {
           color: var(--clr-secondary);
           background: rgba(0,137,63,0.10);
-          font-weight: 600;
+          font-weight: var(--fw-semibold);
 
           &::before { color: var(--clr-secondary); }
         }
@@ -3972,7 +3995,7 @@ a:hover {
     }
 
     .feature-cnt-box { position: relative; z-index: 1; }
-    .feature-cnt-title { color: var(--text-dark); font-weight: 700; }
+    .feature-cnt-title { color: var(--text-dark); font-weight: var(--fw-bold); }
     .feature-cnt-short { color: var(--text-muted); }
 
     .feature-cnt-more a {
@@ -3980,7 +4003,7 @@ a:hover {
       border-color: var(--clr-primary);
       border-radius: 20px;
       padding: 5px 14px;
-      font-weight: 500;
+      font-weight: var(--fw-medium);
       transition: all 0.2s ease;
 
       &:hover {
@@ -4036,7 +4059,7 @@ a:hover {
     h2 {
       color: var(--clr-secondary);
       font-size: 1.5rem;
-      font-weight: 700;
+      font-weight: var(--fw-title);
       margin: 2.25rem 0 0.85rem;
       padding-bottom: 0.5rem;
       border-bottom: 2px solid var(--border-light);
@@ -4045,23 +4068,23 @@ a:hover {
     h3 {
       color: var(--clr-primary);
       font-size: 1.15rem;
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       margin: 1rem 0 0.65rem;
     }
 
     h4 {
       color: var(--text-dark);
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       margin: 1.25rem 0 0.25rem;
     }
 
-    strong { color: var(--text-dark); font-weight: 700; }
+    strong { color: var(--text-dark); font-weight: var(--fw-bold); }
     em { color: var(--text-medium); }
 
     a {
       color: var(--clr-secondary);
-      font-weight: 500;
+      font-weight: var(--fw-medium);
       text-decoration: none;
       &:hover { color: var(--clr-white); text-decoration: underline; }
     }
@@ -4081,7 +4104,7 @@ a:hover {
       font-size: 0.85em;
       color: var(--clr-white);
       font-family: 'Courier New', Courier, monospace;
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       letter-spacing: 0.02em;
       white-space: nowrap;
     }
@@ -4096,7 +4119,7 @@ a:hover {
     font-size: 0.85em;
     color: var(--clr-white);
     font-family: 'Courier New', Courier, monospace;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     letter-spacing: 0.02em;
     white-space: nowrap;
   }
@@ -4218,7 +4241,7 @@ a:hover {
         color: var(--clr-white);
         padding: 0.8rem 1.1rem;
         font-size: 0.875rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-align: left;
         border-right: 1px solid rgba(255,255,255,0.15);
         &:last-child { border-right: none; }
@@ -4258,7 +4281,7 @@ a:hover {
         border-radius: 0;
         color: var(--text-medium);
         font-size: 1rem;
-        font-weight: 400;
+        font-weight: var(--fw-regular);
         line-height: 1.65;
 
         &::before {
@@ -4317,7 +4340,7 @@ a:hover {
         margin-bottom: 0.5rem;
         padding-left: 0.5rem;
 
-        &::marker { color: var(--clr-primary); font-weight: 700; }
+        &::marker { color: var(--clr-primary); font-weight: var(--fw-bold); }
       }
     }
   }
@@ -4647,7 +4670,7 @@ body {
 
     &__title {
         font-size: 3.8rem;
-        font-weight: 800;
+        font-weight: var(--fw-display);
         color: var(--text-heading);
         line-height: 1.1;
         margin: 0;
@@ -4704,7 +4727,7 @@ body {
 
     &__heading {
         font-size: 2rem;
-        font-weight: 700;
+        font-weight: var(--fw-display);
         color: var(--clr-primary);
         margin-bottom: 1.75rem;
         line-height: 1.3;
@@ -4798,7 +4821,7 @@ body {
 
     a {
         color: #0380d0;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-decoration: none;
         transition: color 0.2s;
 
@@ -4968,7 +4991,7 @@ body {
 
     &__caption {
         font-size: 0.88rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--text-heading);
         line-height: 1.4;
         text-align: center;

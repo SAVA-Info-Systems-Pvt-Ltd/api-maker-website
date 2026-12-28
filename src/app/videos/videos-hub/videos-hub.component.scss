@@ -16,7 +16,7 @@
     margin: 0 0 1rem;
     color: var(--vx-text);
     font-size: clamp(2.2rem, 1.35rem + 3vw, 3.5rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.06;
     letter-spacing: -0.03em;
 
@@ -55,7 +55,7 @@
     strong {
         @include vx.grad-text;
         font-size: 1.35rem;
-        font-weight: 700;
+        font-weight: var(--fw-title);
         line-height: 1.15;
         white-space: nowrap;
     }
@@ -107,7 +107,7 @@
 
     a {
         color: var(--vx-text);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-decoration: none;
 
         &:hover { color: var(--vx-accent-2); }
@@ -126,7 +126,7 @@
     border: 1px solid var(--vx-chip-border);
     color: var(--vx-chip-text);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 
@@ -160,7 +160,7 @@
     margin: 0;
     color: var(--vx-text);
     font-size: clamp(1.3rem, 1.05rem + 1vw, 1.7rem);
-    font-weight: 700;
+    font-weight: var(--fw-title);
     letter-spacing: -0.01em;
 }
 
@@ -191,7 +191,7 @@
 .vh-progress__percent {
     color: var(--vx-text-2);
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     font-variant-numeric: tabular-nums;
 }
 
@@ -212,7 +212,7 @@
     margin: 0 0 0.55rem;
     color: var(--vx-text-3);
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.08em;
     text-transform: uppercase;
 
@@ -231,7 +231,7 @@
 .vh-progress__all {
     margin: 0;
     color: var(--vx-text-2);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 
     i { margin-right: 0.4rem; color: var(--vx-amber); }
 }
@@ -348,7 +348,7 @@
     background: none;
     color: var(--vx-accent-2);
     font: inherit;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     cursor: pointer;
 
     &:hover { text-decoration: underline; }
@@ -360,7 +360,7 @@
 .vh-count__more a,
 .vh-recorded a {
     color: var(--vx-accent-2);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
 
     &:hover { text-decoration: underline; }
@@ -442,7 +442,7 @@
     margin: 0 0 0.6rem;
     color: var(--vx-text);
     font-size: 1.35rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
     line-height: 1.3;
 }
 
@@ -516,7 +516,7 @@
     margin: 0 0 0.75rem;
     color: #ffffff;
     font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.2rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     letter-spacing: -0.02em;
 }
 

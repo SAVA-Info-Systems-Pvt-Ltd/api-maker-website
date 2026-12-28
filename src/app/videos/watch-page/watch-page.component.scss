@@ -41,7 +41,7 @@
     background: var(--vx-grad-btn);
     color: #ffffff;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     font-variant-numeric: tabular-nums;
 }
 
@@ -52,7 +52,7 @@
     border: 1px solid var(--vx-chip-border);
     color: var(--vx-chip-text);
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     text-decoration: none;
 
     &:hover { color: var(--vx-accent-2); border-color: var(--vx-accent-2); }
@@ -64,7 +64,7 @@
     margin: 0 0 0.75rem;
     color: var(--vx-text);
     font-size: clamp(1.55rem, 1.1rem + 1.6vw, 2.3rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.18;
     letter-spacing: -0.02em;
 }
@@ -96,7 +96,7 @@
 
     a {
         color: var(--vx-chip-text);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 }
 
@@ -137,7 +137,7 @@
     background: color-mix(in srgb, var(--tone) 8%, transparent);
     color: var(--vx-text);
     font-size: 0.8rem;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     text-decoration: none;
 
     i { color: var(--tone); font-size: 0.8em; }
@@ -198,7 +198,7 @@
 .wx-panel__kicker {
     color: var(--vx-text-3);
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     letter-spacing: 0.05em;
     text-transform: uppercase;
 }
@@ -206,7 +206,7 @@
 .wx-panel__title {
     margin: 0;
     font-size: 1.02rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
 
     a {
         color: var(--vx-text);
@@ -243,7 +243,7 @@
 
     a {
         color: var(--vx-accent-2);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-decoration: none;
 
         i { margin-left: 0.2rem; font-size: 0.85em; }
@@ -280,7 +280,7 @@
     margin: 0 0 1rem;
     color: var(--vx-text);
     font-size: 1.15rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
 
     i { color: var(--vx-accent); font-size: 0.95em; }
 }
@@ -327,7 +327,7 @@
     background: var(--vx-chip-bg);
     color: var(--vx-chip-text);
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     font-variant-numeric: tabular-nums;
     text-align: center;
     transition: background-color 0.18s ease, color 0.18s ease;
@@ -414,13 +414,13 @@
 .wx-docs__kicker {
     color: var(--vx-text-3);
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     letter-spacing: 0.05em;
     text-transform: uppercase;
 }
 
 .wx-docs__name {
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.35;
 }
 
@@ -460,7 +460,7 @@
     gap: 0.6rem;
     color: var(--vx-text);
     font-size: 1.15rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
 
     i { color: var(--vx-accent); }
 }
@@ -485,7 +485,7 @@
     margin: 1.4rem 0 0.5rem;
     color: var(--vx-text);
     font-size: 1.02rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
 }
 
 .wx-transcript__part {
@@ -504,7 +504,7 @@
     color: var(--vx-chip-text);
     font: inherit;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     font-variant-numeric: tabular-nums;
     vertical-align: 0.08em;
     cursor: pointer;
@@ -559,7 +559,7 @@
 .wx-pager__dir {
     color: var(--vx-accent-2);
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -567,7 +567,7 @@
 .wx-pager__name {
     display: -webkit-box;
     overflow: hidden;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.4;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -581,7 +581,7 @@
     padding: 0.6rem 1rem;
     border-radius: 12px;
     color: var(--vx-text-2);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
     white-space: nowrap;
 

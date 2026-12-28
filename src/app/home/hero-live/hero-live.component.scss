@@ -140,7 +140,7 @@
     background: var(--hl-live-bg);
     color: var(--hl-live-text);
     font-size: 0.66rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -285,7 +285,7 @@
         overflow: hidden;
         color: var(--hl-text-3);
         font-size: 0.64rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         letter-spacing: 0.08em;
         text-overflow: ellipsis;
         text-transform: uppercase;
@@ -306,7 +306,7 @@
 .hero-live__value {
     color: var(--hl-text);
     font-size: 1.15rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
     line-height: 1.2;
@@ -317,7 +317,7 @@
     overflow: hidden;
     color: var(--hl-text-3);
     font-size: 0.7rem;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     text-overflow: ellipsis;
 }
 
@@ -345,7 +345,7 @@
     background: transparent;
     color: var(--hl-text-3);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.15;
     cursor: pointer;
     transition: color 0.25s ease, background 0.25s ease;
@@ -431,7 +431,7 @@
 
     strong {
         color: var(--hl-text);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     &.is-active {

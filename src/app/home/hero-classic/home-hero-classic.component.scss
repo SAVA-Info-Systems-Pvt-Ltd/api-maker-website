@@ -100,7 +100,7 @@
         border: 1px solid var(--hero-chip-border);
         color: var(--hero-chip-text);
         font-size: 0.82rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         line-height: 1.3;
         letter-spacing: 0.01em;
     }
@@ -130,7 +130,7 @@
         margin: 0 0 1rem;
         color: var(--hero-title);
         font-size: clamp(2.1rem, 1.25rem + 2.3vw, 3.35rem);
-        font-weight: 700;
+        font-weight: var(--fw-display);
         line-height: 1.1;
         letter-spacing: -0.025em;
     }
@@ -152,7 +152,7 @@
         margin: 0 0 1.6rem;
         color: var(--hero-text);
         font-size: clamp(1rem, 0.93rem + 0.3vw, 1.15rem);
-        font-weight: 400;
+        font-weight: var(--fw-regular);
         line-height: 1.6;
     }
 
@@ -205,7 +205,7 @@
         margin: 0 0 0.8rem;
         color: var(--hero-chip-text);
         font-size: 0.76rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         line-height: 1;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -230,7 +230,7 @@
         margin: 0 0 0.35rem;
         color: var(--hero-text);
         font-size: clamp(1.12rem, 0.9rem + 0.6vw, 1.5rem);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         line-height: 1.3;
         text-wrap: balance;
     }
@@ -246,7 +246,7 @@
         margin: 0 0 0.7rem;
         color: var(--hero-pill-text);
         font-size: clamp(1.45rem, 0.95rem + 1.25vw, 2.2rem);
-        font-weight: 700;
+        font-weight: var(--fw-display);
         line-height: 1.18;
         letter-spacing: -0.015em;
         text-wrap: balance;
@@ -401,14 +401,14 @@
         min-width: 0;
         color: var(--hero-pill-text);
         font-size: 0.95rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
         line-height: 1.4;
         text-align: left;
         opacity: 0;
 
         em {
             font-style: normal;
-            font-weight: 700;
+            font-weight: var(--fw-bold);
             background: var(--hero-grad);
             -webkit-background-clip: text;
             background-clip: text;
@@ -518,7 +518,7 @@
         background: var(--hero-btn-grad);
         color: #ffffff;
         font-size: 0.98rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-decoration: none;
         white-space: nowrap;
         box-shadow: 0 10px 26px -10px rgba(3, 128, 208, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -604,7 +604,7 @@
 
     .hero__proof-text {
         font-size: 0.86rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
     }
 
     .hero__proof-arrow {
@@ -705,7 +705,7 @@
             background-clip: text;
             color: transparent;
             font-size: 0.98rem;
-            font-weight: 700;
+            font-weight: var(--fw-bold);
         }
 
         small {
@@ -759,7 +759,7 @@
         margin: 0;
         color: var(--hero-muted);
         font-size: 0.9rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
     }
 
     .hero__stack-list {
@@ -781,7 +781,7 @@
             border: 1px solid var(--hero-pill-border);
             color: var(--hero-pill-text);
             font-size: 0.83rem;
-            font-weight: 600;
+            font-weight: var(--fw-semibold);
             white-space: nowrap;
         }
     }
@@ -799,7 +799,7 @@
     }
 
     .hero__stack-verdict strong {
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         background: var(--hero-grad);
         -webkit-background-clip: text;
         background-clip: text;
@@ -817,7 +817,7 @@
         background: var(--hero-rust-bg);
         border: 1px solid var(--hero-rust-border);
         color: var(--hero-rust);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         white-space: nowrap;
         vertical-align: middle;
     }
@@ -1066,7 +1066,7 @@
         linear-gradient(135deg, #00893f, #0380d0) border-box;
     color: #0f172a;
     font-size: 0.98rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
     white-space: nowrap;
     box-shadow: 0 4px 18px rgba(3, 128, 208, 0.14);
@@ -1186,7 +1186,7 @@
     color: var(--hero-muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
     font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     line-height: 1.4;
     letter-spacing: 0;
 
@@ -1196,7 +1196,7 @@
 // styles Angular serves
 .hero .hero__title-mark {
     color: var(--hero-shine);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 // A verb of the title : no line under it, only colour. A shine of the brand colour passes through each verb once, one
@@ -1297,7 +1297,7 @@
     gap: 0.4rem;
     color: var(--hero-chip-text);
     font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     line-height: 1.2;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -1307,7 +1307,7 @@
 
 .hero .hero-trio__value {
     font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem);
-    font-weight: 700;
+    font-weight: var(--fw-title);
     line-height: 1.2;
     letter-spacing: -0.01em;
     white-space: nowrap;
@@ -1343,13 +1343,13 @@
     border-left: 1px solid var(--hero-line);
     color: var(--hero-muted);
     font-size: 0.86rem;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     line-height: 1.3;
 
     i { color: var(--hero-chip-text); }
 
     strong {
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--hero-pill-text);
     }
 }

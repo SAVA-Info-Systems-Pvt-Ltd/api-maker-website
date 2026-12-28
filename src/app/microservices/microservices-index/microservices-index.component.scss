@@ -57,7 +57,7 @@
     margin: 3.2rem 0 1.4rem;
     color: var(--ai-text);
     font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem);
-    font-weight: 700;
+    font-weight: var(--fw-title);
     letter-spacing: -0.01em;
 
     i {
@@ -122,7 +122,7 @@
     background: color-mix(in srgb, var(--ai-accent) 12%, transparent);
     color: var(--ai-accent);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     white-space: nowrap;
 }
 
@@ -185,7 +185,7 @@
     grid-area: name;
     color: var(--ai-text);
     font-size: 0.98rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     line-height: 1.2;
 }
 
@@ -193,7 +193,7 @@
     grid-area: path;
     color: var(--tone);
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .mi-svc__meta {
@@ -203,7 +203,7 @@
     border-top: 1px dashed color-mix(in srgb, var(--tone) 30%, var(--ai-border));
     color: var(--ai-text-3);
     font-size: 0.78rem;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
 }
 
 .mi-install__shared {
@@ -219,7 +219,7 @@
     border: 1px solid var(--ai-border);
     color: var(--ai-text-2);
     font-size: 0.84rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 
     > span:first-child i {
         margin-right: 0.35rem;
@@ -242,7 +242,7 @@
         border: 1px solid var(--ai-border);
         color: var(--ai-text-2);
         font-size: 0.76rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 
     i {
@@ -275,7 +275,7 @@
     margin: 0 0 1.1rem;
     color: var(--ai-text-3);
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 
@@ -301,7 +301,7 @@
     strong {
         display: block;
         color: var(--ai-text);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
     }
 }
 
@@ -371,7 +371,7 @@
     margin: 0 0 0.45rem;
     color: var(--ai-text);
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
 }
 
 .mi-talk__text {
@@ -400,7 +400,7 @@
     margin-top: auto;
     color: var(--ai-accent-2);
     font-size: 0.86rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
 
     i {
@@ -471,7 +471,7 @@
         background: var(--ai-surface-2);
         color: var(--ai-text-3);
         font-size: 0.74rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.08em;
         text-transform: uppercase;
 
@@ -482,7 +482,7 @@
 .mi-stack__need {
     color: var(--ai-text);
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .mi-stack__usual,

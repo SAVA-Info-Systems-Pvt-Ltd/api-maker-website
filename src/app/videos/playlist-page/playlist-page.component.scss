@@ -34,7 +34,7 @@
     margin: 0 0 0.9rem;
     color: var(--vx-text);
     font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.1;
     letter-spacing: -0.025em;
 }
@@ -66,7 +66,7 @@
 
     a {
         color: var(--vx-text);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-underline-offset: 3px;
     }
 }
@@ -81,7 +81,7 @@
 .pl-progress__text {
     color: var(--vx-text-2);
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 
     i { margin-right: 0.3rem; color: var(--vx-watched); }
 }
@@ -168,7 +168,7 @@
     margin: 0;
     color: var(--vx-text);
     font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     letter-spacing: -0.01em;
 }
 
@@ -200,7 +200,7 @@
     margin: 0 0 0.35rem;
     color: var(--vx-text);
     font-size: 1.2rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
 
     i { color: var(--tone, var(--vx-accent-2)); font-size: 0.9em; }
 }
@@ -253,14 +253,14 @@
     gap: 0.4rem;
     color: var(--vx-text-3);
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
 .pl-pager__name {
     color: var(--vx-text);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     transition: color 0.2s ease;
 }
 
@@ -284,7 +284,7 @@
     background: var(--vx-surface);
     border: 1px solid var(--vx-border);
     color: var(--vx-text);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
 
     i { color: var(--tone, var(--vx-accent-2)); font-size: 0.85em; }

@@ -33,7 +33,7 @@
     margin: 0 0 0.55rem;
     color: var(--fo-text);
     font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.2;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -97,7 +97,7 @@
         background: none;
         color: var(--fo-accent-2);
         font: inherit;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         cursor: pointer;
 
         &:hover { text-decoration: underline; }
@@ -147,7 +147,7 @@ a.en-box:focus-visible {
     margin: 0 0 0.25rem;
     color: var(--fo-text);
     font-size: 1.12rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
 }
 
 .en-ticks {
@@ -202,7 +202,7 @@ a.en-box:focus-visible {
             background: var(--fo-grad-btn);
             color: #ffffff;
             font-size: 0.95rem;
-            font-weight: 700;
+            font-weight: var(--fw-bold);
         }
 
         // The line to the next step
@@ -217,7 +217,7 @@ a.en-box:focus-visible {
         }
     }
 
-    h3 { margin: 0 0 0.3rem; color: var(--fo-text); font-size: 1.02rem; font-weight: 700; }
+    h3 { margin: 0 0 0.3rem; color: var(--fo-text); font-size: 1.02rem; font-weight: var(--fw-bold); }
     p { margin: 0; color: var(--fo-text-2); font-size: 0.94rem; line-height: 1.6; }
 }
 
@@ -255,7 +255,7 @@ a.en-box:focus-visible {
         padding: 1rem 1.2rem;
         border-radius: 14px;
         color: var(--fo-text);
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         cursor: pointer;
         list-style: none;
 

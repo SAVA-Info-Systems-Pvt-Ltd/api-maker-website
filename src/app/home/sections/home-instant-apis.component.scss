@@ -16,7 +16,7 @@
 
 .ia__title {
     font-size: 2.1rem;
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.22;
     color: var(--clr-primary);
     margin: 0 0 0.85rem;
@@ -52,13 +52,13 @@
     b {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 0.86rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         color: var(--seg);
     }
 
     small {
         font-size: 0.66rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--text-sub);
@@ -112,7 +112,7 @@
     align-items: center;
     justify-content: center;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: #ffffff;
     background: linear-gradient(135deg, #00893f, #0380d0);
 }
@@ -120,7 +120,7 @@
 // ── Frontends ───────────────────────────────────────────────
 .ia-front__label {
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--text-sub);
@@ -142,7 +142,7 @@
         padding: 0.32rem 0.7rem;
         border-radius: 999px;
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         color: var(--text-slate);
         background: var(--bg-white);
         border: 1px solid var(--border-light);
@@ -156,7 +156,7 @@
     align-items: center;
     gap: 0.45rem;
     font-size: 0.92rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--clr-primary);
     text-decoration: none;
     transition: gap 0.2s ease;
@@ -244,7 +244,7 @@
     border-bottom: 2px solid transparent;
     background: none;
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--win-muted);
     white-space: nowrap;
     cursor: pointer;
@@ -292,7 +292,7 @@
     border: 1px solid var(--win-btn-edge);
     background: transparent;
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--win-btn-text);
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
@@ -330,7 +330,7 @@
 .tk--number { color: var(--tk-number); }
 .tk--key { color: var(--tk-key); }
 .tk--fn { color: var(--tk-fn); }
-.tk--method { color: var(--tk-method); font-weight: 700; }
+.tk--method { color: var(--tk-method); font-weight: var(--fw-bold); }
 
 .ia-win__res {
     border-top: 1px solid var(--win-rule);
@@ -351,7 +351,7 @@
     border-radius: 6px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--win-badge-text);
     background: var(--win-badge-bg);
 }

@@ -44,14 +44,14 @@
     border: 1px solid var(--vx-chip-border);
     color: var(--vx-chip-text);
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .vs__title {
     margin: 0 0 0.7rem;
     color: var(--vx-text);
     font-size: clamp(1.35rem, 1.05rem + 1vw, 1.8rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.25;
     letter-spacing: -0.015em;
 }
@@ -78,7 +78,7 @@
     align-items: center;
     gap: 0.45rem;
     color: var(--vx-accent-2);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
 
     i { transition: transform 0.2s ease; }

@@ -190,7 +190,7 @@
 
     span {
         color: var(--ap-text);
-        font-weight: 500;
+        font-weight: var(--fw-medium);
     }
 }
 
@@ -221,7 +221,7 @@
     border: 1px solid color-mix(in srgb, var(--level) 32%, transparent);
     color: var(--level);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 
     &[data-level="2"] { --level: var(--ap-level-2); }
     &[data-level="3"] { --level: var(--ap-level-3); }
@@ -232,14 +232,14 @@
 .ap-hero__count {
     color: var(--ap-text-3);
     font-size: 0.82rem;
-    font-weight: 500;
+    font-weight: var(--fw-medium);
 }
 
 .ap-hero__title {
     margin: 0 0 0.7rem;
     color: var(--ap-text);
     font-size: clamp(2.2rem, 1.4rem + 3vw, 3.5rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.08;
     letter-spacing: -0.025em;
 }
@@ -247,7 +247,7 @@
 .ap-hero__tagline {
     margin: 0 0 1rem;
     font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.35;
     background: var(--ap-grad-text);
     -webkit-background-clip: text;
@@ -293,7 +293,7 @@
     padding: 0.6rem 1.25rem;
     border-radius: 12px;
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
     white-space: nowrap;
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
@@ -344,7 +344,7 @@
     margin: 0 0 0.75rem;
     color: var(--ap-text-3);
     font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -369,7 +369,7 @@
         gap: 0.5rem;
         color: var(--ap-text-2);
         font-size: 0.86rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
 
         i {
             width: 1rem;
@@ -383,7 +383,7 @@
         margin: 0;
         color: var(--ap-no);
         font-size: 0.88rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         text-align: right;
 
         &.is-yes { color: var(--ap-yes); }
@@ -408,7 +408,7 @@
         border: 1px solid var(--ap-chip-border);
         color: var(--ap-chip-text);
         font-size: 0.78rem;
-        font-weight: 500;
+        font-weight: var(--fw-medium);
     }
 }
 
@@ -455,7 +455,7 @@
     margin: 0 0 0.6rem;
     color: var(--ap-text);
     font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem);
-    font-weight: 700;
+    font-weight: var(--fw-display);
     line-height: 1.2;
     letter-spacing: -0.02em;
 }
@@ -509,7 +509,7 @@
     background: var(--ap-grad);
     color: #ffffff;
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     box-shadow: 0 0 0 5px var(--ap-section-alt), 0 10px 20px -10px rgba(3, 128, 208, 0.7);
 }
 
@@ -528,7 +528,7 @@
     margin: 0 0 0.45rem;
     color: var(--ap-text);
     font-size: 1.12rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.35;
 
     i {
@@ -554,7 +554,7 @@
     background: var(--ap-chip-bg);
     color: var(--ap-chip-text);
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     cursor: pointer;
     transition: background 0.2s ease, transform 0.2s ease;
 
@@ -610,7 +610,7 @@
     margin: 0 0 0.45rem;
     color: var(--ap-text);
     font-size: 1.08rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .ap-card__text {
@@ -664,7 +664,7 @@
     margin: 0;
     color: var(--ap-text);
     font-size: 1.08rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     line-height: 1.3;
 }
 
@@ -675,7 +675,7 @@
     border: 1px solid var(--ap-chip-border);
     color: var(--ap-chip-text);
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     white-space: nowrap;
 }
 
@@ -696,7 +696,7 @@
         margin-bottom: 0.15rem;
         color: var(--ap-text-3);
         font-size: 0.66rem;
-        font-weight: 700;
+        font-weight: var(--fw-bold);
         letter-spacing: 0.08em;
         text-transform: uppercase;
     }
@@ -705,7 +705,7 @@
         margin: 0;
         color: var(--ap-text);
         font-size: 0.88rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         line-height: 1.3;
     }
 }
@@ -721,7 +721,7 @@
     margin: 0 0 0.45rem;
     color: var(--ap-text-3);
     font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -805,7 +805,7 @@
 .ap-code__title {
     color: var(--ap-code-title);
     font-size: 0.88rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .ap-code__file {
@@ -828,7 +828,7 @@
     background: var(--ap-code-btn-bg);
     color: var(--ap-code-btn-text);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
 
@@ -873,7 +873,7 @@
 .tk--comment { color: var(--ap-tk-comment); font-style: italic; }
 .tk--key { color: var(--ap-tk-key); }
 .tk--value { color: var(--ap-tk-value); }
-.tk--command { color: var(--ap-tk-command); font-weight: 600; }
+.tk--command { color: var(--ap-tk-command); font-weight: var(--fw-semibold); }
 .tk--punct { color: var(--ap-tk-punct); }
 
 .ap-code__note {
@@ -896,7 +896,7 @@
     margin: 0 0 1.1rem;
     color: var(--ap-text);
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
 }
 
 .ap-limits__list {
@@ -957,7 +957,7 @@
 .ap-upgrade__label {
     color: var(--ap-accent);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -974,7 +974,7 @@
     gap: 0.6rem;
     color: var(--ap-text);
     font-size: 1.15rem;
-    font-weight: 700;
+    font-weight: var(--fw-title);
 
     i:first-child { color: var(--ap-accent-2); }
 }
@@ -1010,7 +1010,7 @@
         padding: 1.05rem 1.25rem;
         color: var(--ap-text);
         font-size: 1rem;
-        font-weight: 600;
+        font-weight: var(--fw-semibold);
         list-style: none;
         cursor: pointer;
 
@@ -1084,7 +1084,7 @@
 .ap-pager__dir {
     color: var(--ap-text-3);
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -1092,7 +1092,7 @@
 .ap-pager__name {
     color: var(--ap-text);
     font-size: 1.02rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
 }
 
 .ap-pager__all {
@@ -1105,7 +1105,7 @@
     border: 1px solid var(--ap-chip-border);
     color: var(--ap-chip-text);
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-decoration: none;
     white-space: nowrap;
 
