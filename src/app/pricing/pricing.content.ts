@@ -28,6 +28,8 @@ export const CLOUD_URL = 'https://cloud.apimaker.dev';
 // What the page calls an admin account, in one sentence
 export const ADMIN_ACCOUNT = 'An admin account is one project or one microservice, with its own APIs, database, code and Git repository.';
 
+// 250 GB, 1.1 TB
+export const gbText = (gb: number): string => gb < 1000 ? `${gb} GB` : `${(gb / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 })} TB`;
 // Whole dollars without cents
 export const usd = (amount: number): string => `$${amount.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
@@ -179,7 +181,7 @@ export type VpsKind = 'balanced' | 'memory' | 'compute';
 export type Zone = 0 | 1 | 2;
 export type ZonePrices = [number, number, number];
 export const VPS_KINDS: { id: VpsKind; name: string; icon: string; text: string; first: string }[] = [
-    { id: 'balanced', name: 'Balanced', icon: 'fa-scale-balanced', first: 'starter', text: 'Right for most apps, at the lowest prices. A server of your own, whose CPU cores also work for other servers.' },
+    { id: 'balanced', name: 'Balanced', icon: 'fa-scale-balanced', first: 'lite', text: 'Right for most apps, at the lowest prices. A server of your own, whose CPU cores also work for other servers.' },
     { id: 'memory', name: 'High Memory', icon: 'fa-memory', first: 'memory-plus', text: 'Right for busy databases and many services. Much more memory for your money, and CPU cores for you alone. Their disk is small, so add SSD storage for your data. Every plan has all of Business.' },
     { id: 'compute', name: 'High Compute', icon: 'fa-microchip', first: 'compute-plus', text: 'Right for steady, heavy work. The CPU cores are for you alone, at full speed all day. Every plan has all of Business.' },
 ];
@@ -196,15 +198,15 @@ const ssdWords = (zone: Zone) => ({
 });
 
 /*
- * S3 storage is an option, bought once for all the servers : no price of a plan has it. `price` is for every `block` of GB : 1 TB is four of them. `sizes`
- * in GB, for the page, each one so many whole blocks. `downloadPrice` : for every TB (1,000 GB) downloaded from it, from the first GB on. The downloads of
- * a server are its own, and none of them are for S3 storage. Uploads are free. It costs the same in every city it is offered in (`s3` of pricing-regions.ts).
+ * S3 storage is an option, bought once for all the servers : no price of a plan has it. `prices` is for every `block` of GB, by the zone of the city it is in :
+ * 1 TB is four of them. `sizes` in GB, for the page, each one so many whole blocks. `downloadPrices` : for every TB (1,000 GB) downloaded from it, from the
+ * first GB on. The downloads of a server are its own, and none of them are for S3 storage. Uploads are free. Where it can be : `s3` of pricing-regions.ts.
  */
-export const S3_STORAGE = { block: 250, price: 7, downloadPrice: 6.25, sizes: [250, 500, 1000, 2000, 5000, 10000] };
-export const s3PriceOf = (gb: number): number => Math.ceil(gb / S3_STORAGE.block) * S3_STORAGE.price;
-const s3Words = () => ({
-    value: `${usd(S3_STORAGE.price)} a month for every ${S3_STORAGE.block} GB`,
-    hint: `Optional. Uploads are free, downloads cost ${usd(S3_STORAGE.downloadPrice)} a TB`,
+export const S3_STORAGE = { block: 250, prices: [7, 9, 10] as ZonePrices, downloadPrices: [6.25, 18.75, 8.75] as ZonePrices, sizes: [250, 500, 1000, 2000, 5000, 10000] };
+export const s3PriceOf = (gb: number, zone: Zone): number => Math.ceil(gb / S3_STORAGE.block) * S3_STORAGE.prices[zone];
+const s3Words = (zone: Zone) => ({
+    value: `${usd(S3_STORAGE.prices[zone])} a month for every ${S3_STORAGE.block} GB`,
+    hint: `Optional. Uploads are free, downloads cost ${usd(S3_STORAGE.downloadPrices[zone])} a TB`,
 });
 
 // ── What the question marks at the storage and at the backups explain ──
@@ -219,7 +221,7 @@ export interface StorageHelp {
 }
 export const storageHelpOf = (id: StorageHelpId, zone: Zone): StorageHelp => {
     const ssd = (gb: number) => `${gb} GB for ${usd(ssdPriceOf(gb, zone))} a month`;
-    const s3 = (gb: number) => `${usd(s3PriceOf(gb))} a month`;
+    const s3 = (gb: number) => `${usd(s3PriceOf(gb, zone))} a month`;
     const helps: Record<StorageHelpId, StorageHelp> = {
         ssd: {
             title: 'How SSD storage works',
@@ -251,7 +253,7 @@ export const storageHelpOf = (id: StorageHelpId, zone: Zone): StorageHelp => {
                     `180 GB of photos cost ${s3(180)}, because the first ${S3_STORAGE.block} GB are started.`,
                     `60 GB of backups come to them. Together they are 240 GB, and still ${s3(240)}.`,
                     `With 300 GB the next ${S3_STORAGE.block} GB are started: ${s3(300)}.`,
-                    `400 GB of downloads in a month cost ${usd(S3_STORAGE.downloadPrice * 0.4)}. Uploads are free.`,
+                    `400 GB of downloads in a month cost ${usd(S3_STORAGE.downloadPrices[zone] * 0.4)}. Uploads are free.`,
                 ],
             },
             watch: 'The data center keeps each file several times, but nobody makes a backup of it: a file you delete is gone.',
@@ -286,6 +288,7 @@ export interface PlanServer { kind: VpsKind; vcpu: number; memory: number; disk:
 const server = (kind: VpsKind, vcpu: number, memory: number, disk: number, downloads: number, prices: ZonePrices): PlanServer =>
     ({ kind, vcpu, memory, disk, downloads, prices });
 export const PLAN_SERVERS: Record<string, PlanServer> = {
+    'lite': server('balanced', 1, 1, 25, 1, [12, 15, 17]),
     'starter': server('balanced', 1, 2, 50, 2, [19, 29, 29]),
     'pro': server('balanced', 2, 4, 80, 4, [49, 59, 69]),
     'business': server('balanced', 4, 8, 160, 5, [79, 99, 109]),
@@ -297,6 +300,13 @@ export const PLAN_SERVERS: Record<string, PlanServer> = {
     'compute-max': server('compute', 8, 16, 320, 6, [279, 339, 389]),
 };
 export const planPriceIn = (id: string, zone: Zone): number => PLAN_SERVERS[id]?.prices[zone] ?? 0;
+
+// The ids of the same sizes in the Cloud (its class ServerPricing) : a new account there goes on with the plan and the city of this page
+const SIZE_IDS: Record<string, string> = {
+    'lite': 'g6-nanode-1', 'starter': 'g6-standard-1', 'pro': 'g6-standard-2', 'business': 'g6-standard-4', 'memory-plus': 'g7-highmem-1', 'memory-pro': 'g7-highmem-2',
+    'memory-max': 'g7-highmem-4', 'compute-plus': 'g7-dedicated-4-2', 'compute-pro': 'g7-dedicated-8-4', 'compute-max': 'g7-dedicated-16-8',
+};
+export const buyUrl = (id: string, region: { id: string }): string => `${CLOUD_URL}/register?plan=${SIZE_IDS[id] ? `${SIZE_IDS[id]}&region=${region.id}` : id}`;
 export const spaceOf = (id: string, ssd = 0, s3 = 0): CloudSpace | null => {
     const has = PLAN_SERVERS[id];
     return has ? cloudSpace(has.disk, ssd, s3, has.downloads) : null;
@@ -339,6 +349,22 @@ const freePlan = (has: FreePlan): CloudPlan => ({
 
 export const CLOUD_PLANS: CloudPlan[] = [
     freePlan(FREE_PLAN),
+    {
+        id: 'lite', name: 'Lite', price: planPriceIn('lite', 0), unit: 'a month for each server', text: 'For a small app of your own, always on.',
+        facts: facts({
+            ...serverFacts('lite'),
+            'Admin accounts': 'As many as you need',
+            'Your code': EVERY_LANGUAGE,
+            'API calls': 'Not counted',
+            'Websites': 'Unlimited',
+            'Your own domain': 'Yes, with SSL',
+            'Emails': 'Your own provider',
+            'Features': 'Enterprise, without the settings of the server',
+            'Backups': BACKUPS,
+            'If you do not use it': 'It stays on',
+            'Support': 'By email',
+        }),
+    },
     {
         id: 'starter', name: 'Starter', price: planPriceIn('starter', 0), unit: 'a month', text: 'For a first app with real users.',
         facts: facts({
@@ -431,7 +457,7 @@ const configOf = (id: string, free: FreePlan): { title: string; parts: ConfigPar
 export type CompareCell = boolean | string | { logos: Logo[]; text: string };
 export interface CompareRow { name: string; hint?: string; icon: string; cells: CompareCell[] }
 
-// The two on your own servers, then the four of the Cloud from CLOUD_PLANS
+// The two on your own servers, then the ones of the Cloud from CLOUD_PLANS
 const cloud = (name: FactName): string[] => CLOUD_PLANS.map(plan => plan.facts.find(fact => fact.name === name)!.value);
 const row = (name: FactName, open: CompareCell, enterprise: CompareCell): CompareRow =>
     ({ name, icon: FACTS[name], cells: [open, enterprise, ...cloud(name)] });
@@ -439,9 +465,11 @@ const withLogos = (name: FactName, few: Logo[], all: Logo[], open: string, enter
     name, icon: FACTS[name],
     cells: [open, enterprise, ...cloud(name)].map((text, i) => ({ logos: i === 0 || i === 2 ? few : all, text })),
 });
-const everywhere = (name: string, icon: string, hint?: string): CompareRow => ({ name, icon, hint, cells: [true, true, true, true, true, true] });
+// In the Cloud, a cell for Free, and one for the plans with a server of their own
+const inCloud = (free: CompareCell, own: CompareCell): CompareCell[] => CLOUD_PLANS.map(plan => PLAN_SERVERS[plan.id] ? own : free);
+const everywhere = (name: string, icon: string, hint?: string): CompareRow => ({ name, icon, hint, cells: [true, true, ...inCloud(true, true)] });
 // What Enterprise adds : in Enterprise, and in the Cloud plans which run it
-const added = (name: string, icon: string, hint?: string): CompareRow => ({ name, icon, hint, cells: [false, true, false, true, true, true] });
+const added = (name: string, icon: string, hint?: string): CompareRow => ({ name, icon, hint, cells: [false, true, ...inCloud(false, true)] });
 
 export interface CompareColumn { id: string; name: string; price: string; unit: string; featured?: boolean }
 // `inAll` : its name where every plan has it
@@ -476,7 +504,7 @@ const SSD_ROW = 'SSD storage';
 const S3_ROW = 'S3 storage';
 // The options, whose words in the Cloud follow the region : boardOf
 const OPTIONS: Partial<Record<string, (zone: Zone) => { value: string; hint: string }>> = { [SSD_ROW]: ssdWords, [S3_ROW]: s3Words };
-// Six cells in a row : API Maker, Enterprise, then the four balanced plans of the Cloud. COMPARE_SELF and boardOf take theirs
+// The cells of a row : API Maker, Enterprise, then the balanced plans of the Cloud. COMPARE_SELF and boardOf take theirs
 const COMPARE_GROUPS: CompareGroup[] = [
     {
         name: 'Size',
@@ -487,8 +515,8 @@ const COMPARE_GROUPS: CompareGroup[] = [
             row('API calls', 'Not counted', 'Not counted'),
             row('Websites', 'Unlimited', 'Unlimited'),
             row('Space for websites and files', 'Your disk', 'Your disk'),
-            { name: SSD_ROW, icon: 'fa-hard-drive', cells: ['Your own disks', 'Your own disks', 'No', ...Array.from({ length: 3 }, () => ssdWords(0).value)] },
-            { name: S3_ROW, icon: 'fa-box-archive', cells: ['Your own account', 'Your own account', 'Your own account', ...Array.from({ length: 3 }, () => s3Words().value)] },
+            { name: SSD_ROW, icon: 'fa-hard-drive', cells: ['Your own disks', 'Your own disks', ...inCloud('No', ssdWords(0).value)] },
+            { name: S3_ROW, icon: 'fa-box-archive', cells: ['Your own account', 'Your own account', ...inCloud('Your own account', s3Words(0).value)] },
             row('Emails', 'Your own provider', 'Your own provider or mail server'),
         ],
     },
@@ -528,8 +556,8 @@ const COMPARE_GROUPS: CompareGroup[] = [
     {
         name: 'Care',
         rows: [
-            { name: 'Updates', icon: 'fa-arrows-rotate', cells: ['By you, from one page', 'By you, from one page', 'By us', 'By us', 'By us', 'By us'] },
-            { name: 'Settings of the server', icon: 'fa-sliders', cells: [true, true, false, false, 'In your hands', 'In your hands'] },
+            { name: 'Updates', icon: 'fa-arrows-rotate', cells: ['By you, from one page', 'By you, from one page', ...inCloud('By us', 'By us')] },
+            { name: 'Settings of the server', icon: 'fa-sliders', cells: [true, true, ...CLOUD_PLANS.map(plan => ['pro', 'business'].includes(plan.id) && 'In your hands')] },
             row('Your own domain', 'Yes, SSL by a web server in front', 'Yes, with SSL built in'),
             row('Backups', 'By you', 'Automatic, to your own S3'),
             row('If you do not use it', 'It stays on', 'It stays on'),
@@ -548,9 +576,10 @@ export const COMPARE_SELF: { columns: CompareColumn[]; groups: CompareGroup[] } 
 };
 
 /*
- * The plans of the Cloud tab, for a kind of server, as layers. A card has only what changes between the plans you pay for. What these share stands under them
- * (`paid`), with the same lines of Free beside it (`free`), and what every plan has stands under all of them (`all`). A row goes to its layer by its cells, so
- * a change of a plan moves it by itself. A plan on high memory or high compute has the cells of Business, so there only the server changes, and `all` has the rest.
+ * The plans of the Cloud tab, for a kind of server, as layers. First the two to begin with (`begin`) : Free, and the smallest server. Then a card for each of the
+ * others, with only what changes between the plans you pay for. What these share stands under them (`paid`), and what every plan has stands under all of them
+ * (`all`). A row goes to its layer by its cells, so a change of a plan moves it by itself. A plan on high memory or high compute has the cells of Business, so
+ * there only the server changes, and `all` has the rest.
  */
 export interface Fact { name: string; icon: string; value: CompareCell }
 // `open` : what has no limit. `spans` : how many of 12 columns a box has, so a line is always full
@@ -598,6 +627,24 @@ const shared = (plans: CloudPlan[], groups: CompareGroup[], zone: Zone): Shared 
     return has;
 };
 
+// The two to begin with, each in a few lines. The website of the Cloud says the same (api_maker_cloud : website/content/board.ts)
+const BEGIN = ['free', 'lite'];
+const fewWords = (id: string, gives: FreePlan, space: CloudSpace | null): { icon: string; name: string }[] => id === 'free' ? [
+    { icon: FACTS['Admin accounts'], name: 'One admin account, for one project' },
+    { icon: FACTS['Your code'], name: 'Your code in Node.js, Bun or Deno' },
+    { icon: FACTS['Websites'], name: `One website${gives.domains ? ' on your own domain' : ''}, with SSL` },
+    { icon: FACTS['Emails'], name: gives.emails ? `${gives.emails.toLocaleString('en-US')} emails a month` : 'Emails by your own provider' },
+    ...(gives.pauseAfterDays ? [{ icon: FACTS['If you do not use it'], name: `Disabled after ${gives.pauseAfterDays} days without use${gives.deleteAfterDays ? `, removed after ${gives.deleteAfterDays}` : ''}` }] : []),
+    { icon: FACTS['Support'], name: 'Help in the docs and videos. No backups' },
+] : [
+    { icon: FACTS['Features'], name: 'All of Enterprise, without the settings of the server' },
+    { icon: FACTS['API calls'], name: 'API calls, websites and projects are not counted' },
+    { icon: FACTS['If you do not use it'], name: 'It stays on, and never pauses' },
+    { icon: FACTS['Space for websites and files'], name: space?.ssd ? `${gbText(space.ssd)} for data, on SSD storage` : `${space?.disk ?? 0} GB for data, and more with SSD storage` },
+    { icon: FACTS['Backups'], name: 'Backups every day' },
+    { icon: FACTS['Support'], name: 'Support by email' },
+];
+
 // `ssd` and `s3` : so many GB of SSD storage and of S3 storage, on every plan with a server of its own. `gives` : what Free gives now
 export const boardOf = (kind: VpsKind, zone: Zone, ssd = 0, s3 = 0, gives: FreePlan = FREE_PLAN) => {
     const plans = PLANS[kind].map(plan => plan.id === 'free' ? freePlan(gives) : plan);
@@ -616,20 +663,19 @@ export const boardOf = (kind: VpsKind, zone: Zone, ssd = 0, s3 = 0, gives: FreeP
     const inAll = (one: CompareRow) => isSame(plans.map(plan => cellOf(one, plan)));
     const inPaid = (one: CompareRow) => !inAll(one) && isSame(paid.map(plan => cellOf(one, plan)));
     const own = groups.flatMap(group => group.rows).filter(one => !inAll(one) && !inPaid(one));
-    // Free, next to what the others share. Its card has its space, and one line is enough for all that Enterprise adds
-    const beside = (plan: CloudPlan): Fact[] => groups.flatMap(group => {
-        const rows = group.rows.filter(one => inPaid(one) && !OPTIONS[one.name]);
-        return group.name === ENTERPRISE_ADDS && rows.length ? [{ name: group.name, icon: 'fa-layer-group', value: false }] : rows.map(one => ({ name: one.name, icon: one.icon, value: cellOf(one, plan) }));
+    const begin = plans.filter(plan => BEGIN.includes(plan.id)).map(plan => {
+        const space = spaceOf(plan.id, ssd, s3);
+        return { ...plan, config: configOf(plan.id, gives), space, has: fewWords(plan.id, gives, space), isFull: plan === free && gives.hasPlace === false };
     });
     return {
-        cards: plans.map(plan => ({
+        begin,
+        cards: plans.filter(plan => !BEGIN.includes(plan.id)).map(plan => ({
             ...plan,
             config: configOf(plan.id, gives),
-            space: spaceOf(plan.id, ssd, s3),
+            space: spaceOf(plan.id, ssd, s3)!,
             facts: [plan.facts.find(fact => fact.name === IN_NUMBERS[1])!, ...own.map(one => ({ name: one.name, icon: one.icon, value: cellOf(one, plan) }))] as Fact[],
         })),
         paid: free ? shared(paid, layer(paid, inPaid), zone) : null,
-        free: free ? beside(free) : [],
         all: shared(plans, layer(plans, inAll), zone),
     };
 };
@@ -734,6 +780,11 @@ export const pricingFaqs = (free: FreePlan): { q: string; a: string }[] => [
             + 'At a limit it stops until the next month, or until you take a paid plan. It never sends a bill.',
     },
     {
+        q: 'Free or Lite: which one do I need?',
+        a: `Free is a part of a server of ours, for one project: right to learn, and to show an idea. Lite is a server of your own for ${usd(planPrice('lite'))} a month. It has all the languages, daily backups and `
+            + 'no limit on API calls, websites or projects, and it never pauses. Its 1 GB of memory is enough for a small app. For more users, take Starter or Pro.',
+    },
+    {
         q: 'Does the region of a Cloud server change its price?',
         a: `In most regions the price is the same. Servers cost more in Jakarta and in São Paulo, so a plan does too: Business is `
             + `${usd(planPriceIn('business', 1))} in Jakarta and ${usd(planPriceIn('business', 2))} in São Paulo, in place of ${usd(planPrice('business'))}.`,
@@ -755,12 +806,12 @@ export const pricingFaqs = (free: FreePlan): { q: string; a: string }[] => [
     },
     {
         q: 'Is S3 storage in the price of a Cloud plan?',
-        a: `No, it is an option. Every ${S3_STORAGE.block} GB cost ${usd(S3_STORAGE.price)} a month, so 1 TB is ${usd(s3PriceOf(1000))}. The price is the same everywhere. `
+        a: `No, it is an option. Every ${S3_STORAGE.block} GB cost ${usd(S3_STORAGE.prices[0])} a month, so 1 TB is ${usd(s3PriceOf(1000, 0))}. In Jakarta they cost ${usd(S3_STORAGE.prices[1])}, in São Paulo ${usd(S3_STORAGE.prices[2])}. `
             + 'You buy it once, for all your servers. Without it, your websites and files are on the disk of your server, or in your own S3 account.',
     },
     {
         q: 'How much can I upload to S3 storage, and download from it?',
-        a: `As much as you like. Uploads are free. Every TB you download from it costs ${usd(S3_STORAGE.downloadPrice)}, and you pay for what you use. You set a limit for both, so `
+        a: `As much as you like. Uploads are free. Every TB you download from it costs ${usd(S3_STORAGE.downloadPrices[0])}, in Jakarta ${usd(S3_STORAGE.downloadPrices[1])} and in São Paulo ${usd(S3_STORAGE.downloadPrices[2])}. You pay for what you use. You set a limit for both, so `
             + 'that a mistake never becomes a large bill. The downloads in your plan are for your server.',
     },
     {

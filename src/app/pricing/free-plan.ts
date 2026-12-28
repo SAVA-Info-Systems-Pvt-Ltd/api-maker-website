@@ -15,6 +15,7 @@ export interface FreePlan {
     domains: number;            // of your own. 0 : none
     pauseAfterDays: number;     // days nobody uses it. 0 : never
     deleteAfterDays: number;
+    hasPlace?: boolean;         // false : all places are taken, and somebody who signs up waits for one
 }
 
 export const FREE_PLAN: FreePlan = {
@@ -28,7 +29,7 @@ export const sizeText = (mb: number): string => sizeParts(mb).join(' ');
 // The public prices of API Maker Cloud. Its own website reads them too
 const PRICES_URL = 'https://sava.be.apimaker.dev/api/custom-api/admin/cloud/prices';
 
-// The numbers of now. Nothing without all of them : nobody can get the plan at the moment, the Cloud does not know it yet, or there is no answer
+// The numbers of now. Nothing without all of them : the plan is switched off, the Cloud does not know it yet, or there is no answer
 export const askFreePlan = async (): Promise<FreePlan | null> => {
     try {
         const response = await fetch(PRICES_URL, { signal: AbortSignal.timeout(8000) });

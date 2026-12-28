@@ -7,9 +7,9 @@ import { ENTERPRISE, OPEN_SOURCE } from '../shared/editions';
 import { SITE_URL, SeoService, pageUrl } from '../shared/seo.service';
 import { TOPIC_LOGOS } from '../topic-pages/topic-logos';
 import {
-    ACCOUNT_EXAMPLES, ACCOUNT_NAMES, ACCOUNT_PARTS, ADMIN_ACCOUNT, ATLAS, CLOUD_URL, COMPARE_SELF,
+    ACCOUNT_EXAMPLES, ACCOUNT_NAMES, ACCOUNT_PARTS, ADMIN_ACCOUNT, ATLAS, COMPARE_SELF,
     ENTERPRISE_LOGOS, ENTERPRISE_POINTS, ENTERPRISE_PRICE, MARKETPLACE_BENEFITS, MARKETPLACE_LIST, OPEN_SOURCE_LOGOS, OPEN_SOURCE_POINTS, PRICING_FAQS, PRICING_IS_PREVIEW, PLANS, PLAN_SERVERS, SERVICE_NAMES,
-    CUSTOM_POINTS, HELP_OF_ROW, S3_STORAGE, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, coresOf,
+    CUSTOM_POINTS, HELP_OF_ROW, S3_STORAGE, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, buyUrl, coresOf, gbText,
     enterpriseMonthly, planPrice, planPriceIn, pricingFaqs, s3PriceOf, spaceOf, ssdPriceOf, storageHelpOf, usd,
 } from './pricing.content';
 import type { CompareCell, Logo, StorageHelpId, VpsKind, WayId } from './pricing.content';
@@ -77,7 +77,7 @@ export class PricingComponent {
     readonly price = ENTERPRISE_PRICE;
     readonly openPoints = OPEN_SOURCE_POINTS;
     readonly enterprisePoints = ENTERPRISE_POINTS;
-    readonly cloudUrl = CLOUD_URL;
+    readonly buyUrl = buyUrl;
     readonly adminAccount = ADMIN_ACCOUNT;
     readonly atlas = ATLAS;
     readonly mongodb = TOPIC_LOGOS.mongodb;
@@ -89,7 +89,7 @@ export class PricingComponent {
     private readonly free = signal(FREE_PLAN);
     readonly board = computed(() => boardOf(this.kind(), this.region().zone, this.ssdGb(), this.s3Gb(), this.free()));
     readonly plans = computed(() => this.board().cards);
-    readonly mostSpace = computed(() => Math.max(...this.plans().map(plan => plan.space?.total ?? 0)));
+    readonly mostSpace = computed(() => Math.max(...this.plans().map(plan => plan.space.total)));
     readonly kindText = computed(() => VPS_KINDS.find(one => one.id === this.kind())!.text);
     readonly regionCount = REGIONS.length;
     readonly picked = signal<Region>(REGIONS[0]);
@@ -107,11 +107,11 @@ export class PricingComponent {
     readonly s3At = signal(0);
     readonly s3Gb = computed(() => this.s3On() ? S3_STORAGE.sizes[this.s3At()] : 0);
     readonly s3City = computed(() => s3CityOf(this.region()));
-    readonly s3Price = computed(() => s3PriceOf(this.s3Gb()));
+    readonly s3Price = computed(() => s3PriceOf(this.s3Gb(), this.s3City().zone));
     // The storage which is ticked, as a part of the server on every card
     readonly added = computed(() => [
-        ...(this.ssdGb() ? [{ icon: 'fa-hard-drive', size: this.amount(this.ssdGb()), name: 'SSD storage, for its data', price: this.ssdPrice() }] : []),
-        ...(this.s3Gb() ? [{ icon: 'fa-box-archive', size: this.amount(this.s3Gb()), name: 'S3 storage, for files', price: this.s3Price() }] : []),
+        ...(this.ssdGb() ? [{ icon: 'fa-hard-drive', size: gbText(this.ssdGb()), name: 'SSD storage, for its data', price: this.ssdPrice() }] : []),
+        ...(this.s3Gb() ? [{ icon: 'fa-box-archive', size: gbText(this.s3Gb()), name: 'S3 storage, for files', price: this.s3Price() }] : []),
     ]);
     // A small map around the city, on the button of the regions
     readonly mapAt = computed(() => {
@@ -127,8 +127,9 @@ export class PricingComponent {
     readonly pricesRead = PRICES_READ;
     readonly sources = [...SUPABASE.sources, ...APPWRITE.sources];
     readonly billPlans = computed(() => this.fitting().filter(plan => plan.kind === this.kind()));
-    readonly billAt = signal(1);
-    readonly billPlan = computed(() => this.billPlans()[this.billAt()] ?? this.billPlans()[0]);
+    // The plan a visitor chose there. At first it is the one most people take
+    readonly billPicked = signal('');
+    readonly billPlan = computed(() => this.billPlans().find(plan => plan.id === this.billPicked()) ?? this.billPlans().find(plan => plan.featured) ?? this.billPlans()[0]);
     readonly projects = signal(1);
     readonly downloads = signal(1);
     readonly mostOf = { projects: 20, downloads: 5 };
@@ -140,18 +141,18 @@ export class PricingComponent {
     readonly matchPicked = signal<MatchBy | null>(null);
     readonly match = computed<MatchBy>(() => this.matchPicked() ?? (this.kind() === 'compute' ? 'vcpu' : 'memory'));
     // The files of the app are in S3 storage, so its price is in our bill, ticked or not
-    readonly oursS3 = s3PriceOf(EXAMPLE_APP.files);
+    readonly oursS3 = computed(() => s3PriceOf(EXAMPLE_APP.files, this.s3City().zone));
     // Its downloads are those files, so all of them are priced
-    readonly oursDownloads = computed(() => this.downloads() * S3_STORAGE.downloadPrice);
+    readonly oursDownloads = computed(() => this.downloads() * S3_STORAGE.downloadPrices[this.s3City().zone]);
     // The plans with a server of its own, each with its bill and the two others. Where the disk has no room for the database of the app, it has SSD storage
     private readonly fitting = computed(() => VPS_KINDS.flatMap(({ id: kind }) => PLANS[kind])
         .filter(plan => PLAN_SERVERS[plan.id])
-        .map(({ id, name }) => {
+        .map(({ id, name, featured }) => {
             const has = PLAN_SERVERS[id];
             const ssd = spaceOf(id)!.disk < EXAMPLE_APP.database ? EXAMPLE_APP.database : 0;
             const oursSsd = ssdPriceOf(ssd, this.region().zone);
             const server = this.planPriceHere(id);
-            return { id, name, ...has, disk: has.disk + ssd, ssd, oursSsd, cores: coresOf(has.kind), server, total: server + oursSsd + this.oursS3 + this.oursDownloads() };
+            return { id, name, featured, ...has, disk: has.disk + ssd, ssd, oursSsd, cores: coresOf(has.kind), server, total: server + oursSsd + this.oursS3() + this.oursDownloads() };
         }));
     readonly compared = computed(() => this.fitting().map(plan => ({
         plan,
@@ -185,6 +186,7 @@ export class PricingComponent {
     readonly helpOfRow = HELP_OF_ROW;
     readonly faqs = computed(() => pricingFaqs(this.free()));
     readonly usd = usd;
+    readonly amount = gbText;
 
     // The bill of the hero
     readonly most = { services: 100, servers: 10 };
@@ -294,11 +296,6 @@ export class PricingComponent {
     perGb(id: string): string {
         const plan = PLAN_SERVERS[id];
         return plan?.kind === 'memory' ? `$${(this.planPriceHere(id) / plan.memory).toFixed(2)}` : '';
-    }
-
-    // GB, or TB from 1,000 GB on
-    amount(gb: number): string {
-        return gb < 1000 ? `${gb} GB` : `${(gb / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 })} TB`;
     }
 
     pick(language: LibraryLanguage): void {
