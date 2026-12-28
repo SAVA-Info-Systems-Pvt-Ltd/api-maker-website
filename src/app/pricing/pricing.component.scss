@@ -2034,6 +2034,8 @@
     &__icons { display: flex; flex-wrap: wrap; gap: 5px; }
     // In columns as wide as their longest name, so the logos stand under each other
     &__names { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.35rem 1rem; }
+    // Where there is room, a name of two words stays on one line
+    @media (min-width: 1200px) { &__names li { white-space: nowrap; } }
 }
 
 // ── An admin account ──────────────────────────────────────────

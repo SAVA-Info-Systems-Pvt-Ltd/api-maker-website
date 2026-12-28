@@ -63,10 +63,9 @@ const EVERY_DATABASE = [...DATABASES, ...logos('sqlserver', 'oracle')];
 const INSTALLED: Logo[] = [
     ...logos('postgresql', 'mysql', 'mariadb'),
     { ...TOPIC_LOGOS.percona, name: 'Percona Server' },
-    { ...TOPIC_LOGOS.sqlserver, name: 'SQL Server Express' },
     TOPIC_LOGOS.tidb,
 ];
-const CONNECTED = logos('mongodb', 'oracle');
+const CONNECTED = logos('sqlserver', 'mongodb', 'oracle');
 
 // API Maker as a library of an app (pricing-library.ts)
 const LIBRARY_LOGOS: Logo[] = LIBRARY_LANGUAGES.map(({ name, src }) => ({ name, src }));
