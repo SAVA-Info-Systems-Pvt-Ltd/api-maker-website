@@ -253,20 +253,21 @@ export const storageHelpOf = (id: StorageHelpId, zone: Zone): StorageHelp => {
     return helps[id];
 };
 // Memory and disk in GB, downloads in TB a month : the server as the data center has it. The prices are without SSD storage and S3 storage.
-// `copies` : what the daily backup of the server costs. It is an option of every plan, and in none of the prices
+// `copies` : what the daily backup of the server costs. It is an option of every plan, and in none of the prices. A price and its option belong together :
+// change both, so that a plan with its backup costs what it should
 export interface PlanServer { kind: VpsKind; vcpu: number; memory: number; disk: number; downloads: number; prices: ZonePrices; copies: ZonePrices }
 const server = (kind: VpsKind, vcpu: number, memory: number, disk: number, downloads: number, prices: ZonePrices, copies: ZonePrices): PlanServer =>
     ({ kind, vcpu, memory, disk, downloads, prices, copies });
 export const PLAN_SERVERS: Record<string, PlanServer> = {
     'lite': server('balanced', 1, 1, 25, 1, [10, 12, 14], [2, 3, 3]),
-    'starter': server('balanced', 1, 2, 50, 2, [19, 19, 29], [3, 3, 4]),
-    'pro': server('balanced', 2, 4, 80, 4, [49, 49, 59], [5, 6, 7]),
+    'starter': server('balanced', 1, 2, 50, 2, [16, 19, 25], [3, 3, 4]),
+    'pro': server('balanced', 2, 4, 80, 4, [44, 49, 59], [5, 6, 7]),
     'business': server('balanced', 4, 8, 160, 5, [69, 79, 89], [10, 12, 14]),
     'memory-plus': server('memory', 2, 24, 20, 5, [89, 109, 129], [10, 10, 10]),
     'memory-pro': server('memory', 2, 48, 40, 6, [179, 209, 249], [10, 20, 20]),
     'memory-max': server('memory', 4, 90, 90, 7, [349, 419, 489], [30, 30, 40]),
-    'compute-plus': server('compute', 2, 4, 80, 4, [69, 79, 89], [5, 6, 7]),
-    'compute-pro': server('compute', 4, 8, 160, 5, [109, 129, 149], [10, 12, 14]),
+    'compute-plus': server('compute', 2, 4, 80, 4, [64, 73, 82], [5, 6, 7]),
+    'compute-pro': server('compute', 4, 8, 160, 5, [109, 127, 145], [10, 12, 14]),
     'compute-max': server('compute', 8, 16, 320, 6, [249, 299, 349], [30, 40, 40]),
 };
 // The server alone, then with the SSD storage it has from the start : the price a plan is shown with
@@ -302,7 +303,7 @@ export const FREE: CloudPlan = {
 export const PLANS: Record<VpsKind, CloudPlan[]> = {
     balanced: [
         paid('lite', 'Lite', 'For a small app of your own, always on.'),
-        paid('starter', 'Starter', 'For a first app with real users.', { unit: 'a month' }),
+        paid('starter', 'Starter', 'For a first app with real users.'),
         paid('pro', 'Pro', 'For a product, with room to grow.', { featured: true }),
         paid('business', 'Business', 'For many services and busy hours.', FIRST),
     ],
@@ -476,12 +477,23 @@ const freeNotes = (gives: FreePlan): { icon: string; name: string; logos?: Logo[
     { icon: 'fa-headset', name: 'Help in the docs and videos. No backups' },
 ];
 
-// The plans of the Cloud tab, for a kind of server : Free beside the balanced ones, then a card for each of the others. `ssd` and `s3` : so many GB of SSD
-// storage and of S3 storage, on every card. `gives` : what Free gives now
-export const boardOf = (kind: VpsKind, ssd: number, s3: number, gives: FreePlan) => ({
-    free: kind === 'balanced' ? { ...FREE, has: freeNumbers(gives), notes: freeNotes(gives), isFull: gives.hasPlace === false } : null,
-    cards: PLANS[kind].map(plan => ({ ...plan, config: configOf(plan.id), space: spaceOf(plan.id, ssd, s3)! })),
-});
+// The plans of the Cloud tab, for a kind of server : Free and Lite beside each other over the balanced ones, then a card for each of the others.
+// `ssd` and `s3` : so many GB of SSD storage and of S3 storage, on every card. `gives` : what Free gives now
+const LINE_PLAN = 'lite';
+export const boardOf = (kind: VpsKind, ssd: number, s3: number, gives: FreePlan) => {
+    const plans = PLANS[kind].map(plan => ({ ...plan, config: configOf(plan.id), space: spaceOf(plan.id, ssd, s3)! }));
+    return {
+        free: kind === 'balanced' ? { ...FREE, has: freeNumbers(gives), notes: freeNotes(gives), isFull: gives.hasPlace === false } : null,
+        lite: plans.find(plan => plan.id === LINE_PLAN) ?? null,
+        cards: plans.filter(plan => plan.id !== LINE_PLAN),
+    };
+};
+// What to know about Lite, under its numbers and its options
+export const LITE_NOTES = [
+    { icon: 'fa-database', name: 'A daily backup of each database' },
+    { icon: 'fa-box-archive', name: 'Your own S3 account works too' },
+    { icon: 'fa-headset', name: 'Support by email' },
+];
 
 // A free database beside the plan Free. The 512 MB : https://www.mongodb.com/docs/atlas (read 25 Dec 2026). The steps : our docs
 export const ATLAS = {
@@ -502,14 +514,6 @@ export const WAYS: { id: WayId; names: string[]; text: string; icon: string; par
     { id: 'self', names: ['Self Hosted'], text: 'Open source, $0', icon: 'fa-server', part: 'your-servers' },
     { id: 'cloud', names: ['API Maker Cloud'], text: 'We run it for you, from $0', icon: 'fa-cloud', part: 'cloud' },
     { id: 'marketplace', names: ['AWS', 'Azure', 'Google Marketplace'], text: `Enterprise, ${usd(ENTERPRISE_PRICE.month)} a month for each server`, icon: '', part: 'marketplaces' },
-];
-
-// What the plans above do not have
-export const CUSTOM_POINTS = [
-    { icon: 'fa-server', text: 'A bigger server, up to 300 GB of memory' },
-    { icon: 'fa-layer-group', text: 'Several servers' },
-    { icon: 'fa-database', text: 'Copies of your databases on other servers' },
-    { icon: 'fa-earth-americas', text: 'Servers in more than one region' },
 ];
 
 // The three names of the same thing : the line "Admin accounts" of the plans and of the table shows them all

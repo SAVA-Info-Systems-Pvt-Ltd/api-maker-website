@@ -9,7 +9,7 @@ import { TOPIC_LOGOS } from '../topic-pages/topic-logos';
 import {
     ACCOUNT_EXAMPLES, ACCOUNT_NAMES, ACCOUNT_PARTS, ADMIN_ACCOUNT, ATLAS, COMPARE_SELF,
     ENTERPRISE_LOGOS, ENTERPRISE_POINTS, ENTERPRISE_PRICE, MARKETPLACE_BENEFITS, MARKETPLACE_LIST, OPEN_SOURCE_LOGOS, OPEN_SOURCE_POINTS, PRICING_FAQS, PRICING_IS_PREVIEW, PLANS, PLAN_SERVERS, SERVICE_NAMES,
-    CUSTOM_POINTS, FREE, IN_EVERY_PLAN, S3_STORAGE, SSD_OF, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, buyUrl, copyPriceIn, coresOf, gbText,
+    FREE, IN_EVERY_PLAN, LITE_NOTES, S3_STORAGE, SSD_OF, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, buyUrl, copyPriceIn, coresOf, gbText,
     enterpriseMonthly, firstPriceIn, planPrice, planPriceIn, pricingFaqs, s3PriceOf, spaceOf, ssdPriceOf, storageHelpOf, usd,
 } from './pricing.content';
 import type { CompareCell, Logo, StorageHelpId, VpsKind, WayId } from './pricing.content';
@@ -21,8 +21,8 @@ import { LAUNCH_DATABASES, LAUNCH_PLACES, LAUNCH_POINTS } from './pricing-launch
 import { LIBRARY_LANGUAGES, LIBRARY_PARTS, LIBRARY_TITLE } from './pricing-library';
 import type { LibraryLanguage } from './pricing-library';
 import { PRICING_PATH } from './pricing-path';
-import { APPWRITE, APP_STOPS, FIRST_APP, PRICES_READ, SUPABASE, duelOf, gb, pairsOf } from './pricing-dataset';
-import type { App, Pair } from './pricing-dataset';
+import { APPWRITE, APP_STOPS, FIRST_APP, PRICES_READ, SUPABASE, billsOf, gb, matchesOf } from './pricing-dataset';
+import type { App, Bills, Match } from './pricing-dataset';
 
 // The same prices for search engines and AI assistants : schema.org offers
 const offer = (name: string, price: number, description: string, unit: string, unitCode = 'MON') => ({
@@ -89,8 +89,10 @@ export class PricingComponent {
     private readonly free = signal(FREE_PLAN);
     readonly board = computed(() => boardOf(this.kind(), this.ssdGb(), this.s3Gb(), this.free()));
     readonly plans = computed(() => this.board().cards);
-    // What Free gives is closed at first, as the options are
+    // What Free and Lite give is closed at first, as the options are
     readonly freeOpen = signal(false);
+    readonly liteOpen = signal(false);
+    readonly liteNotes = LITE_NOTES;
     readonly regionCount = REGIONS.length;
     readonly picked = signal<Region>(REGIONS[0]);
     // High Compute is not in every city : the nearest one which has it stands in
@@ -107,9 +109,10 @@ export class PricingComponent {
     readonly ssdGb = computed(() => this.ssdOn() ? this.ssdSize() : 0);
     readonly ssdPriceOf = ssdPriceOf;
     readonly ssdPrice = computed(() => ssdPriceOf(this.ssdGb(), this.region().zone));
-    // The daily backup of the server, an option of every plan
+    // The daily backup of the server, an option of every plan. The smallest server of a kind has the lowest price for it
     readonly copyAges = ['1 day', '1 week', '2 weeks'];
     readonly copyOn = signal(false);
+    readonly copyFrom = computed(() => this.copyPrice(VPS_KINDS.find(one => one.id === this.kind())!.first));
     // S3 storage, an option : in the city of the servers, or in the one which stands in (s3CityOf)
     readonly s3 = S3_STORAGE;
     readonly s3On = signal(false);
@@ -119,12 +122,12 @@ export class PricingComponent {
     readonly s3PriceOf = s3PriceOf;
     readonly s3City = computed(() => s3CityOf(this.region()));
     readonly s3Price = computed(() => s3PriceOf(this.s3Gb(), this.s3City().zone));
-    // The options in the line over their boxes, each with its tick
+    // The options in the line over their boxes, and in the line of Lite, each with its tick. `price` : for a plan
     readonly optionsOpen = signal(false);
     readonly ticks = computed(() => [
-        { id: 'ssd', isOn: this.ssdOn(), text: `${gbText(this.ssdSize())} SSD`, set: (isOn: boolean) => this.addSsd(isOn) },
-        { id: 's3', isOn: this.s3On(), text: `${gbText(this.s3Size())} S3`, set: (isOn: boolean) => this.s3On.set(isOn) },
-        { id: 'backup', isOn: this.copyOn(), text: 'Daily backup', set: (isOn: boolean) => this.addCopy(isOn) },
+        { id: 'ssd', isOn: this.ssdOn(), text: `${gbText(this.ssdSize())} SSD`, price: () => ssdPriceOf(this.ssdSize(), this.region().zone), set: (isOn: boolean) => this.addSsd(isOn) },
+        { id: 's3', isOn: this.s3On(), text: `${gbText(this.s3Size())} S3`, price: () => s3PriceOf(this.s3Size(), this.s3City().zone), set: (isOn: boolean) => this.s3On.set(isOn) },
+        { id: 'backup', isOn: this.copyOn(), text: 'Daily backup', price: (plan: string) => this.copyPrice(plan), set: (isOn: boolean) => this.addCopy(isOn) },
     ]);
     // The map on the button of the regions, moved so that the city is in the middle of it (.pr-region__map)
     readonly mapRatio = MAP_RATIO;
@@ -132,16 +135,15 @@ export class PricingComponent {
         const { x, y } = place(this.region());
         return `translate(${-x}%, ${-y}%)`;
     });
-    readonly customPoints = CUSTOM_POINTS;
 
-    // The same server, here and at Supabase or Appwrite : only the plans which have a twin there (pricing-dataset.ts)
+    // As much memory, here, at Supabase and at Appwrite : only the plans which have such a server at both (pricing-dataset.ts)
     readonly pricesRead = PRICES_READ;
     readonly sources = [...SUPABASE.sources, ...APPWRITE.sources];
-    readonly pairs = pairsOf(VPS_KINDS.flatMap(({ id }) => PLANS[id]).map(({ id, name }) => ({ id, name, ours: PLAN_SERVERS[id] })));
-    readonly rivals = [SUPABASE, APPWRITE].map(from => ({ name: from.name, pairs: this.pairs.filter(pair => pair.from === from) })).filter(one => one.pairs.length);
+    readonly matches = matchesOf(VPS_KINDS.flatMap(({ id }) => PLANS[id]).map(({ id, name }) => ({ id, name, ours: PLAN_SERVERS[id] })));
+    readonly coresOf = coresOf;
     // The one a visitor chose. At first the plan most people take, or the first one of the kind which is open
-    private readonly pairPicked = signal<Pair | null>(null);
-    readonly pair = computed(() => this.pairPicked() ?? this.pairs.find(one => one.kind === this.kind() && one.kind !== 'balanced') ?? this.pairs.find(one => one.plan === 'pro') ?? this.pairs[0]);
+    private readonly matchPicked = signal<Match | null>(null);
+    readonly match = computed(() => this.matchPicked() ?? this.matches.find(one => one.kind === this.kind() && one.kind !== 'balanced') ?? this.matches.find(one => one.plan === 'pro') ?? this.matches[0]);
     readonly app = signal<App>(FIRST_APP);
     readonly appParts: { id: keyof App; icon: string; name: string }[] = [
         { id: 'projects', icon: 'fa-cubes', name: 'Projects' },
@@ -150,16 +152,19 @@ export class PricingComponent {
         { id: 'downloads', icon: 'fa-download', name: 'Downloads' },
     ];
     readonly stops = APP_STOPS;
-    readonly duel = computed(() => this.duelWith(this.app()));
-    readonly duelCity = computed(() => this.regionFor(this.pair().kind).name);
-    // Who asks less, and from how many projects on that turns
-    readonly verdict = computed(() => {
-        const less = Math.round((this.duel().theirs - this.duel().ours) * 100) / 100;
-        const projects = this.stops.projects.find(count => {
-            const { ours, theirs } = this.duelWith({ ...this.app(), projects: count });
-            return count > this.app().projects && theirs > ours;
+    readonly bills = computed(() => this.billsFor(this.app()));
+    readonly matchCity = computed(() => this.regionFor(this.match().kind).name);
+    readonly least = computed(() => Math.min(...this.bills().totals));
+    // The names over the bills, ours first
+    readonly billNames = computed(() => ['API Maker Cloud', ...this.match().rivals.map(one => one.from.name)]);
+    // What each of the two asks more than we do (below 0 : less), and from how many projects on that turns
+    readonly verdicts = computed(() => {
+        const more = ({ totals }: Bills, at: number) => Math.round((totals[at + 1] - totals[0]) * 100) / 100;
+        return this.match().rivals.map((_, at) => {
+            const now = more(this.bills(), at);
+            const turns = now > 0 ? undefined : this.stops.projects.find(projects => projects > this.app().projects && more(this.billsFor({ ...this.app(), projects }), at) > 0);
+            return { more: now, turnsAt: turns ?? 0 };
         });
-        return { less, turnsAt: less > 0 ? 0 : projects ?? 0 };
     });
     readonly gb = gb;
 
@@ -300,16 +305,16 @@ export class PricingComponent {
         return [`${usd(this.planPriceHere(id))} server`, ...this.addedTo(id).map(one => `${usd(one.price)} ${one.short}`)].join(' + ');
     }
 
-    // The two bills of an app, on the servers of the pair which is open
-    private duelWith(app: App): ReturnType<typeof duelOf> {
-        const pair = this.pair();
-        const region = this.regionFor(pair.kind);
-        const free = spaceOf(pair.plan)!.disk;
-        return duelOf(pair, app, { free, price: planPriceIn(pair.plan, region.zone), zone: region.zone, s3: s3CityOf(region).zone });
+    // The bills of an app, on the servers of the plan which is open
+    private billsFor(app: App): Bills {
+        const match = this.match();
+        const region = this.regionFor(match.kind);
+        const free = spaceOf(match.plan)!.disk;
+        return billsOf(match, app, { free, price: planPriceIn(match.plan, region.zone), zone: region.zone, s3: s3CityOf(region).zone });
     }
 
-    pickPair(pair: Pair): void {
-        this.pairPicked.set(pair);
+    pickMatch(match: Match): void {
+        this.matchPicked.set(match);
     }
 
     setApp(part: keyof App, at: number): void {

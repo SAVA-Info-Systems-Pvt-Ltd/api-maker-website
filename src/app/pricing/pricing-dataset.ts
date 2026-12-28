@@ -1,4 +1,4 @@
-import { S3_STORAGE, SSD_STORAGE, coresOf, s3PriceOf, ssdPriceOf } from './pricing.content';
+import { S3_STORAGE, SSD_STORAGE, s3PriceOf, ssdPriceOf } from './pricing.content';
 import type { PlanServer, VpsKind, Zone } from './pricing.content';
 
 /*
@@ -6,9 +6,9 @@ import type { PlanServer, VpsKind, Zone } from './pricing.content';
  *
  * Read on 28 December 2026, from the pages in `sources`. Read all of them again before a change, and change PRICES_READ with it.
  *
- * Only like for like (owner's rule) : one of our plans is compared where one of them sells the same server, with the same memory, the same number of
- * CPUs, and shared next to shared or dedicated next to dedicated (twinOf). A plan without such a twin is not in the comparison at all, and the page says
- * nothing about it. Supabase publishes no number of CPUs for its shared sizes : the page says so.
+ * Only servers with the same memory (matchesOf) : a plan of ours is compared where both of them sell a server of its size, each without a call to their
+ * sales. A plan without such a pair is not in the comparison at all, and the page says nothing about it. Their CPUs are not always like ours, so the page
+ * names the CPUs of each one, and never says that two servers are the same. Supabase publishes no number of CPUs for its shared sizes : the page says so.
  * What depends on use is counted in their favour : every download from the cache at Supabase, and nothing for users, requests, functions, messages or logs.
  */
 export const PRICES_READ = '28 December 2026';
@@ -75,18 +75,22 @@ export const APPWRITE: Provider = {
     ],
 };
 
-// ── The same server at one of them ────────────────────────────
-const twinOf = (from: Provider, ours: PlanServer): Size | undefined =>
-    from.sizes.find(one => one.memory === ours.memory && one.cores === coresOf(ours.kind) && (one.cpu === null || one.cpu === ours.vcpu));
+// ── The server with as much memory at both of them ────────────
+// `cpu` : its CPUs in words, without a number where there is none to read
+export interface Rival { from: Provider; size: Size; cpu: string }
+export interface Match { plan: string; name: string; kind: VpsKind; ours: PlanServer; rivals: Rival[] }
 
-export interface Pair { id: string; plan: string; name: string; kind: VpsKind; ours: PlanServer; from: Provider; size: Size }
-export const pairsOf = (plans: { id: string; name: string; ours: PlanServer }[]): Pair[] =>
-    [SUPABASE, APPWRITE].flatMap(from => plans.flatMap(({ id, name, ours }) => {
-        const twin = twinOf(from, ours);
-        return twin ? [{ id: `${id}-${from.id}`, plan: id, name, kind: ours.kind, ours, from, size: twin }] : [];
-    }));
+const PROVIDERS = [SUPABASE, APPWRITE];
+const cpuOf = (from: Provider, { cpu, cores }: Size): string => {
+    const kind = cores === 'dedicated' ? from.dedicated : cores;
+    return cpu === null ? `${kind} CPU` : `${cpu} ${kind} CPU`;
+};
+export const matchesOf = (plans: { id: string; name: string; ours: PlanServer }[]): Match[] => plans.flatMap(({ id, name, ours }) => {
+    const rivals = PROVIDERS.flatMap(from => from.sizes.filter(one => one.memory === ours.memory).slice(0, 1).map(one => ({ from, size: one, cpu: cpuOf(from, one) })));
+    return rivals.length === PROVIDERS.length ? [{ plan: id, name, kind: ours.kind, ours, rivals }] : [];
+});
 
-// ── The app of a visitor, and its two bills ───────────────────
+// ── The app of a visitor, and its bills ───────────────────────
 // GB, and GB a month. `sizes` : the stops of the sliders. All downloads fit in what each of our servers includes
 export interface App { projects: number; database: number; files: number; downloads: number }
 export const APP_STOPS: Record<keyof App, number[]> = {
@@ -100,14 +104,14 @@ export const FIRST_APP: App = { projects: 1, database: 5, files: 5, downloads: 5
 export const gb = (amount: number): string => amount < 1000 ? `${amount} GB` : `${(amount / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 })} TB`;
 const cents = (amount: number): number => Math.round(amount * 100) / 100;
 
-// A side of a line : what it is, and its price
+// A side of a line : what it is, and its price. The sides are in the order of the bills : ours, then those of `rivals`
 export interface Side { text: string; price: number }
-export interface Line { icon: string; name: string; ours: Side; theirs: Side }
-export interface Duel { lines: Line[]; ours: number; theirs: number }
+export interface Line { icon: string; name: string; sides: Side[] }
+export interface Bills { lines: Line[]; totals: number[] }
 
 // `free` : the GB of our own disk which are for data. `price` : of our server, in the zone of its city. `s3` : the zone of its S3 storage
-export const duelOf = (pair: Pair, app: App, at: { free: number; price: number; zone: Zone; s3: Zone }): Duel => {
-    const { from, size: twin, ours } = pair;
+export const billsOf = (match: Match, app: App, at: { free: number; price: number; zone: Zone; s3: Zone }): Bills => {
+    const { ours, rivals } = match;
     const { projects, database, files, downloads } = app;
     const more = projects - 1;
 
@@ -131,36 +135,18 @@ export const duelOf = (pair: Pair, app: App, at: { free: number; price: number; 
 
     // Theirs
     const has = (part: { included: number; perProject: boolean }) => part.included * (part.perProject ? projects : 1);
-    const over = (amount: number, included: number, price: number, unit = ''): Side =>
-        ({ text: amount > included ? `${gb(included)} in the plan${unit}, ${gb(amount - included)} more` : `${gb(included)} in the plan${unit}`, price: cents(Math.max(0, amount - included) * price) });
+    const over = (amount: number, included: number, price: number): Side =>
+        ({ text: amount > included ? `${gb(included)} in the plan, ${gb(amount - included)} more` : `${gb(included)} in the plan`, price: cents(Math.max(0, amount - included) * price) });
+    const line = (icon: string, name: string, our: Side, their: (rival: Rival) => Side): Line => ({ icon, name, sides: [our, ...rivals.map(their)] });
 
     const lines: Line[] = [
-        {
-            icon: 'fa-server', name: 'The server',
-            ours: { text: `Plan ${pair.name}`, price: at.price },
-            theirs: { text: `Server ${twin.name} $${twin.price}, Pro plan $${from.plan.price}, less $${from.plan.credits} of credits`, price: twin.price + from.plan.price - from.plan.credits },
-        },
-        {
-            icon: 'fa-cubes', name: projects === 1 ? '1 project' : `${projects} projects`,
-            ours: { text: more ? 'All on the same server' : 'In the price', price: 0 },
-            theirs: { text: more ? `${more} more at $${from.project.price}, ${from.project.server}` : 'In the price', price: more * from.project.price },
-        },
-        {
-            icon: 'fa-database', name: `${gb(database)} of database`,
-            ours: ourDatabase,
-            theirs: over(database, twin.disk, from.disk.more),
-        },
-        {
-            icon: 'fa-image', name: `${gb(files)} of files`,
-            ours: ourFiles,
-            theirs: over(files, has(from.files), from.files.more),
-        },
-        {
-            icon: 'fa-download', name: `${gb(downloads)} of downloads a month`,
-            ours: ourDownloads,
-            theirs: over(downloads, has(from.downloads), from.downloads.more),
-        },
+        line('fa-server', 'The server', { text: `Plan ${match.name}`, price: at.price }, ({ from: { plan }, size: one }) =>
+            ({ text: `Server ${one.name} $${one.price}, Pro plan $${plan.price}, less $${plan.credits} of credits`, price: one.price + plan.price - plan.credits })),
+        line('fa-cubes', projects === 1 ? '1 project' : `${projects} projects`, { text: more ? 'All on the same server' : 'In the price', price: 0 }, ({ from: { project } }) =>
+            ({ text: more ? `${more} more at $${project.price}, ${project.server}` : 'In the price', price: more * project.price })),
+        line('fa-database', `${gb(database)} of database`, ourDatabase, ({ from, size: one }) => over(database, one.disk, from.disk.more)),
+        line('fa-image', `${gb(files)} of files`, ourFiles, ({ from }) => over(files, has(from.files), from.files.more)),
+        line('fa-download', `${gb(downloads)} of downloads a month`, ourDownloads, ({ from }) => over(downloads, has(from.downloads), from.downloads.more)),
     ];
-    const sum = (side: 'ours' | 'theirs') => cents(lines.reduce((all, line) => all + line[side].price, 0));
-    return { lines, ours: sum('ours'), theirs: sum('theirs') };
+    return { lines, totals: [0, ...rivals.map((_, i) => i + 1)].map(i => cents(lines.reduce((all, one) => all + one.sides[i].price, 0))) };
 };

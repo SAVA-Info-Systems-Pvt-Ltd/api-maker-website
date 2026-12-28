@@ -439,84 +439,87 @@
     <div class="container">
         <!-- The kind and the place of the servers : the prices under them follow -->
         <div class="pr-choose">
-            <div class="pr-kinds" role="group" aria-label="The kind of server">
-                @for (one of kinds; track one.id) {
-                    <button type="button" [class.is-on]="one.id === kind()" [attr.aria-pressed]="one.id === kind()" (click)="kind.set(one.id)">
-                        <i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> {{ one.name }}
-                        <small>from {{ usd(firstPrice(one)) }}</small>
-                    </button>
-                }
-            </div>
-            <!-- The city, then what can be added to a server : the same four boxes for every kind of server, and none changes its size when it is ticked -->
-            <div class="pr-fold pr-fold--options" [class.is-open]="optionsOpen()">
-                <!-- The whole line opens it. Its ticks are the ones of the boxes, so nobody has to open it to add something -->
-                <div class="pr-fold__line">
-                    <i class="fa-solid fa-sliders" aria-hidden="true"></i>
-                    <h3>Region, storage and backup</h3>
-                    <div class="pr-chosen">
-                        <button type="button" aria-haspopup="dialog" (click)="regionDialog.open()"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span class="visually-hidden">Server region: </span>{{ region().name }}</button>
-                        @for (one of ticks(); track one.id) {
-                            <label [class.is-on]="one.isOn"><input type="checkbox" [checked]="one.isOn" (change)="one.set($any($event.target).checked)"> {{ one.text }}</label>
-                        }
-                    </div>
-                    <button type="button" class="pr-fold__open" aria-controls="pr-options" aria-label="Region, storage and backup" [attr.aria-expanded]="optionsOpen()" (click)="optionsOpen.set(!optionsOpen())"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            <!-- One box : the kind of server, then what goes with it. Its tabs are quieter than the three ways over them -->
+            <div class="pr-setup">
+                <div class="pr-setup__kinds" role="group" aria-label="The kind of server">
+                    @for (one of kinds; track one.id) {
+                        <button type="button" [class.is-on]="one.id === kind()" [attr.aria-pressed]="one.id === kind()" (click)="kind.set(one.id)">
+                            <i class="fa-solid {{ one.icon }}" aria-hidden="true"></i>
+                            <span>{{ one.name }} <small>from {{ usd(firstPrice(one)) }}</small></span>
+                        </button>
+                    }
                 </div>
-                <div id="pr-options" class="pr-fold__body pr-options" [hidden]="!optionsOpen()">
-                    <button type="button" class="pr-region" aria-haspopup="dialog" (click)="regionDialog.open()">
-                        <span class="pr-region__map" aria-hidden="true"><span [style.aspect-ratio]="mapRatio" [style.transform]="mapAt()"></span><i></i></span>
-                        <span class="pr-region__words">
-                            <small>Server region</small>
-                            <b>{{ region().name }}</b>
-                            <span>{{ region().country }}</span>
-                        </span>
-                        <span class="pr-region__go">{{ regionCount }} cities</span>
-                    </button>
-                    <!-- SSD storage and S3 storage : in the prices once they are ticked, and a move of the slider ticks them -->
-                    <div class="pr-extra" [class.is-on]="ssdOn()">
-                        <div class="pr-extra__head">
-                            <label><input type="checkbox" [checked]="ssdOn()" (change)="addSsd($any($event.target).checked)"> Add SSD</label>
-                            <button type="button" class="pr-ask" popovertarget="pr-about" (click)="explain($event, 'ssd')" aria-label="How SSD storage works"><i class="fa-solid fa-question" aria-hidden="true"></i></button>
+                <!-- The city, then what can be added to a server : the same four boxes for every kind of server, and none changes its size when it is ticked -->
+                <div class="pr-fold pr-fold--options" [class.is-open]="optionsOpen()">
+                    <!-- The whole line opens it. Its ticks are the ones of the boxes, so nobody has to open it to add something -->
+                    <div class="pr-fold__line">
+                        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                        <h3>Region, storage and backup</h3>
+                        <div class="pr-chosen">
+                            <button type="button" aria-haspopup="dialog" (click)="regionDialog.open()"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span class="visually-hidden">Server region: </span>{{ region().name }}</button>
+                            @for (one of ticks(); track one.id) {
+                                <label [class.is-on]="one.isOn"><input type="checkbox" [checked]="one.isOn" (change)="one.set($any($event.target).checked)"> {{ one.text }}</label>
+                            }
                         </div>
-                        <div class="pr-extra__body">
-                            <p class="pr-extra__line">
-                                <label for="pr-ssd-size"><b>{{ amount(ssdSize()) }}</b> a server</label>
-                                <span><b>{{ usd(ssdPriceOf(ssdSize(), region().zone)) }}</b> /month</span>
-                            </p>
-                            <input id="pr-ssd-size" type="range" min="0" [max]="ssd.sizes.length - 1" [value]="ssdAt()" [attr.aria-valuetext]="amount(ssdSize())"
-                                   [style.--fill]="filled(ssdAt() + 1, ssd.sizes.length)" (input)="ssdAt.set(+$any($event.target).value); addSsd(true)">
-                            <p class="pr-extra__note">{{ usd(ssd.prices[region().zone]) }} for every GB. Make it larger at any time, up to {{ amount(ssd.most) }}</p>
-                        </div>
+                        <button type="button" class="pr-fold__open" aria-controls="pr-options" aria-label="Region, storage and backup" [attr.aria-expanded]="optionsOpen()" (click)="optionsOpen.set(!optionsOpen())"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
                     </div>
-                    <div class="pr-extra" [class.is-on]="s3On()">
-                        <div class="pr-extra__head">
-                            <label><input type="checkbox" [checked]="s3On()" (change)="s3On.set($any($event.target).checked)"> Add S3</label>
-                            <button type="button" class="pr-ask" popovertarget="pr-about" (click)="explain($event, 's3')" aria-label="How S3 storage works"><i class="fa-solid fa-question" aria-hidden="true"></i></button>
+                    <div id="pr-options" class="pr-fold__body pr-options" [hidden]="!optionsOpen()">
+                        <button type="button" class="pr-region" aria-haspopup="dialog" (click)="regionDialog.open()">
+                            <span class="pr-region__map" aria-hidden="true"><span [style.aspect-ratio]="mapRatio" [style.transform]="mapAt()"></span><i></i></span>
+                            <span class="pr-region__words">
+                                <small>Server region</small>
+                                <b>{{ region().name }}</b>
+                                <span>{{ region().country }}</span>
+                            </span>
+                            <span class="pr-region__go">{{ regionCount }} cities</span>
+                        </button>
+                        <!-- SSD storage and S3 storage : in the prices once they are ticked, and a move of the slider ticks them -->
+                        <div class="pr-extra" [class.is-on]="ssdOn()">
+                            <div class="pr-extra__head">
+                                <label><input type="checkbox" [checked]="ssdOn()" (change)="addSsd($any($event.target).checked)"> Add SSD</label>
+                                <button type="button" class="pr-ask" popovertarget="pr-about" (click)="explain($event, 'ssd')" aria-label="How SSD storage works"><i class="fa-solid fa-question" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="pr-extra__body">
+                                <p class="pr-extra__line">
+                                    <label for="pr-ssd-size"><b>{{ amount(ssdSize()) }}</b> a server</label>
+                                    <span><b>{{ usd(ssdPriceOf(ssdSize(), region().zone)) }}</b> /month</span>
+                                </p>
+                                <input id="pr-ssd-size" type="range" min="0" [max]="ssd.sizes.length - 1" [value]="ssdAt()" [attr.aria-valuetext]="amount(ssdSize())"
+                                       [style.--fill]="filled(ssdAt() + 1, ssd.sizes.length)" (input)="ssdAt.set(+$any($event.target).value); addSsd(true)">
+                                <p class="pr-extra__note">{{ usd(ssd.prices[region().zone]) }} for every GB. Make it larger at any time, up to {{ amount(ssd.most) }}</p>
+                            </div>
                         </div>
-                        <div class="pr-extra__body">
-                            <p class="pr-extra__line">
-                                <label for="pr-s3-size"><b>{{ amount(s3Size()) }}</b> in total</label>
-                                <span><b>{{ usd(s3PriceOf(s3Size(), s3City().zone)) }}</b> /month</span>
-                            </p>
-                            <input id="pr-s3-size" type="range" min="0" [max]="s3.sizes.length - 1" [value]="s3At()" [attr.aria-valuetext]="amount(s3Size())"
-                                   [style.--fill]="filled(s3At() + 1, s3.sizes.length)" (input)="s3At.set(+$any($event.target).value); s3On.set(true)">
-                            <p class="pr-extra__note">{{ usd(s3.prices[s3City().zone]) }} for every {{ s3.block }} GB, in {{ s3City().name }}. Downloads {{ usd(s3.downloadPrices[s3City().zone]) }} a TB, uploads free</p>
+                        <div class="pr-extra" [class.is-on]="s3On()">
+                            <div class="pr-extra__head">
+                                <label><input type="checkbox" [checked]="s3On()" (change)="s3On.set($any($event.target).checked)"> Add S3</label>
+                                <button type="button" class="pr-ask" popovertarget="pr-about" (click)="explain($event, 's3')" aria-label="How S3 storage works"><i class="fa-solid fa-question" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="pr-extra__body">
+                                <p class="pr-extra__line">
+                                    <label for="pr-s3-size"><b>{{ amount(s3Size()) }}</b> in total</label>
+                                    <span><b>{{ usd(s3PriceOf(s3Size(), s3City().zone)) }}</b> /month</span>
+                                </p>
+                                <input id="pr-s3-size" type="range" min="0" [max]="s3.sizes.length - 1" [value]="s3At()" [attr.aria-valuetext]="amount(s3Size())"
+                                       [style.--fill]="filled(s3At() + 1, s3.sizes.length)" (input)="s3At.set(+$any($event.target).value); s3On.set(true)">
+                                <p class="pr-extra__note">{{ usd(s3.prices[s3City().zone]) }} for every {{ s3.block }} GB, in {{ s3City().name }}. Downloads {{ usd(s3.downloadPrices[s3City().zone]) }} a TB, uploads free</p>
+                            </div>
                         </div>
-                    </div>
-                    <!-- The daily backup of the server -->
-                    <div class="pr-extra" [class.is-on]="copyOn()">
-                        <div class="pr-extra__head">
-                            <label><input type="checkbox" [checked]="copyOn()" (change)="addCopy($any($event.target).checked)"> Add daily backup</label>
-                            <button type="button" class="pr-ask" popovertarget="pr-about" (click)="explain($event, 'backups')" aria-label="How the daily backups work"><i class="fa-solid fa-question" aria-hidden="true"></i></button>
-                        </div>
-                        <div class="pr-extra__body">
-                            <p class="pr-extra__line">
-                                <span><b>3 copies</b></span>
-                                <span>from <b>{{ usd(copyPrice(plans()[0].id)) }}</b> /month</span>
-                            </p>
-                            <ul class="pr-extra__copies" aria-label="How old the copies are">
-                                @for (age of copyAges; track age) {<li>{{ age }}</li>}
-                            </ul>
-                            <p class="pr-extra__note">A copy of the server, without the added SSD and S3</p>
+                        <!-- The daily backup of the server -->
+                        <div class="pr-extra" [class.is-on]="copyOn()">
+                            <div class="pr-extra__head">
+                                <label><input type="checkbox" [checked]="copyOn()" (change)="addCopy($any($event.target).checked)"> Add daily backup</label>
+                                <button type="button" class="pr-ask" popovertarget="pr-about" (click)="explain($event, 'backups')" aria-label="How the daily backups work"><i class="fa-solid fa-question" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="pr-extra__body">
+                                <p class="pr-extra__line">
+                                    <span><b>3 copies</b></span>
+                                    <span>from <b>{{ usd(copyFrom()) }}</b> /month</span>
+                                </p>
+                                <ul class="pr-extra__copies" aria-label="How old the copies are">
+                                    @for (age of copyAges; track age) {<li>{{ age }}</li>}
+                                </ul>
+                                <p class="pr-extra__note">A copy of the server, without the added SSD and S3</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -527,33 +530,68 @@
             <app-region-dialog #regionDialog [kind]="kind()" [region]="region()" (picked)="picked.set($event)"/>
         </div>
 
-        <!-- What costs nothing, on a line of its own -->
-        @if (board().free; as plan) {
-            <article class="pr-free" [class.is-open]="freeOpen()" aria-labelledby="pr-plan-free">
-                <div class="pr-free__plan">
-                    <h3 class="pr-name" id="pr-plan-free">{{ plan.name }} <span class="pr-free__tag"><i class="fa-solid fa-gift" aria-hidden="true"></i> No card needed</span></h3>
-                    <p class="pr-text">{{ plan.text }}</p>
-                </div>
-                <p class="pr-price"><b>{{ usd(plan.price) }}</b> <span>{{ plan.unit }}</span></p>
-                <button type="button" class="pr-free__more" aria-controls="pr-free-has" [attr.aria-expanded]="freeOpen()" (click)="freeOpen.set(!freeOpen())"><span>What you get</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-                <a class="fo-btn fo-btn--primary pr-go" [href]="buyUrl(plan.id, region())" target="_blank" rel="noopener">Start for free<span class="visually-hidden"> on API Maker Cloud, in a new tab</span></a>
-                @if (plan.isFull) {<p class="pr-free__wait" role="status">All places are taken at this moment. Sign up, and your account is made as soon as there is one: we write you a mail.</p>}
-                <div id="pr-free-has" class="pr-free__body" [hidden]="!freeOpen()">
-                    <ul class="pr-free__has">
-                        @for (one of plan.has; track one.icon) {
-                            <li><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span><b>{{ one.value }}@if (one.unit) {&ngsp;<em>{{ one.unit }}</em>}</b> {{ one.name }} <small>{{ one.text }}</small></span></li>
-                        }
-                    </ul>
-                    <ul class="pr-free__notes">
-                        @for (one of plan.notes; track one.icon) {
-                            <li>
-                                @if (one.logos) {<span class="pr-grid" aria-hidden="true">@for (logo of one.logos; track logo.name) {<span class="pr-logo"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}</span>} @else {<i class="fa-solid {{ one.icon }}" aria-hidden="true"></i>}
-                                {{ one.name }}
-                            </li>
-                        }
-                    </ul>
-                </div>
-            </article>
+        <!-- What costs nothing, and the smallest server of your own, beside each other : a name, a price, a button. What they give opens under both -->
+        @if (board().free; as free) {
+            <div class="pr-pair">
+                <article class="pr-low" [class.is-open]="freeOpen()" aria-labelledby="pr-plan-free">
+                    <div class="pr-low__head">
+                        <h3 class="pr-name" id="pr-plan-free">{{ free.name }}</h3>
+                        <p class="pr-price"><b>{{ usd(free.price) }}</b> <span>/month</span></p>
+                        <a class="fo-btn fo-btn--primary pr-go" [href]="buyUrl(free.id, region())" target="_blank" rel="noopener">Start for free<span class="visually-hidden"> on API Maker Cloud, in a new tab</span></a>
+                        <button type="button" class="pr-low__more" aria-label="What you get with Free" aria-controls="pr-free-has" [attr.aria-expanded]="freeOpen()" (click)="freeOpen.set(!freeOpen())"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    </div>
+                    @if (free.isFull) {<p class="pr-low__wait" role="status">All places of Free are taken at this moment. Sign up, and your account is made as soon as there is one: we write you a mail.</p>}
+                    <div id="pr-free-has" class="pr-low__body" [hidden]="!freeOpen()">
+                        <p class="pr-low__lead"><b>{{ free.name }}</b> {{ free.text }} <span class="pr-low__tag"><i class="fa-solid fa-gift" aria-hidden="true"></i> No card needed</span></p>
+                        <ul class="pr-low__has">
+                            @for (one of free.has; track one.icon) {
+                                <li><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> <span><b>{{ one.value }}@if (one.unit) {&ngsp;<em>{{ one.unit }}</em>}</b> {{ one.name }} <small>{{ one.text }}</small></span></li>
+                            }
+                        </ul>
+                        <ul class="pr-low__notes">
+                            @for (one of free.notes; track one.icon) {
+                                <li>
+                                    @if (one.logos) {<span class="pr-grid" aria-hidden="true">@for (logo of one.logos; track logo.name) {<span class="pr-logo"><img [src]="logo.src" alt="" width="18" height="18" loading="lazy"></span>}</span>} @else {<i class="fa-solid {{ one.icon }}" aria-hidden="true"></i>}
+                                    {{ one.name }}
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </article>
+
+                @if (board().lite; as lite) {
+                    <article class="pr-low pr-low--own" [class.is-open]="liteOpen()" aria-labelledby="pr-plan-lite">
+                        <div class="pr-low__head">
+                            <h3 class="pr-name" id="pr-plan-lite">{{ lite.name }}</h3>
+                            <p class="pr-price"><b>{{ usd(fullPrice(lite.id)) }}</b> <span>/month</span></p>
+                            <a class="fo-btn pr-go" [href]="buyUrl(lite.id, region())" target="_blank" rel="noopener">Buy {{ lite.name }}<span class="visually-hidden"> on API Maker Cloud, in a new tab</span></a>
+                            <button type="button" class="pr-low__more" aria-label="What you get with Lite" aria-controls="pr-lite-has" [attr.aria-expanded]="liteOpen()" (click)="liteOpen.set(!liteOpen())"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        </div>
+                        <div id="pr-lite-has" class="pr-low__body" [hidden]="!liteOpen()">
+                            <p class="pr-low__lead"><b>{{ lite.name }}</b> {{ lite.text }} <span class="pr-low__tag"><i class="fa-solid fa-server" aria-hidden="true"></i> Your own server</span>
+                                @if (addedTo(lite.id).length) {<span class="pr-low__sum">{{ sumOf(lite.id) }}</span>}
+                            </p>
+                            <ul class="pr-low__has pr-low__has--four">
+                                @for (part of lite.config.parts; track part.name) {
+                                    <li><i class="fa-solid {{ part.icon }}" aria-hidden="true"></i> <span><b>{{ part.value }}&ngsp;<em>{{ part.unit }}</em></b> <small>{{ part.name === 'disk' && lite.space.ssd ? 'system disk' : part.name }}</small></span></li>
+                                }
+                            </ul>
+                            <!-- The ticks are those of the line over the plans -->
+                            <div class="pr-low__add" role="group" aria-label="Add to Lite">
+                                @for (one of ticks(); track one.id) {
+                                    <label class="pr-tick" [class.is-on]="one.isOn">
+                                        <input type="checkbox" [checked]="one.isOn" (change)="one.set($any($event.target).checked)">
+                                        <span>{{ one.text }}</span> <b>+ {{ usd(one.price(lite.id)) }}</b>
+                                    </label>
+                                }
+                            </div>
+                            <ul class="pr-low__notes">
+                                @for (one of liteNotes; track one.icon) {<li><i class="fa-solid {{ one.icon }}" aria-hidden="true"></i> {{ one.name }}</li>}
+                            </ul>
+                        </div>
+                    </article>
+                }
+            </div>
         }
 
         <!-- The price of a plan, with the storage a visitor ticked -->
@@ -564,7 +602,7 @@
         </ng-template>
 
         <!-- A card for what changes. What they share is under all of them -->
-        <div class="pr-board" [class.pr-board--four]="plans().length === 4" [style.--facts]="3" [style.--rows]="8">
+        <div class="pr-board" [style.--facts]="3" [style.--rows]="8">
         <div class="pr-plans">
             @for (plan of plans(); track plan.id) {
                 <article class="pr-plan" [class.pr-plan--featured]="plan.featured" [attr.aria-labelledby]="'pr-plan-' + plan.id">
@@ -668,15 +706,12 @@
         </section>
 
         <!-- What the plans above do not have -->
-        <article class="pr-custom" aria-labelledby="pr-custom-title">
+        <article class="pr-tailor" aria-labelledby="pr-tailor-title">
             <span class="pr-icon pr-icon--large" data-cat="team" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
             <div>
-                <h3 id="pr-custom-title" class="pr-name">Custom</h3>
+                <h3 id="pr-tailor-title" class="pr-name">Custom</h3>
                 <p class="pr-text">Need something else? We plan it with you.</p>
             </div>
-            <ul>
-                @for (point of customPoints; track point.text) {<li><i class="fa-solid {{ point.icon }}" aria-hidden="true"></i> {{ point.text }}</li>}
-            </ul>
             <a class="fo-btn fo-btn--primary" routerLink="/contact" (click)="toTop()">Talk to us</a>
         </article>
 
@@ -705,37 +740,30 @@
             </div>
         </details>
 
-        <!-- The same server at two others. A plan of ours without a twin there is not here. Where one of them asks less, the page says so -->
+        <!-- As much memory at two others. A plan of ours without such a server at both is not here. Where one of them asks less, the page says so -->
         <details class="pr-fold" id="same-app" data-way="cloud" [hidden]="way() !== 'cloud'">
             <summary>
                 <span class="pr-icon pr-icon--large" data-cat="code" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></span>
-                <span><h2>Compare pricing with Supabase and Appwrite</h2> <small>The same server, the same app, two bills. Only where they sell the same size</small></span>
+                <span><h2>Compare pricing with Supabase and Appwrite</h2> <small>The same memory, the same app, three bills</small></span>
                 <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </summary>
-            <div class="pr-fold__body pr-vs">
+            <div class="pr-fold__body pr-match">
                 <!-- 1. The server -->
-                <div class="pr-vs__step">
+                <div class="pr-match__step">
                     <h3><span aria-hidden="true">1</span> Pick a server</h3>
-                    <div class="pr-vs__pairs">
-                        @for (rival of rivals; track rival.name) {
-                            <div role="group" [attr.aria-label]="'The same server at ' + rival.name">
-                                <small>Same as at {{ rival.name }}</small>
-                                <div>
-                                    @for (one of rival.pairs; track one.id) {
-                                        <button type="button" [class.is-on]="one === pair()" [attr.aria-pressed]="one === pair()" (click)="pickPair(one)">
-                                            <b>{{ one.name }}</b> <span>{{ gb(one.ours.memory) }}, {{ one.size.cores }}</span>
-                                        </button>
-                                    }
-                                </div>
-                            </div>
+                    <div class="pr-match__plans" role="group" aria-label="The plan of API Maker Cloud">
+                        @for (one of matches; track one.plan) {
+                            <button type="button" [class.is-on]="one === match()" [attr.aria-pressed]="one === match()" (click)="pickMatch(one)">
+                                <b>{{ one.name }}</b> <span>{{ gb(one.ours.memory) }}</span>
+                            </button>
                         }
                     </div>
                 </div>
 
                 <!-- 2. The app -->
-                <div class="pr-vs__step">
+                <div class="pr-match__step">
                     <h3><span aria-hidden="true">2</span> Describe your app</h3>
-                    <div class="pr-vs__app">
+                    <div class="pr-match__app">
                         @for (part of appParts; track part.id) {
                             <div class="pr-slide">
                                 <label [attr.for]="'pr-app-' + part.id"><i class="fa-solid {{ part.icon }}" aria-hidden="true"></i> {{ part.name }}</label>
@@ -748,55 +776,55 @@
                     </div>
                 </div>
 
-                <!-- 3. Two bills, line by line -->
-                <div class="pr-vs__step">
-                    <h3><span aria-hidden="true">3</span> See both bills</h3>
-                    <div class="pr-vs__sides">
-                        <div class="pr-vs__side pr-vs__side--ours" [class.is-less]="verdict().less > 0">
-                            <p>API Maker Cloud <small>{{ pair().name }}</small></p>
-                            <strong>{{ usd(duel().ours) }} <small>/month</small></strong>
+                <!-- 3. Three bills, line by line -->
+                <div class="pr-match__step">
+                    <h3><span aria-hidden="true">3</span> See the three bills</h3>
+                    <div class="pr-match__sides">
+                        <div class="pr-match__side pr-match__side--ours" [class.is-less]="bills().totals[0] === least()">
+                            <p>API Maker Cloud <small>{{ match().name }}</small></p>
+                            <strong>{{ usd(bills().totals[0]) }} <small>/month</small></strong>
+                            <span class="pr-match__server">{{ gb(match().ours.memory) }} of memory, {{ match().ours.vcpu }} {{ coresOf(match().kind) }} CPU</span>
                         </div>
-                        <!-- What makes them the same server -->
-                        <div class="pr-vs__same">
-                            <b>Same server</b>
-                            <ul>
-                                <li><i class="fa-solid fa-memory" aria-hidden="true"></i> {{ gb(pair().ours.memory) }} of memory</li>
-                                <li><i class="fa-solid fa-microchip" aria-hidden="true"></i> {{ pair().size.cpu ? pair().size.cpu + ' dedicated CPU' : 'Shared CPU' }}</li>
-                            </ul>
-                        </div>
-                        <div class="pr-vs__side" [class.is-less]="verdict().less < 0">
-                            <p>{{ pair().from.name }} <small>{{ pair().size.name }}</small></p>
-                            <strong>{{ usd(duel().theirs) }} <small>/month</small></strong>
-                        </div>
+                        @for (rival of match().rivals; track rival.from.id; let at = $index) {
+                            <div class="pr-match__side" [class.is-less]="bills().totals[at + 1] === least()">
+                                <p>{{ rival.from.name }} <small>{{ rival.size.name }}</small></p>
+                                <strong>{{ usd(bills().totals[at + 1]) }} <small>/month</small></strong>
+                                <span class="pr-match__server">{{ gb(rival.size.memory) }} of memory, {{ rival.cpu }}</span>
+                            </div>
+                        }
                     </div>
-                    <p class="pr-vs__verdict" [class.is-ours]="verdict().less > 0" role="status">
-                        @if (verdict().less > 0) {<i class="fa-solid fa-piggy-bank" aria-hidden="true"></i> <span><b>You save {{ usd(verdict().less) }} a month</b> with API Maker Cloud</span>}
-                        @else if (verdict().less < 0) {<i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span><b>{{ pair().from.name }} costs {{ usd(-verdict().less) }} less</b> for this app.@if (verdict().turnsAt) { From {{ verdict().turnsAt }} projects on, API Maker Cloud costs less}</span>}
-                        @else {<i class="fa-solid fa-equals" aria-hidden="true"></i> <span><b>Both cost the same</b> for this app.@if (verdict().turnsAt) { From {{ verdict().turnsAt }} projects on, API Maker Cloud costs less}</span>}
-                    </p>
-                    <table class="pr-vs__bill">
-                        <caption class="visually-hidden">The two bills, line by line</caption>
-                        <thead><tr><td></td><th scope="col">API Maker Cloud</th><th scope="col">{{ pair().from.name }}</th></tr></thead>
+                    <!-- Next to each of the two -->
+                    <ul class="pr-match__verdict" role="status">
+                        @for (one of verdicts(); track $index) {
+                            <li [class.is-ours]="one.more > 0">
+                                @if (one.more > 0) {<i class="fa-solid fa-piggy-bank" aria-hidden="true"></i> <span><b>You save {{ usd(one.more) }} a month</b> next to {{ billNames()[$index + 1] }}</span>}
+                                @else {<i class="fa-solid {{ one.more ? 'fa-circle-info' : 'fa-equals' }}" aria-hidden="true"></i> <span>@if (one.more) {<b>{{ billNames()[$index + 1] }} costs {{ usd(-one.more) }} less</b> for this app} @else {<b>{{ billNames()[$index + 1] }} costs the same</b> for this app}@if (one.turnsAt) {. From {{ one.turnsAt }} projects on, API Maker Cloud costs less}</span>}
+                            </li>
+                        }
+                    </ul>
+                    <table class="pr-match__bill">
+                        <caption class="visually-hidden">The three bills, line by line</caption>
+                        <thead><tr><td></td>@for (name of billNames(); track name) {<th scope="col">{{ name }}</th>}</tr></thead>
                         <tbody>
-                            @for (line of duel().lines; track line.icon) {
+                            @for (line of bills().lines; track line.icon) {
                                 <tr>
                                     <th scope="row"><i class="fa-solid {{ line.icon }}" aria-hidden="true"></i> {{ line.name }}</th>
-                                    <td><b [class.is-zero]="!line.ours.price">{{ usd(line.ours.price) }}</b> <small>{{ line.ours.text }}</small></td>
-                                    <td><b [class.is-none]="!line.theirs.price">{{ usd(line.theirs.price) }}</b> <small>{{ line.theirs.text }}</small></td>
+                                    @for (side of line.sides; track $index) {
+                                        <td [attr.data-who]="billNames()[$index]"><b [class.is-zero]="!side.price">{{ usd(side.price) }}</b> <small>{{ side.text }}</small></td>
+                                    }
                                 </tr>
                             }
-                            <tr class="pr-vs__runs">
+                            <tr class="pr-match__runs">
                                 <th scope="row"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> What this server runs</th>
-                                <td>Your database, code and websites</td>
-                                <td>Your database only</td>
+                                @for (name of billNames(); track name) {<td [attr.data-who]="name">{{ $first ? 'Your database, code and websites' : 'Your database only' }}</td>}
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <div class="pr-vs__small">
-                    <p><b>How we compare.</b> Only servers with the same memory and the same kind of CPU. {{ pair().size.cpu ? 'Both have ' + pair().size.cpu + ' CPU for you alone. ' + pair().from.name + ' calls them ' + pair().from.dedicated + '.' : 'Ours has ' + pair().ours.vcpu + ' shared CPU. ' + pair().from.name + ' does not publish how many its shared servers have.' }}
-                        On our server, the database, your code and your websites share the memory. We count nothing for their users, functions or logs, and their downloads at the lowest price. Our prices are for {{ duelCity() }}, without the daily copy of the server.</p>
+                <div class="pr-match__small">
+                    <p><b>How we compare.</b> Servers with the same memory. Their CPUs differ, so each bill names its own. Supabase does not publish how many its shared servers have, and Appwrite calls those for you alone reserved.
+                        On our server, the database, your code and your websites share the memory. We count nothing for their users, functions or logs, and their downloads at the lowest price. Our prices are for {{ matchCity() }}, without the daily copy of the server.</p>
                     <p>Read on {{ pricesRead }}: @for (one of sources; track one.url; let last = $last) {<a [href]="one.url" target="_blank" rel="noopener">{{ one.name }}<span class="visually-hidden">, in a new tab</span></a>{{ last ? '' : ' · ' }}}</p>
                 </div>
             </div>
