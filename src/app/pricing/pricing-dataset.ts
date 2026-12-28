@@ -1,29 +1,24 @@
-import type { PlanServer } from './pricing.content';
+import { S3_STORAGE, SSD_STORAGE, coresOf, s3PriceOf, ssdPriceOf } from './pricing.content';
+import type { PlanServer, VpsKind, Zone } from './pricing.content';
 
 /*
- * The dataset of the comparison with Supabase and Appwrite : every size of server they sell, with its configuration, and what they ask for use
- * over a plan. The box "The same app, three bills", the table under it and its CSV file all come from here.
+ * The dataset of the comparison with Supabase and Appwrite : every size of server their public plans sell, and what they ask for use over a plan.
  *
- * Read on 25 December 2026, from the pages in `sources`. Read all of them again before a change, and change PRICES_READ with it.
+ * Read on 28 December 2026, from the pages in `sources`. Read all of them again before a change, and change PRICES_READ with it.
  *
- * Two rules keep it like for like :
- * 1. The nearest size which is not smaller, by memory or by vCPU, and dedicated cores only next to dedicated cores. What still differs is shown.
- * 2. What is unclear or depends on use is counted in their favour : every download from the cache at Supabase, the bandwidth of every project
- *    together at Appwrite, and nothing for users, requests, functions, messages or logs.
+ * Only like for like (owner's rule) : one of our plans is compared where one of them sells the same server, with the same memory, the same number of
+ * CPUs, and shared next to shared or dedicated next to dedicated (twinOf). A plan without such a twin is not in the comparison at all, and the page says
+ * nothing about it. Supabase publishes no number of CPUs for its shared sizes : the page says so.
+ * What depends on use is counted in their favour : every download from the cache at Supabase, and nothing for users, requests, functions, messages or logs.
  */
-export const PRICES_READ = '25 December 2026';
+export const PRICES_READ = '28 December 2026';
 
-// The app in every bill, in GB
-export const EXAMPLE_APP = { database: 50, files: 250 };
-
-/*
- * Memory and disk in GB, the price in $ a month. `vcpu` null : they do not publish it. `disk` : what is in the price. `connections` : to the database.
- * `onRequest` : the plan which has this size has no public price.
- */
-export interface Size { name: string; vcpu: number | null; cores: 'shared' | 'dedicated'; memory: number; disk: number; connections: number; price: number; onRequest?: boolean }
+// Memory and disk in GB, the price in $ a month. `cpu` null : they do not publish it. `disk` : what is in the price
+interface Size { name: string; cpu: number | null; cores: 'shared' | 'dedicated'; memory: number; disk: number; price: number }
 interface Provider {
+    id: string;
     name: string;
-    // Their word for cores which are for you alone
+    // Their word for a CPU which is for you alone
     dedicated: string;
     // The plan, and the credits for servers in it
     plan: { price: number; credits: number };
@@ -36,23 +31,23 @@ interface Provider {
     sources: { name: string; url: string }[];
 }
 
-const size = (name: string, vcpu: number | null, cores: Size['cores'], memory: number, disk: number, connections: number, price: number, onRequest = false): Size =>
-    ({ name, vcpu, cores, memory, disk, connections, price, onRequest });
+const size = (name: string, cpu: number | null, cores: Size['cores'], memory: number, disk: number, price: number): Size => ({ name, cpu, cores, memory, disk, price });
 
 export const SUPABASE: Provider = {
-    name: 'Supabase Pro',
+    id: 'supabase',
+    name: 'Supabase',
     dedicated: 'dedicated',
     plan: { price: 25, credits: 10 },
     disk: { more: 0.125 },
     files: { included: 100, more: 0.0213, perProject: false },
     // 250 GB, and 250 GB more from the cache
     downloads: { included: 500, more: 0.03, perProject: false },
-    project: { price: 10, server: 'each on a server of its own, Micro: shared CPU, 1 GB' },
+    project: { price: 10, server: 'each on its own Micro server' },
     sizes: [
-        size('Micro', null, 'shared', 1, 8, 60, 10), size('Small', null, 'shared', 2, 8, 90, 15), size('Medium', null, 'shared', 4, 8, 120, 60),
-        size('Large', 2, 'dedicated', 8, 8, 160, 110), size('XL', 4, 'dedicated', 16, 8, 240, 210), size('2XL', 8, 'dedicated', 32, 8, 380, 410),
-        size('4XL', 16, 'dedicated', 64, 8, 480, 960), size('8XL', 32, 'dedicated', 128, 8, 490, 1870), size('12XL', 48, 'dedicated', 192, 8, 500, 2800),
-        size('16XL', 64, 'dedicated', 256, 8, 500, 3730),
+        size('Micro', null, 'shared', 1, 8, 10), size('Small', null, 'shared', 2, 8, 15), size('Medium', null, 'shared', 4, 8, 60),
+        size('Large', 2, 'dedicated', 8, 8, 110), size('XL', 4, 'dedicated', 16, 8, 210), size('2XL', 8, 'dedicated', 32, 8, 410),
+        size('4XL', 16, 'dedicated', 64, 8, 960), size('8XL', 32, 'dedicated', 128, 8, 1870), size('12XL', 48, 'dedicated', 192, 8, 2800),
+        size('16XL', 64, 'dedicated', 256, 8, 3730),
     ],
     sources: [
         { name: 'Supabase pricing', url: 'https://supabase.com/pricing' },
@@ -60,9 +55,10 @@ export const SUPABASE: Provider = {
     ],
 };
 
-// Its cores are "reserved" ones. Its docs : "the Pro plan allows the four smallest"
+// Its CPUs are "reserved" ones. Its docs : "the Pro plan allows the four smallest". The larger ones are of a plan without a public price, so they are not here
 export const APPWRITE: Provider = {
-    name: 'Appwrite Pro',
+    id: 'appwrite',
+    name: 'Appwrite',
     dedicated: 'reserved',
     plan: { price: 25, credits: 10 },
     disk: { more: 0.125 },
@@ -70,12 +66,8 @@ export const APPWRITE: Provider = {
     downloads: { included: 2000, more: 0.15, perProject: true },
     project: { price: 15, server: 'without a server of their own' },
     sizes: [
-        size('Starter', 1, 'dedicated', 1, 10, 100, 10), size('Standard', 2, 'dedicated', 2, 25, 200, 20), size('Standard Plus', 2, 'dedicated', 4, 50, 500, 49),
-        size('Professional', 4, 'dedicated', 8, 200, 1000, 85), size('Business', 4, 'dedicated', 16, 500, 2000, 160, true),
-        size('Business Plus', 4, 'dedicated', 32, 1000, 4000, 299, true), size('Enterprise', 8, 'dedicated', 32, 2000, 5000, 425, true),
-        size('Enterprise Plus', 8, 'dedicated', 64, 3000, 10000, 699, true), size('Scale', 16, 'dedicated', 64, 4000, 10000, 999, true),
-        size('Scale Plus', 16, 'dedicated', 128, 5000, 10000, 1699, true), size('Scale Pro', 32, 'dedicated', 128, 6000, 10000, 2399, true),
-        size('Scale Max', 32, 'dedicated', 256, 8000, 10000, 4099, true),
+        size('Starter', 1, 'dedicated', 1, 10, 10), size('Standard', 2, 'dedicated', 2, 25, 20), size('Standard Plus', 2, 'dedicated', 4, 50, 49),
+        size('Professional', 4, 'dedicated', 8, 200, 85),
     ],
     sources: [
         { name: 'Appwrite pricing', url: 'https://appwrite.io/pricing' },
@@ -83,72 +75,92 @@ export const APPWRITE: Provider = {
     ],
 };
 
-// ── The size next to one of ours ──────────────────────────────
-export type MatchBy = 'memory' | 'vcpu';
-type Ours = Pick<PlanServer, 'kind' | 'vcpu' | 'memory' | 'disk'>;
+// ── The same server at one of them ────────────────────────────
+const twinOf = (from: Provider, ours: PlanServer): Size | undefined =>
+    from.sizes.find(one => one.memory === ours.memory && one.cores === coresOf(ours.kind) && (one.cpu === null || one.cpu === ours.vcpu));
 
-// Not smaller in the one, then the nearest in the other, then the cheapest
-export const nearestSize = (sizes: Size[], ours: Ours, by: MatchBy): Size => {
-    const other = by === 'memory' ? 'vcpu' : 'memory';
-    return sizes
-        .filter(one => (ours.kind === 'balanced' || one.cores === 'dedicated') && (one[by] ?? 0) >= ours[by])
-        .sort((a, b) => a[by]! - b[by]! || Math.abs((a[other] ?? ours[other]) - ours[other]) - Math.abs((b[other] ?? ours[other]) - ours[other]) || a.price - b.price)[0];
+export interface Pair { id: string; plan: string; name: string; kind: VpsKind; ours: PlanServer; from: Provider; size: Size }
+export const pairsOf = (plans: { id: string; name: string; ours: PlanServer }[]): Pair[] =>
+    [SUPABASE, APPWRITE].flatMap(from => plans.flatMap(({ id, name, ours }) => {
+        const twin = twinOf(from, ours);
+        return twin ? [{ id: `${id}-${from.id}`, plan: id, name, kind: ours.kind, ours, from, size: twin }] : [];
+    }));
+
+// ── The app of a visitor, and its two bills ───────────────────
+// GB, and GB a month. `sizes` : the stops of the sliders. All downloads fit in what each of our servers includes
+export interface App { projects: number; database: number; files: number; downloads: number }
+export const APP_STOPS: Record<keyof App, number[]> = {
+    projects: Array.from({ length: 20 }, (_, i) => i + 1),
+    database: [1, 5, 10, 25, 50, 100, 200],
+    files: [1, 5, 10, 50, 100, 250, 500, 1000],
+    downloads: [10, 50, 100, 250, 500, 1000],
 };
-
-// ── A bill ────────────────────────────────────────────────────
-// A number of a server, and how it stands next to ours. `than` : 0 the same, null not known
-export interface Spec { icon: string; value: string; name: string; than: number | null; says: string }
-export interface Bill {
-    name: string; server: string; specs: Spec[]; lines: { name: string; value: number }[]; total: number;
-    onRequest: boolean; size: Size; cores: string; sources: Provider['sources'];
-}
+export const FIRST_APP: App = { projects: 1, database: 5, files: 5, downloads: 50 };
 
 export const gb = (amount: number): string => amount < 1000 ? `${amount} GB` : `${(amount / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 })} TB`;
-const says = (difference: number, unit: (amount: number) => string): string =>
-    difference === 0 ? 'the same' : `${unit(Math.abs(difference))} ${difference > 0 ? 'more' : 'less'}`;
+const cents = (amount: number): number => Math.round(amount * 100) / 100;
 
-const billOf = (from: Provider, ours: Ours & { downloads: number }, by: MatchBy, projects: number, downloads: number): Bill => {
-    const used = nearestSize(from.sizes, ours, by);
-    const { database, files } = EXAMPLE_APP;
-    const of = (part: { included: number; perProject: boolean }) => part.included * (part.perProject ? projects : 1);
-    const disk = Math.max(used.disk, database);
-    const cores = used.cores === 'dedicated' ? from.dedicated : used.cores;
-    const better = used.cores === 'dedicated' && ours.kind === 'balanced'; // ours are shared
-    const spec = (icon: string, value: string, name: string, than: number | null, unit: (amount: number) => string): Spec =>
-        ({ icon, value, name, than, says: than === null ? 'number not public' : says(than, unit) });
-    const lines: [string, number][] = [
-        ...(used.onRequest ? [] : [[`The Pro plan, less its $${from.plan.credits} of credits`, from.plan.price - from.plan.credits] as [string, number]]),
-        [`Server ${used.name}: ${used.vcpu ? `${used.vcpu} ${cores} vCPU` : `${cores} CPU`}, ${used.memory} GB of memory`, used.price],
-        [`${projects - 1} more ${projects === 2 ? 'project' : 'projects'}, ${from.project.server}`, (projects - 1) * from.project.price],
-        [`${disk - used.disk} GB more disk for the database`, (disk - used.disk) * from.disk.more],
-        [`${gb(Math.max(0, files - of(from.files)))} more of files`, Math.max(0, files - of(from.files)) * from.files.more],
-        [`${gb(Math.max(0, downloads * 1000 - of(from.downloads)))} more of downloads`, Math.max(0, downloads * 1000 - of(from.downloads)) * from.downloads.more],
-    ];
-    return {
-        name: used.onRequest ? from.name.replace(' Pro', '') : from.name,
-        server: used.name,
-        size: used,
-        cores,
-        onRequest: !!used.onRequest,
-        sources: from.sources,
-        specs: [
-            {
-                ...spec('fa-microchip', used.vcpu ? `${used.vcpu} vCPU` : 'CPU', cores, used.vcpu === null ? null : used.vcpu - ours.vcpu, amount => `${amount}`),
-                ...(better ? { than: Math.sign(used.vcpu! - ours.vcpu) || 1, says: `${says(used.vcpu! - ours.vcpu, amount => `${amount}`)}, but ${cores}` } : {}),
-            },
-            spec('fa-memory', gb(used.memory), 'memory', used.memory - ours.memory, gb),
-            spec('fa-hard-drive', gb(disk), 'disk', disk - ours.disk, gb),
-            spec('fa-download', gb(of(from.downloads)), 'downloads', of(from.downloads) - ours.downloads * 1000, gb),
-        ],
-        lines: lines.filter(([, value]) => value > 0).map(([name, value]) => ({ name, value })),
-        total: Math.round(lines.reduce((sum, [, value]) => sum + value, 0)),
+// A side of a line : what it is, and its price
+export interface Side { text: string; price: number }
+export interface Line { icon: string; name: string; ours: Side; theirs: Side }
+export interface Duel { lines: Line[]; ours: number; theirs: number }
+
+// `free` : the GB of our own disk which are for data. `price` : of our server, in the zone of its city. `s3` : the zone of its S3 storage
+export const duelOf = (pair: Pair, app: App, at: { free: number; price: number; zone: Zone; s3: Zone }): Duel => {
+    const { from, size: twin, ours } = pair;
+    const { projects, database, files, downloads } = app;
+    const more = projects - 1;
+
+    // Ours : on the disk of the server while there is room. Else the cheaper one : all of it on SSD storage, or the files in S3 storage
+    const onDisk: Side = { text: 'On the disk of the server', price: 0 };
+    const inPlan: Side = { text: `${gb(ours.downloads * 1000)} in the plan`, price: 0 };
+    const ssd = (amount: number): Side => {
+        const least = Math.max(SSD_STORAGE.least, amount);
+        return { text: `${gb(least)} of SSD storage`, price: ssdPriceOf(least, at.zone) };
     };
-};
-export const rivalBills = (ours: Ours & { downloads: number }, by: MatchBy, projects: number, downloads: number): Bill[] =>
-    [SUPABASE, APPWRITE].map(from => billOf(from, ours, by, projects, downloads));
+    const ways: [database: Side, files: Side, downloads: Side][] = [
+        [ssd(database + files), { text: 'On the same SSD storage', price: 0 }, inPlan],
+        [
+            database <= at.free ? onDisk : ssd(database),
+            { text: `${gb(Math.ceil(files / S3_STORAGE.block) * S3_STORAGE.block)} of S3 storage`, price: s3PriceOf(files, at.s3) },
+            { text: 'From S3 storage', price: cents(downloads / 1000 * S3_STORAGE.downloadPrices[at.s3]) },
+        ],
+    ];
+    const priceOf = (way: Side[]) => way.reduce((all, side) => all + side.price, 0);
+    const [ourDatabase, ourFiles, ourDownloads] = database + files <= at.free ? [onDisk, onDisk, inPlan] : ways.sort((a, b) => priceOf(a) - priceOf(b))[0];
 
-// A table as a CSV file
-export const csv = (rows: Record<string, string | number | null>[]): string => {
-    const cell = (value: string | number | null) => `"${String(value ?? '').replace(/"/g, '""')}"`;
-    return [Object.keys(rows[0]).map(cell).join(','), ...rows.map(row => Object.values(row).map(cell).join(','))].join('\r\n') + '\r\n';
+    // Theirs
+    const has = (part: { included: number; perProject: boolean }) => part.included * (part.perProject ? projects : 1);
+    const over = (amount: number, included: number, price: number, unit = ''): Side =>
+        ({ text: amount > included ? `${gb(included)} in the plan${unit}, ${gb(amount - included)} more` : `${gb(included)} in the plan${unit}`, price: cents(Math.max(0, amount - included) * price) });
+
+    const lines: Line[] = [
+        {
+            icon: 'fa-server', name: 'The server',
+            ours: { text: `Plan ${pair.name}`, price: at.price },
+            theirs: { text: `Server ${twin.name} $${twin.price}, Pro plan $${from.plan.price}, less $${from.plan.credits} of credits`, price: twin.price + from.plan.price - from.plan.credits },
+        },
+        {
+            icon: 'fa-cubes', name: projects === 1 ? '1 project' : `${projects} projects`,
+            ours: { text: more ? 'All on the same server' : 'In the price', price: 0 },
+            theirs: { text: more ? `${more} more at $${from.project.price}, ${from.project.server}` : 'In the price', price: more * from.project.price },
+        },
+        {
+            icon: 'fa-database', name: `${gb(database)} of database`,
+            ours: ourDatabase,
+            theirs: over(database, twin.disk, from.disk.more),
+        },
+        {
+            icon: 'fa-image', name: `${gb(files)} of files`,
+            ours: ourFiles,
+            theirs: over(files, has(from.files), from.files.more),
+        },
+        {
+            icon: 'fa-download', name: `${gb(downloads)} of downloads a month`,
+            ours: ourDownloads,
+            theirs: over(downloads, has(from.downloads), from.downloads.more),
+        },
+    ];
+    const sum = (side: 'ours' | 'theirs') => cents(lines.reduce((all, line) => all + line[side].price, 0));
+    return { lines, ours: sum('ours'), theirs: sum('theirs') };
 };

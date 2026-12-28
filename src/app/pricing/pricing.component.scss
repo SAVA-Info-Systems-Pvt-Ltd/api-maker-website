@@ -260,7 +260,7 @@
 }
 
 .pr-slide,
-.pr-extra__size {
+.pr-extra__body {
     input {
         --track: linear-gradient(to right, var(--fo-accent-2) var(--fill, 0%), var(--fo-border) var(--fill, 0%));
         grid-column: 1 / -1;
@@ -373,6 +373,8 @@
         letter-spacing: -0.025em;
         font-variant-numeric: tabular-nums;
     }
+
+    dd small { margin-top: 0.15rem; letter-spacing: 0; }
 }
 
 // ── The two editions ──────────────────────────────────────────
@@ -871,12 +873,12 @@
     &__tabs {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); // wayMark() of the component has the same parts
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.7fr); // wayMark() of the component has the same parts
         padding: 0.45rem;
-        border: 1px solid var(--fo-border);
+        border: 1px solid color-mix(in srgb, var(--fo-accent-2) 55%, var(--fo-border));
         border-radius: 24px;
-        background: var(--fo-section-alt);
-        box-shadow: var(--fo-shadow);
+        background: color-mix(in srgb, var(--fo-accent-2) 24%, var(--fo-section)); // stands out : the first choice of the page
+        box-shadow: 0 18px 44px -22px color-mix(in srgb, var(--fo-accent-2) 65%, transparent);
     }
 
     // Slides to the tab which is open, and points at what is under it
@@ -934,9 +936,12 @@
         b { display: flex; flex-wrap: wrap; font-size: 1.12rem; font-weight: 700; transition: color 0.2s ease; }
         b > span { white-space: nowrap; }
         b > span:not(:last-child)::after { content: '|'; margin: 0 0.4rem; font-weight: 400; opacity: 0.5; }
-        small { display: block; margin-top: 0.1rem; color: var(--fo-text-2); font-size: 0.9rem; }
+        small { display: block; margin-top: 0.1rem; color: color-mix(in srgb, var(--fo-text) 82%, transparent); font-size: 0.9rem; }
     }
 }
+
+// The two closed lines over the plans, the options and Free, have one height
+.pr-panel { --pr-line: 64px; }
 
 // What stands under the tabs starts closer to them
 .pr-panel > .en-band:first-child { padding-top: 2.6rem; }
@@ -949,46 +954,102 @@
 @keyframes pr-panel { from { opacity: 0; transform: translateY(10px); } }
 
 // ── Free, as wide as the page ─────────────────────────────────
+// The plan on the left, its numbers beside it, and what to know in a line under both
 .pr-free {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
     align-items: center;
-    gap: 1.1rem 2rem;
+    gap: 0.6rem 1.6rem;
+    min-height: var(--pr-line);
     margin-bottom: 1.1rem;
-    padding: 1.5rem 1.6rem;
+    padding: 0.5rem 0.7rem 0.5rem 1.2rem;
     border: 1px solid color-mix(in srgb, var(--fo-code) 45%, var(--fo-border));
     border-radius: 20px;
-    background: linear-gradient(100deg, color-mix(in srgb, var(--fo-code) 13%, var(--fo-surface)), var(--fo-surface) 60%);
+    background: linear-gradient(100deg, color-mix(in srgb, var(--fo-code) 13%, var(--fo-surface)), var(--fo-surface) 75%);
     box-shadow: var(--fo-shadow);
 
+    .pr-price { flex-wrap: nowrap; margin: 0; white-space: nowrap; }
+    .pr-price b { font-size: 1.6rem; }
+    .pr-name { font-size: 1.05rem; }
+    .pr-go { position: relative; min-height: 42px; margin: 0; padding-block: 0.4rem; } // over the place to press of the button beside it
+
+    &__more {
+        padding: 0.4rem 0.2rem;
+        border: 0;
+        background: none;
+        color: var(--fo-chip-text);
+        font: inherit;
+        font-size: 0.96rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+
+        i { margin-left: 0.3rem; font-size: 0.8em; transition: transform 0.2s ease; }
+        &:focus-visible { border-radius: 8px; outline: 2px solid var(--fo-ring); outline-offset: 2px; }
+        // The whole line opens it
+        &::before { content: ''; position: absolute; inset: 0; border-radius: 20px; }
+    }
+
+    &.is-open &__more i { transform: rotate(180deg); }
+    &.is-open &__more::before { bottom: auto; height: var(--pr-line); }
+
+    &__plan { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.8rem; }
+    &__plan .pr-text { font-size: 0.92rem; }
+    &__body { display: grid; grid-column: 1 / -1; gap: 1.1rem; padding: 0.3rem 0.5rem 0.9rem 0; }
+    &__body[hidden] { display: none; }
+
+    ul { margin: 0; padding: 0; list-style: none; }
     .pr-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem; }
-    .pr-config { align-self: center; margin-top: 0; background: color-mix(in srgb, var(--fo-code) 10%, var(--fo-surface)); }
-    .pr-config__title i,
-    .pr-config li > i { color: var(--fo-code); }
-    .pr-config ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     &__tag { padding: 0.2rem 0.7rem; border-radius: 999px; background: color-mix(in srgb, var(--fo-code) 16%, transparent); color: var(--fo-code); font-size: 0.8rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
     &__tag i { margin-right: 0.15rem; font-size: 0.86em; }
 
     &__has {
         display: grid;
-        gap: 0.45rem 1.2rem;
-        margin: 0;
-        padding: 0;
-        list-style: none;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.7rem;
 
-        li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline; color: var(--fo-text); font-size: 0.92rem; line-height: 1.45; }
-        i { color: var(--fo-code); font-size: 0.8rem; text-align: center; }
+        li {
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr);
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--fo-border);
+            border-radius: 14px;
+            background: var(--fo-surface);
+            color: var(--fo-text);
+            font-size: 0.96rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+        li > i { display: grid; place-items: center; height: 42px; border-radius: 12px; background: color-mix(in srgb, var(--fo-code) 13%, transparent); color: var(--fo-code); font-size: 1.05rem; }
+        b { margin-right: 0.15rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+        em { font-size: 0.92rem; font-style: normal; letter-spacing: 0; }
+        small { display: block; color: var(--fo-text-2); font-size: 0.85rem; font-weight: 400; }
+    }
+
+    &__notes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem 1.2rem;
+        padding-top: 1.1rem !important;
+        border-top: 1px solid var(--fo-border);
+
+        li { display: flex; align-items: center; gap: 0.6rem; color: var(--fo-text); font-size: 0.92rem; line-height: 1.45; }
+        i { color: var(--fo-code); font-size: 0.86rem; }
+        .pr-grid { display: inline-flex; flex: none; gap: 5px; margin: 0; }
     }
 
     &__wait { grid-column: 1 / -1; margin: 0; color: var(--fo-text-2); font-size: 0.9rem; line-height: 1.5; }
 }
 
-// ── The other plans of the Cloud, as layers ───────────────────
-// The cards stand on what the paid plans share, and all of it stands on what every plan has. On a wide screen they are one grid
+// ── The other plans of the Cloud ──────────────────────────────
+// On a wide screen their cards are one grid
 .pr-board {
     --gap: 1.1rem;
-    --over: 2rem; // how far a layer reaches under what stands on it
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap);
@@ -1224,10 +1285,10 @@
     // Storage which was added : a line for each, with its price
     & &__added {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0.45rem;
+        gap: 0.65rem;
         margin-top: 0.8rem;
 
-        li { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0.5rem 0.65rem 0.55rem; border: 1px solid color-mix(in srgb, var(--fo-code) 35%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--fo-code) 11%, var(--fo-surface)); }
+        li { position: relative; grid-template-columns: auto minmax(0, 1fr) auto; padding: 0.5rem 0.65rem 0.55rem; border: 1px solid color-mix(in srgb, var(--fo-code) 35%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--fo-code) 11%, var(--fo-surface)); }
         li > i,
         strong { color: var(--fo-code); }
         li b { font-size: 1.15rem; white-space: nowrap; }
@@ -1235,9 +1296,29 @@
         small { grid-column: 2 / -1; color: var(--fo-text-2); }
     }
 
-    // Next to the largest plan of the tab
-    &__bar { grid-column: 1 / -1; height: 5px; margin-top: 0.4rem; border-radius: 999px; background: color-mix(in srgb, var(--fo-text-3) 20%, transparent); overflow: hidden; }
-    &__bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--fo-code), var(--fo-accent-2)); transition: width 0.35s ease; }
+    // On the corner of its box, so it is never over the price
+    &__remove {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        border: 1px solid var(--fo-border);
+        border-radius: 50%;
+        background: var(--fo-surface);
+        color: var(--fo-text-2);
+        font-size: 0.68rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+
+        &::before { content: ''; position: absolute; inset: -7px; } // a larger place to press
+        &:hover { border-color: var(--fo-security); background: var(--fo-security); color: #ffffff; }
+        &:focus-visible { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1246,44 +1327,32 @@
 
 @keyframes pr-added { from { transform: translateY(-6px); } }
 
-// The space of a plan : its disk or SSD storage, then its S3 storage
-.pr-space {
+// Something to add : its tick, its name, and its price at the end of the line
+.pr-tick {
     display: flex;
-    height: 10px;
-    margin: 0.35rem 0 0.5rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--fo-text-3) 18%, transparent);
-    overflow: hidden;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 38px;
+    margin-top: 0.35rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--fo-border);
+    border-radius: 10px;
+    color: var(--fo-text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
 
-    > span { flex-basis: 0; }
-    &__disk { background: var(--fo-code); }
-    &__s3 { background: var(--fo-accent-2); }
-    &__total { font-size: 1.15rem; font-weight: 700; }
-
-    &__key,
-    &__more { display: block; color: var(--fo-text-2); font-size: 0.86rem; }
-
-    &__key::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 0.4rem; border-radius: 3px; background: var(--fo-code); }
-    &__key--s3::before { background: var(--fo-accent-2); }
-    &__more { margin-top: 0.3rem; color: var(--fo-text-3); }
-
-    &__add {
-        margin: 0.3rem 0.4rem 0 0;
-        padding: 0.25rem 0.8rem;
-        border: 1px dashed var(--fo-accent-2);
-        border-radius: 999px;
-        background: none;
-        color: var(--fo-chip-text);
-        font: inherit;
-        font-size: 0.86rem;
-        font-weight: 600;
-        cursor: pointer;
-
-        i { font-size: 0.76em; }
-        &:hover { background: var(--fo-chip-bg); }
-        &:focus-visible { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
-    }
+    input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--fo-accent-2); cursor: pointer; outline: none; }
+    b { margin-left: auto; color: var(--fo-text-2); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    &:hover { border-color: var(--fo-accent-2); }
+    &:focus-within { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
+    &.is-on { border-color: var(--fo-accent-2); background: color-mix(in srgb, var(--fo-accent-2) 12%, var(--fo-surface)); }
+    &.is-on b { color: var(--fo-code); }
 }
+
+.pr-aside { display: block; margin-top: 0.45rem; color: var(--fo-text-3); font-size: 0.84rem; }
 
 // ── The kind and the place of the servers ─────────────────────
 .pr-choose {
@@ -1330,118 +1399,126 @@
     &--small button { min-height: 38px; padding: 0.25rem 1.2rem; font-size: 0.94rem; }
 }
 
-// The city, and the options : SSD storage and S3 storage
-.pr-options { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 0.7rem; }
-
-.pr-extra {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 1.6rem;
-    padding: 0.4rem 1.2rem 0.4rem 1rem;
-    border: 1px solid var(--fo-border);
-    border-radius: 18px;
-    background: var(--fo-surface);
-    box-shadow: var(--fo-shadow);
-    line-height: 1.3;
-    transition: border-color 0.2s ease;
-
-    &.is-on { border-color: var(--fo-accent-2); }
-    &:hover { border-color: var(--fo-accent-2); }
-
-    small { display: block; color: var(--fo-text-3); font-size: 0.82rem; font-weight: 500; }
-
-    &__tick {
-        display: flex;
-        align-items: center;
-        gap: 0.8rem;
-        min-height: 52px;
-        cursor: pointer;
-
-        b { color: var(--fo-text); font-size: 1.05rem; font-weight: 700; }
-        input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--fo-accent-2); cursor: pointer; }
-        input:focus-visible { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
-    }
-
-    &__size {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        column-gap: 1.4rem;
-        width: 320px;
-
-        label { color: var(--fo-text); font-size: 0.98rem; font-weight: 700; }
-        strong { color: var(--fo-text); font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-    }
-
-    // What it holds, or what goes in and out of it, on a line of its own
-    &__net {
-        display: flex;
-        flex: none;
-        flex-wrap: wrap;
-        width: 0; // as wide as the box, and never what makes it wide
-        min-width: 100%;
-        gap: 0.3rem 1.4rem;
-        margin: 0.2rem 0 0;
-        padding: 0.6rem 0 0.4rem;
-        border-top: 1px solid var(--fo-border);
-        color: var(--fo-text-2);
-        font-size: 0.92rem;
-        list-style: none;
-
-        li { display: flex; align-items: baseline; gap: 0.5rem; }
-        i { color: var(--fo-accent-2); font-size: 0.86em; }
-        b { color: var(--fo-text); }
-    }
+// The city, then what can be added to a server : four boxes of one height
+.pr-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
+    width: 100%;
 }
 
-// The city of the servers : a small map around it, its name, and the way to all of them
+.pr-extra,
 .pr-region {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 0.4rem 0.5rem 0.4rem 0.4rem;
+    min-width: 0;
     border: 1px solid var(--fo-border);
     border-radius: 18px;
     background: var(--fo-surface);
     box-shadow: var(--fo-shadow);
+    line-height: 1.35;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+// What is on has the colour of the page, what is off is quiet, but says its price
+.pr-extra {
+    display: flex;
+    flex-direction: column;
+    padding: 0.45rem 1rem 0.9rem;
+
+    &.is-on { border-color: var(--fo-accent-2); background: color-mix(in srgb, var(--fo-accent-2) 6%, var(--fo-surface)); }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 44px;
+
+        > label { display: flex; flex: 1; align-items: center; gap: 0.65rem; min-width: 0; min-height: 44px; color: var(--fo-text); font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+        input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--fo-accent-2); cursor: pointer; }
+        input:focus-visible { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
+        .pr-ask { flex: none; width: 18px; height: 18px; margin: 0; }
+    }
+
+    &__body { display: flex; flex: 1; flex-direction: column; min-width: 0; padding-top: 0.6rem; border-top: 1px solid var(--fo-border); }
+
+    // The size, and what it costs
+    &__line {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.6rem;
+        margin: 0;
+        color: var(--fo-text-2);
+        font-size: 0.86rem;
+
+        > * { min-width: 0; }
+        > :last-child { flex: none; white-space: nowrap; }
+        b { color: var(--fo-text-2); font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    }
+
+    &.is-on &__line b { color: var(--fo-text); }
+    &:not(.is-on) &__body input { --track: var(--fo-border); --fo-accent-2: var(--fo-text-3); }
+
+    // As high as a slider, so what is under it stands on one line with the notes of the others
+    &__copies {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.35rem;
+        margin: 0.35rem 0 0.05rem;
+        padding: 0;
+        list-style: none;
+
+        li { border-radius: 8px; background: var(--fo-chip-bg); color: var(--fo-chip-text); font-size: 0.82rem; font-weight: 600; line-height: 26px; text-align: center; white-space: nowrap; }
+    }
+
+    &__note { margin: 0.2rem 0 0; color: var(--fo-text-3); font-size: 0.84rem; }
+}
+
+// The city of the servers : the map around it, its name, and how many there are
+.pr-region {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(76px, 1fr) auto;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.45rem 0.45rem 0.8rem;
     color: var(--fo-text);
     font: inherit;
-    line-height: 1.3;
     text-align: left;
     cursor: pointer;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:hover { border-color: var(--fo-accent-2); box-shadow: var(--fo-shadow-hover); }
     &:focus-visible { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
 
     &__map {
         position: relative;
-        flex: none;
-        width: 88px;
-        height: 52px;
+        grid-column: 1 / -1;
+        align-self: stretch;
         border-radius: 13px;
         background: color-mix(in srgb, var(--fo-accent-2) 11%, var(--fo-surface));
         overflow: hidden;
 
+        // The whole world, larger than the box : mapAt() moves the city to its middle
         > span {
             position: absolute;
-            inset: 0;
+            top: 50%;
+            left: 50%;
+            width: 1100px;
             background: color-mix(in srgb, var(--fo-accent-2) 45%, var(--fo-text-3));
             opacity: 0.6;
-            -webkit-mask: url('/assets/images/world-dots.svg') no-repeat;
-            mask: url('/assets/images/world-dots.svg') no-repeat;
+            -webkit-mask: url('/assets/images/world-dots.svg') no-repeat 0 0 / 100% 100%;
+            mask: url('/assets/images/world-dots.svg') no-repeat 0 0 / 100% 100%;
         }
 
         > i { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid var(--fo-surface); border-radius: 50%; background: var(--fo-code); }
         > i::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--fo-code); }
     }
 
-    &__words small { display: block; color: var(--fo-text-3); font-size: 0.82rem; font-weight: 500; }
-    &__words b { font-size: 1.05rem; font-weight: 700; }
+    &__words { min-width: 0; padding-left: 0.55rem; }
+    &__words small { display: block; color: var(--fo-text-3); font-size: 0.84rem; font-weight: 500; }
+    &__words b { display: block; font-size: 1.05rem; font-weight: 700; }
+    &__words > span { display: block; color: var(--fo-text-2); font-size: 0.86rem; }
 
-    &__go { margin-left: 0.6rem; padding: 0.55rem 1rem; border-radius: 13px; background: var(--fo-chip-bg); color: var(--fo-chip-text); font-size: 0.92rem; font-weight: 600; white-space: nowrap; }
-    &__go i { margin-right: 0.2rem; }
+    &__go { align-self: end; margin-right: 0.35rem; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--fo-chip-bg); color: var(--fo-chip-text); font-size: 0.86rem; font-weight: 600; white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1467,138 +1544,142 @@
     li i { width: 1.1rem; color: var(--fo-team); font-size: 0.82rem; text-align: center; }
 }
 
-// ── The same app, three bills ─────────────────────────────────
-.pr-bills {
+// ── The same server, two bills ────────────────────────────────
+// Three steps from the top down : a server, an app, the bills
+.pr-vs {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
-    gap: 1.4rem 2.75rem;
-    padding: 1.8rem;
+    gap: 1.5rem;
 
-    p { margin: 0; font-size: 0.96rem; }
-    &__app > p { margin-bottom: 1.2rem; }
-    &__list { display: grid; align-content: start; gap: 1.5rem; }
+    p { margin: 0; }
 
-    &__one > p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; }
-    b { color: var(--fo-text); font-weight: 700; }
-    strong { margin-left: auto; color: var(--fo-text); font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    strong small { color: var(--fo-text-3); font-size: 0.9rem; font-weight: 600; letter-spacing: 0; }
-    &__one--ours strong { color: var(--fo-code); font-size: 1.9rem; }
+    &__step > h3 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.8rem; color: var(--fo-text); font-size: 1.12rem; font-weight: 700; }
+    &__step > h3 > span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fo-grad-btn); color: #ffffff; font-size: 0.86rem; }
 
-    &__less,
-    &__more { padding: 0.08rem 0.6rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600; }
-    &__less { background: color-mix(in srgb, var(--fo-code) 13%, transparent); color: var(--fo-code); }
-    &__more { background: color-mix(in srgb, var(--fo-text-3) 16%, transparent); color: var(--fo-text-2); }
+    &__pairs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem 2rem;
 
-    &__bar {
-        display: block;
-        height: 14px;
-        margin: 0.4rem 0;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--fo-text-3) 12%, transparent);
-        overflow: hidden;
+        small { display: block; margin-bottom: 0.35rem; color: var(--fo-text-2); font-size: 0.86rem; }
+        div > div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-        > span { display: block; height: 100%; border-radius: 999px; background: color-mix(in srgb, var(--fo-text-3) 60%, transparent); transition: width 0.35s ease; }
+        button {
+            min-height: 52px;
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--fo-border);
+            border-radius: 14px;
+            background: var(--fo-surface);
+            color: var(--fo-text);
+            font: inherit;
+            line-height: 1.3;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+
+            b { display: block; font-size: 0.98rem; }
+            span { color: var(--fo-text-2); font-size: 0.82rem; }
+            &:hover { border-color: var(--fo-accent-2); }
+            &:focus-visible { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
+            &.is-on { border-color: var(--fo-accent-2); background: color-mix(in srgb, var(--fo-accent-2) 14%, var(--fo-surface)); box-shadow: inset 0 0 0 1px var(--fo-accent-2); }
+        }
     }
 
-    &__one--ours &__bar > span { background: linear-gradient(90deg, var(--fo-code), var(--fo-accent-2)); }
+    &__app {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.8rem;
 
-    &__note,
-    summary { color: var(--fo-text-3); font-size: 0.88rem !important; }
+        .pr-slide { grid-template-columns: minmax(0, 1fr) auto; margin: 0; padding: 0.75rem 1rem 0.5rem; border: 1px solid var(--fo-border); border-radius: 14px; }
+        .pr-slide label { font-size: 0.92rem; }
+        .pr-slide label i { width: 1.1rem; color: var(--fo-accent-2); font-size: 0.82rem; text-align: center; }
+        .pr-slide b { font-size: 1.15rem; white-space: nowrap; }
+    }
 
-    summary { width: fit-content; cursor: pointer; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary i { font-size: 0.7rem; transition: transform 0.2s ease; }
-    details[open] summary i { transform: rotate(180deg); }
-    summary:focus-visible { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
-    .pr-lines { margin-top: 0.4rem; }
-    .pr-lines dt { font-size: 0.92rem; font-weight: 500; }
-    .is-zero { color: var(--fo-code); }
+    // Two prices, and between them why they can be compared
+    &__sides { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+
+    &__side {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 0.2rem;
+        padding: 1.1rem 1rem;
+        border: 1px solid var(--fo-border);
+        border-radius: 18px;
+        text-align: center;
+
+        p { color: var(--fo-text); font-size: 1.02rem; font-weight: 700; }
+        p small { margin-left: 0.2rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: color-mix(in srgb, var(--fo-text-3) 16%, transparent); color: var(--fo-text-2); font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+        strong { color: var(--fo-text-2); font-size: 2.3rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+        strong small { color: var(--fo-text-3); font-size: 0.92rem; font-weight: 500; letter-spacing: 0; }
+        // The lower one
+        &.is-less { border-color: var(--fo-code); background: color-mix(in srgb, var(--fo-code) 9%, var(--fo-surface)); }
+        &.is-less strong { color: var(--fo-code); }
+    }
+
+    &__same {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 0.35rem;
+        padding: 0.6rem 1.4rem;
+        color: var(--fo-text-2);
+        font-size: 0.86rem;
+
+        b { padding: 0.15rem 0.75rem; border-radius: 999px; background: var(--fo-chip-bg); color: var(--fo-chip-text); font-size: 0.86rem; }
+        ul { margin: 0; padding: 0; list-style: none; text-align: center; }
+        li { line-height: 1.55; white-space: nowrap; }
+        i { color: var(--fo-accent-2); font-size: 0.78rem; }
+    }
+
+    &__verdict {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 0.6rem;
+        margin: 0.8rem 0 !important;
+        padding: 0.65rem 1rem;
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--fo-text-3) 12%, transparent);
+        color: var(--fo-text);
+        font-size: 1rem;
+        text-align: center;
+
+        &.is-ours { background: color-mix(in srgb, var(--fo-code) 14%, transparent); }
+        &.is-ours b,
+        &.is-ours i { color: var(--fo-code); }
+    }
+
+    // Read across : the same line of the two bills
+    &__bill {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+
+        th,
+        td { padding: 0.65rem 0.8rem; border-top: 1px solid var(--fo-border); background: none; color: var(--fo-text); font-size: 0.94rem; font-weight: 500; line-height: 1.4; text-align: left; vertical-align: top; }
+        thead > tr > * { border-top: 0; color: var(--fo-text-2); font-size: 0.88rem; font-weight: 600; }
+        tr > :first-child { width: 28%; padding-left: 0; }
+        tr > :nth-child(2) { background: color-mix(in srgb, var(--fo-accent-2) 6%, transparent); }
+        thead tr > :nth-child(2) { border-radius: 12px 12px 0 0; }
+        tbody tr:last-child > :nth-child(2) { border-radius: 0 0 12px 12px; }
+        tbody th { font-weight: 600; }
+        th i { width: 1.4rem; color: var(--fo-accent-2); font-size: 0.86rem; text-align: center; }
+        b { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .is-zero { color: var(--fo-code); }
+        .is-none { color: var(--fo-text-3); }
+        small { display: block; color: var(--fo-text-2); font-size: 0.84rem; }
+    }
 
     &__small {
         display: grid;
-        grid-column: 1 / -1;
         gap: 0.5rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--fo-border);
         color: var(--fo-text-3);
 
         p { font-size: 0.86rem; line-height: 1.55; }
         b { color: var(--fo-text-2); }
         a { color: var(--fo-chip-text); font-weight: 600; }
     }
-}
-
-// The server in a bill : four numbers in one row, the same in the three bills, so one can read down
-.pr-specs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.45rem;
-    margin: 0.55rem 0 0.5rem;
-    padding: 0;
-    list-style: none;
-
-    li { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); column-gap: 0.4rem; align-items: baseline; align-content: start; padding: 0.5rem 0.6rem; border-radius: 11px; background: color-mix(in srgb, var(--fo-text-3) 9%, var(--fo-surface)); line-height: 1.3; }
-    li > i { color: var(--fo-accent-2); font-size: 0.82rem; text-align: center; }
-    span { color: var(--fo-text-2); font-size: 0.84rem; }
-    span b { display: block; font-size: 1.02rem; white-space: nowrap; }
-    small { grid-column: 2; color: var(--fo-text-2); font-size: 0.78rem; font-weight: 600; }
-    small i { font-size: 0.66rem; }
-    .is-same small { color: var(--fo-text-3); font-weight: 500; }
-    .is-less small { color: var(--fo-security); }
-}
-
-.pr-bills__one--ours .pr-specs li { background: color-mix(in srgb, var(--fo-code) 11%, var(--fo-surface)); }
-.pr-bills__one--ours .pr-specs li > i { color: var(--fo-code); }
-
-// By memory, or by vCPU : over the bills, since every number of them follows
-.pr-match {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem 1.1rem;
-    margin-bottom: 1.3rem;
-
-    > span { color: var(--fo-text); font-size: 1.08rem; font-weight: 700; }
-}
-
-// Every plan next to its nearest size
-.pr-near {
-    grid-column: 1 / -1;
-    min-width: 0;
-    padding-top: 1.3rem;
-    border-top: 1px solid var(--fo-border);
-
-    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.7rem; }
-    h4 { margin: 0; color: var(--fo-text); font-size: 1.12rem; font-weight: 700; }
-
-    header button {
-        min-height: 38px;
-        padding: 0.25rem 1rem;
-        border: 1px solid var(--fo-border);
-        border-radius: 999px;
-        background: none;
-        color: var(--fo-chip-text);
-        font: inherit;
-        font-size: 0.9rem;
-        font-weight: 600;
-        cursor: pointer;
-
-        &:hover { border-color: var(--fo-accent-2); }
-        &:focus-visible { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
-    }
-
-    &__table { overflow-x: auto; }
-
-    table { width: 100%; min-width: 680px; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
-    th,
-    td { padding: 0.6rem 0.8rem; border-top: 1px solid var(--fo-border); background: none; text-align: left; vertical-align: top; font-weight: 400; line-height: 1.4; }
-    thead th { border-top: 0; color: var(--fo-text-3); font-size: 0.86rem; font-weight: 600; }
-    strong { float: right; margin: 0 0 0 0.6rem; font-size: 1.08rem; }
-    tbody th strong { color: var(--fo-code); }
-    strong.is-lower { color: var(--fo-security); }
-    b { font-size: 0.98rem; }
-    span { display: block; color: var(--fo-text-2); font-size: 0.86rem; }
-    .is-on { background: var(--fo-chip-bg); }
 }
 
 // Logos without their names (the words under them say them) : five in a row
@@ -1746,74 +1827,58 @@
 .pr-yes { background: color-mix(in srgb, var(--fo-code) 14%, transparent); color: var(--fo-code); }
 .pr-no { color: var(--fo-text-3); }
 
-// ── What the plans share ──────────────────────────────────────
-.pr-layer {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-column: 1 / -1;
-    gap: 1.35rem;
-    margin-top: calc(-1 * (var(--gap) + var(--over)));
-    padding: calc(var(--over) + 1.6rem) 1.6rem 1.7rem;
+// ── What every paid plan has ──────────────────────────────────
+.pr-every {
+    margin-top: 1.1rem;
+    padding: 1.4rem 1.6rem 1.3rem;
     border: 1px solid color-mix(in srgb, var(--fo-accent-2) 34%, var(--fo-border));
-    border-radius: 0 0 22px 22px;
-    background: color-mix(in srgb, var(--fo-accent-2) 11%, var(--fo-surface));
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--fo-accent-2) 7%, var(--fo-surface));
 
-    &--all {
-        z-index: 0;
-        border-color: color-mix(in srgb, var(--fo-code) 30%, var(--fo-border));
-        background: linear-gradient(100deg, color-mix(in srgb, var(--fo-code) 20%, var(--fo-surface)), color-mix(in srgb, var(--fo-accent-2) 22%, var(--fo-surface)));
+    h3 { display: flex; align-items: center; gap: 0.7rem; margin: 0; color: var(--fo-text); font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+    .pr-rocket { --size: 30px; }
+
+    // No limit : four in a line
+    &__open {
+        display: grid;
+        grid-template-columns: 1.35fr repeat(3, 1fr);
+        gap: 0.8rem 1.4rem;
+        margin: 1rem 0 1.1rem;
+        padding: 0 0 1.1rem;
+        border-bottom: 1px solid var(--fo-border);
+
+        dt { color: var(--fo-text-2); font-size: 0.88rem; font-weight: 500; line-height: 1.4; }
+        dd { margin: 0; color: var(--fo-code); font-size: 1.04rem; font-weight: 700; line-height: 1.35; }
     }
 
-    header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 0.85rem; }
-    .pr-rocket { --size: 40px; }
-    h3 { margin: 0; color: var(--fo-text); font-size: 1.35rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+    &__groups {
+        display: grid;
+        grid-template-columns: 2fr 2fr 1.15fr;
+        gap: 1.2rem 2rem;
 
-    &__mark { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--fo-grad-btn); color: #ffffff; font-size: 1.05rem; }
-
-    // The plans which have it
-    &__plans {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-        margin: 0 0 0 auto;
-        padding: 0;
-        list-style: none;
-
-        li { padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--fo-surface); color: var(--fo-text); font-size: 0.88rem; font-weight: 600; }
-        i { margin-right: 0.2rem; color: var(--fo-code); font-size: 0.78rem; }
+        h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; margin: 0 0 0.6rem; color: var(--fo-text); font-size: 1rem; font-weight: 700; line-height: 1.5; }
+        h4 small { padding: 0.05rem 0.6rem; border-radius: 999px; background: color-mix(in srgb, var(--fo-code) 14%, transparent); color: var(--fo-code); font-size: 0.78rem; font-weight: 600; }
+        ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 185px), 1fr)); gap: 0.4rem 1rem; margin: 0; padding: 0; list-style: none; }
+        li { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline; color: var(--fo-text); font-size: 0.92rem; line-height: 1.45; }
+        i { color: var(--fo-code); font-size: 0.8rem; text-align: center; }
+        .is-more i { color: var(--fo-accent-2); }
     }
 
-    dl { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.7rem; margin: 0; }
-    dl > div { grid-column: span var(--span, 3); padding: 0.85rem 1rem 0.9rem; border-radius: 14px; background: var(--fo-surface); }
-    dt { display: flex; gap: 0.5rem; color: var(--fo-text-2); font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
-    dt > i { width: 1.1rem; color: var(--fo-accent-2); font-size: 0.86rem; line-height: 1.55; text-align: center; }
-    dd { margin: 0.2rem 0 0; color: var(--fo-text); font-size: 1.02rem; font-weight: 700; line-height: 1.4; text-wrap: balance; }
-    dd small { display: block; margin-top: 0.1rem; color: var(--fo-text-2); font-size: 0.85rem; font-weight: 400; }
+    // The code, the databases we host, and those we only connect to
+    &__logos {
+        display: grid;
+        grid-template-columns: 1.35fr 1.15fr 1.15fr;
+        gap: 1rem 2rem;
+        margin-top: 1.1rem;
+        padding-top: 1.1rem;
+        border-top: 1px solid var(--fo-border);
 
-    // No limit : the words stand at the foot of the box, in the colour of the brand
-    .is-open { display: flex; flex-direction: column; }
-    .is-open dd { margin-top: auto; padding-top: 0.45rem; color: var(--fo-code); font-size: 1.16rem; line-height: 1.3; }
-
-    &__logos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.3rem 0 0.45rem; }
-}
-
-// Boxes beside each other, with eight features each : one, two or four in a line, so that every line is full
-.pr-features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
-    gap: 0.7rem;
-
-    section { container-type: inline-size; padding: 1.15rem 1.2rem 1.25rem; border-radius: 14px; background: var(--fo-surface); }
-    h4 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1rem; margin: 0 0 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--fo-border); color: var(--fo-text); font-size: 1.1rem; font-weight: 700; }
-    h4 small { color: var(--fo-text-3); font-size: 0.84rem; font-weight: 500; }
-    ul { display: grid; gap: 1.05rem 1.2rem; margin: 0; padding: 0; list-style: none; }
-    @container (min-width: 380px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @container (min-width: 960px) { ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0.75rem; color: var(--fo-text); font-size: 0.96rem; font-weight: 600; line-height: 1.35; }
-    li > i { display: grid; place-items: center; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--fo-code) 12%, transparent); color: var(--fo-code); font-size: 0.95rem; }
-    li small { display: block; margin-top: 0.1rem; color: var(--fo-text-2); font-size: 0.84rem; font-weight: 400; line-height: 1.4; }
-    .is-more li > i { background: color-mix(in srgb, var(--fo-accent-2) 12%, transparent); color: var(--fo-accent-2); }
+        h4 { margin: 0 0 0.6rem; color: var(--fo-text); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+        h4 small { display: block; color: var(--fo-text-2); font-size: 0.86rem; font-weight: 400; }
+        ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+        .has-names { gap: 0.4rem 1rem; }
+        li { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--fo-text); font-size: 0.92rem; }
+    }
 }
 
 // ── An admin account ──────────────────────────────────────────
@@ -1905,8 +1970,82 @@
     &[open] > summary > i { transform: rotate(180deg); }
     &__body { padding: 0.2rem 1.5rem 1.5rem; }
     > summary .pr-logo { width: 48px; height: 48px; } // as its icons
-    // The fold is the box
-    .pr-bills { padding: 0; border: 0; box-shadow: none; }
+
+    // The options over the plans : one line with their ticks, as high as the line of the plan Free
+    &--options {
+        width: 100%;
+        border-radius: 18px;
+
+        > .pr-fold__body { padding: 0.2rem 0.8rem 0.8rem; }
+        > .pr-fold__body[hidden] { display: none; }
+        &.is-open .pr-fold__open i { transform: rotate(180deg); }
+    }
+
+    &__line {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.4rem 0.8rem;
+        min-height: calc(var(--pr-line) - 2px); // the border is around it
+        padding: 0.5rem 1.2rem;
+
+        h3 { margin: 0; color: var(--fo-text); font-size: 1.05rem; font-weight: 700; }
+        > i { color: var(--fo-accent-2); }
+    }
+
+    &__open {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--fo-text-3);
+        font-size: 0.95rem;
+        cursor: pointer;
+
+        i { transition: transform 0.2s ease; }
+        &:focus-visible { border-radius: 8px; outline: 2px solid var(--fo-ring); outline-offset: 2px; }
+        // The whole line opens it, but for what can be ticked in it
+        &::before { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+    }
+}
+
+.pr-chosen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
+
+    > button,
+    > label {
+        position: relative;
+        z-index: 1; // over the place to press of the line
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 36px;
+        padding: 0.2rem 0.85rem;
+        border: 1px solid var(--fo-border);
+        border-radius: 999px;
+        background: var(--fo-surface);
+        color: var(--fo-text-2);
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background 0.2s ease;
+
+        &:hover { border-color: var(--fo-accent-2); }
+    }
+
+    > button { color: var(--fo-text); }
+    > button i { color: var(--fo-code); font-size: 0.86em; }
+    > button:focus-visible,
+    > label:focus-within { outline: 2px solid var(--fo-ring); outline-offset: 2px; }
+    > .is-on { border-color: var(--fo-accent-2); background: color-mix(in srgb, var(--fo-accent-2) 14%, var(--fo-surface)); color: var(--fo-text); }
+    input { width: 17px; height: 17px; margin: 0; accent-color: var(--fo-accent-2); cursor: pointer; outline: none; }
 }
 
 .pr-size {
@@ -1923,10 +2062,18 @@
 
 // ── Smaller screens ───────────────────────────────────────────
 @media (max-width: 1199.98px) {
-    // What Free has goes under its price and its numbers. Four plans stand two by two
-    .pr-free { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pr-free__has { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0.95rem; border-top: 1px solid var(--fo-border); }
+    // Four plans stand two by two
+    .pr-free__has { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    // The city has a row of its own, the options stay in one
+    .pr-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pr-region { grid-column: 1 / -1; grid-template-columns: 120px minmax(0, 1fr) auto; grid-template-rows: minmax(60px, auto); padding: 0.4rem; }
+    .pr-region__map { grid-column: auto; }
+    .pr-region__map > span { width: 700px; }
+    .pr-region__go { align-self: center; margin-right: 0.5rem; }
+    .pr-every__logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-every__logos > :first-child { grid-column: 1 / -1; }
     .pr-board--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-every__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .pr-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -1949,6 +2096,16 @@
 }
 
 @media (max-width: 991.98px) {
+    .pr-vs__app { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    // Still one line
+    .pr-fold__line { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.4rem 0.5rem; padding-inline: 0.8rem; }
+    .pr-fold__line h3 { font-size: 0.9rem; white-space: nowrap; }
+    .pr-fold__line > i { display: none; }
+    .pr-chosen { gap: 0.2rem; }
+    .pr-chosen input { width: 15px; height: 15px; }
+    .pr-chosen > button,
+    .pr-chosen > label { gap: 0.3rem; padding-inline: 0.5rem; font-size: 0.8rem; }
+
     // One under the other
     .pr-ways {
         &__tabs { grid-auto-rows: 1fr; grid-template-columns: minmax(0, 1fr); }
@@ -1972,8 +2129,7 @@
     .pr-hero,
     .pr-account,
     .pr-launch,
-    .pr-library,
-    .pr-bills { grid-template-columns: minmax(0, 1fr); }
+    .pr-library { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 767.98px) {
@@ -1993,10 +2149,49 @@
     .en-box,
     .pr-edition { padding: 1.3rem 1.2rem; }
 
+    // One under the other : what is off is one line, with its tick
+    .pr-options { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    .pr-extra { padding-block: 0.3rem; }
+    .pr-extra__body { padding-bottom: 0.6rem; }
+    .pr-extra:not(.is-on) .pr-extra__body { display: none; }
+
     // One plan after the other, moved with a finger : the next one shows its edge
-    .pr-free,
-    .pr-free__has { grid-template-columns: minmax(0, 1fr); }
-    .pr-free { padding: 1.3rem 1.2rem; }
+    .pr-free { grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.7rem 0.9rem; }
+    .pr-free__plan { grid-area: 1 / 1 / 2 / -1; padding-right: 2rem; }
+    // Its arrow is where the one of the options is
+    .pr-free__more { grid-row: 1; grid-column: 2; align-self: start; justify-self: end; width: 28px; height: 28px; padding: 0; color: var(--fo-text-3); }
+    .pr-free__more i { margin: 0; font-size: 0.95rem; }
+    .pr-free__more span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .pr-free__body { padding-right: 0; }
+    .pr-panel { --pr-line: 142px; }
+    .pr-fold__line { grid-template-columns: minmax(0, 1fr) auto; padding: 0.6rem 0.9rem; }
+    .pr-fold__line h3 { font-size: 1.05rem; }
+    .pr-chosen { display: grid; grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+    .pr-chosen > button,
+    .pr-chosen > label { font-size: 0.88rem; }
+
+    // The two prices beside each other, what they share over them, and each line of the bills under its name
+    .pr-vs__app { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .pr-vs__app .pr-slide { padding-inline: 0.75rem; }
+    .pr-vs__app .pr-slide label i { display: none; }
+    .pr-vs__sides { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .pr-vs__same { grid-row: 1; grid-column: 1 / -1; padding: 0; }
+    .pr-vs__same ul { display: flex; gap: 0.9rem; }
+    .pr-vs__side { padding: 0.9rem 0.5rem; }
+    .pr-vs__side p small { display: block; width: fit-content; margin: 0.2rem auto; }
+    .pr-vs__side strong { font-size: 1.6rem; }
+    .pr-vs__side strong small { display: block; }
+    .pr-vs__bill,
+    .pr-vs__bill thead,
+    .pr-vs__bill tbody { display: block; }
+    .pr-vs__bill tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--fo-border); }
+    .pr-vs__bill thead tr { border-top: 0; }
+    .pr-vs__bill thead td { display: none; }
+    .pr-vs__bill tr > * { border-top: 0; }
+    .pr-vs__bill tr > :first-child { width: auto; }
+    .pr-vs__bill tbody th { grid-column: 1 / -1; padding: 0.6rem 0 0.2rem; }
+    .pr-vs__bill tbody td { padding-block: 0.4rem 0.6rem; }
+    .pr-free__notes { flex-direction: column; }
     .pr-board { display: block; }
 
     .pr-plans {
@@ -2017,13 +2212,10 @@
 
     .pr-plan { grid-row: 1 / span var(--rows); scroll-snap-align: start; }
 
-    .pr-board .pr-layer { margin-top: 0; padding: 1.3rem 1.1rem 1.4rem; border-radius: 22px; }
-    .pr-board .pr-layer + .pr-layer { margin-top: 0.9rem; }
-    .pr-layer h3 { flex: 1 1 0; }
-    .pr-layer__plans { flex: 1 0 100%; margin-left: 0; }
-    .pr-layer dl { gap: 0.5rem; }
-    .pr-layer dl > div { grid-column: 1 / -1; padding: 0.7rem 0.85rem; }
-    .pr-layer dl > .is-open { grid-column: span 6; }
+    .pr-every { padding: 1.2rem 1.1rem; }
+    .pr-every__open { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-every__groups { grid-template-columns: minmax(0, 1fr); }
+    .pr-every__groups ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .pr-atlas ol { grid-template-columns: minmax(0, 1fr); }
 
@@ -2034,8 +2226,7 @@
 @media (max-width: 575.98px) {
     .pr-lib-line__logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .pr-launch,
-    .pr-library,
-    .pr-bills { padding: 1.3rem 1rem; }
+    .pr-library { padding: 1.3rem 1rem; }
     .pr-launch__go .fo-btn { flex: 1 1 100%; justify-content: center; }
     .pr-fold > summary { gap: 0.8rem; padding: 1rem; }
     .pr-fold__body { padding-inline: 1rem; }
@@ -2046,22 +2237,12 @@
     .pr-ways__logos img { width: 19px; height: 19px; }
     .pr-ways__logos .pr-aws { font-size: 21px; }
     .pr-ways__words b { font-size: 1.02rem; }
-    .pr-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pr-options { width: 100%; }
-    .pr-options > * { width: 100%; }
-    .pr-extra__size { width: 100%; padding-bottom: 0.3rem; }
-    .pr-region { gap: 0.6rem; }
-    .pr-region__go { margin-left: auto; padding-inline: 0.7rem; }
-    .pr-region__go i { display: none; }
+    .pr-free__has li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 0.8rem; }
+    .pr-free__has li > i { width: 36px; height: 36px; font-size: 0.95rem; }
+    .pr-every__logos { grid-template-columns: minmax(0, 1fr); }
+    .pr-region { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 0.4rem; }
     .pr-choose .pr-kinds button { flex: 1; padding-inline: 0.3rem; border-radius: 18px; font-size: 0.9rem; }
-    .pr-choose .pr-kinds i,
-    .pr-match i { display: none; }
-    // Four plans in one line
-    .pr-bills__app .pr-kinds { display: flex; }
-    .pr-bills__app .pr-kinds button { flex: 1 1 auto; padding-inline: 0.4rem; }
-    .pr-match .pr-kinds { width: 100%; border-radius: 22px; }
-    .pr-match .pr-kinds button { flex: 1 1 auto; padding-inline: 0.5rem; border-radius: 18px; }
-    .pr-match small { font-size: 0.78rem; }
+    .pr-choose .pr-kinds i { display: none; }
     .pr-custom ul { grid-template-columns: minmax(0, 1fr); }
     .pr-library__docs .fo-btn { flex: 1 1 auto; justify-content: center; }
     .pr-langs { gap: 0.4rem; }
@@ -2116,7 +2297,7 @@
         }
 
         > div + div { border-top: 1px solid var(--fo-border); }
-        dd { margin: 0; font-size: 1.5rem; }
+        dd { margin: 0; font-size: 1.5rem; text-align: right; }
     }
 
     .pr-install { padding: 0.9rem; }

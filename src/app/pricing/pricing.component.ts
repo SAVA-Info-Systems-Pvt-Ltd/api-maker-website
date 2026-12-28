@@ -9,8 +9,8 @@ import { TOPIC_LOGOS } from '../topic-pages/topic-logos';
 import {
     ACCOUNT_EXAMPLES, ACCOUNT_NAMES, ACCOUNT_PARTS, ADMIN_ACCOUNT, ATLAS, COMPARE_SELF,
     ENTERPRISE_LOGOS, ENTERPRISE_POINTS, ENTERPRISE_PRICE, MARKETPLACE_BENEFITS, MARKETPLACE_LIST, OPEN_SOURCE_LOGOS, OPEN_SOURCE_POINTS, PRICING_FAQS, PRICING_IS_PREVIEW, PLANS, PLAN_SERVERS, SERVICE_NAMES,
-    CUSTOM_POINTS, HELP_OF_ROW, S3_STORAGE, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, buyUrl, coresOf, gbText,
-    enterpriseMonthly, planPrice, planPriceIn, pricingFaqs, s3PriceOf, spaceOf, ssdPriceOf, storageHelpOf, usd,
+    CUSTOM_POINTS, FREE, IN_EVERY_PLAN, S3_STORAGE, SSD_OF, SSD_STORAGE, WAYS, VPS_KINDS, boardOf, buyUrl, copyPriceIn, coresOf, gbText,
+    enterpriseMonthly, firstPriceIn, planPrice, planPriceIn, pricingFaqs, s3PriceOf, spaceOf, ssdPriceOf, storageHelpOf, usd,
 } from './pricing.content';
 import type { CompareCell, Logo, StorageHelpId, VpsKind, WayId } from './pricing.content';
 import { FREE_PLAN, askFreePlan } from './free-plan';
@@ -21,8 +21,8 @@ import { LAUNCH_DATABASES, LAUNCH_PLACES, LAUNCH_POINTS } from './pricing-launch
 import { LIBRARY_LANGUAGES, LIBRARY_PARTS, LIBRARY_TITLE } from './pricing-library';
 import type { LibraryLanguage } from './pricing-library';
 import { PRICING_PATH } from './pricing-path';
-import { APPWRITE, EXAMPLE_APP, PRICES_READ, SUPABASE, csv, gb, rivalBills } from './pricing-dataset';
-import type { MatchBy } from './pricing-dataset';
+import { APPWRITE, APP_STOPS, FIRST_APP, PRICES_READ, SUPABASE, duelOf, gb, pairsOf } from './pricing-dataset';
+import type { App, Pair } from './pricing-dataset';
 
 // The same prices for search engines and AI assistants : schema.org offers
 const offer = (name: string, price: number, description: string, unit: string, unitCode = 'MON') => ({
@@ -43,8 +43,8 @@ const OFFERS = {
         offer('API Maker', 0, `Open source, ${OPEN_SOURCE.licenseName}. On your own servers, as many as you need.`, 'month'),
         offer(ENTERPRISE.name, ENTERPRISE_PRICE.month, 'On your own servers. The same price for each one.', 'server, month'),
         offer(`${ENTERPRISE.name}, a year`, ENTERPRISE_PRICE.year, 'On your own servers, paid for a year, on AWS Marketplace.', 'server, year', 'ANN'),
-        ...[...PLANS.balanced, ...PLANS.memory, ...PLANS.compute].map(plan => offer(`API Maker Cloud ${plan.name}`, plan.price,
-            `${plan.text} ${plan.facts[0].value}.`, plan.unit.replace('a month', 'month'))),
+        ...[FREE, ...PLANS.balanced, ...PLANS.memory, ...PLANS.compute].map(plan => offer(`API Maker Cloud ${plan.name}`, plan.price,
+            `${plan.text} ${plan.server}.`, plan.unit.replace('a month', 'month'))),
     ],
 };
 
@@ -68,7 +68,7 @@ export class PricingComponent {
     readonly way = signal<WayId>(WAYS[0].id);
     readonly wayAt = computed(() => WAYS.findIndex(one => one.id === this.way()));
     // Where the mark under it starts, and how wide it is, as parts of the row : the columns of .pr-ways__tabs
-    readonly wayMark = computed(() => ({ from: [0, 1, 2.7][this.wayAt()] / 3.7, part: [1, 1.7, 1][this.wayAt()] / 3.7 }));
+    readonly wayMark = computed(() => ({ from: [0, 1, 2][this.wayAt()] / 3.7, part: [1, 1, 1.7][this.wayAt()] / 3.7 }));
 
     readonly enterprise = ENTERPRISE;
     readonly license = OPEN_SOURCE.licenseName;
@@ -87,79 +87,80 @@ export class PricingComponent {
     readonly kind = signal<VpsKind>('balanced');
     // What the plan Free gives : the team sets it in the Cloud, so the page asks for the numbers of now
     private readonly free = signal(FREE_PLAN);
-    readonly board = computed(() => boardOf(this.kind(), this.region().zone, this.ssdGb(), this.s3Gb(), this.free()));
+    readonly board = computed(() => boardOf(this.kind(), this.ssdGb(), this.s3Gb(), this.free()));
     readonly plans = computed(() => this.board().cards);
-    readonly mostSpace = computed(() => Math.max(...this.plans().map(plan => plan.space.total)));
-    readonly kindText = computed(() => VPS_KINDS.find(one => one.id === this.kind())!.text);
+    // What Free gives is closed at first, as the options are
+    readonly freeOpen = signal(false);
     readonly regionCount = REGIONS.length;
     readonly picked = signal<Region>(REGIONS[0]);
     // High Compute is not in every city : the nearest one which has it stands in
-    readonly region = computed(() => this.kind() !== 'compute' || this.picked().compute ? this.picked() : nearest(this.picked(), one => one.compute));
-    // SSD storage, an option : for one server, in its city
+    private regionFor(kind: VpsKind): Region {
+        return kind !== 'compute' || this.picked().compute ? this.picked() : nearest(this.picked(), one => one.compute);
+    }
+    readonly region = computed(() => this.regionFor(this.kind()));
+    // SSD storage, an option : for one server, in its city. High Memory has some from the start (SSD_OF), until a visitor says something else for that kind
     readonly ssd = SSD_STORAGE;
-    readonly ssdOn = signal(false);
-    readonly ssdAt = signal(1);
-    readonly ssdGb = computed(() => this.ssdOn() ? SSD_STORAGE.sizes[this.ssdAt()] : 0);
+    private readonly ssdSaid = signal<Partial<Record<VpsKind, boolean>>>({});
+    readonly ssdOn = computed(() => this.ssdSaid()[this.kind()] ?? SSD_OF[this.kind()] > 0);
+    readonly ssdAt = signal(SSD_STORAGE.sizes.indexOf(100));
+    readonly ssdSize = computed(() => SSD_STORAGE.sizes[this.ssdAt()]);
+    readonly ssdGb = computed(() => this.ssdOn() ? this.ssdSize() : 0);
+    readonly ssdPriceOf = ssdPriceOf;
     readonly ssdPrice = computed(() => ssdPriceOf(this.ssdGb(), this.region().zone));
+    // The daily backup of the server, an option of every plan
+    readonly copyAges = ['1 day', '1 week', '2 weeks'];
+    readonly copyOn = signal(false);
     // S3 storage, an option : in the city of the servers, or in the one which stands in (s3CityOf)
     readonly s3 = S3_STORAGE;
     readonly s3On = signal(false);
     readonly s3At = signal(0);
-    readonly s3Gb = computed(() => this.s3On() ? S3_STORAGE.sizes[this.s3At()] : 0);
+    readonly s3Size = computed(() => S3_STORAGE.sizes[this.s3At()]);
+    readonly s3Gb = computed(() => this.s3On() ? this.s3Size() : 0);
+    readonly s3PriceOf = s3PriceOf;
     readonly s3City = computed(() => s3CityOf(this.region()));
     readonly s3Price = computed(() => s3PriceOf(this.s3Gb(), this.s3City().zone));
-    // The storage which is ticked, as a part of the server on every card
-    readonly added = computed(() => [
-        ...(this.ssdGb() ? [{ icon: 'fa-hard-drive', size: gbText(this.ssdGb()), name: 'SSD storage, for its data', price: this.ssdPrice() }] : []),
-        ...(this.s3Gb() ? [{ icon: 'fa-box-archive', size: gbText(this.s3Gb()), name: 'S3 storage, for files', price: this.s3Price() }] : []),
+    // The options in the line over their boxes, each with its tick
+    readonly optionsOpen = signal(false);
+    readonly ticks = computed(() => [
+        { id: 'ssd', isOn: this.ssdOn(), text: `${gbText(this.ssdSize())} SSD`, set: (isOn: boolean) => this.addSsd(isOn) },
+        { id: 's3', isOn: this.s3On(), text: `${gbText(this.s3Size())} S3`, set: (isOn: boolean) => this.s3On.set(isOn) },
+        { id: 'backup', isOn: this.copyOn(), text: 'Daily backup', set: (isOn: boolean) => this.addCopy(isOn) },
     ]);
-    // A small map around the city, on the button of the regions
+    // The map on the button of the regions, moved so that the city is in the middle of it (.pr-region__map)
+    readonly mapRatio = MAP_RATIO;
     readonly mapAt = computed(() => {
         const { x, y } = place(this.region());
-        const zoom = 7;
-        const tall = zoom / MAP_RATIO * 88 / 52; // the size of that map : .pr-region__map
-        return { size: `${zoom * 100}% auto`, x: `${(x * zoom - 50) / (zoom - 1)}%`, y: `${(y * tall - 50) / (tall - 1)}%` };
+        return `translate(${-x}%, ${-y}%)`;
     });
     readonly customPoints = CUSTOM_POINTS;
 
-    // The same app, here and at two others : on the server of one of the plans of the kind, next to their nearest size (pricing-dataset.ts)
-    readonly app = EXAMPLE_APP;
+    // The same server, here and at Supabase or Appwrite : only the plans which have a twin there (pricing-dataset.ts)
     readonly pricesRead = PRICES_READ;
     readonly sources = [...SUPABASE.sources, ...APPWRITE.sources];
-    readonly billPlans = computed(() => this.fitting().filter(plan => plan.kind === this.kind()));
-    // The plan a visitor chose there. At first it is the one most people take
-    readonly billPicked = signal('');
-    readonly billPlan = computed(() => this.billPlans().find(plan => plan.id === this.billPicked()) ?? this.billPlans().find(plan => plan.featured) ?? this.billPlans()[0]);
-    readonly projects = signal(1);
-    readonly downloads = signal(1);
-    readonly mostOf = { projects: 20, downloads: 5 };
-    // One buys High Compute for its cores, the two others for their memory. A visitor can turn it
-    readonly matches: { id: MatchBy; name: string; icon: string; text: string }[] = [
-        { id: 'memory', name: 'Same memory', icon: 'fa-memory', text: 'for data and many services' },
-        { id: 'vcpu', name: 'Same vCPU', icon: 'fa-microchip', text: 'for heavy code' },
+    readonly pairs = pairsOf(VPS_KINDS.flatMap(({ id }) => PLANS[id]).map(({ id, name }) => ({ id, name, ours: PLAN_SERVERS[id] })));
+    readonly rivals = [SUPABASE, APPWRITE].map(from => ({ name: from.name, pairs: this.pairs.filter(pair => pair.from === from) })).filter(one => one.pairs.length);
+    // The one a visitor chose. At first the plan most people take, or the first one of the kind which is open
+    private readonly pairPicked = signal<Pair | null>(null);
+    readonly pair = computed(() => this.pairPicked() ?? this.pairs.find(one => one.kind === this.kind() && one.kind !== 'balanced') ?? this.pairs.find(one => one.plan === 'pro') ?? this.pairs[0]);
+    readonly app = signal<App>(FIRST_APP);
+    readonly appParts: { id: keyof App; icon: string; name: string }[] = [
+        { id: 'projects', icon: 'fa-cubes', name: 'Projects' },
+        { id: 'database', icon: 'fa-database', name: 'Database' },
+        { id: 'files', icon: 'fa-image', name: 'Files' },
+        { id: 'downloads', icon: 'fa-download', name: 'Downloads' },
     ];
-    readonly matchPicked = signal<MatchBy | null>(null);
-    readonly match = computed<MatchBy>(() => this.matchPicked() ?? (this.kind() === 'compute' ? 'vcpu' : 'memory'));
-    // The files of the app are in S3 storage, so its price is in our bill, ticked or not
-    readonly oursS3 = computed(() => s3PriceOf(EXAMPLE_APP.files, this.s3City().zone));
-    // Its downloads are those files, so all of them are priced
-    readonly oursDownloads = computed(() => this.downloads() * S3_STORAGE.downloadPrices[this.s3City().zone]);
-    // The plans with a server of its own, each with its bill and the two others. Where the disk has no room for the database of the app, it has SSD storage
-    private readonly fitting = computed(() => VPS_KINDS.flatMap(({ id: kind }) => PLANS[kind])
-        .filter(plan => PLAN_SERVERS[plan.id])
-        .map(({ id, name, featured }) => {
-            const has = PLAN_SERVERS[id];
-            const ssd = spaceOf(id)!.disk < EXAMPLE_APP.database ? EXAMPLE_APP.database : 0;
-            const oursSsd = ssdPriceOf(ssd, this.region().zone);
-            const server = this.planPriceHere(id);
-            return { id, name, featured, ...has, disk: has.disk + ssd, ssd, oursSsd, cores: coresOf(has.kind), server, total: server + oursSsd + this.oursS3() + this.oursDownloads() };
-        }));
-    readonly compared = computed(() => this.fitting().map(plan => ({
-        plan,
-        bills: rivalBills(plan, this.match(), this.projects(), this.downloads()).map(bill => ({ ...bill, less: bill.total - plan.total })),
-    })));
-    readonly bills = computed(() => this.compared().find(row => row.plan.id === this.billPlan().id)!.bills);
-    readonly mostBill = computed(() => Math.max(this.billPlan().total, ...this.bills().map(bill => bill.total)));
+    readonly stops = APP_STOPS;
+    readonly duel = computed(() => this.duelWith(this.app()));
+    readonly duelCity = computed(() => this.regionFor(this.pair().kind).name);
+    // Who asks less, and from how many projects on that turns
+    readonly verdict = computed(() => {
+        const less = Math.round((this.duel().theirs - this.duel().ours) * 100) / 100;
+        const projects = this.stops.projects.find(count => {
+            const { ours, theirs } = this.duelWith({ ...this.app(), projects: count });
+            return count > this.app().projects && theirs > ours;
+        });
+        return { less, turnsAt: less > 0 ? 0 : projects ?? 0 };
+    });
     readonly gb = gb;
 
     readonly openLogos = OPEN_SOURCE_LOGOS;
@@ -175,6 +176,7 @@ export class PricingComponent {
     readonly language = signal<LibraryLanguage>(LIBRARY_LANGUAGES[0]);
     readonly copied = signal(false);
     readonly compareSelf = COMPARE_SELF;
+    readonly inEveryPlan = IN_EVERY_PLAN;
     readonly benefits = MARKETPLACE_BENEFITS;
     readonly accounts = ACCOUNT_EXAMPLES;
     readonly accountParts = ACCOUNT_PARTS;
@@ -183,7 +185,6 @@ export class PricingComponent {
     readonly helpAt = signal({ left: 0, top: 0, tip: 0, above: false });
     readonly helpOn = signal<StorageHelpId>('ssd');
     readonly storageHelp = computed(() => storageHelpOf(this.helpOn(), this.region().zone));
-    readonly helpOfRow = HELP_OF_ROW;
     readonly faqs = computed(() => pricingFaqs(this.free()));
     readonly usd = usd;
     readonly amount = gbText;
@@ -241,10 +242,6 @@ export class PricingComponent {
         });
     }
 
-    isNo(cell: CompareCell): boolean {
-        return cell === false || cell === 'No';
-    }
-
     // The words of a cell which has more than a yes or a no
     asLogos(cell: CompareCell): { logos: Logo[]; text: string } | null {
         return typeof cell === 'object' ? cell : null;
@@ -270,27 +267,53 @@ export class PricingComponent {
 
     // The lowest price of a kind, for its tab
     firstPrice(kind: (typeof VPS_KINDS)[number]): number {
-        return planPriceIn(kind.first, this.region().zone);
+        return firstPriceIn(kind.first, this.region().zone);
     }
 
-    // The table of the comparison, as it is on the page, for a spreadsheet
-    saveCsv(): void {
-        const rows = this.compared().flatMap(({ plan, bills }) => [
-            { name: `API Maker Cloud ${plan.name}`, server: plan.name, vcpu: plan.vcpu as number | null, cores: plan.cores as string, memory: plan.memory, disk: plan.disk, price: plan.server, total: plan.total, note: plan.ssd ? `With ${plan.ssd} GB of SSD storage for the database` : '', url: SITE_URL },
-            ...bills.map(bill => ({
-                name: bill.name, server: bill.server, vcpu: bill.size.vcpu, cores: bill.cores, memory: bill.size.memory, disk: Math.max(bill.size.disk, EXAMPLE_APP.database),
-                price: bill.size.price, total: bill.total, note: bill.onRequest ? 'Without the price of the plan, which is on request' : '', url: bill.sources.map(one => one.url).join(' '),
-            })),
-        ].map(row => ({
-            'Next to': plan.name, 'Provider': row.name, 'Server': row.server, 'vCPU': row.vcpu ?? 'not public', 'Cores': row.cores, 'Memory (GB)': row.memory, 'Disk (GB)': row.disk,
-            'Server, $ a month': row.price, 'Bill, $ a month': row.total, 'Projects': this.projects(), 'Database (GB)': EXAMPLE_APP.database, 'Files (GB)': EXAMPLE_APP.files,
-            'Downloads (TB)': this.downloads(), 'Region of API Maker': this.region().name, 'Matched by': this.match() === 'memory' ? 'memory' : 'vCPU', 'Read on': PRICES_READ, 'Note': row.note, 'Source': row.url,
-        })));
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(new Blob(['\ufeff', csv(rows)], { type: 'text/csv;charset=utf-8' }));
-        link.download = 'api-maker-supabase-appwrite-prices.csv';
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    copyPrice(id: string): number {
+        return copyPriceIn(id, this.region().zone);
+    }
+
+    addSsd(isOn: boolean): void {
+        this.ssdSaid.update(said => ({ ...said, [this.kind()]: isOn }));
+    }
+
+    addCopy(isOn: boolean): void {
+        this.copyOn.set(isOn);
+    }
+
+    // What a visitor has on top of a server, each with its price, and how to take it away again
+    addedTo(id: string): { icon: string; size: string; name: string; short: string; price: number; remove: () => void }[] {
+        return [
+            ...(this.ssdGb() ? [{ icon: 'fa-hard-drive', size: gbText(this.ssdGb()), name: 'SSD storage, for its data', short: 'SSD', price: this.ssdPrice(), remove: () => this.addSsd(false) }] : []),
+            ...(this.copyOn() ? [{ icon: 'fa-clock-rotate-left', size: 'Daily backup', name: 'Of the server, without the added SSD', short: 'daily backup', price: this.copyPrice(id), remove: () => this.addCopy(false) }] : []),
+            ...(this.s3Gb() ? [{ icon: 'fa-box-archive', size: gbText(this.s3Gb()), name: 'S3 storage, for files', short: 'S3', price: this.s3Price(), remove: () => this.s3On.set(false) }] : []),
+        ];
+    }
+
+    fullPrice(id: string): number {
+        return this.addedTo(id).reduce((sum, one) => sum + one.price, this.planPriceHere(id));
+    }
+
+    // "$89 server + $15 SSD"
+    sumOf(id: string): string {
+        return [`${usd(this.planPriceHere(id))} server`, ...this.addedTo(id).map(one => `${usd(one.price)} ${one.short}`)].join(' + ');
+    }
+
+    // The two bills of an app, on the servers of the pair which is open
+    private duelWith(app: App): ReturnType<typeof duelOf> {
+        const pair = this.pair();
+        const region = this.regionFor(pair.kind);
+        const free = spaceOf(pair.plan)!.disk;
+        return duelOf(pair, app, { free, price: planPriceIn(pair.plan, region.zone), zone: region.zone, s3: s3CityOf(region).zone });
+    }
+
+    pickPair(pair: Pair): void {
+        this.pairPicked.set(pair);
+    }
+
+    setApp(part: keyof App, at: number): void {
+        this.app.update(app => ({ ...app, [part]: APP_STOPS[part][at] }));
     }
 
     // What a GB of memory costs on a high memory plan

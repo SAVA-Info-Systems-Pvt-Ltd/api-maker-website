@@ -7,8 +7,6 @@
 export interface FreePlan {
     storageMB: number;          // websites and files together
     databaseMB: number;
-    sandboxes: number;
-    sandboxDiskMB: number;
     apiCalls: number;           // a month
     emails: number;             // a month. 0 : none
     domains: number;            // of your own. 0 : none
@@ -18,7 +16,7 @@ export interface FreePlan {
 }
 
 export const FREE_PLAN: FreePlan = {
-    storageMB: 2048, databaseMB: 500, sandboxes: 1, sandboxDiskMB: 500, apiCalls: 100_000, emails: 100, domains: 3, pauseAfterDays: 7, deleteAfterDays: 90,
+    storageMB: 2048, databaseMB: 500, apiCalls: 100_000, emails: 100, domains: 3, pauseAfterDays: 7, deleteAfterDays: 90,
 };
 
 // 2 GB, 500 MB : the number and its unit
