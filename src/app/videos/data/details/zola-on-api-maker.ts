@@ -21,7 +21,7 @@ const DETAILS: VideoDetails = {
             title: "One command"
         },
         {
-            t: 53,
+            t: 54,
             title: "More than a replacement"
         },
         {
@@ -62,14 +62,14 @@ const DETAILS: VideoDetails = {
             text: "This is Zola, an open source AI chat. You ask, and the answer comes word by word. Supabase keeps every chat. Now watch: API Maker takes its place. And the chat simply goes on. That is a drop-in replacement. Guests, pictures, projects, chats you share: API Maker answers the same calls as Supabase."
         },
         {
-            t: 24,
+            t: 25,
             title: "One command",
-            text: "The move is one command. Tables, security rules, buckets: all of it. In less than twenty seconds, API Maker was running. And the code? Nine import lines change, only the name of the library. Or keep the Supabase library, and change no code at all. Does it still work? We ran Zola's own functions, on both. We opened its pages, and did what people do with it."
+            text: "The move is one command. Tables, security rules, buckets: all of it. In less than twenty seconds, API Maker was running. And the code? Nine import lines change, only the name of the library. Or keep the Supabase library, and change no code at all. Does it still work? We ran Zola's own functions, on both. We opened its pages, and did what people do with it. Nothing failed."
         },
         {
-            t: 52,
+            t: 54,
             title: "More than a replacement",
-            text: "Nothing failed. And you get more. APIs for MySQL, MariaDB and MongoDB. Cached answers. Your own APIs, in TypeScript. And one program to run."
+            text: "And you get more. APIs for MySQL, MariaDB and MongoDB. Cached answers. Your own APIs, in TypeScript. And one program to run."
         },
         {
             t: 65,
