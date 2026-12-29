@@ -36,6 +36,71 @@ Open source apps built on Supabase, running on API Maker with their own code : a
 4. The same tests. The recorded answers, then the app's own tests and its pages in a browser, on API Maker.
 5. Equal machines. Supabase and API Maker, each alone on a small virtual machine of the same size, with the same data and the same calls.
 
+## Your app next
+
+What we did with these projects works with yours. This is a small one, Team Tasks, from the first command to the running app.
+
+1. Look first. In the folder of your app, the one which holds supabase/. The plan says each step, the ports and what stands in the way. Nothing changes yet.
+
+It answers in under a second:
+
+```bash
+npm install @sava-info-systems/api-maker-client
+npx api-maker supabase import --plan --db=fresh
+
+Moving the Supabase project team-notes to API Maker
+  1. Checking the project
+  2. Keeping a restore point of the code
+  5. Writing api_maker/ from supabase/
+  6. Making API Maker's database (am-db-team-notes) : migrations and seed
+  …
+Nothing keeps it from starting : run it without --plan.
+```
+
+2. Move it. One command writes the folder api_maker/ beside supabase/, makes a database of its own, runs your migrations and starts the engine. Our app took 11 seconds. supabase/ stays as it is.
+
+The same command, without --plan:
+
+```bash
+npx api-maker supabase import --db=fresh --branch --start
+
+100 % compatible (41 of 41 work as on Supabase) ; 17 file(s) written
+Applied migration 20261201090000
+Seeded the database from supabase/seed.sql (3 statements).
+Done : team-notes is an API Maker project (100 % compatible).
+```
+
+--db=copy, the default, takes the database of your local Supabase with its rows and users. --db=fresh makes a new one from your migrations and your seed.
+
+3. See what became of each thing (Development → Supabase → Import report). Every table, policy, function and trigger of your migrations has a line. What needs a look would stand first.
+
+   - How much of the project works as before.
+   - What to set before people use the app on the Internet.
+   - What each statement became.
+
+4. Start your app, as every day. The engine answers on the port and with the keys your .env already has. So the app finds its backend where it was : sign-in, tables, files and live updates.
+
+Nothing to change here:
+
+```ts
+import { createClient } from '@supabase/supabase-js'
+
+export const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!)
+```
+
+Import it from @sava-info-systems/api-maker-client instead, and the client also starts the engine when it does not run.
+
+5. Not for you ? Go back. The code returns to the commit it had, and api_maker/ is put away. It took us a second and a half. The database of Supabase was only read, so there is nothing to repair.
+
+One command:
+
+```bash
+npx api-maker supabase restore
+
+Done : team-notes is as it was at 2026-12-29T01:24:40+05:30.
+Start Supabase : npx supabase start
+```
+
 ## Read next
 
 - [Supabase alternative](https://apimaker.dev/supabase-alternative): What API Maker answers of Supabase, part by part.

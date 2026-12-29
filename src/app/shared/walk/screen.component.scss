@@ -1,0 +1,144 @@
+// A screen of API Maker with numbered marks. The colors are those of the page around it (--fx-*).
+:host { display: block; }
+
+.sc {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--fx-border);
+    border-radius: 14px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+}
+
+.sc__frame {
+    position: relative;
+    display: block;
+    background: #0b1220;
+
+    &:focus-visible {
+        outline: 2px solid var(--fx-ring);
+        outline-offset: -2px;
+    }
+}
+
+.sc__img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sc__mark {
+    position: absolute;
+    border: 2px solid #22c55e;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(2, 6, 23, 0.55), 0 0 0 5px rgba(34, 197, 94, 0.16);
+    pointer-events: none;
+}
+
+.sc__num {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #15803d;
+    box-shadow: 0 0 0 2px #ffffff;
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: var(--fw-bold);
+    line-height: 1;
+}
+
+// Where the picture ends on the right : on the left of its box
+.sc__num--left {
+    right: auto;
+    left: -12px;
+}
+
+// Beside a mark of one line
+.sc__num--beside {
+    top: calc(50% - 11px);
+    right: -27px;
+
+    &.sc__num--left { right: auto; left: -27px; }
+    &.sc__num--in { right: 7px; }
+}
+
+// At the top of the picture : not cut off by its edge
+.sc__num--low { top: 2px; }
+
+.sc__num--key {
+    position: static;
+    flex: none;
+    box-shadow: none;
+}
+
+.sc__words {
+    padding: 0.85rem 1.05rem 0.95rem;
+    border-top: 1px solid var(--fx-border);
+}
+
+.sc__keys {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        color: var(--fx-text-2);
+        font-size: 0.92rem;
+        line-height: 1.5;
+    }
+}
+
+.sc__caption {
+    margin: 0;
+    color: var(--fx-text-3);
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.sc__keys + .sc__caption { margin-top: 0.6rem; }
+
+.sc__play {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(2, 6, 23, 0.78);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+
+    i { font-size: 0.66rem; }
+
+    &:hover { background: rgba(2, 6, 23, 0.95); }
+
+    &:focus-visible {
+        outline: 2px solid #22c55e;
+        outline-offset: 2px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sc__mark { border-width: 1.5px; border-radius: 5px; }
+    .sc__mark .sc__num { top: -9px; right: -9px; width: 17px; height: 17px; font-size: 0.62rem; }
+    .sc__mark .sc__num--left { right: auto; left: -9px; }
+    .sc__mark .sc__num--low { top: 1px; }
+    .sc__mark .sc__num--beside { top: calc(50% - 8.5px); right: -20px; }
+    .sc__mark .sc__num--beside.sc__num--left { right: auto; left: -20px; }
+}

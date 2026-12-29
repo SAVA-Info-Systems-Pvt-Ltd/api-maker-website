@@ -168,7 +168,7 @@
             @if (section.table; as table) {
                 <div class="tp-table__frame" [class.tp-table__frame--narrow]="table.columns.length < 2">
                     <!-- data-scrollwrap : the app must not move this table into a scroll box of its own -->
-                    <table class="tp-table" data-scrollwrap="1">
+                    <table class="tp-table" [class.tp-table--said]="table.said" [class.tp-table--wide]="table.wide" data-scrollwrap="1">
                         <thead>
                             <tr>
                                 <th scope="col">{{ table.rowTitle }}</th>
@@ -191,7 +191,12 @@
                                                     }
                                                 </span>
                                             }
-                                            {{ cell.value }}
+                                            @if (table.code[$index]) {
+                                                <!-- One line of the template : whitespace inside is kept -->
+                                                <code class="tp-table__code">{{ cell.value }}</code>
+                                            } @else {
+                                                {{ cell.value }}
+                                            }
                                         </td>
                                     }
                                 </tr>
@@ -657,6 +662,23 @@
                 </ol>
             }
 
+            <!-- Steps with real screens, requests and their answers ; the whole way in one moving picture first -->
+            @if (section.walk; as walk) {
+                @if (walk.film; as film) {
+                    <div class="tp-film">
+                        <app-screen [screen]="film" sizes="(max-width: 1100px) 92vw, 1000px"></app-screen>
+                    </div>
+                }
+                <app-walk [steps]="walk.steps"></app-walk>
+            }
+
+            @if (section.kind === 'size') {
+                <app-server-size></app-server-size>
+            }
+            @if (section.kind === 'bill') {
+                <app-supabase-bill></app-supabase-bill>
+            }
+
             @if (section.cards) {
                 <div class="fx-cards">
                     @for (card of section.cards; track card.title) {
@@ -668,6 +690,8 @@
                                         <span class="tp-card__vs-word">vs</span>
                                         <span class="tp-mark tp-mark--big">{{ card.mark }}</span>
                                     </span>
+                                } @else if (card.logo) {
+                                    <span class="fx-card__icon tp-card__logo" aria-hidden="true"><img [src]="logos[card.logo].src" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
                                 } @else {
                                     <span class="fx-card__icon" aria-hidden="true"><i class="{{ ic(card.icon) }}"></i></span>
                                 }
@@ -731,6 +755,10 @@
 
             @if (section.note) {
                 <p class="tp-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>{{ section.note }}</span></p>
+            }
+
+            @if (section.more; as more) {
+                <p class="tp-go"><a class="tp-go__link" [routerLink]="more.path" (click)="scrollToTop()">{{ more.label }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
             }
         </div>
     </section>

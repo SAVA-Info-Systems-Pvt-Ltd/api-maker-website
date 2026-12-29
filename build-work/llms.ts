@@ -32,10 +32,10 @@ interface Category {
     text: string;
 }
 
-const LANG: Record<string, string> = { ts: 'ts', json: 'json', http: 'http', bash: 'bash', text: 'text' };
+const LANG: Record<string, string> = { ts: 'ts', json: 'json', http: 'http', bash: 'bash', sql: 'sql', toml: 'toml', text: 'text' };
 // The language of a code block is the one of its file : a page colors Python or Go as it colors TypeScript ('ts')
 const LANG_OF_FILE: Record<string, string> = {
-    py: 'python', php: 'php', cs: 'csharp', go: 'go', rs: 'rust', java: 'java', kt: 'kotlin',
+    py: 'python', php: 'php', cs: 'csharp', go: 'go', rs: 'rust', java: 'java', kt: 'kotlin', sql: 'sql', toml: 'toml',
 };
 const fenceLang = (snippet: { file: string; lang?: string }, codeLangOf: (file: string) => string): string =>
     LANG_OF_FILE[snippet.file.split('.').pop() ?? ''] ?? LANG[snippet.lang ?? codeLangOf(snippet.file)] ?? 'text';
@@ -313,6 +313,26 @@ function featureText(feature: Feature, info: any, codeLangOf: (file: string) => 
         steps.forEach((step, i) => lines.push(`${i + 1}. ${step.title} ${step.text}`));
         lines.push('');
     }
+    if (info.walk) {
+        lines.push(`### ${info.walk.title} ${info.walk.accent}`, '');
+        if (info.walk.intro) lines.push(info.walk.intro, '');
+        lines.push(...walkText(info.walk.steps, codeLangOf));
+    }
+    if (info.gallery) {
+        lines.push(`### ${info.gallery.title} ${info.gallery.accent}`, '');
+        if (info.gallery.intro) lines.push(info.gallery.intro, '');
+        for (const shot of info.gallery.shots) lines.push(`- ${shot.title}: ${shot.text}`);
+        lines.push('');
+    }
+    for (const table of info.tables ?? []) {
+        const cell = (value: string) => value.replace(/\|/g, '\\|').replace(/\n/g, ' ');
+        lines.push(`### ${table.title} ${table.accent}`, '');
+        if (table.intro) lines.push(table.intro, '');
+        lines.push(`| ${[table.rowTitle, ...table.columns].join(' | ')} |`, `|${'---|'.repeat(table.columns.length + 1)}`);
+        for (const row of table.rows) lines.push(`| ${[row.label, ...row.values].map(cell).join(' | ')} |`);
+        lines.push('');
+        if (table.note) lines.push(table.note, '');
+    }
     lines.push('### What you get', '');
     for (const point of info.points) lines.push(`- ${point.title}: ${point.text}`);
     lines.push('');
@@ -508,6 +528,24 @@ function raceText(section: any): string[] {
     return lines;
 }
 
+// The steps of a walk through (src/app/shared/walk) : where in the panel, what to do, what the picture shows, and each request with its answer
+function walkText(steps: any[], codeLangOf: (file: string) => string): string[] {
+    const lines: string[] = [];
+    steps.forEach((step, i) => {
+        const where = step.where?.length ? ` (${step.where.join(' → ')})` : '';
+        lines.push(`${i + 1}. ${step.title}${where}. ${step.text}`, '');
+        for (const mark of step.screen?.marks ?? []) lines.push(`   - ${mark.text}`);
+        if (step.screen?.marks?.length) lines.push('');
+        if (step.tip) lines.push(step.tip, '');
+        for (const code of step.code ?? []) {
+            lines.push(`${code.title}:`, '', fence(code.code, fenceLang(code, codeLangOf)), '');
+            if (code.note) lines.push(code.note, '');
+        }
+        if (step.link) lines.push(`${step.link.label}: ${step.link.path ? SITE + step.link.path : step.link.url}`, '');
+    });
+    return lines;
+}
+
 // The sections of a comparison, a database page or a guide, each under a heading of `level`
 function sectionsText(page: any, codeLangOf: (file: string) => string, level: string): string[] {
     const lines: string[] = [];
@@ -570,6 +608,19 @@ function sectionsText(page: any, codeLangOf: (file: string) => string, level: st
             for (const side of section.sides) lines.push(`${side.name}:`, '', ...side.items.map((item: string) => `- ${item}`), '');
         } else if (section.kind === 'steps') {
             section.steps.forEach((step: any, i: number) => lines.push(`${i + 1}. ${step.title}. ${step.text}`));
+        } else if (section.kind === 'walk') {
+            lines.push(...walkText(section.steps, codeLangOf));
+        } else if (section.kind === 'size') {
+            // The calculator is for a person at the page : its rule in words
+            lines.push('A calculator on the page. Its rule: requests a day, divided by 86,400, times 10, are the requests of the busiest second. Take the cheapest server which is '
+                + 'at most 50 % busy then, by the speeds measured below, and whose memory, less 0.7 GB for the system, Redis and API Maker, holds the data read every day.');
+        } else if (section.kind === 'bill') {
+            // The calculator is for a person at the page : one month of it, item by item
+            const { START_USAGE, billOf, count, gigabytes, money, totalOf } = require(path.join(APP, 'topic-pages', 'supabase-bill', 'supabase-bill'));
+            const bill = billOf(START_USAGE);
+            lines.push(`A calculator on the page. An example, one project on the Pro plan of Supabase with ${count(START_USAGE.users)} monthly users, ${gigabytes(START_USAGE.egress)} of egress, `
+                + `${gigabytes(START_USAGE.files)} of files, a disk of ${gigabytes(START_USAGE.disk)}, ${START_USAGE.messages} million Realtime messages and a domain of its own: ${money(totalOf(bill))} a month.`, '',
+                ...bill.map((line: any) => `- ${line.label} (${line.text}): ${line.price ? money(line.price) : 'included'}`));
         } else if (section.kind === 'cards') {
             for (const card of section.cards) {
                 const leads = card.leads?.length ? ` (API Maker: ${card.leads.join(', ')})` : '';
@@ -585,6 +636,7 @@ function sectionsText(page: any, codeLangOf: (file: string) => string, level: st
             }
         }
         if (section.note) lines.push('', section.note);
+        if (section.more) lines.push('', `${section.more.label}: ${SITE}${section.more.path}`);
         lines.push('');
     }
     return lines;

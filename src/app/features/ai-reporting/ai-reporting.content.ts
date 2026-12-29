@@ -2,6 +2,7 @@ import { AI_REPORTING } from '../feature-diagram/scenes/ai-reporting.scene';
 import { FeatureInfo } from '../feature-page/feature-page.types';
 import { V_ANALYTICS_AND_MONITORING } from '../../videos/data/videos/analytics-and-monitoring';
 import { V_HEALTH_CHECK_AI_REPORTING } from '../../videos/data/videos/health-check-ai-reporting';
+import { screen } from '../../shared/walk/screens';
 
 export const AI_REPORTING_PAGE: FeatureInfo = {
     slug: 'ai-reporting',
@@ -21,6 +22,40 @@ export const AI_REPORTING_PAGE: FeatureInfo = {
         { icon: 'fa-coins', label: 'Cost', value: 'Tokens and cost estimated before a run, logged after it' },
     ],
     scene: AI_REPORTING,
+    walk: {
+        title: 'Your first report,',
+        accent: 'step by step',
+        intro: 'We made the payment API of our test shop fail on purpose, now and then, and asked for a report. Every number on these screens is from that run.',
+        steps: [
+            {
+                title: 'Say when you want to hear from it',
+                where: ['Maintenance', 'Health Check AI Reporting'],
+                text: 'Four cards start the four usual reports: every morning, only when something is wrong, only when it is critical, or when a package gets vulnerable. Pick one. Each setting can be changed.',
+                screen: screen('ai-report-start', 'The start page of Health Check AI Reporting with four cards: a daily summary, when something is wrong, critical problems, vulnerable packages', {}),
+            },
+            {
+                title: 'Say what a problem is',
+                text: 'The tab Checks has the limits. More than 2 % failed calls is a warning, more than 10 % is critical. An API which fails more than one call in ten is named. Change a number, or turn a check off.',
+                screen: screen('ai-report-checks', 'The checks of a report with their limits: failed calls, slow calls, server errors, traffic which fell, memory and disk', {}),
+                tip: 'Start with the limits as they are. If a report comes too often, raise the limit it names. Do not turn the report off.',
+            },
+            {
+                title: 'Look at it before it runs',
+                text: 'Preview runs the report now and sends nothing. In our shop it said "Pay fails 12.18 % of its calls": 19 of 156. It took 134 milliseconds, and no AI model was asked.',
+                screen: screen('ai-report-preview', 'The preview of a report: Needs a look, 4 problems, 935 calls, an error rate of 2.03 % and the API Pay which fails 12.18 % of its calls', {
+                    verdict: 'The answer first: fine, needs a look, or critical.',
+                    numbers: 'The calls of the time you chose, beside the time before.',
+                    problems: 'The API which fails, by name, with its numbers.',
+                }),
+            },
+            {
+                title: 'Let AI explain it',
+                where: ['Maintenance', 'AI Integration'],
+                text: 'With the key of a provider, the model reads the same numbers and checks, and writes what they mean and what to do first. Tell it what it can not know, such as which team owns an API. The dialog says what a run costs before you save.',
+                tip: 'No key? The report works without AI: you get the verdict, the numbers and the problems.',
+            },
+        ],
+    },
     points: [
         {
             icon: 'fa-key',
@@ -117,6 +152,17 @@ export const AI_REPORTING_PAGE: FeatureInfo = {
         label: 'API Maker for Supabase apps',
     },
     faqs: [
+        {
+            q: 'What is an AI report?',
+            a: 'A report which a program writes from your data, with the help of a language model. The numbers come from your '
+                + 'own systems, and the model turns them into sentences: what is wrong, since when, and what to do first. In API Maker '
+                + 'the checks are plain rules, so whether there is a problem is never decided by the model.',
+        },
+        {
+            q: 'Can I trust the numbers of an AI report?',
+            a: 'Here the numbers are not written by AI. Analytics counts every call, rules compare the counts with your limits, '
+                + 'and the mail shows both. The words of the model stand beside them, so you can check each sentence.',
+        },
         {
             q: 'Which AI providers work?',
             a: 'OpenAI, Anthropic Claude, Google Gemini, xAI Grok, Mistral AI and DeepSeek, with your own keys. A gateway or a proxy '

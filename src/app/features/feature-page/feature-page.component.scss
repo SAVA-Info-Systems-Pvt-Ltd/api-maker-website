@@ -559,6 +559,48 @@ section.fx-section:nth-of-type(odd) { background: var(--fx-section-alt); }
 }
 
 // ── What you get ──────────────────────────────────────────────
+// The moving picture of a whole walk through, above its steps
+.fx-film {
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+}
+
+// ── Pictures side by side, tables ─────────────────────────────
+.fx-shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.2rem 1.8rem;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.fx-shot__title {
+    margin: 1rem 0 0.3rem;
+    color: var(--fx-text);
+    font-size: 1.13rem;
+    font-weight: var(--fw-title);
+}
+
+.fx-shot__text {
+    margin: 0;
+    color: var(--fx-text-2);
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.fx-facts-table__note {
+    max-width: 860px;
+    margin: 1.1rem auto 0;
+    color: var(--fx-text-3);
+    font-size: 0.89rem;
+    line-height: 1.65;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .fx-shots { grid-template-columns: minmax(0, 1fr); }
+}
+
 .fx-cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

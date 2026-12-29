@@ -1,4 +1,5 @@
 import type { FeatureCodeLang } from '../features/feature-page/feature-code';
+import type { Screen, WalkStep } from '../shared/walk/walk.types';
 import type { VideoChapter, VideoEntry } from '../videos/videos.types';
 
 /*
@@ -86,6 +87,7 @@ export interface TopicCard {
     text: string;
     path?: string;          // the card opens this page of the site
     url?: string;           // or this page of another site, in a new tab
+    logo?: TopicLogo;       // in place of the icon : a database or a language
     mark?: string;          // a letter in a circle in place of the icon : the first letter of another product
     leads?: string[];       // what API Maker gives more of, on small badges
 }
@@ -210,13 +212,18 @@ interface SectionHead {
     id?: string;            // the anchor of the section : /compare/supabase#benchmark
     nav?: { label: string; icon: string };  // a link of "On this page", above the sections
     note?: string;          // under the section : how to read it
+    more?: { label: string; path: string };     // a link under the section, to the page which says more
 }
 
 export type TopicSection =
-    | SectionHead & { kind: 'table'; rowTitle: string; columns: string[]; rows: TopicRow[] }  // rowTitle : head of the first column
+    // rowTitle : head of the first column ; code : the columns (0 : the first after the labels) which hold code ;
+    // said : the first column holds the words of a server, so it is wide ; wide : it holds a sentence of ours
+    | SectionHead & { kind: 'table'; rowTitle: string; columns: string[]; rows: TopicRow[]; code?: number[]; said?: boolean; wide?: boolean }
     | SectionHead & { kind: 'board'; tiles: TopicTile[] }
     | SectionHead & { kind: 'choose'; sides: TopicSide[] }
     | SectionHead & { kind: 'steps'; steps: TopicStep[] }
+    // Steps with a real screen, a moving picture or a request and its answer each ; `film` : the whole way in one moving picture, above them
+    | SectionHead & { kind: 'walk'; steps: WalkStep[]; film?: Screen }
     | SectionHead & { kind: 'cards'; cards: TopicCard[] }
     | SectionHead & { kind: 'code'; snippets: TopicSnippet[] }
     | SectionHead & { kind: 'list'; items: string[] }
@@ -228,6 +235,8 @@ export type TopicSection =
     | SectionHead & { kind: 'paths'; paths: TopicPath[] }
     | SectionHead & { kind: 'blocks'; unit: number; sides: TopicBlockSide[] }  // unit : MB a square
     | SectionHead & { kind: 'shots'; shots: TopicShot[] }
+    | SectionHead & { kind: 'size' }        // the calculator of server-size/ : which server carries a load
+    | SectionHead & { kind: 'bill' }        // the calculator of supabase-bill/ : a month on Supabase Pro, item by item
     | SectionHead & { kind: 'specs'; specs: TopicSpec[]; steps?: TopicStep[] };
 
 // The videos right under the hero. One : a large player, its chapters beside it. More : a card each, with a link to its page.

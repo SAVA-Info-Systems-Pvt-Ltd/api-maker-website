@@ -4,6 +4,10 @@ import { BENCH_SERVERS } from '../shared/benchmark-data';
 import { ENTERPRISE, MARKETPLACE_WORDS, OPEN_SOURCE, PACKAGES } from '../shared/editions';
 import { ZOLA } from '../shared/zola-data';
 import { SUPABASE_BENCH, SUPABASE_NUMBERS as NUM } from './supabase-benchmark.content';
+import {
+    CADDY, CADDYFILE, HTTP_CLIENTS, REALTIME_CHOICES, REALTIME_MEASURED, REST_ERRORS, LOVABLE_NAMES, authWalk, checkWalk, cronWalk, functionsWalk, graphqlWalk, localWalk, lovableWalk, mailWalk, migrateWalk, pillarWalk, policiesWalk,
+    queuesWalk, realtimeWalk, restWalk, storageWalk, studioWalk,
+} from './supabase-alternative.walk';
 
 /*
  * The move from Supabase (/supabase-alternative) : the pillar, then a page for each part of Supabase.
@@ -20,7 +24,7 @@ import { SUPABASE_BENCH, SUPABASE_NUMBERS as NUM } from './supabase-benchmark.co
  */
 
 const DOCS = 'https://docs.apimaker.dev/v4/docs/supabase';
-const CHECKED = '16 December 2026';
+const CHECKED = '29 December 2026';
 const PARENT = { name: 'Supabase alternative', path: '/supabase-alternative' };
 const CHIP = { icon: 'fa-right-left', label: 'Supabase alternative' };
 const CHECKED_TEXT = `Facts about Supabase come from its own pages, read on ${CHECKED}. Products change : check their pages before you decide.`;
@@ -244,6 +248,7 @@ const PILLAR_PAGE: TopicPage = {
                 + 'and the users who signed up do not change.',
             snippets: [ONE_LINE, THREE_COMMANDS],
         },
+        pillarWalk(),
         sideBySide('Supabase,', 'part by part', [
             row('Database REST', 'PostgREST, at /rest/v1', 'The same grammar at /rest/v1, answered inside API Maker'),
             row('Auth', 'GoTrue, at /auth/v1', 'The same API on the same auth tables : users keep their passwords'),
@@ -270,14 +275,14 @@ const PILLAR_PAGE: TopicPage = {
         {
             kind: 'steps',
             id: 'move',
-            nav: { label: 'Move', icon: 'fa-right-left' },
-            title: 'From Supabase to',
+            nav: { label: 'Go live', icon: 'fa-right-left' },
+            title: 'From your computer to',
             accent: 'your own server',
             steps: [
-                { title: 'Install the client', text: `npm install ${PACKAGES.client} brings supabase-js, and the engine of your computer.` },
-                { title: 'Import the project', text: 'npx api-maker supabase import makes a restore point, writes api_maker/ beside supabase/ and copies your database. Supabase\'s own data is only read.' },
                 { title: 'Prove it', text: 'Run your own tests against the engine. Shadow mode sends each read to both, and lists every answer which differs.' },
-                { title: 'Put it on your server', text: 'The same api_maker folder runs on your Linux server (Ubuntu 22.04, Debian 12 or newer), with PostgreSQL and Redis. Your app points SUPABASE_URL at it.' },
+                { title: 'Put it on your server', text: 'The same api_maker folder runs on your Linux server (Ubuntu 22.04, Debian 12 or newer), with PostgreSQL and Redis. New keys, your mail provider, HTTPS in front.' },
+                { title: 'Bring the data', text: 'From supabase.com by a dump : rows, users with their passwords, then the files of Storage with one command.' },
+                { title: 'Point the app at it', text: 'SUPABASE_URL and the publishable key. The code stays.' },
             ],
         },
         measured(['Read a whole table', 'Memory used at rest', 'CPU busy with no request', 'Restart'],
@@ -287,7 +292,7 @@ const PILLAR_PAGE: TopicPage = {
             'supabase.com has a small mail server for tests : 2 emails an hour, to your team. Here your own provider sends the emails of Auth from the first one, as it sends the SMS on both. One command writes the function, and on your computer there is nothing to set up.',
             'Edge Functions have no Deno.openKv or Deno.cron. The import report lists any function which uses them.',
             'Branching and the hosted extras of Supabase\'s platform are not there.',
-            'A few smaller parts are not done yet, such as a phone as the second factor. The page Compatibility names each one.',
+            'A few smaller parts are not there, such as Web3 wallets and the analytics buckets. The page Compatibility names each one.',
         ]),
         {
             kind: 'cards',
@@ -349,8 +354,12 @@ const PILLAR_PAGE: TopicPage = {
             a: 'Yes : pull its schema and functions, dump its rows, import with --db=fresh, load the rows, then bring the files of Storage with npx api-maker supabase storage pull. The docs give each command.',
         },
         {
-            q: 'Is it free?',
-            a: `API Maker is free and open source. ${ENTERPRISE.name}, for teams who need its extra features, is sold on ${MARKETPLACE_WORDS}, and the cloud bills it.`,
+            q: 'Is there a free alternative to Supabase?',
+            a: `Yes. API Maker is free and open source, with no limit on users, requests or projects : you pay for the server it runs on. ${ENTERPRISE.name}, for teams who need its extra features, is sold on ${MARKETPLACE_WORDS}, and the cloud bills it.`,
+        },
+        {
+            q: 'Is API Maker only for Supabase apps?',
+            a: 'No. It began as an API creator : connect PostgreSQL, MySQL, MariaDB or MongoDB, and every table answers REST APIs at once. You can use that side alone, or beside the APIs of Supabase in one installation.',
         },
     ],
     sources: [SUPABASE_SOURCE.github, SUPABASE_SOURCE.pricing, SUPABASE_SOURCE.selfHosting, SUPABASE_SOURCE.docker],
@@ -404,6 +413,7 @@ const SELF_HOSTED: TopicPage = {
                 row('Cache', 'None', 'Redis'),
             ],
         },
+        CADDY,
         measured(['Memory used at rest', 'CPU busy with no request', 'Restart', 'Docker images'],
             `Two whole servers of ${NUM.vcpus} vCPUs, measured on ${NUM.date} : API Maker with PostgreSQL ${NUM.postgresUs} and Redis, and self-hosted `
             + `Supabase ${NUM.supabaseVersion} with all its default services and Caddy (${NUM.containers} containers). API Maker served its own REST APIs there.`),
@@ -420,6 +430,7 @@ const SELF_HOSTED: TopicPage = {
                 { title: 'HTTPS in front', text: `Caddy or Nginx ends TLS and passes the requests on. ${ENTERPRISE.name} has its own web server with Let's Encrypt certificates.` },
             ],
         },
+        CADDYFILE,
         notSame([
             'Neither has branching. API Maker has no Management API of Supabase either.',
             `Backups : the docs copy the database and your files into two archives. Or use your host's snapshots. ${ENTERPRISE.name} adds Automatic Backup to S3.`,
@@ -439,6 +450,10 @@ const SELF_HOSTED: TopicPage = {
         },
     ],
     faqs: [
+        {
+            q: 'Supabase or Caddy : which one do I need?',
+            a: 'They are not alternatives. Caddy is a web server : it answers HTTPS for your domain and passes each request on. Supabase, or API Maker, is the backend behind it, with the tables, the users and the files. A server on the Internet has both.',
+        },
         {
             q: 'How much RAM does self-hosted Supabase need?',
             a: 'Supabase\'s Docker guide asks for 4 GB of RAM and 2 CPU cores at least, 8 GB and 4 cores recommended, for all its components.',
@@ -484,33 +499,7 @@ const MIGRATE: TopicPage = {
     ],
     actions: [docs('migrate', 'A local project'), docs('hosted', 'A project of supabase.com'), PILLAR],
     sections: [
-        {
-            kind: 'code',
-            title: 'Move,',
-            accent: 'and go back',
-            snippets: [
-                {
-                    title: 'Look first, then move',
-                    file: 'terminal',
-                    lang: 'bash',
-                    code: [
-                        'npx api-maker supabase import --plan                            # what it would do, what to answer first',
-                        'npx api-maker supabase import --stop-supabase --branch --start  # the move',
-                    ].join('\n'),
-                    note: 'What must be answered first is said with the option that answers it : uncommitted changes, Supabase still running, a port in use.',
-                },
-                {
-                    title: 'Back to Supabase',
-                    file: 'terminal',
-                    lang: 'bash',
-                    code: [
-                        'npx api-maker supabase restore --list',
-                        'npx api-maker supabase restore --database --start-supabase',
-                    ].join('\n'),
-                    note: 'Your code goes back to the commit of the restore point. Whatever was committed since is kept on a branch : nothing is lost.',
-                },
-            ],
-        },
+        migrateWalk(),
         {
             kind: 'table',
             title: 'What the',
@@ -577,7 +566,11 @@ const MIGRATE: TopicPage = {
         },
         {
             q: 'How long does it take?',
-            a: 'TeamBoard, a sample Supabase app with 44 policies, Edge Functions and cron jobs, moved in 7 seconds on our Mac. A larger database takes longer to copy.',
+            a: 'Team Tasks, the app on this page, took 11 seconds on our Mac. TeamBoard, a sample app with 44 policies, Edge Functions and cron jobs, took 7. A larger database takes longer to copy.',
+        },
+        {
+            q: 'How do I move a PostgreSQL-backed API off a proprietary platform?',
+            a: 'Take five things with you : the schema as SQL, the rows as a dump, the users with their password hashes, the files, and the code of the functions. Then keep the address the app calls in one setting, so the last step is a change of that setting. For a project of Supabase the commands on this page do it.',
         },
         {
             q: 'What if I have uncommitted changes?',
@@ -618,7 +611,17 @@ const PRICING: TopicPage = {
     actions: [MOVE, docs('index'), PILLAR],
     sections: [
         {
+            kind: 'bill',
+            id: 'calculator',
+            nav: { label: 'Your bill', icon: 'fa-file-invoice-dollar' },
+            title: 'What would Supabase Pro',
+            accent: 'cost you ?',
+            intro: 'Set your numbers. Each line follows Supabase\'s own price list, and we checked the sums against the examples in its docs.',
+        },
+        {
             kind: 'table',
+            id: 'meters',
+            nav: { label: 'What it meters', icon: 'fa-gauge-high' },
             title: 'What Supabase',
             accent: 'meters',
             intro: 'The prices of Supabase\'s Pro plan, as its pricing page gives them. The Free plan has lower quotas and no overage.',
@@ -664,6 +667,8 @@ const PRICING: TopicPage = {
     faqs: [
         { q: 'Is Supabase free?', a: 'Its Free plan is, with two projects, 500 MB of database, 5 GB of egress, and a pause after a week without activity. Self-hosting Supabase is free too.' },
         { q: 'Why was my Supabase project paused?', a: 'Supabase pauses a project of the Free plan that shows low activity over 7 days. Projects on paid plans are not paused.' },
+        { q: 'What does a custom domain cost on Supabase?', a: '$10 a month for each domain and project, as an add-on of the Pro and Team plans, by its pricing page. On your own server a domain costs what your registrar asks, and Caddy or Nginx gets its certificate for nothing.' },
+        { q: 'Can my Supabase bill surprise me?', a: 'The Pro plan starts with a spend cap, so usage stops at the quotas. Turn it off to grow past them, and users, egress, storage and messages are billed by use. Compute and add-ons are billed in both cases.' },
         { q: 'What is egress on Supabase?', a: 'The data sent from Supabase to your users : database answers, Auth, Storage downloads, Edge Functions and Realtime. Pro includes 250 GB a month, then $0.09 per GB.' },
         { q: 'How much does API Maker cost?', a: `API Maker is free and open source : you pay for the server it runs on. ${ENTERPRISE.name} is billed by AWS, Google Cloud or Azure, on their marketplaces.` },
     ],
@@ -695,6 +700,7 @@ const REST_API: TopicPage = {
     ],
     actions: [docs('rest'), docs('supabase-js-cheat-sheet', 'supabase-js cheat sheet'), docs('error-codes', 'Error codes'), PILLAR],
     sections: [
+        restWalk(),
         {
             kind: 'code',
             title: 'The same',
@@ -755,6 +761,7 @@ const REST_API: TopicPage = {
                 { label: 'Errors', values: ['PostgREST\'s PGRST codes and PostgreSQL\'s (23505, 42501…), with their statuses'] },
             ],
         },
+        REST_ERRORS,
         {
             kind: 'code',
             id: 'your-own-sql',
@@ -782,8 +789,8 @@ const REST_API: TopicPage = {
             }],
         },
         notSame([
-            'explain() and geojson() of supabase-js are not there.',
-            'PostgREST\'s hint "Perhaps you meant…" for a function it does not find is not given.',
+            'explain() is off until you turn it on, as on Supabase : a plan tells a stranger about your tables.',
+            'A request which can not get a connection to the database waits for one. PostgREST refuses it after ten seconds.',
             'The schema cache is read at start, and again when a request names a table or a function it does not know.',
         ]),
         {
@@ -799,6 +806,8 @@ const REST_API: TopicPage = {
         },
     ],
     faqs: [
+        { q: 'REST API or supabase-js : what should I use?', a: 'They are the same thing. supabase-js builds the REST request for you, and adds sign-in, files and live updates. Use it in JavaScript. From another language, or from curl, send the request yourself.' },
+        { q: 'What does PGRST mean?', a: 'It is the prefix of the error codes of PostgREST, the server behind Supabase\'s REST API. PGRST116, for example, says that single() did not find exactly one row. Codes without it, such as 23505 or 42501, come from PostgreSQL itself.' },
         { q: 'Is it PostgREST?', a: 'No. API Maker builds the SQL PostgREST would build, inside its own process, and answers in PostgREST\'s shape. There is no PostgREST to run.' },
         { q: 'Does supabase.rpc() work?', a: 'Yes, by GET and POST, with named arguments, and scalar, set or void results, as PostgREST answers them.' },
         { q: 'Do sum() and avg() work in select?', a: 'Yes, and count, min and max, with groups. They are off until you turn them on, as on Supabase : one line of config.toml, or the same SQL as there.' },
@@ -832,6 +841,7 @@ const AUTH: TopicPage = {
     ],
     actions: [docs('auth'), docs('mail', 'Mail and SMS'), PILLAR],
     sections: [
+        authWalk(),
         {
             kind: 'code',
             title: 'supabase.auth,',
@@ -892,17 +902,19 @@ const AUTH: TopicPage = {
             row('Monthly active users', '100,000 on Pro, then $0.00325 each', 'Not counted'),
             row('SAML single sign-on', '50 users on Pro, then $0.015 each', 'Included'),
             row('Hooks on password and MFA attempts', 'Team and Enterprise plans', 'Included'),
-            row('MFA by phone', '$75 a month for the first project', 'No phone factor. TOTP, WebAuthn and passkeys are included'),
+            row('MFA by phone', '$75 a month for the first project', 'Included, the SMS by your own provider'),
             row('Emails of Auth', 'Built in, for tests : 2 an hour, to your team. With your own SMTP server : 30 an hour, until you raise it', 'Your own provider, no limit per hour'),
         ], 'From Supabase\'s pricing page, and its docs about Auth hooks and custom SMTP.'),
         notSame([
             'There is no built-in mail server for tests on the Internet : your own provider sends every email and every SMS.',
-            'Not there yet : a phone as the second factor, codes by WhatsApp, Web3 wallets and sign-in with X.',
-            'CAPTCHA and the rate limits of [auth.rate_limit] are not applied : set a limit on /auth/v1 in the web server in front.',
+            'Not there : codes by WhatsApp and Web3 wallets.',
+            'How many emails and SMS go out in an hour is not counted : your provider does it. The other limits of [auth.rate_limit] are followed.',
             'Tokens are signed with ES256 and the key of the project. Tokens signed with the JWT secret are still taken.',
         ]),
     ],
     faqs: [
+        { q: 'What is GoTrue?', a: 'The open source server behind Supabase Auth, written in Go. It answers /auth/v1 : sign-up, sign-in, tokens, second factors. API Maker answers the same requests on the same tables, so supabase.auth does not see a difference.' },
+        { q: 'What does "Database error saving new user" mean?', a: 'A trigger of your own on auth.users failed, so nobody was made. We met it ourselves : our trigger took the name from the email, and a person who signs in by phone has none. Give such a column a value for every way to sign in.' },
         { q: 'Do my users need new passwords?', a: 'No. Their accounts and password hashes stay in auth.users, and they sign in as before.' },
         { q: 'Does Google sign-in work?', a: 'Yes. Set the keys of the provider in your settings, under auth.external.google, and add your new address to its redirect URLs.' },
         { q: 'Does it support SAML single sign-on?', a: 'Yes, in the open source API Maker : an admin adds the identity provider by its metadata, and people of its domains sign in with their company account.' },
@@ -939,6 +951,7 @@ const EMAILS: TopicPage = {
     ],
     actions: [docs('mail', 'Every step'), { label: 'Auth', icon: 'fa-user-lock', path: '/supabase-alternative/auth' }, PILLAR],
     sections: [
+        mailWalk(),
         {
             kind: 'code',
             id: 'set-up',
@@ -999,6 +1012,8 @@ const EMAILS: TopicPage = {
         ]),
     ],
     faqs: [
+        { q: 'Which SMS provider is best for phone sign-in?', a: 'The one which reaches your countries at a fair price, as networks and rules differ in each. Auth works with Twilio, MessageBird, Vonage and Textlocal, and here also with any API of yours. Send a test to a phone in each country before you decide.' },
+        { q: 'Is there a free SMS provider?', a: 'Not for real users : a phone network charges for each message, so every provider does. Trial accounts are for tests. While you build you need none, because the codes show in the panel. To save money later, offer passkeys or an authenticator app too.' },
         { q: 'Why do my Supabase confirmation emails not arrive?', a: 'The mail server built into supabase.com sends 2 emails an hour, and only to the members of your project\'s team. Set your own SMTP server or a Send Email hook there. On API Maker every email goes out with your own provider.' },
         { q: 'What does "Error sending confirmation email" mean?', a: 'The email could not go out : the provider refused it, or none is set. Look at the key of your provider and at the sender address. On API Maker, npx api-maker hook list shows each hook, and the log gives the reason.' },
         { q: 'Can I use Amazon SES or another SMTP server?', a: 'Yes, with --provider=smtp : the function needs its host, its port, its user and its password. Ports 25 and 587 are reached too, which Supabase\'s Edge Functions are not allowed to do.' },
@@ -1033,23 +1048,7 @@ const RLS: TopicPage = {
     ],
     actions: [docs('policies'), docs('error-codes', 'Error 42501 and others'), PILLAR],
     sections: [
-        {
-            kind: 'code',
-            title: 'Your policies,',
-            accent: 'unchanged',
-            snippets: [{
-                title: 'A policy, and the request it decides',
-                file: 'policies.sql',
-                lang: 'text',
-                code: [
-                    'create policy "Members see tasks" on public.tasks',
-                    '  for select to authenticated',
-                    '  using (public.is_team_member(team_id));',
-                    '',
-                    '-- supabase.from(\'tasks\').select() : runs as authenticated, auth.uid() is the user of the token',
-                ].join('\n'),
-            }],
-        },
+        policiesWalk(),
         {
             kind: 'table',
             title: 'Keys',
@@ -1076,6 +1075,7 @@ const RLS: TopicPage = {
         },
     ],
     faqs: [
+        { q: 'Can I isolate the tenants of a B2B SaaS with Row Level Security?', a: 'Yes. Give every table the id of its company, write one policy per table which compares it with the companies of the caller, and test that a stranger gets nothing. The steps above do exactly this. A customer who needs a database of their own is another plan, with its own cost.' },
         { q: 'Do I have to rewrite my policies?', a: 'No. They stay in PostgreSQL, and PostgreSQL applies them to every request.' },
         { q: 'Does the service role still bypass RLS?', a: 'Yes. A request with the service role key or a secret key runs as service_role, as on Supabase.' },
         { q: 'Is it tested?', a: 'Yes. The TeamBoard sample has 44 policies : own rows, membership through security definer helpers, a JWT claim, a restrictive policy. Its RLS tests answer the same on API Maker and on Supabase.' },
@@ -1108,10 +1108,11 @@ const STORAGE: TopicPage = {
     ],
     actions: [docs('storage'), MOVE, PILLAR],
     sections: [
+        storageWalk(),
         {
             kind: 'code',
-            title: 'Bring your files,',
-            accent: 'keep your bucket',
+            title: 'Bring your files',
+            accent: 'from Supabase',
             snippets: [
                 {
                     title: 'Copy every file of a Supabase project',
@@ -1119,21 +1120,6 @@ const STORAGE: TopicPage = {
                     lang: 'bash',
                     code: 'SUPABASE_SECRET_KEY=<secret key> npx api-maker supabase storage pull --from https://<project-ref>.supabase.co',
                     note: 'Run it again at any time : files already here are skipped. --dry-run says what would come.',
-                },
-                {
-                    title: 'Keep the files in your own S3 bucket',
-                    file: 'api_maker/config.toml',
-                    lang: 'text',
-                    code: [
-                        '[storage]',
-                        'backend = "s3"',
-                        '',
-                        '[storage.s3]',
-                        'bucket = "my-app-files"',
-                        'region = "eu-central-1"',
-                        'access_key_id = "env(STORAGE_S3_ACCESS_KEY_ID)"',
-                        'secret_access_key = "env(STORAGE_S3_SECRET_ACCESS_KEY)"',
-                    ].join('\n'),
                 },
             ],
         },
@@ -1160,11 +1146,12 @@ const STORAGE: TopicPage = {
         ], 'From Supabase\'s pricing and upload limits pages.'),
         notSame([
             'Files come from your server or your bucket, with no CDN of ours in front. Put your own CDN there when you need one.',
-            'listV2() of supabase-js is not there : list() works.',
+            'No older version of a file is kept, and no file goes by itself after some days.',
             'The analytics buckets and the vector buckets of Supabase are not there. pgvector works in your tables.',
         ]),
     ],
     faqs: [
+        { q: 'Can I use MinIO, or another S3 server of my own?', a: 'Yes. Any server which speaks S3 works : give its address as endpoint, and force_path_style = true. The steps above were done with SeaweedFS.' },
         { q: 'How do I move my files from Supabase?', a: 'npx api-maker supabase storage pull reads the list of files in your database and downloads each one from Supabase with the secret key, under the version its row names.' },
         { q: 'Can a self-hosted Supabase on S3 keep its bucket?', a: 'Yes. Point API Maker at the same bucket, with prefix = "<tenant>/" : nothing is copied.' },
         { q: 'Do signed URLs and image transformations work?', a: 'Yes, through supabase-js as before. Image transformations are turned on in config.toml.' },
@@ -1197,22 +1184,9 @@ const REALTIME: TopicPage = {
     ],
     actions: [docs('realtime'), MOVE, PILLAR],
     sections: [
-        {
-            kind: 'code',
-            title: 'supabase.channel(),',
-            accent: 'unchanged',
-            snippets: [{
-                title: 'Listen to the changes of a table',
-                file: 'live.ts',
-                lang: 'ts',
-                code: [
-                    `supabase.channel('tasks')`,
-                    `    .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks', filter: 'team_id=eq.7' }, change => render(change))`,
-                    `    .subscribe()`,
-                ].join('\n'),
-                note: 'Each subscriber gets only the rows its role may read : the policies of the table decide.',
-            }],
-        },
+        realtimeWalk(),
+        REALTIME_MEASURED,
+        REALTIME_CHOICES,
         sideBySide('Limits', 'and bills', [
             row('Connections at once', '200 on Free, 10,000 on Pro', 'As many as your server\'s memory holds'),
             row('Messages a second', '100 on Free, 2,500 on Pro', 'No limit of a plan'),
@@ -1225,11 +1199,13 @@ const REALTIME: TopicPage = {
         ]),
     ],
     faqs: [
+        { q: 'Is Supabase Realtime a better replacement for SSE than Ably, for an app on Postgres?', a: 'When the events are changes of your own rows, yes : PostgreSQL tells of each change, whoever made it, and your policies decide who hears it. With SSE you write both parts yourself. Ably is a service for messages : it orders and delivers them worldwide, and your server decides what to publish.' },
+        { q: 'How many people can listen at once?', a: 'There is no limit of a plan. In our test 1,000 clients on one table took 29 MB more memory, and a change reached the last of them after 0.13 seconds, all on one machine.' },
         { q: 'Do database changes respect my policies?', a: 'Yes. Each change goes only to the subscribers whose role may read the row, with their filters.' },
         { q: 'Does presence work?', a: 'Yes : track, untrack, presence_state and presence_diff, and a leave when a client goes.' },
         { q: 'Does it work with several processes?', a: 'Yes. What the clients and the feed of one process make reaches the clients of every process, through Redis.' },
     ],
-    sources: [SUPABASE_SOURCE.realtime, SUPABASE_SOURCE.realtimePricing],
+    sources: [SUPABASE_SOURCE.realtime, SUPABASE_SOURCE.realtimePricing, { label: 'What Ably is', url: 'https://ably.com/docs/platform' }, { label: 'Ably LiveSync for databases', url: 'https://ably.com/docs/livesync' }],
     related: [part('row-level-security'), { label: 'WebSockets', path: '/websockets', text: 'API Maker\'s own live updates', icon: 'fa-tower-broadcast' }, { ...GRIDA_LINK, label: 'Grida, live cursors on a canvas', text: 'An open source design canvas on API Maker : ten people in one design, measured' }, PILLAR_LINK],
 };
 
@@ -1259,6 +1235,7 @@ const FUNCTIONS: TopicPage = {
     ],
     actions: [docs('functions'), MOVE, PILLAR],
     sections: [
+        functionsWalk(),
         {
             kind: 'code',
             title: 'A function,',
@@ -1325,6 +1302,8 @@ const FUNCTIONS: TopicPage = {
         },
     ],
     faqs: [
+        { q: 'Can an Edge Function scrape a website?', a: 'Yes, with fetch : the steps above read a price that way. It has no browser, so a page which only JavaScript fills needs a browser service. On Supabase a call has 2 seconds of CPU, which a large page can use up. Here there is no such limit.' },
+        { q: 'Do Supabase Edge Functions run on Deno?', a: 'Yes. They are Deno programs which answer HTTP requests, with TypeScript, npm and jsr packages. That is why the same files run here, in a Deno of your own.' },
         { q: 'Do I rewrite my Edge Functions?', a: 'No. The import copies them into api_maker/edge_functions, and API Maker serves them at /functions/v1 with the same rules.' },
         { q: 'Can a function run longer than on Supabase?', a: 'Yes. There is no CPU-time limit of its own. A call has 150 seconds to answer, and one line of config.toml changes that.' },
         { q: 'Is it real Deno?', a: 'Yes. Each function runs in Deno 2, in a process of its own, with the packages and the settings it has on Supabase. The engine brings Deno, so there is nothing to install.' },
@@ -1361,6 +1340,7 @@ const GRAPHQL: TopicPage = {
     ],
     actions: [docs('graphql'), MOVE, PILLAR],
     sections: [
+        graphqlWalk(),
         {
             kind: 'code',
             title: 'Turn it on,',
@@ -1418,6 +1398,7 @@ const CRON: TopicPage = {
     ],
     actions: [{ label: 'Schedulers', icon: 'fa-clock', path: '/schedule' }, MOVE, PILLAR],
     sections: [
+        cronWalk(),
         {
             kind: 'code',
             title: 'Both ways,',
@@ -1464,6 +1445,7 @@ const CRON: TopicPage = {
         },
     ],
     faqs: [
+        { q: 'Why did my cron job not run?', a: 'Look at cron.job_run_details : it holds each run with its message. No row at all : the job is not there, or its schedule is in UTC and not in your time. A row with failed : the message is the error of your SQL.' },
         { q: 'Do my pg_cron jobs keep running?', a: 'Yes. They live in PostgreSQL : the import keeps them as SQL, and they run as before.' },
         { q: 'What can a scheduler do that pg_cron cannot?', a: 'Run code in TypeScript or JavaScript : call an outside API, read several databases, send events, write logs you search in the panel.' },
     ],
@@ -1495,22 +1477,7 @@ const QUEUES: TopicPage = {
     ],
     actions: [docs('queues'), MOVE, PILLAR],
     sections: [
-        {
-            kind: 'code',
-            title: 'The same',
-            accent: 'calls',
-            snippets: [{
-                title: 'Send, read, archive',
-                file: 'jobs.ts',
-                lang: 'ts',
-                code: [
-                    `const queues = supabase.schema('pgmq_public')`,
-                    `await queues.rpc('send', { queue_name: 'emails', message: { to: 'ann@example.com' }, sleep_seconds: 0 })`,
-                    `const { data: messages } = await queues.rpc('read', { queue_name: 'emails', sleep_seconds: 30, n: 5 })`,
-                    `await queues.rpc('archive', { queue_name: 'emails', message_id: messages[0].msg_id })`,
-                ].join('\n'),
-            }],
-        },
+        queuesWalk(),
         notSame(['Add "pgmq_public" to [api] schemas of config.toml, as you expose it on Supabase.']),
     ],
     faqs: [
@@ -1604,6 +1571,7 @@ const STUDIO: TopicPage = {
     ],
     actions: [docs('panel'), MOVE, PILLAR],
     sections: [
+        studioWalk(),
         {
             kind: 'table',
             title: 'The Supabase',
@@ -1669,6 +1637,7 @@ const LOCAL: TopicPage = {
     ],
     actions: [docs('cli'), MOVE, PILLAR],
     sections: [
+        localWalk(),
         {
             kind: 'table',
             title: 'The same',
@@ -1761,6 +1730,7 @@ const CLIENTS: TopicPage = {
                 ].join('\n'),
             }],
         },
+        HTTP_CLIENTS,
         {
             kind: 'code',
             title: 'Next.js,',
@@ -1785,8 +1755,9 @@ const CLIENTS: TopicPage = {
         ]),
     ],
     faqs: [
+        { q: 'Is there a Supabase library for Java?', a: 'Not an official one. Supabase\'s official library for the JVM is supabase-kt, for Kotlin, and its users made small ones for Java. You need none : sign in and read tables with the HTTP client of the JDK, as shown above.' },
         { q: 'Do I need api-maker-client?', a: 'No. Any Supabase SDK works against the engine\'s URL. The client only starts the engine for you on a developer\'s machine.' },
-        { q: 'Which versions were checked?', a: 'supabase-js 2.120 with 191 tests, supabase-py 2.34, supabase-csharp 8.17, supabase-kt 3.9, and the adapters of Go, Rust and PHP.' },
+        { q: 'Which versions were checked?', a: 'supabase-js 2.121 with 191 tests and its own, supabase-py 2.34, supabase-csharp 8.17, supabase-kt 3.9, and the adapters of Go, Rust and PHP.' },
     ],
     sources: [SUPABASE_SOURCE.clients],
     related: [ZOLA_LINK, part('local-development'), part('compatibility'), PILLAR_LINK],
@@ -1799,23 +1770,24 @@ const COMPATIBILITY: TopicPage = {
     name: 'Compatibility',
     parent: PARENT,
     metaTitle: 'Supabase Compatible : What API Maker Answers, and the Proof',
-    metaDescription: 'What of Supabase API Maker answers today, checked by 191 tests which ran on Supabase itself first. And what is not done yet.',
+    metaDescription: 'What of Supabase API Maker answers today, and what it does not : checked with 8,659 answers of Supabase itself, and with Supabase\'s own tests.',
     chip: CHIP,
     edition: 'open',
     title: 'Compatible with Supabase, and the proof',
-    answer: 'API Maker answers Supabase\'s REST, RPC, Auth, Storage, Realtime, Edge Functions, GraphQL and Queues. The proof is a Supabase app '
-        + 'that uses most of Supabase : its 191 tests ran on Supabase itself first, then pass on API Maker with the same code and '
-        + 'Supabase stopped. What is not done yet is listed below.',
+    answer: 'API Maker answers Supabase\'s REST, RPC, Auth, Storage, Realtime, Edge Functions, GraphQL and Queues. The proof : both are '
+        + 'asked the same things, and 8,659 answers of Supabase itself are asked of every version of API Maker. Supabase\'s own tests '
+        + 'run against it without a change, and so do the 191 tests of an app made for this. What is not there is listed below.',
     facts: [
-        { icon: 'fa-vial-circle-check', label: 'Tests', value: '191, in 13 groups' },
-        { icon: 'fa-microphone', label: 'Answers', value: 'Recorded on Supabase CLI 3.6.0' },
-        { icon: 'fa-code', label: 'Client', value: 'supabase-js 2.120.0' },
-        { icon: 'fa-list-check', label: 'Import', value: '178 of 178 objects' },
+        { icon: 'fa-vial-circle-check', label: 'Answers', value: '8,659, recorded on Supabase CLI 3.8.0' },
+        { icon: 'fa-microphone', label: 'An app', value: '191 tests, in 13 groups' },
+        { icon: 'fa-code', label: 'Client', value: 'supabase-js 2.121.0, with its own tests' },
+        { icon: 'fa-list-check', label: 'Import', value: '178 of 178 objects, 52 of 54 settings' },
         { icon: 'fa-database', label: 'Database', value: 'Postgres 17' },
-        { icon: 'fa-calendar-day', label: 'Checked', value: '16 Dec 2026, macOS and Linux (ARM64)' },
+        { icon: 'fa-calendar-day', label: 'Checked', value: '29 Dec 2026 on macOS, 16 Dec on Linux and Windows' },
     ],
     actions: [docs('compatibility'), MOVE, PILLAR],
     sections: [
+        checkWalk(),
         {
             kind: 'table',
             title: 'What is',
@@ -1841,30 +1813,29 @@ const COMPATIBILITY: TopicPage = {
         },
         notSame([
             'Emails of Auth : supabase.com has a small mail server for tests, 2 an hour to your team. Here your own provider sends every one.',
-            'Auth : a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, CAPTCHA, its rate limits.',
-            'REST : explain() and geojson().',
-            'Storage : listV2(), analytics buckets and vector buckets.',
+            'Auth : codes by WhatsApp, Web3 wallets.',
+            'Storage : analytics buckets, vector buckets, older versions of a file.',
             'Edge Functions : Deno.openKv, Deno.cron.',
             'Platform : branching and Supabase\'s Management API.',
-        ], 'Not done yet, or not the same.'),
+        ], 'Not there, or not the same.'),
         {
             kind: 'specs',
             title: 'How it is',
             accent: 'checked',
-            intro: 'TeamBoard is a Supabase app made for this : teams, projects, tasks, comments, labels, files, live updates.',
+            intro: 'Everything Supabase has is in a list of 1,191 lines, and 28 stories ask both sides. TeamBoard is a Supabase app made for this : teams, projects, tasks, comments, labels, files, live updates.',
             specs: [
                 { icon: 'fa-table', label: 'Its database', value: '14 tables, 26 functions, 44 policies, 4 triggers, 2 views, a second schema' },
                 { icon: 'fa-user-lock', label: 'Its Auth', value: 'Passwords, codes, magic links, recovery, anonymous, MFA, OAuth, the admin API, SMS codes, hooks for tokens and SMS' },
                 { icon: 'fa-folder-open', label: 'Its Storage', value: 'A public bucket with limits, a private bucket with policies, signed URLs and uploads' },
                 { icon: 'fa-bolt', label: 'Its functions', value: '6 Edge Functions, a database webhook, pg_cron jobs, Vault' },
-                { icon: 'fa-microphone', label: 'The record', value: 'Every answer of Supabase CLI 3.6.0 kept, with ids, times and tokens made stable' },
+                { icon: 'fa-microphone', label: 'The record', value: 'Every answer of Supabase CLI 3.8.0 kept, with ids, times and tokens made stable' },
                 { icon: 'fa-check-double', label: 'The check', value: 'The same 191 tests on API Maker, Supabase stopped : the same answers, on macOS and on Linux' },
             ],
         },
     ],
     faqs: [
         { q: 'Is API Maker fully compatible with Supabase?', a: 'With the APIs of Supabase an app calls, yes, for what the table above lists. The list under it says what is not done yet.' },
-        { q: 'Which versions of Supabase were checked?', a: `Supabase CLI 3.6.0 with supabase-js 2.120.0, Postgres 17.12, GoTrue 2.199, PostgREST 16.7, Realtime 2.190 and Storage 1.106. The newest app moved, Zola, was checked against CLI 3.8.0, with GoTrue 2.200, PostgREST 16.8 and Storage 1.112.` },
+        { q: 'Which versions of Supabase were checked?', a: `Supabase CLI 3.8.0 with supabase-js 2.121.0, Postgres 17.12, GoTrue 2.200, PostgREST 16.8, Realtime 2.194 and Storage 1.112.` },
     ],
     sources: [SUPABASE_SOURCE.github],
     related: [PROJECTS_LINK, ZOLA_LINK, part('migrate'), PILLAR_LINK],
@@ -1884,7 +1855,7 @@ const LOVABLE: TopicPage = {
     answer: 'A Lovable app talks to Supabase : its code uses supabase-js, and its repository holds the migrations and the Edge Functions in '
         + 'supabase/. Lovable\'s own docs move that backend to managed or self-hosted Supabase only. API Maker answers the same APIs, so the '
         + 'app keeps its code and runs its backend on your own server, free and open source.',
-    checked: 'Facts about Lovable come from its own docs, read on 16 December 2026.',
+    checked: 'Facts about Lovable come from its own docs, read on 29 December 2026.',
     facts: [
         { icon: 'fa-code', label: 'Your code', value: 'Unchanged : supabase-js' },
         { icon: 'fa-folder-tree', label: 'From the repo', value: 'Migrations and Edge Functions' },
@@ -1895,18 +1866,8 @@ const LOVABLE: TopicPage = {
     ],
     actions: [docs('lovable', 'The steps'), MOVE, PILLAR],
     sections: [
-        {
-            kind: 'steps',
-            title: 'From Lovable to',
-            accent: 'your server',
-            steps: [
-                { title: 'Get the code', text: 'Git sync puts the project in your GitHub repository, with supabase/migrations and supabase/functions.' },
-                { title: 'Import it', text: `npm install ${PACKAGES.client}, then npx api-maker supabase import --db=fresh : Supabase's schemas, your migrations and seed, in API Maker's database.` },
-                { title: 'Bring the data', text: 'Lovable exports your database as a PostgreSQL archive. pg_restore puts its rows into API Maker\'s database.' },
-                { title: 'Bring the files and secrets', text: 'Download the files of your buckets, and set the secrets of your functions with npx api-maker supabase secrets set.' },
-                { title: 'Point the app at it', text: 'VITE_SUPABASE_URL and the publishable key of your server, then build : the frontend is hosted wherever you like.' },
-            ],
-        },
+        lovableWalk(),
+        LOVABLE_NAMES,
         notSame([
             'Lovable\'s AI features and app connectors run through Lovable : replace them with your own providers, as Lovable\'s docs say for any move.',
             'People sign in again after the move : their passwords are kept, their sessions are not.',
@@ -1916,6 +1877,8 @@ const LOVABLE: TopicPage = {
         ]),
     ],
     faqs: [
+        { q: 'How do I move my Lovable app off Lovable hosting?', a: 'Connect Git, clone the repository, and build it yourself : npm run build. An older app gives a folder of files for any web server, a newer one a Node.js program. The backend moves apart from it, and needs its own place : Supabase, or API Maker on your server.' },
+        { q: 'What is VITE_SUPABASE_URL?', a: 'The address of the backend, in the .env of an app built with Vite. Its brother VITE_SUPABASE_PUBLISHABLE_KEY is the key for browsers. Both are written into the pages at build time, so build again after a change.' },
         { q: 'Can I self-host the backend of a Lovable app?', a: 'Yes. Its repository holds the migrations and Edge Functions of its Supabase backend, and API Maker answers the APIs the app calls.' },
         { q: 'Do my users keep their passwords?', a: 'Yes. Lovable\'s export holds the accounts with their password hashes, and API Maker\'s Auth reads them in auth.users.' },
         { q: 'Does it work for Bolt, v0 or Cursor apps?', a: 'Yes, for any app that uses supabase-js : the steps are the same.' },

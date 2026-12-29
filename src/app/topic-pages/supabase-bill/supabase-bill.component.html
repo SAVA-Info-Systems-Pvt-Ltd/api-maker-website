@@ -1,0 +1,46 @@
+<div class="sz">
+    <div class="sz__ask">
+        <label class="sz__field">
+            <span class="sz__label">Size of the database server</span>
+            <select (change)="compute.set(value($event))">
+                @for (size of sizes; track size.name; let i = $index) {
+                    <option [value]="i" [selected]="i === compute()">{{ size.name }} : {{ size.ram }}, ${{ size.price }}</option>
+                }
+            </select>
+        </label>
+        @for (slider of sliders; track slider.key) {
+            <label class="sz__field">
+                <span class="sz__label">{{ slider.label }} <b>{{ slider.said() }}</b></span>
+                <input type="range" min="0" [max]="slider.last" step="1" [value]="slider.at()" [attr.aria-valuetext]="slider.said()" (input)="slider.at.set(value($event))">
+            </label>
+        }
+        <div class="sz__extras">
+            <label><input type="checkbox" [checked]="domain()" (change)="domain.set(checked($event))"> Your own domain</label>
+            <label><input type="checkbox" [checked]="pitr()" (change)="pitr.set(checked($event))"> Point in time recovery, 7 days</label>
+            <label><input type="checkbox" [checked]="phone()" (change)="phone.set(checked($event))"> A phone as the second factor</label>
+        </div>
+    </div>
+
+    <div class="sz__answer">
+        <p class="sz__peak">On the Pro plan of Supabase, by its price list</p>
+        <p class="sz__pick" aria-live="polite">{{ total() }} a month</p>
+        <ul class="sz__bill">
+            @for (line of lines(); track line.label) {
+                <li class="sz__line" [class.sz__line--none]="!line.price">{{ line.label }}<b>{{ line.price ? money(line.price) : 'included' }}</b><small>{{ line.text }}</small></li>
+            }
+        </ul>
+        <div class="sz__own">
+            @if (server(); as own) {
+                <p><b>On a server of your own : ${{ own.price }} a month</b></p>
+                <p>{{ own.name }}, at Linode : room for that database, API Maker and Redis. Users, messages and calls add nothing. Disk for more files, backups and the care of the server are yours.</p>
+            } @else {
+                <p><b>On a server of your own : the price of that server</b></p>
+                <p>It is larger than the ones we measured. Users, messages and calls add nothing. Disk, backups and the care of the server are yours.</p>
+            }
+        </div>
+    </div>
+</div>
+<p class="sz__how">
+    Prices of Supabase's own page, read on {{ read }}, without taxes. Data sent from its cache is not counted here : 250 GB a month are included, then it is $0.03 a GB.
+    The Pro plan starts with a spend cap : while it is on, usage stops at the quotas instead of costing more.
+</p>

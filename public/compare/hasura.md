@@ -4,7 +4,7 @@
 
 - Page: https://apimaker.dev/compare/hasura
 - This file: https://apimaker.dev/compare/hasura.md
-- Facts about Hasura come from its own pages, read on 8 December 2026. Products change : check their pages before you decide.
+- Facts about Hasura come from its own pages, read on 29 December 2026. Products change : check their pages before you decide.
 
 API Maker is an open source alternative to Hasura when your apps call REST. It builds REST APIs for every table of PostgreSQL, MySQL, MariaDB and MongoDB and runs your business logic beside them, on your own server. One call can bring related rows too, and nothing you pay grows with your data models. On the same 2 vCPU server it answered 7.5 times as many requests a second as Hasura v2 and 4.8 times as many as the Hasura v3 engine, with 51 MB of memory at rest against 208 MB for Hasura v2.
 
@@ -216,7 +216,7 @@ Hasura v2 is the open source GraphQL Engine you run with Docker Compose. The v3 
 | Cached answers | Built in : one switch per table, kept in Redis | Hasura Cloud Professional or Enterprise, and Self-Hosted Enterprise only | Not in the open source engine |
 | Your own code | TypeScript and JavaScript. Enterprise adds Python, PHP, C#, Go, Rust, Java and Kotlin. It runs in API Maker’s own process or in a sandbox | Actions : a web service you write, host and keep running, which Hasura calls | Lambda connectors in TypeScript, Python or Go |
 | Before and after an API | Pre and post hooks, in code | No hooks on its generated APIs : permissions, Actions and event triggers instead | Engine plugins |
-| Row rules | Pre hooks : any rule, in code | Permission filters on session variables | Permission filters on session variables |
+| Row rules | A setting of the table names the owner. For any other rule, a pre hook, in code | Permission filters on session variables | Permission filters on session variables |
 | Sign-in of your users | Your users table, Google, Azure AD, AWS Cognito or a provider you write ; Supabase Auth for a project from Supabase | JWT, or a webhook you write | JWT, a webhook, or no auth |
 | HTTPS | Caddy or Nginx in front. API Maker Enterprise : its own web server, Let’s Encrypt certificates, kernel TLS | A proxy in front of it (Caddy here) | A proxy in front of it |
 | Its own data | SQLite inside API Maker, or MongoDB | A PostgreSQL database for its metadata | Metadata files, built by the DDN CLI |
@@ -235,6 +235,20 @@ Looking for one of these? Here is how you do it with API Maker.
 | Live updates for clients | WebSockets : a client subscribes to APIs, tables or your own events, and is told after each successful call through API Maker. |
 | ClickHouse | Connect from a custom API with that database’s own package. It gets the same access control and logs as your other APIs. |
 | A hosted service | You host it, on your computer or any server. Launchpad installs it on your Ubuntu server over SSH. |
+
+## Hasura vs Apigee, MuleSoft and WunderGraph
+
+People weigh these against Hasura. Most of them do another job, so the first question is which job you have.
+
+| Product | What it is | Does it make the API? | Take it when |
+|---|---|---|---|
+| API Maker | A backend engine on your own server | Yes : REST for every table of your databases, and your own code beside it | You have databases and need their APIs, with your rules |
+| Hasura | A GraphQL engine over your data | Yes : GraphQL from your databases | Your apps ask in GraphQL |
+| Apigee | The API management platform of Google Cloud | No : it puts a proxy with policies in front of APIs you already have | Many teams publish APIs, and one place must govern them |
+| MuleSoft | An integration platform : Mule apps connect systems, services and APIs | You build it, as a flow between systems | A company joins many systems, such as a CRM and an ERP |
+| WunderGraph Cosmo | A platform for federated GraphQL, with a router | No : it joins the GraphQL APIs you have into one graph | Several teams each own a part of one GraphQL graph |
+
+They also work together : a gateway such as Apigee can stand in front of APIs which API Maker makes.
 
 ## How we tested
 
@@ -312,11 +326,44 @@ API Maker answers the APIs on port 8080 of its built-in web server. Caddy answer
 - Open source, no price per model: Add tables and databases without adding to a bill.
 - More than APIs: Schedulers, events, logs and Git deployment come with it.
 
-## Try it on your database
+## Judge it yourself, in a few minutes
 
-1. Install it. API Maker is free and open source. API Maker Launchpad installs it on your own computer or server.
-2. Connect your database. Put the connection string in the secret, create an instance and press Test Instance.
-3. Call the APIs. Every table answers REST APIs at once. Each call needs a token, unless you make the API public.
+No page tells you as much as a first call. You need no database for it : API Maker brings one, with a small shop inside.
+
+1. Start API Maker. Launchpad, a desktop app for macOS, Windows and Linux, installs it and opens its admin panel. In a terminal, npm does the same with Node.js 18 or newer and Docker. API Maker keeps its own data in SQLite, so there is no database to set up for it.
+
+The same from a terminal:
+
+```bash
+npm install -g @sava-info-systems/api-maker
+mkdir my-backend && cd my-backend
+api-maker init --docker    # its settings, and a Redis in Docker
+api-maker                  # the admin panel : http://localhost:4626
+```
+
+Every way to install it, and the first sign-in: https://apimaker.dev/api-maker-one-click-install-options
+
+2. Take a database (Development → Instance API (DB API) → +). Have one? Pick its type and test its connection string. Have none? Press a name under "No database yet?", and API Maker installs it in Docker on the same machine.
+
+   - PostgreSQL, MySQL, MariaDB or MongoDB.
+   - Its name : a part of every URL.
+   - A shop of 6 tables and 166 rows to learn with. Turn it off for an empty database.
+   - One click.
+
+Connect a database you already have: https://apimaker.dev/rest-api
+
+3. Wait for the last tick. It downloads the database, starts it with a password of its own, makes the instance and fills the tables. You can close the dialog : it goes on.
+
+   - Every step says what it did.
+   - The APIs of all six tables work from here on.
+
+4. Ask for a product (Testing → API Testing). Pick the table and press SEND. Here the call also asks for the category of the product, and gets it inside.
+
+   - shop, app_db, public.products.
+   - deep : bring the row category_id points to.
+   - One product, and its category in place of the number 5.
+
+Now with your own database: https://apimaker.dev/rest-api
 
 ## Questions
 
@@ -352,6 +399,14 @@ A Hasura Action calls a web service that you write, host and keep running. In AP
 
 Yes. The install commands and the load are on this page and the ten rows are public. Two Linode Dedicated 4 GB servers for an hour cost less than a dollar.
 
+**What does Hasura cost?**
+
+The v2 GraphQL Engine is open source and free to run yourself. Hasura DDN, the hosted v3, has a free plan, then Base at $5 and Advanced at $30 for each active model a month. A model is active when it is used more than 1,000 times in the month. API Maker is free and open source, with no price per model.
+
+**Hasura or Apigee?**
+
+They answer different questions. Hasura makes an API from your databases. Apigee manages APIs which exist already : keys, quotas, traffic and security, in Google Cloud. If the API itself is missing, start with a tool which makes it.
+
 **Does API Maker support GraphQL?**
 
 Its own APIs are REST : one call picks fields, brings related rows and filters on fields of related tables. On PostgreSQL with pg_graphql, its Supabase-compatible /graphql/v1 answers GraphQL.
@@ -359,6 +414,7 @@ Its own APIs are REST : one call picks fields, brings related rows and filters o
 ## Sources
 
 - [Hasura pricing](https://hasura.io/pricing)
+- [The plans of Hasura DDN](https://hasura.io/docs/3.0/reference/pricing/)
 - [Databases of Hasura v2](https://hasura.io/docs/2.0/databases/overview/)
 - [MongoDB in Hasura v2](https://hasura.io/docs/2.0/databases/mongodb/index/)
 - [Caching in Hasura v2](https://hasura.io/docs/2.0/caching/overview/)
@@ -367,6 +423,9 @@ Its own APIs are REST : one call picks fields, brings related rows and filters o
 - [Self-hosting Hasura v3](https://hasura.io/docs/3.0/deployment/self-hosted/docker-compose-simple/)
 - [The MongoDB connector of Hasura](https://github.com/hasura/ndc-mongodb)
 - [Hasura on GitHub](https://github.com/hasura/graphql-engine)
+- [What is Apigee](https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee)
+- [MuleSoft documentation](https://docs.mulesoft.com/general/)
+- [WunderGraph Cosmo](https://cosmo-docs.wundergraph.com/overview)
 
 You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/hasura.
 

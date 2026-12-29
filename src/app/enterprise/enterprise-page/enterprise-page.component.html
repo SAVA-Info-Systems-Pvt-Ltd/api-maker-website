@@ -140,6 +140,26 @@
     </div>
 </section>
 
+<!-- Four real screens of the admin panel -->
+<section class="en-band" id="screens" aria-labelledby="ep-screens-title">
+    <div class="container">
+        <header class="en-head">
+            <h2 id="ep-screens-title" class="en-title">See it at work</h2>
+            <p class="en-sub">Real screens of the admin panel. The shop, its calls and its failures are ours, made for these pictures.</p>
+        </header>
+        <div class="en-two ep-shots">
+            @for (shot of shots; track shot.title) {
+                <article>
+                    <app-screen [screen]="shot.screen" sizes="(max-width: 760px) 92vw, 620px"></app-screen>
+                    <h3 class="en-box__name ep-shots__title">{{ shot.title }}</h3>
+                    <p class="ep-shots__text">{{ shot.text }}
+                        <a [routerLink]="shot.path" [fragment]="shot.fragment" (click)="shot.fragment ? null : toTop()">{{ shot.link }}</a></p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
 <!-- The two editions, side by side : the short form of the comparison -->
 <section class="en-band en-band--alt" id="compare" aria-labelledby="ep-vs-title">
     <div class="container">

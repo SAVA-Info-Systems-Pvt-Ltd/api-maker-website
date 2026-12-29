@@ -4,7 +4,7 @@
 
 - Page: https://apimaker.dev/compare/supabase-vs-convex
 - This file: https://apimaker.dev/compare/supabase-vs-convex.md
-- Facts about Supabase and Convex come from their own pages, read on 21 December 2026. Products change : check their pages before you decide.
+- Facts about Supabase and Convex come from their own pages, read on 29 December 2026. Products change : check their pages before you decide.
 
 Convex is a reactive database where queries are TypeScript functions and the screens update when the data changes. Supabase is a backend platform on Postgres, with SQL and Row Level Security. Moving between them is a rewrite of the data layer. API Maker is the third option : it stays with SQL, answers Supabase's APIs on your own server under Apache-2.0, and keeps your supabase-js code.
 
@@ -20,13 +20,92 @@ Convex is a reactive database where queries are TypeScript functions and the scr
 | Self-hosting | Docker Compose, 4 GB of RAM at least | The open source backend | One program, with PostgreSQL and Redis |
 | License | Open source, Apache-2.0 | FSL-1.1-Apache-2.0 : no competing hosted service, Apache-2.0 after two years | Open source, Apache License 2.0 |
 
+## What each one puts on the bill
+
+The same app costs differently, because each one counts something else.
+
+| It counts | Supabase Pro, $25 | Convex Professional, $25 a developer | API Maker |
+|---|---|---|---|
+| People of your team | No : as many as you like | Yes : $25 for each developer a month | No |
+| Calls | No, for the database API | 25 million a month, then $2 a million | No |
+| Users who sign in | 100,000 a month, then $0.00325 each | Not on its price page | No |
+| Data in the database | 8 GB of disk, then $0.125 a GB | 50 GB, then $0.20 a GB | Your disk |
+| Files | 100 GB, then $0.0213 a GB | 100 GB, then $0.03 a GB | Your disk, or your bucket |
+
+A screen which updates by itself is a call each time its data changes. That is what makes Convex pleasant, and what its bill counts.
+
 ## Pick by what you need
 
 - Screens that update by themselves: Convex : every query is live, with no code for it.
 - SQL and relations: Supabase or API Maker : Postgres, joins, constraints and policies.
 - Keep your Supabase app: API Maker : the same supabase-js code, on your own server. (https://apimaker.dev/supabase-alternative)
 
+## The third option, tried in a minute
+
+Team Tasks is a small app on supabase-js. Here it runs on API Maker, on one computer, without a change in its code.
+
+1. Look first. In the folder of your app, the one which holds supabase/. The plan says each step, the ports and what stands in the way. Nothing changes yet.
+
+It answers in under a second:
+
+```bash
+npm install @sava-info-systems/api-maker-client
+npx api-maker supabase import --plan --db=fresh
+
+Moving the Supabase project team-notes to API Maker
+  1. Checking the project
+  2. Keeping a restore point of the code
+  5. Writing api_maker/ from supabase/
+  6. Making API Maker's database (am-db-team-notes) : migrations and seed
+  …
+Nothing keeps it from starting : run it without --plan.
+```
+
+2. Move it. One command writes the folder api_maker/ beside supabase/, makes a database of its own, runs your migrations and starts the engine. Our app took 11 seconds. supabase/ stays as it is.
+
+The same command, without --plan:
+
+```bash
+npx api-maker supabase import --db=fresh --branch --start
+
+100 % compatible (41 of 41 work as on Supabase) ; 17 file(s) written
+Applied migration 20261201090000
+Seeded the database from supabase/seed.sql (3 statements).
+Done : team-notes is an API Maker project (100 % compatible).
+```
+
+--db=copy, the default, takes the database of your local Supabase with its rows and users. --db=fresh makes a new one from your migrations and your seed.
+
+3. Start your app, as every day. The engine answers on the port and with the keys your .env already has. So the app finds its backend where it was : sign-in, tables, files and live updates.
+
+Nothing to change here:
+
+```ts
+import { createClient } from '@supabase/supabase-js'
+
+export const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!)
+```
+
+Import it from @sava-info-systems/api-maker-client instead, and the client also starts the engine when it does not run.
+
+4. Not for you ? Go back. The code returns to the commit it had, and api_maker/ is put away. It took us a second and a half. The database of Supabase was only read, so there is nothing to repair.
+
+One command:
+
+```bash
+npx api-maker supabase restore
+
+Done : team-notes is as it was at 2026-12-29T01:24:40+05:30.
+Start Supabase : npx supabase start
+```
+
+The whole move, step by step: https://apimaker.dev/supabase-alternative/migrate
+
 ## Questions
+
+**Convex or Supabase : which one should I choose?**
+
+Convex when the whole app is TypeScript, every screen is live, and you do not need SQL. Supabase when your data has relations, reports and tools which speak SQL. Moving later means writing the data layer again, so decide by the data.
 
 **Is Convex open source?**
 
@@ -39,6 +118,7 @@ By writing its data layer again, as Convex has its own database and SDKs. To mov
 ## Sources
 
 - [Convex documentation](https://docs.convex.dev/home)
+- [Convex pricing](https://www.convex.dev/pricing)
 - [Self-hosting Convex](https://docs.convex.dev/self-hosting)
 - [Convex backend on GitHub](https://github.com/get-convex/convex-backend)
 - [Supabase pricing](https://supabase.com/pricing)

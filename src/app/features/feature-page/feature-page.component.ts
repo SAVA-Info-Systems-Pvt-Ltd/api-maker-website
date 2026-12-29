@@ -7,6 +7,9 @@ import { ENTERPRISE, ENTERPRISE_LINE, ENTERPRISE_VIDEOS_PATH, OPEN_SOURCE, isEnt
 import { SeoService } from '../../shared/seo.service';
 import { FeatureDiagramComponent } from '../feature-diagram/feature-diagram.component';
 import { VideoCardComponent } from '../../videos/video-card/video-card.component';
+import { FactTableComponent } from '../../shared/walk/fact-table.component';
+import { ScreenComponent } from '../../shared/walk/screen.component';
+import { WalkComponent } from '../../shared/walk/walk.component';
 import { clock, videoPath } from '../../videos/video-format';
 import { VideoPlayerComponent } from '../../videos/video-player/video-player.component';
 import type { VideoEntry } from '../../videos/videos.types';
@@ -37,7 +40,7 @@ const ENTERPRISE_HOME = {
 @Component({
     selector: 'app-feature-page',
     standalone: true,
-    imports: [RouterLink, FooterComponent, FeatureDiagramComponent, VideoPlayerComponent, VideoCardComponent],
+    imports: [RouterLink, FooterComponent, FeatureDiagramComponent, VideoPlayerComponent, VideoCardComponent, FactTableComponent, ScreenComponent, WalkComponent],
     templateUrl: './feature-page.component.html',
     styleUrl: './feature-page.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,

@@ -5,7 +5,7 @@
 - Page: https://apimaker.dev/supabase-alternative
 - This file: https://apimaker.dev/supabase-alternative.md
 - Edition: open source (Apache-2.0)
-- Facts about Supabase come from its own pages, read on 16 December 2026. Products change : check their pages before you decide.
+- Facts about Supabase come from its own pages, read on 29 December 2026. Products change : check their pages before you decide.
 
 API Maker answers the APIs of Supabase : REST, Auth, Storage, Realtime, Edge Functions and GraphQL. Your app keeps supabase-js and changes one import, your database keeps its tables, policies and users, and it all runs on your own computer or server. It is free and open source, under the Apache License 2.0. One command moves a project, and one brings it back.
 
@@ -44,6 +44,79 @@ npx api-maker dev                           # the engine, on the ports Supabase 
 ```
 
 npx api-maker supabase restore brings the project back to Supabase, as it was.
+
+## A Supabase app, moved while you watch
+
+Team Tasks is a small app for teams, written for Supabase. This is its move to API Maker 4.8.1, with what each command printed.
+
+1. Look first. In the folder of your app, the one which holds supabase/. The plan says each step, the ports and what stands in the way. Nothing changes yet.
+
+It answers in under a second:
+
+```bash
+npm install @sava-info-systems/api-maker-client
+npx api-maker supabase import --plan --db=fresh
+
+Moving the Supabase project team-notes to API Maker
+  1. Checking the project
+  2. Keeping a restore point of the code
+  5. Writing api_maker/ from supabase/
+  6. Making API Maker's database (am-db-team-notes) : migrations and seed
+  …
+Nothing keeps it from starting : run it without --plan.
+```
+
+2. Move it. One command writes the folder api_maker/ beside supabase/, makes a database of its own, runs your migrations and starts the engine. Our app took 11 seconds. supabase/ stays as it is.
+
+The same command, without --plan:
+
+```bash
+npx api-maker supabase import --db=fresh --branch --start
+
+100 % compatible (41 of 41 work as on Supabase) ; 17 file(s) written
+Applied migration 20261201090000
+Seeded the database from supabase/seed.sql (3 statements).
+Done : team-notes is an API Maker project (100 % compatible).
+```
+
+--db=copy, the default, takes the database of your local Supabase with its rows and users. --db=fresh makes a new one from your migrations and your seed.
+
+3. See what became of each thing (Development → Supabase → Import report). Every table, policy, function and trigger of your migrations has a line. What needs a look would stand first.
+
+   - How much of the project works as before.
+   - What to set before people use the app on the Internet.
+   - What each statement became.
+
+4. Start your app, as every day. The engine answers on the port and with the keys your .env already has. So the app finds its backend where it was : sign-in, tables, files and live updates.
+
+Nothing to change here:
+
+```ts
+import { createClient } from '@supabase/supabase-js'
+
+export const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!)
+```
+
+Import it from @sava-info-systems/api-maker-client instead, and the client also starts the engine when it does not run.
+
+5. Look after it in one panel (Development → Supabase → Overview). Users, buckets, functions, mails, policies and queues each have a page. The first one has the addresses and the keys.
+
+   - The address your app uses : SUPABASE_URL.
+   - The key a browser may have. The secret ones are shown in part.
+   - Your PostgreSQL. Policies are applied there.
+
+6. Not for you ? Go back. The code returns to the commit it had, and api_maker/ is put away. It took us a second and a half. The database of Supabase was only read, so there is nothing to repair.
+
+One command:
+
+```bash
+npx api-maker supabase restore
+
+Done : team-notes is as it was at 2026-12-29T01:24:40+05:30.
+Start Supabase : npx supabase start
+```
+
+Every detail of the move: https://apimaker.dev/supabase-alternative/migrate
 
 ## Supabase, part by part
 
@@ -87,12 +160,12 @@ Each part answers the requests of Supabase's SDKs. Its page says what is the sam
 - Move, and go back: One command each way, a restore point first (https://apimaker.dev/supabase-alternative/migrate)
 - Lovable apps: A Lovable app on a backend of your own (https://apimaker.dev/supabase-alternative/lovable)
 
-## From Supabase to your own server
+## From your computer to your own server
 
-1. Install the client. npm install @sava-info-systems/api-maker-client brings supabase-js, and the engine of your computer.
-2. Import the project. npx api-maker supabase import makes a restore point, writes api_maker/ beside supabase/ and copies your database. Supabase's own data is only read.
-3. Prove it. Run your own tests against the engine. Shadow mode sends each read to both, and lists every answer which differs.
-4. Put it on your server. The same api_maker folder runs on your Linux server (Ubuntu 22.04, Debian 12 or newer), with PostgreSQL and Redis. Your app points SUPABASE_URL at it.
+1. Prove it. Run your own tests against the engine. Shadow mode sends each read to both, and lists every answer which differs.
+2. Put it on your server. The same api_maker folder runs on your Linux server (Ubuntu 22.04, Debian 12 or newer), with PostgreSQL and Redis. New keys, your mail provider, HTTPS in front.
+3. Bring the data. From supabase.com by a dump : rows, users with their passwords, then the files of Storage with one command.
+4. Point the app at it. SUPABASE_URL and the publishable key. The code stays.
 
 ## Measured on the same server
 
@@ -115,7 +188,7 @@ Said plainly, with the way around each one.
 - supabase.com has a small mail server for tests : 2 emails an hour, to your team. Here your own provider sends the emails of Auth from the first one, as it sends the SMS on both. One command writes the function, and on your computer there is nothing to set up.
 - Edge Functions have no Deno.openKv or Deno.cron. The import report lists any function which uses them.
 - Branching and the hosted extras of Supabase's platform are not there.
-- A few smaller parts are not done yet, such as a phone as the second factor. The page Compatibility names each one.
+- A few smaller parts are not there, such as Web3 wallets and the analytics buckets. The page Compatibility names each one.
 
 ## Why teams move
 
@@ -167,9 +240,13 @@ Your own provider, as for an app with real users on Supabase : Resend, SendGrid,
 
 Yes : pull its schema and functions, dump its rows, import with --db=fresh, load the rows, then bring the files of Storage with npx api-maker supabase storage pull. The docs give each command.
 
-**Is it free?**
+**Is there a free alternative to Supabase?**
 
-API Maker is free and open source. API Maker Enterprise, for teams who need its extra features, is sold on AWS, Google Cloud and Azure Marketplace, and the cloud bills it.
+Yes. API Maker is free and open source, with no limit on users, requests or projects : you pay for the server it runs on. API Maker Enterprise, for teams who need its extra features, is sold on AWS, Google Cloud and Azure Marketplace, and the cloud bills it.
+
+**Is API Maker only for Supabase apps?**
+
+No. It began as an API creator : connect PostgreSQL, MySQL, MariaDB or MongoDB, and every table answers REST APIs at once. You can use that side alone, or beside the APIs of Supabase in one installation.
 
 ## Sources
 

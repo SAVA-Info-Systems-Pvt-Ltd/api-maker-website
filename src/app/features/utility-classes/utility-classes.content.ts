@@ -9,8 +9,8 @@ export const UTILITY_CLASSES_PAGE: FeatureInfo = {
     summary: 'A utility class is code your custom APIs, hooks, events, schedulers and tests import by its path. A process '
         + 'initializer is code that runs when a sandbox starts, before any request, to prepare what your code needs, like a '
         + 'subscription to Redis or MQTT.',
-    metaTitle: 'Shared Utility Classes and Process Initializers – API Maker',
-    metaDescription: 'Share TypeScript between custom APIs, hooks, events and schedulers with versioned utility classes, and run setup code when a sandbox starts.',
+    metaTitle: 'Share Code Between APIs: Utility Classes and Initializers',
+    metaDescription: 'Write a rule once and use it in every API, hook and scheduler. A tax rule shared and changed in one place, with real answers. Plus code which runs at start.',
     facts: [
         { icon: 'fa-toolbox', label: 'Import by', value: 'Its folder path and name' },
         { icon: 'fa-code-branch', label: 'Versions', value: 'Many per class, one active' },
@@ -18,6 +18,67 @@ export const UTILITY_CLASSES_PAGE: FeatureInfo = {
         { icon: 'fa-arrow-down-1-9', label: 'Order', value: 'You choose it' },
     ],
     scene: UTILITY_CLASSES,
+    walk: {
+        title: 'One price rule,',
+        accent: 'used everywhere',
+        intro: 'A checkout, an invoice and a quote all add the same tax. Written three times, one of them is forgotten when a rate changes. Written once, it is one save. Tried on API Maker 4.8.1.',
+        steps: [
+            {
+                title: 'Write the rule in one place',
+                where: ['Development', 'Utility Classes'],
+                text: 'A utility class is a file with a folder and a name. Export what others may use.',
+                code: [{
+                    title: 'The one place which knows how a price is made',
+                    file: 'utils/Price.ts',
+                    code: [
+                        'const RATES: Record<string, number> = { GB: 0.2, DE: 0.19, IN: 0.18 };',
+                        '',
+                        'export function withTax(cents: number, country: string): number {',
+                        '    return Math.round(cents * (1 + (RATES[country] ?? 0)));',
+                        '}',
+                    ].join('\n'),
+                }],
+            },
+            {
+                title: 'Import it where you need it',
+                text: 'By its path, in a custom API, a hook, an event, a scheduler or a test. The editor knows its functions and their types.',
+                code: [{
+                    title: 'A quote for a customer',
+                    file: 'quote.ts',
+                    code: [
+                        "import * as T from 'types';",
+                        "import * as Price from 'utils/Price';",
+                        '',
+                        'async function main(g: T.IAMGlobal) {',
+                        '    const product = await g.sys.db.getById<any>({',
+                        "        instance: 'shop', database: 'app_db', collection: 'public.products', id: g.req.body.product_id,",
+                        '    });',
+                        '    return { product: product.name, cents: Price.withTax(product.price_cents, g.req.body.country) };',
+                        '}',
+                        'module.exports = main;',
+                    ].join('\n'),
+                }],
+            },
+            {
+                title: 'Change the rule once',
+                text: 'We changed the rate of DE from 19 % to 21 % in the class, and nothing else. The next call already had it.',
+                code: [{
+                    title: 'A phone for 49900 cents',
+                    file: 'http',
+                    code: [
+                        'POST /api/custom-api/admin/shop/quote',
+                        '',
+                        '{ "product_id": 1, "country": "GB" }   200  { "product": "Aurora 6 Phone", "cents": 59880 }',
+                        '{ "product_id": 1, "country": "DE" }   200  { "product": "Aurora 6 Phone", "cents": 59381 }',
+                        '',
+                        '# DE: 0.21, saved in the class',
+                        '{ "product_id": 1, "country": "DE" }   200  { "product": "Aurora 6 Phone", "cents": 60379 }',
+                    ].join('\n'),
+                }],
+                tip: 'Not sure about a change? Save it as a new version of the class. The old one stays active until you switch.',
+            },
+        ],
+    },
     points: [
         {
             icon: 'fa-recycle',
@@ -35,37 +96,6 @@ export const UTILITY_CLASSES_PAGE: FeatureInfo = {
             title: 'Versions',
             text: 'Keep several versions of a class, with one active. Save a new one next to it, try it in a test case, then make it '
                 + 'the active one.',
-        },
-    ],
-    snippets: [
-        {
-            title: 'A utility class',
-            file: 'utils/Calculator.ts',
-            code: [
-                'class Calculator {',
-                '    add(x: number, y: number) {',
-                '        return x + y;',
-                '    }',
-                '    multiply(x: number, y: number) {',
-                '        return x * y;',
-                '    }',
-                '}',
-                'let temp = new Calculator();',
-                'export = temp;',
-            ].join('\n'),
-        },
-        {
-            title: 'Used in a custom API',
-            file: 'custom-api.ts',
-            code: [
-                'import * as T from \'types\';',
-                'import * as calc from \'utils/Calculator\';',
-                '',
-                'async function main(g: T.IAMGlobal) {',
-                '    return { sum: calc.add(3, 6), product: calc.multiply(3, 6) };',
-                '}',
-                'module.exports = main;',
-            ].join('\n'),
         },
     ],
     useCase: {

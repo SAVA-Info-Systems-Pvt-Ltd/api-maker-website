@@ -1,5 +1,7 @@
 import type { TopicPage } from './topic-page.types';
 import { ENTERPRISE, MARKETPLACE_WORDS, OPEN_SOURCE, PACKAGES, PUBLISHED, listWords } from '../shared/editions';
+import { screen } from '../shared/walk/screens';
+import { installerSteps } from './rest-api.walk';
 
 /*
  * Install API Maker (/api-maker-one-click-install-options) : the desktop app, npm, Docker, and a script for the first start of
@@ -70,6 +72,17 @@ export const INSTALL_PAGE: TopicPage = {
                     ].join('\n'),
                     note: 'Everything stays in that folder : the settings in .env, the data in data/.',
                 },
+                {
+                    title: 'What it prints when it is ready',
+                    file: 'terminal',
+                    lang: 'text',
+                    code: [
+                        "INFO ✅ Embedded store (SQLite) opened for API Maker's data.",
+                        'INFO ✅ Admin panel served on port : http://0.0.0.0:4626',
+                        'INFO ✅ Server started on port : http://0.0.0.0:48246 (10 worker threads)',
+                    ].join('\n'),
+                    note: 'One worker thread for each core of the machine. It was ready in the same second we started it.',
+                },
             ],
         },
         {
@@ -108,16 +121,24 @@ export const INSTALL_PAGE: TopicPage = {
             ],
         },
         {
-            kind: 'steps',
+            kind: 'walk',
             id: 'after',
             nav: { label: 'After the install', icon: 'fa-flag-checkered' },
             title: 'Then,',
             accent: 'your first API',
+            intro: 'The panel can take you by the hand. Or follow these steps : they need no database of yours.',
             steps: [
-                { title: 'Sign in', text: 'Open port 4626 in your browser. The docs give the first sign-in : change its passwords at once.' },
-                { title: 'Connect a database', text: `${listWords(OPEN_SOURCE.databases)}. Or install one from the panel, in one click.` },
-                { title: 'Call an API', text: 'Every table has its REST APIs at once. Try one on the page API Testing.' },
-                { title: 'Put HTTPS in front', text: 'Caddy or Nginx ends TLS on a server. Launchpad sets Caddy up for you.' },
+                {
+                    title: 'Sign in',
+                    text: 'Open port 4626 in your browser. The docs give the first sign-in : change its passwords at once. Then the panel offers a tour of six steps, on the real pages.',
+                    screen: screen('panel-tour', 'The admin panel of API Maker after the first sign-in, with the offer to build a first API step by step'),
+                },
+                ...installerSteps(),
+                {
+                    title: 'Before others use it : HTTPS',
+                    text: 'On a server, Caddy or Nginx ends TLS in front of API Maker. Launchpad sets Caddy up for you, with the certificate.',
+                    link: { label: 'Nine things to lock before an API is public', path: '/guides/how-to-secure-a-postgresql-api' },
+                },
             ],
         },
         {
@@ -132,6 +153,7 @@ export const INSTALL_PAGE: TopicPage = {
         },
     ],
     faqs: [
+        { q: 'How do I install an API server?', a: 'Take a program which serves the APIs, and give it a place to run. With API Maker : let Launchpad install it, or type a few npm commands, or start one Docker Compose file. Then connect a database, and its tables answer.' },
         { q: 'Do I need a license key?', a: `No. API Maker is free and open source, under the ${OPEN_SOURCE.licenseName}, on as many servers as you want.` },
         { q: 'What does API Maker need to run?', a: 'Docker, for its Redis and for the sandboxes which run your code. A server with 1 CPU core and 1 GB of memory is enough to start.' },
         { q: 'Which databases can I connect?', a: `${listWords(OPEN_SOURCE.databases)}, on any server API Maker can reach. Nothing in them is changed.` },

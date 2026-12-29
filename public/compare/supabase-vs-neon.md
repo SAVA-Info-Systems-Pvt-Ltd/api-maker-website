@@ -4,7 +4,7 @@
 
 - Page: https://apimaker.dev/compare/supabase-vs-neon
 - This file: https://apimaker.dev/compare/supabase-vs-neon.md
-- Facts about Supabase and Neon come from their own pages, read on 21 December 2026. Products change : check their pages before you decide.
+- Facts about Supabase and Neon come from their own pages, read on 29 December 2026. Products change : check their pages before you decide.
 
 Neon is serverless Postgres that branches and scales to zero, with sign-in, object storage and functions beside it, in Neon's cloud. Supabase is a backend platform on Postgres, hosted or self-hosted. Moving from Supabase to Neon means Neon's SDK, and by Neon's own guide password users cannot be moved. API Maker is the third option : it answers Supabase's APIs on your own server, so the app keeps supabase-js and the users keep their passwords.
 
@@ -20,13 +20,103 @@ Neon is serverless Postgres that branches and scales to zero, with sign-in, obje
 | Price | A Free plan, Pro from $25 a month, then by use | A Free plan, then by use : from $0.106 a compute unit hour | Free : you pay for your server |
 | License | Open source, Apache-2.0 | A hosted service ; its storage engine is Apache-2.0 | Open source, Apache License 2.0 |
 
+## One small app, three bills
+
+Neon bills the hours your database is awake, Supabase bills a plan, your own server bills itself. So the answer depends on whether the database sleeps.
+
+| The app | Supabase | Neon | API Maker on your server |
+|---|---|---|---|
+| Awake about 9 hours a day, 1 GB of data | $25 a month on Pro, awake or not | About $16 a month, its own estimate | A server with 1 GB of memory, $5 a month at Linode |
+| Awake day and night, 5 GB of data | $25 a month on Pro, with a Micro instance | About $26 a month, its own estimate | A server with 4 GB of memory, $24 a month at Linode |
+| Ten experiments nobody opens | Two free projects, paused after a week | Free : up to 100 projects, asleep while idle | Ten databases on one server |
+| A copy of the database for a pull request | $0.01344 an hour for each branch | 10 branches in the plan, then $0.002 an hour | A local database for each developer, made from the migrations |
+
+Neon's estimates are the first two examples of its pricing page, on the Launch plan.
+
+## You are on Neon already ? Keep it
+
+A database needs something in front of it before an app can use it. You have three ways.
+
+- Neon's own Data API : it speaks the grammar of PostgREST, and your Row Level Security policies are all that protects a table.
+- Your own backend, with a driver or an ORM.
+- API Maker on a server near it : give it the connection string of Neon, and each table gets REST APIs with tokens, groups, hooks and logs.
+
 ## Pick by what you need
 
 - Database branches: Neon : a branch of the database for each pull request, and compute which stops while idle.
 - Keep your Supabase app: API Maker : the same supabase-js code and the same users, on your own server. (https://apimaker.dev/supabase-alternative)
 - A database you already have: API Maker connects to a PostgreSQL by its connection string, a hosted one too, and gives its tables REST APIs. (https://apimaker.dev/rest-api/postgresql)
 
+## The third option, tried in a minute
+
+Team Tasks is a small app on supabase-js. Here it runs on API Maker, on one computer, without a change in its code.
+
+1. Look first. In the folder of your app, the one which holds supabase/. The plan says each step, the ports and what stands in the way. Nothing changes yet.
+
+It answers in under a second:
+
+```bash
+npm install @sava-info-systems/api-maker-client
+npx api-maker supabase import --plan --db=fresh
+
+Moving the Supabase project team-notes to API Maker
+  1. Checking the project
+  2. Keeping a restore point of the code
+  5. Writing api_maker/ from supabase/
+  6. Making API Maker's database (am-db-team-notes) : migrations and seed
+  …
+Nothing keeps it from starting : run it without --plan.
+```
+
+2. Move it. One command writes the folder api_maker/ beside supabase/, makes a database of its own, runs your migrations and starts the engine. Our app took 11 seconds. supabase/ stays as it is.
+
+The same command, without --plan:
+
+```bash
+npx api-maker supabase import --db=fresh --branch --start
+
+100 % compatible (41 of 41 work as on Supabase) ; 17 file(s) written
+Applied migration 20261201090000
+Seeded the database from supabase/seed.sql (3 statements).
+Done : team-notes is an API Maker project (100 % compatible).
+```
+
+--db=copy, the default, takes the database of your local Supabase with its rows and users. --db=fresh makes a new one from your migrations and your seed.
+
+3. Start your app, as every day. The engine answers on the port and with the keys your .env already has. So the app finds its backend where it was : sign-in, tables, files and live updates.
+
+Nothing to change here:
+
+```ts
+import { createClient } from '@supabase/supabase-js'
+
+export const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!)
+```
+
+Import it from @sava-info-systems/api-maker-client instead, and the client also starts the engine when it does not run.
+
+4. Not for you ? Go back. The code returns to the commit it had, and api_maker/ is put away. It took us a second and a half. The database of Supabase was only read, so there is nothing to repair.
+
+One command:
+
+```bash
+npx api-maker supabase restore
+
+Done : team-notes is as it was at 2026-12-29T01:24:40+05:30.
+Start Supabase : npx supabase start
+```
+
+The whole move, step by step: https://apimaker.dev/supabase-alternative/migrate
+
 ## Questions
+
+**Neon or Supabase : which one should I choose?**
+
+Neon when you want PostgreSQL alone, with branches, and a database which sleeps while nobody works. Supabase when you want the backend around it too : sign-in, files, live updates and one library for all of it. API Maker when you want that backend on a server of your own.
+
+**Can I use supabase-js with Neon?**
+
+Not as it is. Neon's Data API speaks PostgREST, so queries look alike, but its sign-in is Better Auth and its client is neon-js. A Supabase app needs changes in its sign-in, its files and its live updates.
 
 **Is Neon a Supabase alternative?**
 
@@ -38,10 +128,11 @@ API Maker : it answers Supabase Auth and imports the users of a project with the
 
 ## Sources
 
-- [Neon documentation](https://neon.com/docs)
+- [Neon pricing, with its cost examples](https://neon.com/pricing)
+- [Neon Data API](https://neon.com/docs/data-api/get-started)
 - [Neon : migrate from Supabase](https://neon.com/docs/auth/migrate/from-supabase)
 - [Neon TypeScript SDK](https://neon.com/docs/reference/javascript-sdk)
-- [Neon pricing](https://neon.com/pricing)
+- [Neon documentation](https://neon.com/docs)
 - [Supabase pricing](https://supabase.com/pricing)
 - [Self-hosting Supabase with Docker](https://supabase.com/docs/guides/self-hosting/docker)
 

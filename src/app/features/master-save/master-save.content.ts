@@ -10,9 +10,8 @@ export const MASTER_SAVE_PAGE: FeatureInfo = {
     summary: 'Send a city with its state and the country of that state as nested objects. API Maker saves the deepest object first, '
         + 'puts its new id in the parent, and goes up to the top. Objects that carry their key are updated instead. '
         + 'If a step fails, what was saved is removed and what was updated is restored.',
-    metaTitle: 'Master Save: Nested Save and Update Across Databases – API Maker',
-    metaDescription: 'Save or update nested related objects in one API call: children first, parents get their ids, keyed objects '
-        + 'are updated, and a failure reverts the changes.',
+    metaTitle: 'Master Save: Save Nested Objects in One API Call, or Nothing',
+    metaDescription: 'Save an order, its new customer and its lines with one API call. If one line fails, nothing stays. Shown with real requests, and across two databases.',
     facts: [
         { icon: 'fa-route', label: 'Path', value: '/api/schema/…/master-save' },
         { icon: 'fa-sitemap', label: 'Payload', value: 'One object or an array, nested' },
@@ -21,6 +20,96 @@ export const MASTER_SAVE_PAGE: FeatureInfo = {
         { icon: 'fa-circle-check', label: 'Success', value: '201 Created' },
     ],
     scene: MASTER_SAVE,
+    walk: {
+        title: 'One order,',
+        accent: 'three tables, one call',
+        intro: 'A checkout form holds a new customer, an order and its lines. That is usually three or four requests, each with an id from the one before. Here it is one. Every answer comes from API Maker 4.8.1 and a shop on PostgreSQL.',
+        steps: [
+            {
+                title: 'Send the form as it is',
+                text: 'Nest the objects the way they belong together. customer_id holds the new customer instead of an id, and items holds the lines. The schemas know which table each one goes to.',
+                code: [{
+                    title: 'The whole checkout',
+                    file: 'request.http',
+                    code: [
+                        'POST /api/schema/admin/shop/app_db/public.orders/master-save',
+                        'x-am-authorization: <token>',
+                        '',
+                        '{',
+                        '    "status": "PENDING", "total_cents": 57800,',
+                        '    "customer_id": { "name": "Nia Okafor", "email": "nia@example.com", "city": "Leeds", "country": "GB" },',
+                        '    "items": [',
+                        '        { "product_id": 1, "quantity": 1, "unit_price_cents": 49900 },',
+                        '        { "product_id": 10, "quantity": 1, "unit_price_cents": 7900 }',
+                        '    ]',
+                        '}',
+                    ].join('\n'),
+                }],
+            },
+            {
+                title: 'Every row is where it belongs',
+                text: 'The customer was saved first, and its new id 17 went into the order. The order got the id 31, and that went into both lines. You wrote no id anywhere.',
+                code: [
+                    { title: 'The answer', file: 'answer.json', code: '201  { "id": 31, "order_no": 1184, "customer_id": 17, "status": "PENDING", "total_cents": 57800 }' },
+                    {
+                        title: 'In PostgreSQL',
+                        file: 'psql',
+                        lang: 'text',
+                        code: [
+                            'customers    id 17 | Nia Okafor | nia@example.com',
+                            'orders       id 31 | customer_id 17 | PENDING | 57800',
+                            'order_items  id 77 | order_id 31 | product_id 1  | 1',
+                            'order_items  id 78 | order_id 31 | product_id 10 | 1',
+                        ].join('\n'),
+                    },
+                ],
+            },
+            {
+                title: 'One line is wrong, and nothing stays',
+                text: 'The same form again, for Tom, with a product which does not exist. By then the customer and the order were already saved. API Maker takes them back.',
+                code: [{
+                    title: 'Before, the call, and after',
+                    file: 'psql',
+                    lang: 'text',
+                    code: [
+                        '13 customers, 31 orders, 74 lines',
+                        '',
+                        'POST …/public.orders/master-save      … { "product_id": 999, "quantity": 2 } …',
+                        '400  There is no product 999.',
+                        '',
+                        '13 customers, 31 orders, 74 lines      and no customer named Tom',
+                    ].join('\n'),
+                }],
+            },
+            {
+                title: 'It also works across two databases',
+                text: 'Point the link in the schema to a table of another instance. We saved an order into MongoDB, and its new customer went into PostgreSQL in the same call. When the save of the order failed, the customer was removed from PostgreSQL again.',
+                code: [
+                    {
+                        title: 'In the schema of the orders, in MongoDB',
+                        file: 'orders.schema.ts',
+                        code: [
+                            'customer_id: <ISchemaProperty>{',
+                            '    __type: EType.number,',
+                            '    instance: "postgres", database: "inventory", table: "public.customers", column: "id"',
+                            '},',
+                        ].join('\n'),
+                    },
+                    {
+                        title: 'One call, two databases',
+                        file: 'http',
+                        code: [
+                            'POST /api/schema/admin/mongodb/shop/orders/master-save',
+                            '{ "status": "NEW", "total": 10, "customer_id": { "name": "Cross Test", "email": "cross@example.com", "city": "Oslo" } }',
+                            '',
+                            '201  { "_id": "6b32b50aeb391eade4072765", "status": "NEW", "total": 10, "customer_id": 7 }',
+                        ].join('\n'),
+                    },
+                ],
+                tip: 'Reading back over such a link, with deep, needs API Maker Enterprise. Within one instance it works everywhere.',
+            },
+        ],
+    },
     points: [
         {
             icon: 'fa-shuffle',

@@ -4,7 +4,7 @@
 
 - Page: https://apimaker.dev/compare/supabase
 - This file: https://apimaker.dev/compare/supabase.md
-- Facts about Supabase come from its own pages, read on 8 December 2026. Products change : check their pages before you decide.
+- Facts about Supabase come from its own pages, read on 29 December 2026. Products change : check their pages before you decide.
 
 API Maker answers Supabase's APIs, so a Supabase app moves to it with one import, and it is open source under Apache-2.0, like Supabase. Then it adds REST APIs for MySQL, MariaDB and MongoDB, hooks, schedulers, cached answers and a security report of your code. On two identical 2 vCPU servers, API Maker's own REST APIs answered 7.9 times as many requests a second as self-hosted Supabase, and the server used 542 MB of memory against 1,785 MB.
 
@@ -188,7 +188,7 @@ Without 7 of its services, Supabase answered 16 % more. Its processes had grown 
 | Cached answers | Built in : one switch per table, kept in Redis and cleared when a row changes | Not built in : every read goes to PostgreSQL |
 | Your server code | Your Edge Functions, in Deno. Custom APIs and hooks in TypeScript and JavaScript. Enterprise adds Python, PHP, C#, Go, Rust, Java and Kotlin. Lean TypeScript runs inside the API Maker process | Edge Functions in TypeScript (Deno), and SQL functions called through /rest/v1/rpc |
 | Sign-in of your users | Supabase Auth : passwords, magic links, SMS codes, OAuth, SAML, passkeys, MFA. Or your users table, Google, Azure AD, AWS Cognito | Email, magic link, phone, social providers, SAML, multi-factor |
-| Access rules | Groups decide APIs, tables and fields. Row rules in pre hooks, or Postgres Row Level Security | Postgres Row Level Security |
+| Access rules | Groups decide APIs, tables and fields. A table says whose its rows are, a pre hook holds finer rules, or Postgres Row Level Security does | Postgres Row Level Security |
 | Realtime | Supabase Realtime : database changes, broadcast, presence. And WebSocket events of API Maker | Database changes, broadcast and presence |
 | File storage | Supabase Storage : buckets, signed URLs, image transformations, in a folder or your own S3 bucket | S3-compatible storage with a CDN and image transformations |
 | Client libraries | supabase-js and Supabase's SDKs ; api-maker-client in 8 languages starts the engine | SDKs for JavaScript, Flutter, Swift, Python, C# and Kotlin |
@@ -277,13 +277,50 @@ Each load generator sends its requests to the HTTPS name of its server, which it
 - No meter: No bill per user, per request or per gigabyte : you pay for your server.
 - More built in: Hooks, schedulers, cached answers, Git deployment and a security report of your code.
 
-## Try it on your database
+## Judge it yourself, in a few minutes
 
-1. Install it. API Maker is free and open source. API Maker Launchpad installs it on your own computer or server.
-2. Connect your database. Put the connection string in the secret, create an instance and press Test Instance.
-3. Call the APIs. Every table answers REST APIs at once. Each call needs a token, unless you make the API public.
+No page tells you as much as a first call. You need no database for it : API Maker brings one, with a small shop inside.
+
+1. Start API Maker. Launchpad, a desktop app for macOS, Windows and Linux, installs it and opens its admin panel. In a terminal, npm does the same with Node.js 18 or newer and Docker. API Maker keeps its own data in SQLite, so there is no database to set up for it.
+
+The same from a terminal:
+
+```bash
+npm install -g @sava-info-systems/api-maker
+mkdir my-backend && cd my-backend
+api-maker init --docker    # its settings, and a Redis in Docker
+api-maker                  # the admin panel : http://localhost:4626
+```
+
+Every way to install it, and the first sign-in: https://apimaker.dev/api-maker-one-click-install-options
+
+2. Take a database (Development → Instance API (DB API) → +). Have one? Pick its type and test its connection string. Have none? Press a name under "No database yet?", and API Maker installs it in Docker on the same machine.
+
+   - PostgreSQL, MySQL, MariaDB or MongoDB.
+   - Its name : a part of every URL.
+   - A shop of 6 tables and 166 rows to learn with. Turn it off for an empty database.
+   - One click.
+
+Connect a database you already have: https://apimaker.dev/rest-api
+
+3. Wait for the last tick. It downloads the database, starts it with a password of its own, makes the instance and fills the tables. You can close the dialog : it goes on.
+
+   - Every step says what it did.
+   - The APIs of all six tables work from here on.
+
+4. Ask for a product (Testing → API Testing). Pick the table and press SEND. Here the call also asks for the category of the product, and gets it inside.
+
+   - shop, app_db, public.products.
+   - deep : bring the row category_id points to.
+   - One product, and its category in place of the number 5.
+
+Now with your own database: https://apimaker.dev/rest-api
 
 ## Questions
+
+**Supabase or a REST API : what is the difference?**
+
+Supabase is a platform around PostgreSQL. A REST API is one of its parts : PostgREST makes it from your tables, at /rest/v1. If the API is all you need, a server such as API Maker makes it for the PostgreSQL you already have, and for MySQL, MariaDB and MongoDB too.
 
 **Is API Maker a Supabase alternative?**
 

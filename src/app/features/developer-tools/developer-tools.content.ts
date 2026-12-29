@@ -1,5 +1,6 @@
 import { DEVELOPER_TOOLS } from '../feature-diagram/scenes/developer-tools.scene';
 import { FeatureInfo } from '../feature-page/feature-page.types';
+import { screen } from '../../shared/walk/screens';
 import { V_AI_ASSISTANTS } from '../../videos/data/videos/ai-assistants';
 import { V_DEVELOPER_ACCOUNTS } from '../../videos/data/videos/developer-accounts';
 import { V_DEVELOPER_TOOLS } from '../../videos/data/videos/developer-tools';
@@ -17,8 +18,8 @@ export const DEVELOPER_TOOLS_PAGE: FeatureInfo = {
     summary: 'The admin creates an account for each developer: its own login, API path, secrets and Git branch. Around the APIs, the '
         + 'API testing page tries any of them and writes client code in 21 languages, your schemas become TypeScript interfaces, and '
         + 'the local client syncs all your code with your own editor and your AI assistant.',
-    metaTitle: 'Team Development and Developer Tools – API Maker',
-    metaDescription: 'Developer accounts on one server, each with its own secrets and Git branch, plus API testing, TypeScript interfaces and client code in 21 languages.',
+    metaTitle: 'API Development Tools: Test, Type, Generate and Work as a Team',
+    metaDescription: 'API development tools in one free panel: try any API, get the call in 21 languages, TypeScript types of your tables, your own editor, one account each.',
     facts: [
         { icon: 'fa-users', label: 'Accounts', value: 'A workspace per developer' },
         { icon: 'fa-laptop-code', label: 'Your editor', value: 'In sync, with the local client' },
@@ -26,6 +27,41 @@ export const DEVELOPER_TOOLS_PAGE: FeatureInfo = {
         { icon: 'fa-language', label: 'Client code', value: '21 languages' },
     ],
     scene: DEVELOPER_TOOLS,
+    walk: {
+        title: 'From an idea to code in your app,',
+        accent: 'with the tools at hand',
+        intro: 'What a developer uses in an ordinary hour. All of it comes with the open source API Maker: there is nothing else to install or to pay.',
+        steps: [
+            {
+                title: 'Find your page, from the keyboard',
+                text: 'The panel has 31 pages in five groups. Press ⌘K or Ctrl+K and type a few letters: that is faster than any menu.',
+                screen: screen('panel-home', 'The home page of the admin panel of API Maker with its five groups: development, testing, deployment, security and maintenance'),
+            },
+            {
+                title: 'Try the API, and take the code with you',
+                where: ['Testing', 'API Testing', 'Integrations'],
+                text: 'Send a request until the answer is right. Then open Integrations: the same request is there as code, for 21 languages and their libraries.',
+                screen: screen('tool-code', 'A request in API Testing as C# code, with its answer beside it', {
+                    lang: 'Pick the language and the library.',
+                    code: 'The request you just sent, as code to copy.',
+                    answer: 'What it answered.',
+                }),
+            },
+            {
+                title: 'Let your editor know your tables',
+                where: ['Development', 'Generated Interfaces'],
+                text: 'Each table with a schema has a TypeScript interface. Your code gets names and types from it, and a renamed column shows up as a red line and not as a bug.',
+                screen: screen('tool-types', 'The TypeScript interfaces API Maker wrote from the collections of a shop', {
+                    type: 'One interface for each table, with the types of its fields.',
+                }),
+            },
+            {
+                title: 'Work in your own editor',
+                text: 'The local client keeps a folder on your computer and the server the same. Save in VS Code, WebStorm or Vim, and the API runs the new code a moment later. An AI assistant works in the same folder, and reads the rules in its AGENTS.md.',
+                link: { label: 'Watch it at work, with VS Code', path: '/videos/vs-code-local-client' },
+            },
+        ],
+    },
     points: [
         {
             icon: 'fa-user-gear',
@@ -87,6 +123,11 @@ export const DEVELOPER_TOOLS_PAGE: FeatureInfo = {
         label: 'The Supabase CLI on API Maker',
     },
     faqs: [
+        {
+            q: 'What are API development tools?',
+            a: 'The programs which help to build an API and to use it: a client to send requests and read answers, a generator for client code, types of the data, tests with '
+                + 'mocks, logs, and a way to work on it with others. API Maker brings them in one panel, next to the APIs themselves.',
+        },
         {
             q: 'Who can create developer accounts?',
             a: 'The admin user, from Dev Accounts in the Utility menu. The API path and the email of each account must be unique.',

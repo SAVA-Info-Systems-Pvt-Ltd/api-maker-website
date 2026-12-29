@@ -1,0 +1,64 @@
+<ol class="wk">
+    @for (step of views; track step.title; let i = $index) {
+        <li class="wk__step" [class.wk__step--plain]="!step.screen && !step.code.length">
+            <span class="wk__num" aria-hidden="true">{{ i + 1 }}</span>
+            <div class="wk__words">
+                <h3 class="wk__title">{{ step.title }}</h3>
+                @if (step.where?.length) {
+                    <p class="wk__where">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        @for (part of step.where; track part; let last = $last) {
+                            <span>{{ part }}</span>
+                            @if (!last) {
+                                <i class="fa-solid fa-chevron-right wk__sep" aria-hidden="true"></i>
+                            }
+                        }
+                    </p>
+                }
+                <p class="wk__text">{{ step.text }}</p>
+                <!-- What each number of the picture is, beside it -->
+                @if (step.screen?.marks?.length) {
+                    <ol class="wk__keys">
+                        @for (mark of step.screen?.marks; track mark.text; let m = $index) {
+                            <li><b class="wk__key" aria-hidden="true">{{ m + 1 }}</b> <span>{{ mark.text }}</span></li>
+                        }
+                    </ol>
+                }
+                @if (step.tip) {
+                    <p class="wk__tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span>{{ step.tip }}</span></p>
+                }
+                @if (step.link; as link) {
+                    @if (link.path) {
+                        <a class="wk__link" [routerLink]="link.path" (click)="toTop()">{{ link.label }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    } @else {
+                        <a class="wk__link" [href]="link.url" target="_blank" rel="noopener">{{ link.label }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    }
+                }
+            </div>
+            @if (step.screen || step.code.length) {
+                <div class="wk__media">
+                    @if (step.screen; as screen) {
+                        <app-screen [screen]="screen" [words]="false"></app-screen>
+                    }
+                    @for (code of step.code; track code.id) {
+                        <figure class="wk-code">
+                            <figcaption class="wk-code__head">
+                                <span class="wk-code__title">{{ code.title }}</span>
+                                <span class="wk-code__file">{{ code.file }}</span>
+                                <button type="button" class="wk-code__copy" (click)="copy(code.code, code.id)" [attr.aria-label]="'Copy ' + code.title">
+                                    <i class="fa-solid" [class.fa-copy]="copied !== code.id" [class.fa-check]="copied === code.id" aria-hidden="true"></i>
+                                    <span>{{ copied === code.id ? 'Copied' : 'Copy' }}</span>
+                                </button>
+                            </figcaption>
+                            <!-- One line of the template : whitespace inside pre is kept -->
+                            <pre class="wk-code__body"><code>@for (line of code.lines; track $index) {<span class="wk-code__line">@for (token of line; track $index) {<span [class]="'tk tk--' + token.kind">{{ token.text }}</span>}</span>}</code></pre>
+                            @if (code.note) {
+                                <p class="wk-code__note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>{{ code.note }}</span></p>
+                            }
+                        </figure>
+                    }
+                </div>
+            }
+        </li>
+    }
+</ol>

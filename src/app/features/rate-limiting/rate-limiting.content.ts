@@ -1,5 +1,6 @@
 import { RATE_LIMITING } from '../feature-diagram/scenes/rate-limiting.scene';
 import { FeatureInfo } from '../feature-page/feature-page.types';
+import { screen } from '../../shared/walk/screens';
 import { V_RATE_LIMITING } from '../../videos/data/videos/rate-limiting';
 
 export const RATE_LIMITING_PAGE: FeatureInfo = {
@@ -10,9 +11,8 @@ export const RATE_LIMITING_PAGE: FeatureInfo = {
         + 'hour, a network blocked until tonight. The plans and the rules are rows of tables in your own database, so your billing '
         + 'system changes them at any moment. Each server counts in its memory, so no call waits, and the servers add their counts '
         + 'together in the Redis of the installation.',
-    metaTitle: 'API Rate Limiting with Plans in Your Own Database – API Maker',
-    metaDescription: 'Rate limit APIs per user, API user, tenant, header or IP, with plans in your own database: sliding window, 429 '
-        + 'with Retry-After, one count across servers.',
+    metaTitle: 'API Rate Limiting: a First Limit in a Minute, and Plans',
+    metaDescription: 'API rate limiting step by step: a limit per user, the real 429 answer, what an app should do then, and calls a day as calls a second, from 100 to a million.',
     facts: [
         { icon: 'fa-table', label: 'Plans and rules', value: 'Rows of your own MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server or Oracle' },
         { icon: 'fa-user-tag', label: 'Counted for', value: 'End user, API user, tenant, IP, header, field of the body' },
@@ -20,6 +20,80 @@ export const RATE_LIMITING_PAGE: FeatureInfo = {
         { icon: 'fa-gauge-high', label: 'Cost', value: 'A lookup in memory per call : no round trip to Redis' },
     ],
     scene: RATE_LIMITING,
+    walk: {
+        title: 'Your first rate limit,',
+        accent: 'in a minute',
+        intro: 'Five calls a minute for each app, so that you see it work. Every number below came back from API Maker Enterprise.',
+        steps: [
+            {
+                title: 'Add a limit for everyone',
+                where: ['Security', 'Rate Limits', 'Add a limit for everyone'],
+                text: 'It needs no table and no plan. Say how many calls, in which time, and for whom a count is kept: an app, a person, an address, or two of them together.',
+                screen: screen('limit-new', 'The form of a new rate limit in API Maker Enterprise: five calls per minute for each API user', {
+                    limit: 'How many calls, and in which time.',
+                    each: 'Who is counted: here each API user, so each app.',
+                    on: 'Every API, or only some of them.',
+                }),
+            },
+            {
+                title: 'Turn it on, and call',
+                text: 'The sixth call of the minute is refused. Every answer before it already said how many are left, so a careful app never gets there.',
+                screen: screen('limit-on', 'The Rate Limits page of API Maker Enterprise with one limit on, 7 calls passed and 32 refused', {
+                    on: 'The switch for the whole account.',
+                    refused: 'How many calls were refused in the last hour.',
+                    row: 'The limit, in words.',
+                }),
+                code: [{
+                    title: 'Six calls of one app, in one minute',
+                    file: 'http',
+                    code: [
+                        '1  200  RateLimit-Limit: 5   RateLimit-Remaining: 4',
+                        '2  200  RateLimit-Limit: 5   RateLimit-Remaining: 3',
+                        '3  200  RateLimit-Limit: 5   RateLimit-Remaining: 2',
+                        '4  200  RateLimit-Limit: 5   RateLimit-Remaining: 1',
+                        '5  200  RateLimit-Limit: 5   RateLimit-Remaining: 0',
+                        '6  429  Retry-After: 39',
+                        "        Too many calls : limit for everyone 'five a minute' allows 5 calls per minute",
+                        '        for each API user. Try again in 39 seconds.',
+                    ].join('\n'),
+                }],
+            },
+            {
+                title: 'Teach your app to wait',
+                text: 'A 429 is no error to show at once. Wait the seconds the answer names, then ask again. That is all an app has to do.',
+                code: [{
+                    title: 'A fetch which respects a limit',
+                    file: 'polite-fetch.js',
+                    code: [
+                        'async function politeFetch(url, options, tries = 3) {',
+                        '    const res = await fetch(url, options);',
+                        '    if (res.status !== 429 || tries <= 1) return res;',
+                        "    const seconds = Number(res.headers.get('retry-after') ?? 1);",
+                        '    await new Promise((done) => setTimeout(done, seconds * 1000));',
+                        '    return politeFetch(url, options, tries - 1);',
+                        '}',
+                    ].join('\n'),
+                }],
+            },
+        ],
+    },
+    tables: [
+        {
+            title: 'Calls a day,',
+            accent: 'as calls a second',
+            intro: 'A day has 86,400 seconds. So 10,000 calls a day are 10,000 / 86,400 = 0.12 calls a second on average. People do not spread their calls over the night, so plan for about ten times the average.',
+            rowTitle: 'Calls a day',
+            columns: ['On average', 'At the busiest moment, times ten', 'A limit which fits'],
+            rows: [
+                { label: '100', values: ['One every 14 minutes', 'Less than 1 a minute', '100 a day, and 10 a minute'] },
+                { label: '1,000', values: ['One every 86 seconds', '7 a minute', '1,000 a day, and 30 a minute'] },
+                { label: '10,000', values: ['0.12 a second', '1.2 a second', '10,000 a day, and 5 a second'] },
+                { label: '100,000', values: ['1.2 a second', '12 a second', '100,000 a day, and 40 a second'] },
+                { label: '1,000,000', values: ['11.6 a second', '116 a second', 'A plan of its own, and a look at the server'] },
+            ],
+            note: 'Two limits work best together: a long one for the plan someone pays for, and a short one against a loop which runs wild.',
+        },
+    ],
     points: [
         {
             icon: 'fa-database',
@@ -129,6 +203,15 @@ export const RATE_LIMITING_PAGE: FeatureInfo = {
         label: 'What Supabase costs, line by line',
     },
     faqs: [
+        {
+            q: 'How many calls a second are 10,000 calls a day?',
+            a: '10,000 / 86,400 = 0.12 calls a second on average, one every 8.6 seconds. At a busy moment expect about ten times that, a little over one a second.',
+        },
+        {
+            q: 'What does 429 Too Many Requests mean?',
+            a: 'The caller asked more often than it may. The answer names the seconds to wait in the header Retry-After. The request was not done, so the app can send '
+                + 'the same one again after that time.',
+        },
         {
             q: 'Do I need Cloudflare or another gateway?',
             a: 'No. API Maker counts every call itself. Behind Cloudflare it reads the real address of each caller, and a rate rule of '

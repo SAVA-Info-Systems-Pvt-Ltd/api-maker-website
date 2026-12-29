@@ -126,6 +126,18 @@
         overflow-wrap: anywhere;
     }
 
+    // A column of calls or statements
+    .tp-table__code {
+        display: block;
+        padding: 0;
+        background: transparent;
+        color: var(--fx-code-text);
+        font-family: var(--fx-mono);
+        font-size: 0.82rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+
     thead th {
         background: var(--fx-surface-2);
         color: var(--fx-text-3);
@@ -147,6 +159,17 @@
         td { border-bottom: 0; }
     }
 }
+
+// The first column says whole sentences : the messages of a server
+.tp-table--said tbody th {
+    width: 44%;
+    font-family: var(--fx-mono);
+    font-size: 0.83rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.tp-table--wide tbody th { width: 38%; }
 
 // Logos above the value of a cell : the databases or the languages it names
 .tp-cell-logos {
@@ -791,6 +814,14 @@
 }
 
 // The global a:hover of the site turns links white : the texts keep their colors
+// A logo is drawn for a light ground, in both themes
+.tp-card__logo {
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--fx-border);
+
+    img { width: 28px; height: 28px; object-fit: contain; }
+}
+
 .tp-card__title {
     display: block;
     color: var(--fx-text);
@@ -1792,6 +1823,35 @@
 }
 
 // ── Real screens, two in a row ────────────────────────────────
+// The link under a section, to the page which says more
+.tp-go {
+    margin: 1.4rem 0 0;
+    text-align: center;
+}
+
+.tp-go__link {
+    color: var(--fx-accent-2);
+    font-size: 0.95rem;
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+
+    i { font-size: 0.8rem; }
+
+    &:hover { color: var(--fx-accent-2); text-decoration: underline; }
+
+    &:focus-visible {
+        outline: 2px solid var(--fx-ring);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}
+
+// The moving picture of a whole walk through, above its steps
+.tp-film {
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+}
+
 .tp-shots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

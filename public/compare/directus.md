@@ -4,7 +4,7 @@
 
 - Page: https://apimaker.dev/compare/directus
 - This file: https://apimaker.dev/compare/directus.md
-- Facts about Directus come from its own pages, read on 8 December 2026. Products change : check their pages before you decide.
+- Facts about Directus come from its own pages, read on 29 December 2026. Products change : check their pages before you decide.
 
 API Maker is an open source alternative to Directus for teams who build a backend, not only edit data : REST APIs on PostgreSQL, MySQL, MariaDB and MongoDB, business logic in TypeScript and JavaScript, free whatever the size of your organization. On two identical 2 vCPU servers it answered 9.2 times as many requests a second as Directus for a whole table, with 51 MB of memory at rest against 193 MB.
 
@@ -242,7 +242,7 @@ Disk used by the install : 1.15 GB for API Maker, 2.88 GB for Directus. The inst
 | Where its own data lives | In SQLite inside API Maker : your database holds only your tables | In its directus_* tables, inside your database |
 | Cached answers | A switch per table or API, kept in Redis and cleared when a row changes through API Maker | One switch for every read (CACHE_ENABLED), kept in memory or in Redis |
 | Your server code | Custom APIs, hooks, schedulers and events in TypeScript and JavaScript. Enterprise adds Python, PHP, C#, Go, Rust, Java and Kotlin. Lean TypeScript runs inside the API Maker process, live on save | Extensions in JavaScript or TypeScript : endpoints, hooks and operations, loaded when Directus starts |
-| Access rules | Groups decide APIs, tables and fields. Row rules in pre hooks, or Postgres Row Level Security | Policies and permissions. Custom access policies are not in the free Core tier |
+| Access rules | Groups decide APIs, tables and fields. A table says whose its rows are, a pre hook holds finer rules, or Postgres Row Level Security does | Policies and permissions. Custom access policies are not in the free Core tier |
 | Sign-in of your users | Your users table, Google, Azure AD, AWS Cognito or a provider you write ; Supabase Auth for a project from Supabase | Email and password, and single sign-on drivers. Single sign-on (SAML, OIDC) is not in the free Core tier |
 | HTTPS | Caddy or Nginx in front. API Maker Enterprise : its own web server, with certificates from Let’s Encrypt | Plain HTTP : HTTPS comes from a proxy in front, Caddy on this page |
 | Realtime | WebSocket events after successful calls, and events you send | WebSocket subscriptions, off by default (WEBSOCKETS_ENABLED) |
@@ -265,6 +265,18 @@ Looking for one of these? Here is how you do it with API Maker.
 | File storage | On PostgreSQL, /storage/v1 answers Supabase Storage : buckets, signed URLs, image transformations, in a folder or your own S3 bucket. |
 | SAML or LDAP sign-in | SAML 2.0 single sign-on answers at /auth/v1/sso. Already on Azure AD or AWS Cognito? Sign in through them. For LDAP, write an auth provider. |
 | A free plan | API Maker is free and open source, under the Apache License 2.0 : on your computer and on your servers. |
+
+## Directus alternatives, by what you need
+
+Directus is two things in one : an API on a database, and a studio to edit content. Which half do you use?
+
+| You need | Take | Because |
+|---|---|---|
+| APIs and logic for an app | API Maker | REST for every table of PostgreSQL, MySQL, MariaDB and MongoDB, and your own code, open source |
+| A CMS for editors, in TypeScript | Strapi or Payload | Both are open source headless CMSs. Payload lives inside a Next.js app |
+| A spreadsheet over your tables | NocoDB | Teams edit rows in grids and forms |
+| A backend in one small file | PocketBase | An open source Go backend with SQLite, for one server |
+| A platform on PostgreSQL | Supabase, or API Maker on your own server | API Maker answers the APIs of Supabase, so the app keeps supabase-js |
 
 ## How we tested
 
@@ -393,11 +405,44 @@ Req/Bytes counts sampled once per second.
 - No revenue or staff limits: Free and open source, whatever the size of your organization.
 - Operations included: Schedulers, events, logs and Git deployment.
 
-## Try it on your database
+## Judge it yourself, in a few minutes
 
-1. Install it. API Maker is free and open source. API Maker Launchpad installs it on your own computer or server.
-2. Connect your database. Put the connection string in the secret, create an instance and press Test Instance.
-3. Call the APIs. Every table answers REST APIs at once. Each call needs a token, unless you make the API public.
+No page tells you as much as a first call. You need no database for it : API Maker brings one, with a small shop inside.
+
+1. Start API Maker. Launchpad, a desktop app for macOS, Windows and Linux, installs it and opens its admin panel. In a terminal, npm does the same with Node.js 18 or newer and Docker. API Maker keeps its own data in SQLite, so there is no database to set up for it.
+
+The same from a terminal:
+
+```bash
+npm install -g @sava-info-systems/api-maker
+mkdir my-backend && cd my-backend
+api-maker init --docker    # its settings, and a Redis in Docker
+api-maker                  # the admin panel : http://localhost:4626
+```
+
+Every way to install it, and the first sign-in: https://apimaker.dev/api-maker-one-click-install-options
+
+2. Take a database (Development → Instance API (DB API) → +). Have one? Pick its type and test its connection string. Have none? Press a name under "No database yet?", and API Maker installs it in Docker on the same machine.
+
+   - PostgreSQL, MySQL, MariaDB or MongoDB.
+   - Its name : a part of every URL.
+   - A shop of 6 tables and 166 rows to learn with. Turn it off for an empty database.
+   - One click.
+
+Connect a database you already have: https://apimaker.dev/rest-api
+
+3. Wait for the last tick. It downloads the database, starts it with a password of its own, makes the instance and fills the tables. You can close the dialog : it goes on.
+
+   - Every step says what it did.
+   - The APIs of all six tables work from here on.
+
+4. Ask for a product (Testing → API Testing). Pick the table and press SEND. Here the call also asks for the category of the product, and gets it inside.
+
+   - shop, app_db, public.products.
+   - deep : bring the row category_id points to.
+   - One product, and its category in place of the number 5.
+
+Now with your own database: https://apimaker.dev/rest-api
 
 ## Questions
 
@@ -443,6 +488,10 @@ It has an admin panel for the people who build the APIs. For people who edit dat
 - [Directus requirements](https://directus.com/docs/self-hosting/requirements)
 - [Directus on GitHub](https://github.com/directus/directus)
 - [Directus license](https://github.com/directus/directus/blob/main/license)
+- [Strapi](https://strapi.io/)
+- [Payload](https://payloadcms.com/)
+- [NocoDB on GitHub](https://github.com/nocodb/nocodb)
+- [PocketBase on GitHub](https://github.com/pocketbase/pocketbase)
 
 You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/directus.
 

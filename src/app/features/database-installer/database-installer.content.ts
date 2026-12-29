@@ -1,4 +1,9 @@
 import { FeatureInfo } from '../feature-page/feature-page.types';
+import { INSTANT_FILM, installerSteps } from '../../topic-pages/rest-api.walk';
+import { screen } from '../../shared/walk/screens';
+
+// The steps are the ones of the topic pages, which write " : ". A feature page writes ": "
+const STEPS: ReturnType<typeof installerSteps> = JSON.parse(JSON.stringify(installerSteps()).replaceAll(' : ', ': '));
 
 export const DATABASE_INSTALLER_PAGE: FeatureInfo = {
     slug: 'database-installer',
@@ -8,11 +13,11 @@ export const DATABASE_INSTALLER_PAGE: FeatureInfo = {
         + 'port, makes a random password and a first database, and makes the instance too. Start, stop, restart, read the logs, '
         + 'copy the connection strings or remove a database from the same page. On servers of API Maker Launchpad, Launchpad '
         + 'manages them too.',
-    metaTitle: 'Install PostgreSQL, MySQL or MongoDB in One Click – API Maker',
-    metaDescription: 'Install MongoDB, PostgreSQL, MySQL or MariaDB in Docker on your own server in one click: free port, random password, connection string in a secret.',
+    metaTitle: 'Database Installer: PostgreSQL, MySQL, MongoDB in One Click',
+    metaDescription: 'A database installer for PostgreSQL, MySQL, MariaDB and MongoDB in Docker: one click, a random password, sample data if you like, and REST APIs at once.',
     facts: [
         { icon: 'fa-database', label: 'Engines', value: 'MongoDB 7.0 to 8.3, PostgreSQL 14 to 18, MySQL 8.4 to 26.7, MariaDB 10.6 to 13.0' },
-        { icon: 'fa-hand-pointer', label: 'Where', value: 'Dashboard, Database Installer, and the New database button of Add Instance' },
+        { icon: 'fa-hand-pointer', label: 'Where', value: 'Deployment → Database Installer, and the New database button of Add Instance' },
         { icon: 'fa-wand-magic-sparkles', label: 'Filled in for you', value: 'A free name, a free port, a random password and a first database' },
         { icon: 'fa-key', label: 'Connection string', value: 'Kept in your default secret, never in the instance or your code' },
         { icon: 'fa-box', label: 'Needs', value: 'Docker on the server: the page says when a server has none' },
@@ -42,6 +47,25 @@ export const DATABASE_INSTALLER_PAGE: FeatureInfo = {
             text: 'The instance is ready: every table of the new database gets its APIs, like any other database.',
         },
     ],
+    walk: {
+        title: 'From one click',
+        accent: 'to the first answer',
+        intro: 'Installed for this page with API Maker 4.8.1. The APIs answered 8 seconds after the click, with the image of PostgreSQL already on the computer.',
+        film: INSTANT_FILM,
+        steps: [
+            ...STEPS,
+            {
+                title: 'Look after it from one page',
+                where: ['Deployment', 'Database Installer'],
+                text: 'Every database you installed is listed with its state. Stop and start it, read its log, get its connection string for another tool, or remove it. Its data goes only when you say so.',
+                screen: screen('installer-manage', 'The Database Installer page of API Maker with one running PostgreSQL and its buttons', {
+                    engines: 'Install another one.',
+                    state: 'Is it running, and since when?',
+                    actions: 'Stop, restart, connection strings, log, remove.',
+                }),
+            },
+        ],
+    },
     points: [
         {
             icon: 'fa-hand-pointer',
@@ -73,8 +97,8 @@ export const DATABASE_INSTALLER_PAGE: FeatureInfo = {
         },
         {
             icon: 'fa-arrows-rotate',
-            title: 'MongoDB with transactions',
-            text: 'MongoDB is installed as a replica set of one member, so transactions and Master Save work from the first minute.',
+            title: 'MongoDB, alone or as a replica set',
+            text: 'MongoDB runs alone unless you say otherwise. One switch makes it a replica set of one member, for transactions and change streams.',
         },
         {
             icon: 'fa-rocket',

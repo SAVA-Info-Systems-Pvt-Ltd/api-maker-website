@@ -1,0 +1,102 @@
+:host { display: block; }
+
+.ft {
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border: 1px solid var(--fx-border);
+    border-radius: 18px;
+    background: var(--fx-surface);
+    box-shadow: var(--fx-shadow);
+}
+
+.ft__table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    color: var(--fx-text-2);
+    font-size: 0.92rem;
+    line-height: 1.55;
+
+    th,
+    td {
+        padding: 0.85rem 1.1rem;
+        border-bottom: 1px solid var(--fx-border);
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+    }
+
+    code {
+        display: block;
+        padding: 0;
+        background: transparent;
+        color: var(--fx-code-text);
+        font-family: var(--fx-mono);
+        font-size: 0.82rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+
+    thead th {
+        background: var(--fx-surface-2);
+        color: var(--fx-text-3);
+        font-size: 0.74rem;
+        font-weight: var(--fw-bold);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    tbody th {
+        width: 24%;
+        color: var(--fx-text);
+        font-weight: var(--fw-semibold);
+        overflow-wrap: normal;
+    }
+
+    tbody tr:last-child {
+        th,
+        td { border-bottom: 0; }
+    }
+}
+
+// A row becomes a block : its name, then each value under the name of its column
+@media (max-width: 767.98px) {
+    .ft__table {
+        thead { display: none; }
+
+        tbody tr {
+            display: block;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--fx-border);
+
+            &:last-child { border-bottom: 0; }
+        }
+
+        tbody th,
+        tbody td {
+            display: block;
+            width: auto;
+            padding: 0;
+            border: 0;
+        }
+
+        tbody th { margin-bottom: 0.45rem; }
+
+        tbody td {
+            margin-bottom: 0.55rem;
+
+            &::before {
+                content: attr(data-label);
+                display: block;
+                color: var(--fx-text-3);
+                font-size: 0.7rem;
+                font-weight: var(--fw-bold);
+                letter-spacing: 0.07em;
+                text-transform: uppercase;
+            }
+
+            &:last-child { margin-bottom: 0; }
+        }
+    }
+}

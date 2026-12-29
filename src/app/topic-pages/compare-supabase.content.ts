@@ -1,6 +1,7 @@
-import type { TopicLink, TopicPage, TopicRow } from './topic-page.types';
+import type { TopicLink, TopicPage, TopicRow, TopicSection } from './topic-page.types';
 import { ENTERPRISE, OPEN_SOURCE, PACKAGES, listWords } from '../shared/editions';
 import { SUPABASE_ALTERNATIVES } from '../shared/supabase-alternatives-data';
+import { thirdOptionWalk } from './supabase-alternative.walk';
 
 /*
  * The comparisons people make around Supabase : the list of its alternatives (shared/supabase-alternatives-data.ts), and
@@ -11,7 +12,7 @@ import { SUPABASE_ALTERNATIVES } from '../shared/supabase-alternatives-data';
  * - A fact about API Maker is about its open source edition, unless the words say Enterprise.
  */
 
-const CHECKED = '16 December 2026';
+const CHECKED = '29 December 2026';
 const CHECKED_LATER = '21 December 2026';
 const PARENT = { name: 'Compare', path: '/compare' };
 const CHIP = { icon: 'fa-scale-balanced', label: 'Comparison' };
@@ -54,9 +55,11 @@ const SOURCES = {
     neonDocs: { label: 'Neon documentation', url: 'https://neon.com/docs' },
     neonFromSupabase: { label: 'Neon : migrate from Supabase', url: 'https://neon.com/docs/auth/migrate/from-supabase' },
     neonSdk: { label: 'Neon TypeScript SDK', url: 'https://neon.com/docs/reference/javascript-sdk' },
-    neonPricing: { label: 'Neon pricing', url: 'https://neon.com/pricing' },
+    neonPricing: { label: 'Neon pricing, with its cost examples', url: 'https://neon.com/pricing' },
+    neonDataApi: { label: 'Neon Data API', url: 'https://neon.com/docs/data-api/get-started' },
     convexDocs: { label: 'Convex documentation', url: 'https://docs.convex.dev/home' },
     convexSelfHosting: { label: 'Self-hosting Convex', url: 'https://docs.convex.dev/self-hosting' },
+    convexPricing: { label: 'Convex pricing', url: 'https://www.convex.dev/pricing' },
     convexGithub: { label: 'Convex backend on GitHub', url: 'https://github.com/get-convex/convex-backend' },
     nhostGithub: { label: 'Nhost on GitHub', url: 'https://github.com/nhost/nhost' },
     nhostPricing: { label: 'Nhost pricing', url: 'https://nhost.io/pricing' },
@@ -65,6 +68,7 @@ const SOURCES = {
     planetscaleDocs: { label: 'PlanetScale documentation', url: 'https://planetscale.com/docs' },
     planetscalePricing: { label: 'PlanetScale pricing', url: 'https://planetscale.com/pricing' },
     mongodbStart: { label: 'MongoDB : get started', url: 'https://www.mongodb.com/docs/get-started/' },
+    mongodbDataApi: { label: 'MongoDB : the end of the Data API', url: 'https://www.mongodb.com/docs/atlas/app-services/data-api/data-api-deprecation/' },
     mongodbLicense: { label: 'MongoDB licensing', url: 'https://www.mongodb.com/legal/licensing/community-edition' },
     amplify: { label: 'AWS Amplify', url: 'https://aws.amazon.com/amplify/' },
     amplifyPricing: { label: 'AWS Amplify pricing', url: 'https://aws.amazon.com/amplify/pricing/' },
@@ -114,7 +118,7 @@ const ALTERNATIVES_PAGE: TopicPage = {
     answer: 'The right Supabase alternative depends on one question first : do you want to keep your Supabase code? API Maker answers Supabase\'s '
         + 'APIs, so an app keeps supabase-js and runs on your own server, free and open source. Self-hosted Supabase keeps it too, with its stack '
         + 'of containers. Firebase, Appwrite and PocketBase are good backends with SDKs of their own : moving to them means new client code.',
-    checked: checked('these products', `${CHECKED} and ${CHECKED_LATER} (Hasura : 8 December 2026)`),
+    checked: checked('these products', `${CHECKED_LATER} and ${CHECKED}`),
     actions: ACTIONS,
     sections: [
         {
@@ -128,6 +132,26 @@ const ALTERNATIVES_PAGE: TopicPage = {
             rows: SUPABASE_ALTERNATIVES.map(a => ({ label: a.name, values: [a.supabaseCode, a.database, a.hosting, a.license] })),
             note: 'The same rows as data, free to use with a link to this page : /json/supabase_alternatives.json and /json/supabase_alternatives.csv.',
         },
+        {
+            kind: 'table',
+            id: 'which',
+            nav: { label: 'Which one fits', icon: 'fa-compass' },
+            title: 'Which one',
+            accent: 'fits you ?',
+            intro: 'Start from the reason you look for one. It decides more than any list of features.',
+            rowTitle: 'Your reason',
+            columns: ['Look at', 'Why'],
+            rows: [
+                { label: 'The bill grows with my users', values: ['API Maker, or self-hosted Supabase', 'A server costs the same with a thousand users or a hundred thousand. Your code stays'] },
+                { label: 'My data must stay in my country, or my building', values: ['API Maker, self-hosted Supabase, Appwrite, PocketBase', 'They run on a machine you choose'] },
+                { label: 'My project was paused', values: ['API Maker, or a paid plan of Supabase', 'Free plans stop what nobody uses. A server of yours does not'] },
+                { label: 'I want PostgreSQL alone, with a copy per pull request', values: ['Neon', 'It branches a database, and stops it while idle'] },
+                { label: 'I do not want SQL', values: ['Convex, or Firebase', 'Queries are functions, or calls of an SDK'] },
+                { label: 'One small program for a small app', values: ['PocketBase', 'One file, SQLite inside, one server'] },
+                { label: 'I have MySQL, MariaDB or MongoDB too', values: ['API Maker', 'The others bring a database of their own, or need PostgreSQL'] },
+            ],
+        },
+        thirdOptionWalk(),
         {
             kind: 'cards',
             id: 'each',
@@ -165,6 +189,7 @@ const ALTERNATIVES_PAGE: TopicPage = {
     faqs: [
         { q: 'What is the best open source alternative to Supabase?', a: `For a Supabase app, the one that keeps its code : API Maker answers Supabase's APIs and is open source under the ${OPEN_SOURCE.licenseName}. Self-hosted Supabase does it too, with more parts to run.` },
         { q: 'Is there a self-hosted alternative to Supabase?', a: 'Yes : API Maker runs Supabase\'s APIs as one program on your own server, and Supabase itself can be self-hosted with Docker Compose.' },
+        { q: 'Which Supabase alternatives use Postgres?', a: 'API Maker, self-hosted Supabase, Neon and Nhost are built on PostgreSQL. Only the first two keep your supabase-js code. AWS Amplify brings a PostgreSQL too, and Hasura connects to one you have.' },
         { q: 'What is a cheaper alternative to Supabase?', a: 'A backend on your own server costs the server. API Maker is free and open source, with no bill per user, request or gigabyte.' },
     ],
     sources: [SOURCES.supabaseSelfHosting, SOURCES.firebaseProducts, SOURCES.appwriteSelfHosting, SOURCES.appwriteLicense, SOURCES.pocketbaseFaq,
@@ -219,9 +244,29 @@ const VS_FIREBASE: TopicPage = {
                 { icon: 'fa-receipt', title: 'A known bill', text: 'API Maker : no plan and no meter, the price of your server.', path: '/supabase-alternative/pricing' },
             ],
         },
+        {
+            kind: 'table',
+            id: 'move',
+            nav: { label: 'What a move means', icon: 'fa-route' },
+            title: 'What a move means,',
+            accent: 'part by part',
+            intro: 'Between Firebase and the other two, the shape of the data changes. That is the real work, more than the calls.',
+            rowTitle: 'Of a Firebase app',
+            columns: ['On Supabase, or on API Maker'],
+            rows: [
+                { label: 'A collection of documents', values: ['A table. Fields become columns, a list inside a document becomes a table of its own, or a jsonb column'] },
+                { label: 'Security Rules', values: ['Policies in SQL, one for each table and action'] },
+                { label: 'onSnapshot', values: ['A channel which listens to the changes of a table'] },
+                { label: 'Cloud Functions', values: ['Edge Functions in Deno. On API Maker also hooks and schedulers'] },
+                { label: 'Users', values: ['auth.users. Firebase hashes passwords in a way of its own : try one account first, and keep a password reset by mail as plan B'] },
+                { label: 'Offline work', values: ['Not built in. The Firebase SDKs keep a local copy, supabase-js does not'] },
+            ],
+        },
+        thirdOptionWalk(),
     ],
     faqs: [
         { q: 'Is Supabase an alternative to Firebase?', a: 'Yes : it gives a database, sign-in, files, realtime and functions like Firebase, on Postgres instead of document databases.' },
+        { q: 'REST API or Firebase : what is the difference?', a: 'Firebase is a platform which your app reaches through its SDKs. A REST API is plain HTTP, which every language can send. Supabase and API Maker give your PostgreSQL such an API, and a library for JavaScript on top of it.' },
         { q: 'Can I run Firebase on my own server?', a: 'No : Firebase runs on Google Cloud. Supabase and API Maker run on your own server.' },
         { q: 'Which costs less, Supabase or Firebase?', a: 'Both bill by use above their free plans. API Maker on your own server costs the price of the server, whatever your users do.' },
     ],
@@ -252,7 +297,7 @@ const VS_APPWRITE: TopicPage = {
             rowTitle: 'Topic',
             columns: ['Supabase', 'Appwrite', 'API Maker'],
             rows: threeWay([
-                ['Database', 'Postgres, one per project', 'Appwrite\'s databases (TablesDB by default)', API_MAKER.database],
+                ['Database', 'Postgres, one per project', 'TablesDB by default. On its cloud also PostgreSQL or MySQL, from $10 a month each', API_MAKER.database],
                 ['Access rules', 'Postgres Row Level Security', 'Permissions on its resources', 'Postgres Row Level Security'],
                 ['Server code', 'Edge Functions in TypeScript (Deno)', 'Functions in Node.js, Bun, Deno, Python, Go, PHP, Ruby, Dart, .NET, Java and more', API_MAKER.code],
                 ['Client', 'supabase-js and Supabase\'s SDKs', 'Appwrite\'s SDKs', API_MAKER.sdk],
@@ -270,6 +315,24 @@ const VS_APPWRITE: TopicPage = {
                 { icon: 'fa-right-left', title: 'Keep your Supabase app', text: 'API Maker : one import, on your own server.', path: '/supabase-alternative' },
             ],
         },
+        {
+            kind: 'table',
+            id: 'daily',
+            nav: { label: 'In daily work', icon: 'fa-calendar-day' },
+            title: 'What differs',
+            accent: 'in daily work',
+            intro: 'Both have a database, sign-in, files and functions. This is where you feel the difference.',
+            rowTitle: 'You want to',
+            columns: ['Supabase', 'Appwrite', 'API Maker'],
+            rows: [
+                { label: 'Change the schema', values: ['SQL migrations in Git', 'Its console, its CLI or its server SDK', 'The same SQL migrations as Supabase'] },
+                { label: 'Say who sees a row', values: ['A policy in SQL', 'Permissions on a table or a row, for users, teams and roles', 'The same policy'] },
+                { label: 'Report over several tables', values: ['SQL, a view or a function', 'Queries of its SDK', 'SQL, a view or a function'] },
+                { label: 'Write a function in Python or Go', values: ['No : TypeScript in Deno', 'Yes', 'No : TypeScript in Deno, or custom APIs in TypeScript and JavaScript'] },
+                { label: 'Host the website too', values: ['Not part of it', 'Yes, Sites', 'Pages rendered by the server'] },
+            ],
+        },
+        thirdOptionWalk(),
     ],
     faqs: [
         { q: 'Is Appwrite a Supabase alternative?', a: 'Yes, as a backend : it has a database, sign-in, files, functions and realtime. Its SDKs and APIs are its own, so a Supabase app needs new client code.' },
@@ -320,9 +383,27 @@ const VS_POCKETBASE: TopicPage = {
                 { icon: 'fa-right-left', title: 'Keep a Supabase app', text: 'API Maker : the same code, one program to run.', path: '/supabase-alternative' },
             ],
         },
+        {
+            kind: 'table',
+            id: 'enough',
+            nav: { label: 'When it is enough', icon: 'fa-scale-balanced' },
+            title: 'When PocketBase is enough,',
+            accent: 'and when it is not',
+            rowTitle: 'Your app',
+            columns: ['PocketBase', 'PostgreSQL behind Supabase or API Maker'],
+            rows: [
+                { label: 'A side project, an internal tool', values: ['A good fit : copy one file and start it', 'Works, with more to run'] },
+                { label: 'Many people save at the same moment', values: ['SQLite takes one writer at a time', 'PostgreSQL takes many'] },
+                { label: 'A second server, for more load or safety', values: ['No : one server only, says its FAQ', 'Yes'] },
+                { label: 'Reports, extensions, pgvector', values: ['What SQLite has', 'What PostgreSQL has'] },
+                { label: 'Something your company depends on', values: ['Its docs do not recommend it for critical applications before version 1.0, unless you read each changelog', 'The usual choice'] },
+            ],
+        },
+        thirdOptionWalk(),
     ],
     faqs: [
         { q: 'Is PocketBase a Supabase alternative?', a: 'For small apps, yes : it has sign-in, files, realtime and an admin screen. It uses SQLite and its own SDKs, so a Supabase app needs new code.' },
+        { q: 'What are the alternatives to PocketBase?', a: 'With PostgreSQL behind them : API Maker, which is one program too, or Supabase with its set of services. Appwrite is another open source backend with an SDK of its own.' },
         { q: 'Does PocketBase scale like Supabase?', a: 'Its FAQ says it scales on a single server only. API Maker runs on one server or on many, which share their data.' },
     ],
     sources: [SOURCES.pocketbaseDocs, SOURCES.pocketbaseFaq, SOURCES.supabaseSelfHosting],
@@ -340,6 +421,7 @@ interface Versus {
     day?: string;                                                   // when the facts about `other` were read
     rows: [label: string, supabase: string, other: string, apiMaker: string][];
     pick: { icon: string; title: string; text: string; path?: string }[];
+    more?: TopicSection[];                                          // what else the reader has to know about the two
     faqs: { q: string; a: string }[];
     sources: { label: string; url: string }[];
 }
@@ -357,7 +439,9 @@ const versus = (page: Versus): TopicPage => ({
     actions: ACTIONS,
     sections: [
         { kind: 'table', title: 'The three,', accent: 'side by side', rowTitle: 'Topic', columns: ['Supabase', page.other, 'API Maker'], rows: threeWay(page.rows) },
+        ...(page.more ?? []),
         { kind: 'cards', title: 'Pick by', accent: 'what you need', cards: page.pick },
+        thirdOptionWalk(),
     ],
     faqs: page.faqs,
     sources: [...page.sources, SOURCES.supabasePricing, SOURCES.supabaseSelfHosting],
@@ -380,7 +464,8 @@ const KEEP = (text = 'API Maker : the same supabase-js code, on your own server.
 const VS_NEON = versus({
     slug: 'supabase-vs-neon',
     other: 'Neon',
-    metaTitle: 'Supabase vs Neon, and an Open Source Third Option',
+    day: CHECKED,
+    metaTitle: 'Supabase vs Neon : What Each Costs, and a Third Option',
     metaDescription: 'Supabase vs Neon : SDKs, users and passwords, self-hosting and price. And API Maker : Supabase\'s APIs on your own server, open source.',
     answer: 'Neon is serverless Postgres that branches and scales to zero, with sign-in, object storage and functions beside it, in Neon\'s cloud. '
         + 'Supabase is a backend platform on Postgres, hosted or self-hosted. Moving from Supabase to Neon means Neon\'s SDK, and by Neon\'s own '
@@ -395,21 +480,56 @@ const VS_NEON = versus({
         ['Price', SUPABASE_CELL.price, 'A Free plan, then by use : from $0.106 a compute unit hour', API_MAKER.price],
         ['License', SUPABASE_CELL.license, 'A hosted service ; its storage engine is Apache-2.0', API_MAKER.license],
     ],
+    more: [
+        {
+            kind: 'table',
+            id: 'cost',
+            nav: { label: 'What it costs', icon: 'fa-receipt' },
+            title: 'One small app,',
+            accent: 'three bills',
+            intro: 'Neon bills the hours your database is awake, Supabase bills a plan, your own server bills itself. So the answer depends on whether the database sleeps.',
+            rowTitle: 'The app',
+            columns: ['Supabase', 'Neon', 'API Maker on your server'],
+            rows: [
+                { label: 'Awake about 9 hours a day, 1 GB of data', values: ['$25 a month on Pro, awake or not', 'About $16 a month, its own estimate', 'A server with 1 GB of memory, $5 a month at Linode'] },
+                { label: 'Awake day and night, 5 GB of data', values: ['$25 a month on Pro, with a Micro instance', 'About $26 a month, its own estimate', 'A server with 4 GB of memory, $24 a month at Linode'] },
+                { label: 'Ten experiments nobody opens', values: ['Two free projects, paused after a week', 'Free : up to 100 projects, asleep while idle', 'Ten databases on one server'] },
+                { label: 'A copy of the database for a pull request', values: ['$0.01344 an hour for each branch', '10 branches in the plan, then $0.002 an hour', 'A local database for each developer, made from the migrations'] },
+            ],
+            note: 'Neon\'s estimates are the first two examples of its pricing page, on the Launch plan.',
+        },
+        {
+            kind: 'list',
+            id: 'keep-neon',
+            nav: { label: 'Neon, with APIs', icon: 'fa-plug' },
+            title: 'You are on Neon already ?',
+            accent: 'Keep it',
+            intro: 'A database needs something in front of it before an app can use it. You have three ways.',
+            items: [
+                'Neon\'s own Data API : it speaks the grammar of PostgREST, and your Row Level Security policies are all that protects a table.',
+                'Your own backend, with a driver or an ORM.',
+                'API Maker on a server near it : give it the connection string of Neon, and each table gets REST APIs with tokens, groups, hooks and logs.',
+            ],
+        },
+    ],
     pick: [
         { icon: 'fa-code-branch', title: 'Database branches', text: 'Neon : a branch of the database for each pull request, and compute which stops while idle.' },
         KEEP('API Maker : the same supabase-js code and the same users, on your own server.'),
         { icon: 'fa-database', title: 'A database you already have', text: 'API Maker connects to a PostgreSQL by its connection string, a hosted one too, and gives its tables REST APIs.', path: '/rest-api/postgresql' },
     ],
     faqs: [
+        { q: 'Neon or Supabase : which one should I choose?', a: 'Neon when you want PostgreSQL alone, with branches, and a database which sleeps while nobody works. Supabase when you want the backend around it too : sign-in, files, live updates and one library for all of it. API Maker when you want that backend on a server of your own.' },
+        { q: 'Can I use supabase-js with Neon?', a: 'Not as it is. Neon\'s Data API speaks PostgREST, so queries look alike, but its sign-in is Better Auth and its client is neon-js. A Supabase app needs changes in its sign-in, its files and its live updates.' },
         { q: 'Is Neon a Supabase alternative?', a: 'For the database, yes, and Neon now has sign-in, storage and functions too. Its SDK and APIs are its own, so a Supabase app needs code changes.' },
         { q: 'Which Supabase alternative keeps my users\' passwords?', a: 'API Maker : it answers Supabase Auth and imports the users of a project with their passwords. Self-hosting Supabase itself keeps them too.' },
     ],
-    sources: [SOURCES.neonDocs, SOURCES.neonFromSupabase, SOURCES.neonSdk, SOURCES.neonPricing],
+    sources: [SOURCES.neonPricing, SOURCES.neonDataApi, SOURCES.neonFromSupabase, SOURCES.neonSdk, SOURCES.neonDocs],
 });
 
 const VS_CONVEX = versus({
     slug: 'supabase-vs-convex',
     other: 'Convex',
+    day: CHECKED,
     metaTitle: 'Supabase vs Convex, and an Open Source Third Option',
     metaDescription: 'Supabase vs Convex : Postgres and SQL against a reactive TypeScript database, licenses and self-hosting. And API Maker, a third option.',
     answer: 'Convex is a reactive database where queries are TypeScript functions and the screens update when the data changes. Supabase is a '
@@ -424,16 +544,37 @@ const VS_CONVEX = versus({
         ['Self-hosting', 'Docker Compose, 4 GB of RAM at least', 'The open source backend', 'One program, with PostgreSQL and Redis'],
         ['License', SUPABASE_CELL.license, 'FSL-1.1-Apache-2.0 : no competing hosted service, Apache-2.0 after two years', API_MAKER.license],
     ],
+    more: [
+        {
+            kind: 'table',
+            id: 'counts',
+            nav: { label: 'What each counts', icon: 'fa-coins' },
+            title: 'What each one',
+            accent: 'puts on the bill',
+            intro: 'The same app costs differently, because each one counts something else.',
+            rowTitle: 'It counts',
+            columns: ['Supabase Pro, $25', 'Convex Professional, $25 a developer', 'API Maker'],
+            rows: [
+                { label: 'People of your team', values: ['No : as many as you like', 'Yes : $25 for each developer a month', 'No'] },
+                { label: 'Calls', values: ['No, for the database API', '25 million a month, then $2 a million', 'No'] },
+                { label: 'Users who sign in', values: ['100,000 a month, then $0.00325 each', 'Not on its price page', 'No'] },
+                { label: 'Data in the database', values: ['8 GB of disk, then $0.125 a GB', '50 GB, then $0.20 a GB', 'Your disk'] },
+                { label: 'Files', values: ['100 GB, then $0.0213 a GB', '100 GB, then $0.03 a GB', 'Your disk, or your bucket'] },
+            ],
+            note: 'A screen which updates by itself is a call each time its data changes. That is what makes Convex pleasant, and what its bill counts.',
+        },
+    ],
     pick: [
         { icon: 'fa-arrows-rotate', title: 'Screens that update by themselves', text: 'Convex : every query is live, with no code for it.' },
         { icon: 'fa-database', title: 'SQL and relations', text: 'Supabase or API Maker : Postgres, joins, constraints and policies.' },
         KEEP(),
     ],
     faqs: [
+        { q: 'Convex or Supabase : which one should I choose?', a: 'Convex when the whole app is TypeScript, every screen is live, and you do not need SQL. Supabase when your data has relations, reports and tools which speak SQL. Moving later means writing the data layer again, so decide by the data.' },
         { q: 'Is Convex open source?', a: 'Its backend is published under FSL-1.1-Apache-2.0, which Convex calls a fair source license : each release becomes Apache-2.0 after two years. API Maker and Supabase are Apache-2.0 today.' },
         { q: 'Can a Supabase app move to Convex?', a: 'By writing its data layer again, as Convex has its own database and SDKs. To move without that, API Maker answers Supabase\'s APIs.' },
     ],
-    sources: [SOURCES.convexDocs, SOURCES.convexSelfHosting, SOURCES.convexGithub],
+    sources: [SOURCES.convexDocs, SOURCES.convexPricing, SOURCES.convexSelfHosting, SOURCES.convexGithub],
 });
 
 const VS_NHOST = versus({
@@ -468,7 +609,7 @@ const VS_NHOST = versus({
 const VS_HASURA = versus({
     slug: 'supabase-vs-hasura',
     other: 'Hasura',
-    day: '8 December 2026',
+    day: CHECKED,
     metaTitle: 'Supabase vs Hasura, and an Open Source Third Option',
     metaDescription: 'Supabase vs Hasura : a whole backend on Postgres against a GraphQL engine. And API Maker : Supabase\'s APIs and REST on several databases.',
     answer: 'Supabase is a whole backend on Postgres : database, sign-in, files, realtime and functions. Hasura is a GraphQL engine over data '
@@ -525,6 +666,7 @@ const VS_PLANETSCALE = versus({
 const VS_MONGODB = versus({
     slug: 'supabase-vs-mongodb',
     other: 'MongoDB',
+    day: CHECKED,
     metaTitle: 'Supabase vs MongoDB : Tables, Documents, and Both',
     metaDescription: 'Supabase vs MongoDB : a Postgres backend against a document database. And API Maker : REST APIs on MongoDB and SQL, with Supabase\'s APIs too.',
     answer: 'Supabase is a backend on Postgres, so its data is tables. MongoDB is a document database, hosted as Atlas or run on your server ; '
@@ -534,20 +676,75 @@ const VS_MONGODB = versus({
         ['What it is', 'A backend platform on Postgres', 'A document database, and the Atlas service', 'A backend engine over your databases'],
         ['Data', 'Tables, with SQL', 'Documents in collections', 'Tables of PostgreSQL, MySQL and MariaDB, documents of MongoDB'],
         ['APIs for your app', 'REST, GraphQL, Auth, Storage, Realtime', 'Drivers : you write the API', `REST APIs for every table and collection, and Supabase's`],
-        ['Across both', 'Postgres alone', 'MongoDB alone', 'One call can read and save related data in several databases'],
+        ['Both in one app', 'Postgres alone', 'MongoDB alone', 'One server and one token for both. One call can save into both, a custom API reads both'],
         ['Where it runs', SUPABASE_CELL.hosting, 'Atlas in the cloud, or your server', API_MAKER.hosting],
         ['License', SUPABASE_CELL.license, 'The server under SSPL ; Atlas is a service', API_MAKER.license],
+    ],
+    more: [
+        {
+            kind: 'table',
+            id: 'which-data',
+            nav: { label: 'Table or document', icon: 'fa-table' },
+            title: 'Table or document ?',
+            accent: 'Ask your data',
+            intro: 'The question is not which database is better, but what your data looks like, and who asks for it.',
+            rowTitle: 'Your data',
+            columns: ['Take', 'Because'],
+            rows: [
+                { label: 'Orders, stock, invoices, bookings', values: ['Tables', 'Rules between them must hold : no order without a customer, no stock below zero'] },
+                { label: 'Reports nobody has thought of yet', values: ['Tables', 'SQL joins what you did not plan to join'] },
+                { label: 'Products which each have other properties', values: ['Documents', 'A lamp and a laptop share few fields'] },
+                { label: 'What always belongs together : a form, a page, a chat', values: ['Documents', 'One read brings all of it'] },
+                { label: 'Events from devices, large logs', values: ['Documents', 'They are written often and changed never'] },
+                { label: 'Mostly tables, with one odd part', values: ['Tables, with a jsonb column', 'PostgreSQL keeps and indexes JSON too'] },
+            ],
+        },
+        {
+            kind: 'code',
+            id: 'same-request',
+            nav: { label: 'One request, both', icon: 'fa-right-left' },
+            title: 'One request,',
+            accent: 'for a table and for a collection',
+            intro: 'On API Maker the way to ask is the same. We kept one small shop in PostgreSQL and in MongoDB, and asked both.',
+            snippets: [
+                {
+                    title: 'The table in PostgreSQL',
+                    file: 'request.http',
+                    code: [
+                        'GET /api/schema/admin/postgres/inventory/public.products',
+                        '    ?find={"price":{"$lt":50}}&select=name,price&sort=price&limit=2',
+                        '',
+                        '200 [ { "id": 14, "name": "Plant Pot", "price": "12.50" },',
+                        '      { "id": 3, "name": "String Lights", "price": "19.50" } ]',
+                    ].join('\n'),
+                },
+                {
+                    title: 'The collection in MongoDB',
+                    file: 'request.http',
+                    code: [
+                        'GET /api/schema/admin/mongodb/shop/products',
+                        '    ?find={"price":{"$lt":50}}&select=name,price&sort=price&limit=2',
+                        '',
+                        '200 [ { "_id": "6b32b8698b4ac84c073fea9f", "name": "Plant Pot", "price": 12.5 },',
+                        '      { "_id": "6b32b8698b4ac84c073fea94", "name": "String Lights", "price": 19.5 } ]',
+                    ].join('\n'),
+                    note: 'The filter is the one of MongoDB. On PostgreSQL API Maker turns it into SQL.',
+                },
+            ],
+        },
     ],
     pick: [
         { icon: 'fa-leaf', title: 'REST APIs on MongoDB', text: 'API Maker : 17 endpoints per collection, with aggregation.', path: '/rest-api/mongodb' },
         { icon: 'fa-database', title: 'SQL and Row Level Security', text: 'Supabase or API Maker on PostgreSQL.' },
-        { icon: 'fa-layer-group', title: 'Both in one app', text: 'API Maker : relations between tables and collections, in one request.', path: '/deep-populate' },
+        { icon: 'fa-layer-group', title: 'Both in one app', text: 'API Maker : one save can write a row and a document, and takes both back if one fails.', path: '/master-save' },
     ],
     faqs: [
+        { q: 'MongoDB or Supabase : which one should I choose?', a: 'Supabase when your data has relations and you want the backend with it. MongoDB when each record has its own shape, and you write the backend, or take one such as API Maker. Both can keep JSON, and both can be hosted for you or run by you.' },
+        { q: 'Does MongoDB have a REST API?', a: 'Not any more. Its Atlas Data API and HTTPS endpoints have reached their end of life. Its docs name other ways, such as a backend of your own with Express. API Maker gives each collection REST APIs, with tokens and groups.' },
         { q: 'Is there a Supabase for MongoDB?', a: 'Supabase itself is built on Postgres. API Maker is an open source backend which gives MongoDB collections REST APIs with sign-in and access groups ; Supabase\'s own APIs run on PostgreSQL only.' },
         { q: 'Can one app use Supabase\'s APIs and MongoDB?', a: 'Yes, on API Maker : the Supabase APIs on PostgreSQL, and REST APIs on MongoDB beside them, in the same server.' },
     ],
-    sources: [SOURCES.mongodbStart, SOURCES.mongodbLicense],
+    sources: [SOURCES.mongodbStart, SOURCES.mongodbDataApi, SOURCES.mongodbLicense],
 });
 
 const VS_AMPLIFY = versus({

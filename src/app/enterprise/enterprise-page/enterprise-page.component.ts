@@ -10,6 +10,9 @@ import {
     ENTERPRISE, ENTERPRISE_COMPARE_PATH, ENTERPRISE_VIDEOS_PATH, MARKETPLACES, MARKETPLACE_WORDS, OPEN_SOURCE, listWords,
 } from '../../shared/editions';
 import { SeoService } from '../../shared/seo.service';
+import { ScreenComponent } from '../../shared/walk/screen.component';
+import { screen } from '../../shared/walk/screens';
+import type { Screen } from '../../shared/walk/walk.types';
 import { TOPIC_LOGOS } from '../../topic-pages/topic-logos';
 import { ENTERPRISE_SECONDS } from '../../videos/data/enterprise-seconds';
 import { ENTERPRISE_TOTALS } from '../../videos/data/totals';
@@ -49,6 +52,34 @@ const FAQS = [
     { q: 'I bought a license key before. What now?', a: 'Write to us from the contact page.' },
 ];
 
+// "See it at work" : a screen, what it says, and the page which has the rest
+const SHOTS: { screen: Screen; title: string; text: string; path: string; fragment?: string; link: string }[] = [
+    {
+        screen: screen('analytics', 'Analytics of API Maker Enterprise: 822 calls in 15 minutes, an error rate of 2.07 %, a p95 of 75 ms, and two charts', {}),
+        title: 'Analytics counts every call',
+        text: 'Calls, errors and speed of every API, with nothing to install and no log to turn on.',
+        path: ENTERPRISE.path, fragment: 'analytics', link: 'More about Analytics',
+    },
+    {
+        screen: screen('ai-report-preview', 'A health report: Needs a look, 4 problems, and the API Pay which fails 12.18 % of its calls', {}),
+        title: 'A report names the API which fails',
+        text: 'Your limits are checked by plain rules first. AI explains the result, when you give it a key.',
+        path: '/ai-reporting', link: 'Make your first report',
+    },
+    {
+        screen: screen('oracle-call', 'A filter on the price of products in an Oracle database, and the rows it answered', {}),
+        title: 'Oracle and SQL Server, the same way',
+        text: 'The same address, the same filter and the same answer as on PostgreSQL, MySQL, MariaDB or MongoDB.',
+        path: '/rest-api/oracle', link: 'Oracle, step by step',
+    },
+    {
+        screen: screen('limit-on', 'The Rate Limits page with one limit on: 7 calls passed and 32 were refused', {}),
+        title: 'A limit, and what it refused',
+        text: 'Set how often a caller may ask. The page counts what passed and what was refused.',
+        path: '/rate-limiting', link: 'Set a limit',
+    },
+];
+
 // The colour of a group, among the ones of /features
 const toneOf = (id: EnterpriseCategoryId): string => id === 'ai' ? 'extensions' : id;
 
@@ -65,7 +96,7 @@ const INDEX = new Map(ENTERPRISE_ITEMS.map(item => [item.id, textOf(item)]));
 @Component({
     selector: 'app-enterprise-page',
     standalone: true,
-    imports: [RouterLink, FooterComponent, BlueprintComponent, PartBarComponent, VideoSpotlightComponent],
+    imports: [RouterLink, FooterComponent, BlueprintComponent, PartBarComponent, ScreenComponent, VideoSpotlightComponent],
     templateUrl: './enterprise-page.component.html',
     styleUrls: ['../../features/features.component.scss', '../enterprise.scss', './enterprise-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -83,6 +114,7 @@ export class EnterprisePageComponent implements AfterViewInit {
     readonly architectures = ARCHITECTURES_OF_ENTERPRISE;
     readonly logos = TOPIC_LOGOS;
     readonly faqs = FAQS;
+    readonly shots = SHOTS;
 
     // "The two, side by side" : the short form of /enterprise/compare
     readonly open = [

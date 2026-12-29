@@ -1,5 +1,6 @@
 import type { TopicPage } from './topic-page.types';
 import { GITHUB, OPEN_SOURCE, PACKAGES, PUBLISHED } from '../shared/editions';
+import { REALTIME_MEASURED, RUST_CLIENT } from './supabase-alternative.walk';
 
 /*
  * /supabase-alternative-in-rust : API Maker is written in Rust, and says what is Rust and what is not. It answers the
@@ -81,6 +82,8 @@ export const RUST_PAGE: TopicPage = {
                 { label: 'The client libraries', values: ['The language of each', 'JavaScript and TypeScript, Python, Go, Rust, C# and .NET, Kotlin and Java, and PHP'] },
             ],
         },
+        RUST_CLIENT,
+        REALTIME_MEASURED,
         {
             kind: 'steps',
             id: 'engine',
@@ -143,6 +146,14 @@ export const RUST_PAGE: TopicPage = {
         },
     ],
     faqs: [
+        {
+            q: 'Rust or Supabase : which one should I take?',
+            a: 'They are not alternatives. Rust is a language, Supabase is a finished backend : tables, sign-in, files. You can write a backend in Rust yourself, for example with Axum, call Supabase from a Rust program, or take API Maker, a finished backend which is written in Rust.',
+        },
+        {
+            q: 'Can I use Supabase from Rust?',
+            a: 'Yes. Its APIs are plain HTTP, so reqwest is enough : the program above signs a person in and reads their rows. The crate postgrest, made by users of Supabase, wraps the requests for tables.',
+        },
         {
             q: 'Is there a Supabase alternative written in Rust?',
             a: 'Yes. API Maker is an open source backend written in Rust that answers Supabase\'s REST, Auth, Storage, Realtime, Edge Functions and GraphQL APIs from one program. Your app keeps supabase-js.',

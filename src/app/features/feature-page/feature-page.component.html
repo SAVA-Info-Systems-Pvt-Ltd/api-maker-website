@@ -114,6 +114,67 @@
     </section>
 }
 
+<!-- Do it yourself : each step with a real screen, or a request and its answer -->
+@if (feature.walk; as walk) {
+    <section class="fx-section fx-walk" id="steps" aria-labelledby="walk-title">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="walk-title" class="fx-head__title">{{ walk.title }} <span class="fx-grad">{{ walk.accent }}</span></h2>
+                @if (walk.intro) {
+                    <p class="fx-head__sub">{{ walk.intro }}</p>
+                }
+            </div>
+            @if (walk.film; as film) {
+                <div class="fx-film">
+                    <app-screen [screen]="film" sizes="(max-width: 1100px) 92vw, 1000px"></app-screen>
+                </div>
+            }
+            <app-walk [steps]="walk.steps"></app-walk>
+        </div>
+    </section>
+}
+
+<!-- Pictures to choose from -->
+@if (feature.gallery; as gallery) {
+    <section class="fx-section fx-gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="gallery-title" class="fx-head__title">{{ gallery.title }} <span class="fx-grad">{{ gallery.accent }}</span></h2>
+                @if (gallery.intro) {
+                    <p class="fx-head__sub">{{ gallery.intro }}</p>
+                }
+            </div>
+            <div class="fx-shots">
+                @for (shot of gallery.shots; track shot.title) {
+                    <article class="fx-shot">
+                        <app-screen [screen]="shot.screen" sizes="(max-width: 760px) 92vw, 540px"></app-screen>
+                        <h3 class="fx-shot__title">{{ shot.title }}</h3>
+                        <p class="fx-shot__text">{{ shot.text }}</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Tables, each one answers a question -->
+@for (table of feature.tables ?? []; track table.title) {
+    <section class="fx-section fx-facts-table">
+        <div class="container">
+            <div class="fx-head">
+                <h2 class="fx-head__title">{{ table.title }} <span class="fx-grad">{{ table.accent }}</span></h2>
+                @if (table.intro) {
+                    <p class="fx-head__sub">{{ table.intro }}</p>
+                }
+            </div>
+            <app-fact-table [table]="table"></app-fact-table>
+            @if (table.note) {
+                <p class="fx-facts-table__note">{{ table.note }}</p>
+            }
+        </div>
+    </section>
+}
+
 <!-- What you get -->
 <section class="fx-section fx-points" aria-labelledby="points-title">
     <div class="container">

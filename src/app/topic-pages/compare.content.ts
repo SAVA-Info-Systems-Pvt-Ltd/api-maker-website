@@ -6,7 +6,8 @@ import { V_API_MAKER_VS_DIRECTUS } from '../videos/data/videos/api-maker-vs-dire
 import { BENCH_SERVERS } from '../shared/benchmark-data';
 import { ENTERPRISE, MARKETPLACE_WORDS, OPEN_SOURCE, isEnterpriseOnly, listWords } from '../shared/editions';
 import { FEATURES } from '../features/features';
-import { TOOLS_GUIDE } from './guides-choosing.content';
+import { API_OR_CONNECTION_GUIDE, TOOLS_GUIDE } from './guides-choosing.content';
+import { INSTANT_FILM, installerSteps, startStep } from './rest-api.walk';
 import { SUPABASE_COMPARE_CARDS, SUPABASE_COMPARE_PAGES } from './compare-supabase.content';
 import { SUPABASE_BENCH, SUPABASE_BENCH_ANSWER, SUPABASE_BENCH_DATASET, SUPABASE_BENCH_FAQS, SUPABASE_BENCH_META, SUPABASE_BENCH_WHY, SUPABASE_SPEED } from './supabase-benchmark.content';
 import { HASURA_BENCH, HASURA_BENCH_ANSWER, HASURA_BENCH_DATASET, HASURA_BENCH_FAQS, HASURA_BENCH_META, HASURA_BENCH_WHY, HASURA_SPEED } from './hasura-benchmark.content';
@@ -24,7 +25,7 @@ import {
  * - Write as a person talks : one or two short sentences, nothing that is only half true.
  */
 
-const CHECKED = '8 December 2026';
+const CHECKED = '29 December 2026';
 
 // The benchmark numbers may be reused by anyone who credits API Maker (owner's choice, 10 Dec 2026). The page says it
 // under its sources, and its Dataset markup carries it : Google asks for a `license` on every Dataset.
@@ -35,7 +36,7 @@ const BENCH_LICENSE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/lic
 const AM_DATABASES = `${listWords(OPEN_SOURCE.databases)}. Enterprise adds ${listWords(ENTERPRISE.databases)}`;
 const AM_LANGUAGES = `${OPEN_SOURCE.languages}. Enterprise adds ${listWords(ENTERPRISE.languages)}`;
 const AM_SIGN_IN = 'Your users table, Google, Azure AD, AWS Cognito or a provider you write ; Supabase Auth for a project from Supabase';
-const AM_ACCESS = 'Groups decide APIs, tables and fields. Row rules in pre hooks, or Postgres Row Level Security';
+const AM_ACCESS = 'Groups decide APIs, tables and fields. A table says whose its rows are, a pre hook holds finer rules, or Postgres Row Level Security does';
 const AM_AI = 'AGENTS.md for your coding assistant. Enterprise adds an AI Assistant and an MCP server';
 const AM_SOURCE = `Open source, ${OPEN_SOURCE.licenseName}. Your code, schemas and settings are files in your own Git repository`;
 const AM_PRICE = `Free and open source. ${ENTERPRISE.name} is billed by the cloud, on ${MARKETPLACE_WORDS}`;
@@ -57,14 +58,15 @@ const TRY_ACTIONS: TopicAction[] = [
 ];
 
 const TRY_IT: TopicSection = {
-    kind: 'steps',
-    title: 'Try it on',
-    accent: 'your database',
-    steps: [
-        { title: 'Install it', text: 'API Maker is free and open source. API Maker Launchpad installs it on your own computer or server.' },
-        { title: 'Connect your database', text: 'Put the connection string in the secret, create an instance and press Test Instance.' },
-        { title: 'Call the APIs', text: 'Every table answers REST APIs at once. Each call needs a token, unless you make the API public.' },
-    ],
+    kind: 'walk',
+    id: 'try-it',
+    nav: { label: 'Try it', icon: 'fa-play' },
+    title: 'Judge it yourself,',
+    accent: 'in a few minutes',
+    intro: 'No page tells you as much as a first call. You need no database for it : API Maker brings one, with a small shop inside.',
+    film: INSTANT_FILM,
+    steps: [startStep(), ...installerSteps()],
+    more: { label: 'Now with your own database', path: '/rest-api' },
 };
 
 // "How do I get that in API Maker" : the need, and the way in one or two short sentences
@@ -679,6 +681,10 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
         video: V_API_MAKER_VS_SUPABASE,
         faqs: [
             {
+                q: 'Supabase or a REST API : what is the difference?',
+                a: 'Supabase is a platform around PostgreSQL. A REST API is one of its parts : PostgREST makes it from your tables, at /rest/v1. If the API is all you need, a server such as API Maker makes it for the PostgreSQL you already have, and for MySQL, MariaDB and MongoDB too.',
+            },
+            {
                 q: 'Is API Maker a Supabase alternative?',
                 a: 'Yes, and a drop-in one : it answers Supabase\'s APIs, so an app keeps supabase-js and its database, on your own server. It is free and open source.',
             },
@@ -763,7 +769,7 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
                         logos: [AM_LANG_LOGOS, [], ['typescript', 'python', 'go']],
                     },
                     { label: 'Before and after an API', values: ['Pre and post hooks, in code', 'No hooks on its generated APIs : permissions, Actions and event triggers instead', 'Engine plugins'] },
-                    { label: 'Row rules', values: ['Pre hooks : any rule, in code', 'Permission filters on session variables', 'Permission filters on session variables'] },
+                    { label: 'Row rules', values: ['A setting of the table names the owner. For any other rule, a pre hook, in code', 'Permission filters on session variables', 'Permission filters on session variables'] },
                     { label: 'Sign-in of your users', values: [AM_SIGN_IN, 'JWT, or a webhook you write', 'JWT, a webhook, or no auth'] },
                     { label: 'HTTPS', values: [`Caddy or Nginx in front. ${ENTERPRISE.name} : its own web server, Let’s Encrypt certificates, kernel TLS`, 'A proxy in front of it (Caddy here)', 'A proxy in front of it'] },
                     { label: 'Its own data', values: ['SQLite inside API Maker, or MongoDB', 'A PostgreSQL database for its metadata', 'Metadata files, built by the DDN CLI'] },
@@ -781,6 +787,24 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
                 wayOtherSource('ClickHouse'),
                 WAY_HOSTED,
             ]),
+            {
+                kind: 'table',
+                id: 'others',
+                nav: { label: 'Apigee, MuleSoft, WunderGraph', icon: 'fa-sitemap' },
+                title: 'Hasura vs Apigee, MuleSoft',
+                accent: 'and WunderGraph',
+                intro: 'People weigh these against Hasura. Most of them do another job, so the first question is which job you have.',
+                rowTitle: 'Product',
+                columns: ['What it is', 'Does it make the API?', 'Take it when'],
+                rows: [
+                    { label: 'API Maker', values: ['A backend engine on your own server', 'Yes : REST for every table of your databases, and your own code beside it', 'You have databases and need their APIs, with your rules'] },
+                    { label: 'Hasura', values: ['A GraphQL engine over your data', 'Yes : GraphQL from your databases', 'Your apps ask in GraphQL'] },
+                    { label: 'Apigee', values: ['The API management platform of Google Cloud', 'No : it puts a proxy with policies in front of APIs you already have', 'Many teams publish APIs, and one place must govern them'] },
+                    { label: 'MuleSoft', values: ['An integration platform : Mule apps connect systems, services and APIs', 'You build it, as a flow between systems', 'A company joins many systems, such as a CRM and an ERP'] },
+                    { label: 'WunderGraph Cosmo', values: ['A platform for federated GraphQL, with a router', 'No : it joins the GraphQL APIs you have into one graph', 'Several teams each own a part of one GraphQL graph'] },
+                ],
+                note: 'They also work together : a gateway such as Apigee can stand in front of APIs which API Maker makes.',
+            },
             HASURA_BENCH.method,
             HASURA_BENCH.limits,
             HASURA_BENCH.runIt,
@@ -802,12 +826,21 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             },
             ...HASURA_BENCH_FAQS,
             {
+                q: 'What does Hasura cost?',
+                a: 'The v2 GraphQL Engine is open source and free to run yourself. Hasura DDN, the hosted v3, has a free plan, then Base at $5 and Advanced at $30 for each active model a month. A model is active when it is used more than 1,000 times in the month. API Maker is free and open source, with no price per model.',
+            },
+            {
+                q: 'Hasura or Apigee?',
+                a: 'They answer different questions. Hasura makes an API from your databases. Apigee manages APIs which exist already : keys, quotas, traffic and security, in Google Cloud. If the API itself is missing, start with a tool which makes it.',
+            },
+            {
                 q: 'Does API Maker support GraphQL?',
                 a: 'Its own APIs are REST : one call picks fields, brings related rows and filters on fields of related tables. On PostgreSQL with pg_graphql, its Supabase-compatible /graphql/v1 answers GraphQL.',
             },
         ],
         sources: [
             { label: 'Hasura pricing', url: 'https://hasura.io/pricing' },
+            { label: 'The plans of Hasura DDN', url: 'https://hasura.io/docs/3.0/reference/pricing/' },
             { label: 'Databases of Hasura v2', url: 'https://hasura.io/docs/2.0/databases/overview/' },
             { label: 'MongoDB in Hasura v2', url: 'https://hasura.io/docs/2.0/databases/mongodb/index/' },
             { label: 'Caching in Hasura v2', url: 'https://hasura.io/docs/2.0/caching/overview/' },
@@ -816,6 +849,9 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             { label: 'Self-hosting Hasura v3', url: 'https://hasura.io/docs/3.0/deployment/self-hosted/docker-compose-simple/' },
             { label: 'The MongoDB connector of Hasura', url: 'https://github.com/hasura/ndc-mongodb' },
             { label: 'Hasura on GitHub', url: 'https://github.com/hasura/graphql-engine' },
+            { label: 'What is Apigee', url: 'https://cloud.google.com/apigee/docs/api-platform/get-started/what-apigee' },
+            { label: 'MuleSoft documentation', url: 'https://docs.mulesoft.com/general/' },
+            { label: 'WunderGraph Cosmo', url: 'https://cosmo-docs.wundergraph.com/overview' },
         ],
         related: [
             { label: 'Benchmarks', path: '/benchmarks', text: 'API Maker alone on servers of 1 to 8 vCPUs, with the raw output', icon: 'fa-gauge-high' },
@@ -832,8 +868,8 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
         path: '/compare/postgrest',
         name: 'PostgREST',
         parent: PARENT,
-        metaTitle: 'PostgREST Alternative: API Maker vs PostgREST',
-        metaDescription: 'A PostgREST alternative : REST APIs on PostgreSQL, MySQL, MariaDB and MongoDB, your own code, access control and an admin panel. Open source.',
+        metaTitle: 'PostgREST Alternative: API Maker vs PostgREST, Call by Call',
+        metaDescription: 'API Maker vs PostgREST : ten questions asked to both on the same PostgreSQL table, with the answers. Databases, sign-in, code and tools compared.',
         chip: CHIP,
         title: 'PostgREST alternative : API Maker vs PostgREST',
         answer: 'PostgREST is a small open source server that turns a PostgreSQL database into a REST API. API Maker is an open source, '
@@ -844,9 +880,36 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
         facts: AM_FACTS,
         actions: TRY_ACTIONS,
         sections: [
-            BOARDS['postgrest'],
+            { ...BOARDS['postgrest'], id: 'in-plain-words', nav: { label: 'In plain words', icon: 'fa-comments' } },
             {
                 kind: 'table',
+                id: 'calls',
+                nav: { label: 'The same calls', icon: 'fa-right-left' },
+                title: 'The same question,',
+                accent: 'two grammars',
+                intro: 'We ran both servers on one PostgreSQL database and asked them the same things. Both gave the same rows. This is how you ask each one.',
+                rowTitle: 'You want',
+                columns: ['PostgREST', 'API Maker, after /api/schema/…/'],
+                code: [0, 1],
+                rows: [
+                    { label: 'Products under 50, the cheapest first', values: ['GET /products?price=lt.50&select=name,price&order=price&limit=2', 'GET public.products?find={"price":{"$lt":50}}&select=name,price&sort=price&limit=2'] },
+                    { label: 'One thing or another', values: ['GET /products?or=(stock.eq.0,price.gt.400)', 'GET public.products?find={"$or":[{"stock":0},{"price":{"$gt":400}}]}'] },
+                    { label: 'A word, in any case', values: ['GET /products?name=ilike.*lamp*', 'GET public.products?find={"name":{"$regex":"lamp","$options":"i"}}'] },
+                    { label: 'An order with its customer inside', values: ['GET /orders?select=id,status,customers(name)', 'GET public.orders?deep=[{"s_key":"customer_id","select":"name"}]'] },
+                    { label: 'Orders of customers in Berlin', values: ['GET /orders?select=id,customers!inner(city)&customers.city=eq.Berlin', 'GET public.orders?find={"customer_id.city":"Berlin"}'] },
+                    { label: 'How many are in stock', values: ['GET /products?stock=gt.0&select=count', 'POST public.products/count  {"find":{"stock":{"$gt":0}}}'] },
+                    { label: 'Add a row', values: ['POST /categories', 'POST public.categories/save-single-or-multiple'] },
+                    { label: 'Change a row', values: ['PATCH /products?id=eq.1', 'PUT public.products/update-by-id/1'] },
+                    { label: 'Remove rows', values: ['DELETE /categories?slug=eq.bath', 'POST public.categories/query/delete  {"find":{"slug":"bath"}}'] },
+                    { label: 'The answer to a price of "abc"', values: ['400  invalid input syntax for type numeric: "abc"', '400  \'abc\' is not a valid number for key \'price\'. And every other mistake in the same answer'] },
+                ],
+                note: 'PostgREST 16.8 and API Maker 4.8.1 on PostgreSQL 17, December 2026. One difference in the rows : a NUMERIC is a number in PostgREST and a text in API Maker, "12.50", so no digit is lost in JavaScript. '
+                    + 'A project from Supabase keeps the grammar on the left : API Maker answers it at /rest/v1.',
+            },
+            {
+                kind: 'table',
+                id: 'features',
+                nav: { label: 'Side by side', icon: 'fa-table-list' },
                 title: 'Side by',
                 accent: 'side',
                 rowTitle: 'Topic',
@@ -880,6 +943,14 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
         video: V_WHAT_IS_API_MAKER,
         faqs: [
             {
+                q: 'REST API or PostgreSQL : what is the difference?',
+                a: 'PostgreSQL keeps the data and answers SQL to programs which hold its password. A REST API stands in front : it takes HTTP requests, checks who asks, and turns them into SQL. PostgREST and API Maker both make such an API from the tables you have.',
+            },
+            {
+                q: 'Which platforms give a portable PostgreSQL with instant REST APIs?',
+                a: 'Look at two parts : a PostgreSQL you can take anywhere, and an API server which is not tied to one host. PostgREST and API Maker are such servers, in front of any PostgreSQL, on your machine or at any provider. Supabase bundles PostgREST with a PostgreSQL, hosted or on your own server.',
+            },
+            {
                 q: 'Can API Maker replace PostgREST?',
                 a: 'Yes. Every PostgreSQL table gets API Maker\'s own REST APIs, with their own URLs and query syntax, and a project from Supabase keeps PostgREST\'s grammar at /rest/v1. You gain other databases, your own code, access groups and tools.',
             },
@@ -893,10 +964,10 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             { label: 'PostgREST documentation', url: 'https://postgrest.org/en/stable/' },
         ],
         related: [
-            { label: 'REST API for PostgreSQL', path: '/rest-api/postgresql', text: 'Secure REST APIs for every table of your database', icon: 'fa-database' },
+            { label: 'REST API for PostgreSQL', path: '/rest-api/postgresql', text: 'Step by step, with real screens', icon: 'fa-database' },
+            API_OR_CONNECTION_GUIDE,
+            TOOLS_GUIDE,
             compare('supabase'),
-            compare('hasura'),
-            GENERATED_APIS_LINK,
         ],
     },
 
@@ -916,9 +987,29 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
         facts: AM_FACTS,
         actions: TRY_ACTIONS,
         sections: [
-            BOARDS['dreamfactory'],
+            { ...BOARDS['dreamfactory'], id: 'in-plain-words', nav: { label: 'In plain words', icon: 'fa-comments' } },
             {
                 kind: 'table',
+                id: 'how',
+                nav: { label: 'How each makes an API', icon: 'fa-gears' },
+                title: 'How they generate',
+                accent: 'an API',
+                intro: 'Both read your database and answer for it. The work around that differs.',
+                rowTitle: 'Step',
+                columns: ['API Maker', 'DreamFactory'],
+                rows: [
+                    { label: '1. Connect', values: ['A connection string in the encrypted secret, then Test Instance', 'A service for each database, set up in its admin screen'] },
+                    { label: '2. What answers', values: ['REST for every table : 14 calls on SQL, 17 on MongoDB', 'REST : CRUD on the tables, and stored procedures'] },
+                    { label: '3. GraphQL', values: ['For a project from Supabase, at /graphql/v1. Else one REST call picks fields and brings related rows', 'Its own glossary says it focuses on REST. It also has an MCP server'] },
+                    { label: '4. Who may call', values: ['API users and groups, down to the field, and the owner of a row', 'API keys bound to roles'] },
+                    { label: '5. Your logic', values: [`Hooks and custom APIs in ${OPEN_SOURCE.languages}, tested and debugged in the panel`, 'Scripts on the events of a service, in Node.js, PHP or Python'] },
+                    { label: '6. Documentation', values: [`Request code in 21 languages and TypeScript types. ${ENTERPRISE.name} adds OpenAPI`, 'OpenAPI, for every endpoint'] },
+                ],
+            },
+            {
+                kind: 'table',
+                id: 'features',
+                nav: { label: 'Side by side', icon: 'fa-table-list' },
                 title: 'Side by',
                 accent: 'side',
                 rowTitle: 'Topic',
@@ -949,6 +1040,10 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
         video: V_WHAT_IS_API_MAKER,
         faqs: [
             {
+                q: 'How does DreamFactory help developers generate REST and GraphQL APIs?',
+                a: 'You connect a database, DreamFactory reads its schema and serves REST endpoints for it, with OpenAPI documentation, roles and API keys. For GraphQL, its own glossary says that it focuses on REST. API Maker works the same way for REST, free and open source, and answers GraphQL for a project which comes from Supabase.',
+            },
+            {
                 q: 'Is API Maker a DreamFactory alternative?',
                 a: `Yes. ${listWords(OPEN_SOURCE.databases)} get REST APIs at once, and ${ENTERPRISE.name} adds ${listWords(ENTERPRISE.databases)}. For another source, connect from a custom API with its package.`,
             },
@@ -958,6 +1053,8 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             { label: 'DreamFactory pricing', url: 'https://www.dreamfactory.com/pricing' },
             { label: 'Installing DreamFactory', url: 'https://docs.dreamfactory.com/getting-started/installing-dreamfactory/' },
             { label: 'DreamFactory on GitHub', url: 'https://github.com/dreamfactorysoftware/dreamfactory' },
+            { label: 'Generating an API with DreamFactory', url: 'https://wiki.dreamfactory.com/Generating_Database_Backed_Api' },
+            { label: 'The glossary of DreamFactory', url: 'https://www.dreamfactory.com/use-cases/glossary/' },
         ],
         related: [compare('hasura'), compare('directus'), compare('supabase'), GENERATED_APIS_LINK],
     },
@@ -1024,6 +1121,23 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
                 WAY_ENTERPRISE_SIGN_IN,
                 WAY_FREE,
             ]),
+            {
+                kind: 'table',
+                id: 'alternatives',
+                nav: { label: 'Alternatives, by need', icon: 'fa-compass' },
+                title: 'Directus alternatives,',
+                accent: 'by what you need',
+                intro: 'Directus is two things in one : an API on a database, and a studio to edit content. Which half do you use?',
+                rowTitle: 'You need',
+                columns: ['Take', 'Because'],
+                rows: [
+                    { label: 'APIs and logic for an app', values: ['API Maker', `REST for every table of ${listWords(OPEN_SOURCE.databases)}, and your own code, open source`] },
+                    { label: 'A CMS for editors, in TypeScript', values: ['Strapi or Payload', 'Both are open source headless CMSs. Payload lives inside a Next.js app'] },
+                    { label: 'A spreadsheet over your tables', values: ['NocoDB', 'Teams edit rows in grids and forms'] },
+                    { label: 'A backend in one small file', values: ['PocketBase', 'An open source Go backend with SQLite, for one server'] },
+                    { label: 'A platform on PostgreSQL', values: ['Supabase, or API Maker on your own server', 'API Maker answers the APIs of Supabase, so the app keeps supabase-js'] },
+                ],
+            },
             DIRECTUS_BENCH.method,
             DIRECTUS_BENCH.notes,
             DIRECTUS_BENCH.runIt,
@@ -1060,6 +1174,10 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             { label: 'Directus requirements', url: 'https://directus.com/docs/self-hosting/requirements' },
             { label: 'Directus on GitHub', url: 'https://github.com/directus/directus' },
             { label: 'Directus license', url: 'https://github.com/directus/directus/blob/main/license' },
+            { label: 'Strapi', url: 'https://strapi.io/' },
+            { label: 'Payload', url: 'https://payloadcms.com/' },
+            { label: 'NocoDB on GitHub', url: 'https://github.com/nocodb/nocodb' },
+            { label: 'PocketBase on GitHub', url: 'https://github.com/pocketbase/pocketbase' },
         ],
         related: [
             { label: 'REST API for MongoDB', path: '/rest-api/mongodb', text: 'Secure REST APIs for every collection of your database', icon: 'fa-database' },
@@ -1087,9 +1205,11 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
         facts: AM_FACTS,
         actions: TRY_ACTIONS,
         sections: [
-            BOARDS['xano'],
+            { ...BOARDS['xano'], id: 'in-plain-words', nav: { label: 'In plain words', icon: 'fa-comments' } },
             {
                 kind: 'table',
+                id: 'features',
+                nav: { label: 'Side by side', icon: 'fa-table-list' },
                 title: 'Side by',
                 accent: 'side',
                 rowTitle: 'Topic',
@@ -1124,6 +1244,14 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
                 q: 'Can I self-host API Maker?',
                 a: 'Yes, that is the only way it runs : on your computer or your own servers, free and open source.',
             },
+            {
+                q: 'Is there a free alternative to Xano?',
+                a: 'API Maker is free and open source, with no limit on requests, records or users. You bring the server : 1 CPU core and 1 GB of memory is enough to start.',
+            },
+            {
+                q: 'I do not write code. Can I still use API Maker?',
+                a: 'For the tables, yes : connect a database, or let API Maker install one, and every table answers. Who may see what is a matter of ticks. For business rules you or an AI assistant write a few lines of TypeScript.',
+            },
         ],
         sources: [{ label: 'Xano pricing', url: 'https://www.xano.com/pricing/' }],
         related: [compare('supabase'), compare('firebase'), compare('directus'), GENERATED_APIS_LINK],
@@ -1144,9 +1272,31 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
         facts: AM_FACTS,
         actions: TRY_ACTIONS,
         sections: [
-            BOARDS['firebase'],
+            { ...BOARDS['firebase'], id: 'in-plain-words', nav: { label: 'In plain words', icon: 'fa-comments' } },
             {
                 kind: 'table',
+                id: 'services',
+                nav: { label: 'Service by service', icon: 'fa-right-left' },
+                title: 'From Firebase to your own server,',
+                accent: 'service by service',
+                intro: 'You do not have to move all of it at once. Most teams start with the data, or with the functions.',
+                rowTitle: 'In Firebase',
+                columns: ['With API Maker', 'What changes in the app'],
+                rows: [
+                    { label: 'Cloud Firestore', values: ['Collections of MongoDB, or tables of PostgreSQL, MySQL or MariaDB, each with REST APIs', 'Calls of the Firestore SDK become HTTP requests with filters'] },
+                    { label: 'Realtime Database, listeners', values: ['WebSockets : a client registers for a table, with a condition, and hears of each save', 'onSnapshot becomes a WebSocket message'] },
+                    { label: 'Security Rules', values: ['Groups for APIs, tables and fields, the owner of a row in the settings of a table, hooks for the rest', 'Nothing : they run on the server'] },
+                    { label: 'Authentication', values: ['Your own users table, Google, or Supabase Auth on PostgreSQL, with mail links and SMS codes', 'The sign-in call, and the token you send'] },
+                    { label: 'Cloud Functions', values: ['Custom APIs, hooks after a save, schedulers and events, in TypeScript or JavaScript', 'The address of the call'] },
+                    { label: 'Cloud Storage', values: ['Buckets of Supabase Storage, in a folder of the server or in your own S3', 'The upload call'] },
+                    { label: 'Hosting', values: ['Websites rendered by the server, next to the data', 'Nothing for the visitor'] },
+                    { label: 'Cloud Messaging (push)', values: ['It can stay : call it from a custom API or an event', 'Nothing'] },
+                ],
+            },
+            {
+                kind: 'table',
+                id: 'features',
+                nav: { label: 'Side by side', icon: 'fa-table-list' },
                 title: 'Side by',
                 accent: 'side',
                 rowTitle: 'Topic',
@@ -1184,11 +1334,20 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
                 q: 'Is there a self-hosted Firebase alternative?',
                 a: 'API Maker : it runs on your own servers and gives the tables of your databases secure REST APIs, with your logic in hooks and custom APIs, WebSockets for events, and files kept in the store you choose.',
             },
+            {
+                q: 'Can I run Firebase itself on my own server?',
+                a: 'No. Firebase runs on Google Cloud. Its Local Emulator Suite runs on your computer, for development and tests only, and the Firestore emulator empties its data when it stops. For your own server you need another backend.',
+            },
+            {
+                q: 'REST API or Firebase : what is the difference?',
+                a: 'Firebase is a platform your app talks to through its SDKs, in the cloud of Google. A REST API is a way to ask : plain HTTP requests, which any language can send, to a server of your choice. API Maker gives your own database such an API.',
+            },
         ],
         sources: [
             { label: 'Firebase products', url: 'https://firebase.google.com/products-build' },
             { label: 'Cloud Functions for Firebase', url: 'https://firebase.google.com/docs/functions' },
             { label: 'Firebase pricing', url: 'https://firebase.google.com/pricing' },
+            { label: 'Firebase Local Emulator Suite', url: 'https://firebase.google.com/docs/emulator-suite/connect_firestore' },
         ],
         related: [compare('supabase'), compare('xano'), compare('hasura'), GENERATED_APIS_LINK],
     },

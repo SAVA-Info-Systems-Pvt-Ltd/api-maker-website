@@ -63,7 +63,7 @@ Facts about other products come from their own pages. The same rows with their s
 - [Supabase Studio, and much more](https://apimaker.dev/supabase-alternative/studio): The admin panel of API Maker has a Supabase section : Auth, Storage, Edge Functions, Realtime, Policies, Mail, Queues, GraphQL, and the import report.
 - [Local development, with npx api-maker in front](https://apimaker.dev/supabase-alternative/local-development): Put npx api-maker in front of a Supabase command : status, gen types, migrations, functions and secrets, with one engine in place of a stack of containers.
 - [Your Supabase SDK, unchanged](https://apimaker.dev/supabase-alternative/client-libraries): supabase-js and the Supabase SDKs of other languages talk to API Maker unchanged. api-maker-client starts the engine next to the app, in 8 languages.
-- [Compatible with Supabase, and the proof](https://apimaker.dev/supabase-alternative/compatibility): What of Supabase API Maker answers today, checked by 191 tests which ran on Supabase itself first. And what is not done yet.
+- [Compatible with Supabase, and the proof](https://apimaker.dev/supabase-alternative/compatibility): What of Supabase API Maker answers today, and what it does not : checked with 8,659 answers of Supabase itself, and with Supabase's own tests.
 - [Your Lovable app, on a backend of your own](https://apimaker.dev/supabase-alternative/lovable): A Lovable app talks to Supabase. Run its backend on your own server with API Maker : the same supabase-js code, your migrations, functions and users.
 
 ## Supabase Compatible Projects
@@ -82,24 +82,24 @@ Facts about other products come from their own pages. The same rows with their s
 
 ## REST API by database
 
-- [REST API for your database](https://apimaker.dev/rest-api): Secure REST APIs for every table of PostgreSQL, MySQL, MariaDB and MongoDB : endpoints, tokens and access groups, open source, on your own server.
-- [REST API for PostgreSQL](https://apimaker.dev/rest-api/postgresql): A secure REST API for your PostgreSQL database : endpoints for every table, tokens and access groups, your own logic, on your own server.
-- [REST API for MySQL](https://apimaker.dev/rest-api/mysql): A secure REST API for your MySQL or Percona database : endpoints for every table, tokens and access groups, your own logic, on your server.
-- [REST API for MariaDB](https://apimaker.dev/rest-api/mariadb): A secure REST API for your MariaDB database : endpoints for every table, tokens and access groups, your own logic, on your own server.
-- [REST API for MongoDB](https://apimaker.dev/rest-api/mongodb): A secure REST API for your MongoDB : 17 endpoints per collection with aggregation, tokens and access groups, on your own server.
-- [REST API for TiDB](https://apimaker.dev/rest-api/tidb): A REST API for your TiDB database : endpoints for every table, tokens and access groups, your own logic. TiDB connects as a MySQL instance.
+- [REST API for your database](https://apimaker.dev/rest-api): What a database API is, and how to get one: REST calls for every table of PostgreSQL, MySQL, MariaDB, MongoDB and TiDB, with real screens. Open source.
+- [REST API for PostgreSQL](https://apimaker.dev/rest-api/postgresql): Turn PostgreSQL into a REST API in six steps, with real screens: the connection string, the first call, SQL next to REST, and what to lock before it is public.
+- [REST API for MySQL](https://apimaker.dev/rest-api/mysql): Turn a MySQL database into a REST API in six steps, with real screens: the connection string, the first call, SQL next to REST, and MySQL REST Service compared.
+- [REST API for MariaDB](https://apimaker.dev/rest-api/mariadb): Turn a MariaDB database into a REST API in six steps, with real screens: the connection string, the first call, SQL next to REST, and MariaDB vs REST API.
+- [REST API for MongoDB](https://apimaker.dev/rest-api/mongodb): A REST API for every MongoDB collection, with real screens: 17 calls, aggregation included. With each action of the ended Atlas Data API and its new call.
+- [REST API for TiDB](https://apimaker.dev/rest-api/tidb): A REST API for the TiDB you run yourself, with real screens: connect it as MySQL, call every table, and which TiDB API key does what in TiDB Cloud.
 
 ## Guides
 
 - [Guides](https://apimaker.dev/guides): Short guides : generate a REST API from a database, compare the tools, secure a PostgreSQL API, size a server, and draw an ER diagram of your tables.
-- [How to auto-generate a REST API](https://apimaker.dev/guides/how-to-auto-generate-a-rest-api): An API generator turns the tables of your database into REST endpoints with no CRUD code. What is generated, what you still write, and how to do it.
-- [How to generate REST APIs from databases](https://apimaker.dev/guides/how-to-generate-rest-apis-from-databases): Generate REST APIs from PostgreSQL, MySQL, MariaDB, MongoDB or TiDB : the connection string of each one, the URL of a table and a first request.
-- [How to create APIs from a database instantly](https://apimaker.dev/guides/how-to-create-apis-from-databases-instantly): Create REST APIs from your database in minutes : install API Maker, add the connection string, get a token and call a table. With curl and a video.
-- [How to draw an ER diagram of a database](https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database): Draw an ER diagram of your PostgreSQL, MySQL, MariaDB or MongoDB tables and the relations between them, even across databases. Steps and a video.
-- [The best tools to auto-generate REST APIs from a database](https://apimaker.dev/guides/best-tools-to-generate-rest-apis-from-a-database): Seven tools that generate REST APIs from a database, compared : API Maker, PostgREST, Supabase, Hasura, Directus, NocoDB, DreamFactory.
-- [REST API vs a direct database connection](https://apimaker.dev/guides/rest-api-vs-database-connection): REST API vs a direct connection to MariaDB, MySQL or PostgreSQL : who may connect, passwords, speed, connection limits, and when to use each one.
-- [How to secure a PostgreSQL API before you make it public](https://apimaker.dev/guides/how-to-secure-a-postgresql-api): A checklist to secure a PostgreSQL-backed API before it is public : private port, own role, TLS, tokens, row rules, validation, limits, logs, backups.
-- [What size server do you need for a production database and API?](https://apimaker.dev/guides/server-size-for-a-database-and-api): What size VPS a production database and API need : requests a second measured on seven servers from $5 to $192 a month, and how to size yours.
+- [How to auto-generate a REST API](https://apimaker.dev/guides/how-to-auto-generate-a-rest-api): Three ways to auto-generate a REST API, and the shortest one step by step: from a database, with real screens. What is generated, and what you still write.
+- [How to generate REST APIs from databases](https://apimaker.dev/guides/how-to-generate-rest-apis-from-databases): Generate REST APIs from MySQL, PostgreSQL, MariaDB, MongoDB and TiDB: the connection string of each, one filter for all five, and where their answers differ.
+- [How to create APIs from a database instantly](https://apimaker.dev/guides/how-to-create-apis-from-databases-instantly): The easiest way to get an API from a database: connect yours, or let one click install one. Real screens, the first call, and hobby and production setups.
+- [How to draw an ER diagram of a database](https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database): Draw the ER diagram of a PostgreSQL, MySQL, MariaDB or MongoDB database from its tables, with real screens: relations on a click, export as PNG or SVG.
+- [The best tools to auto-generate REST APIs from a database](https://apimaker.dev/guides/best-tools-to-generate-rest-apis-from-a-database): Seven tools that generate REST APIs from a database, compared, and which PostgreSQL platforms add realtime, backups and point-in-time recovery.
+- [REST API vs a direct database connection](https://apimaker.dev/guides/rest-api-vs-database-connection): REST API vs a direct connection to MariaDB, MySQL or PostgreSQL : who may connect, 1,000 callers at once measured, and how to move an app step by step.
+- [How to secure a PostgreSQL API before you make it public](https://apimaker.dev/guides/how-to-secure-a-postgresql-api): Nine steps to secure a PostgreSQL-backed API before it is public, each with code or a real screen and what a stranger gets : 401, 403 or no row.
+- [What size server do you need for a production database and API?](https://apimaker.dev/guides/server-size-for-a-database-and-api): What size VPS or VDS a production database and API need : a calculator from speeds measured on seven servers, $5 to $192 a month, and how to size yours.
 
 ## Comparisons
 
@@ -117,7 +117,7 @@ Facts about other products come from their own pages. The same rows with their s
 - [Supabase vs AWS Amplify, and a third option](https://apimaker.dev/compare/supabase-vs-amplify): Supabase vs AWS Amplify : hosting, database, sign-in and price. And API Maker : Supabase's APIs on any server, AWS included, open source. The whole page as Markdown, every number included: https://apimaker.dev/compare/supabase-vs-amplify.md
 - [API Maker vs Supabase](https://apimaker.dev/compare/supabase): API Maker vs self-hosted Supabase on the same server : 7.9× the requests a second, 3.3× less memory. Open source, and it answers Supabase's APIs. The whole page as Markdown, every number included: https://apimaker.dev/compare/supabase.md
 - [Hasura alternative : API Maker vs Hasura](https://apimaker.dev/compare/hasura): API Maker vs Hasura on one server : 4.8–7.5× the requests a second, 2.0–4.1× less memory. Open source REST APIs on SQL and MongoDB. The whole page as Markdown, every number included: https://apimaker.dev/compare/hasura.md
-- [PostgREST alternative : API Maker vs PostgREST](https://apimaker.dev/compare/postgrest): A PostgREST alternative : REST APIs on PostgreSQL, MySQL, MariaDB and MongoDB, your own code, access control and an admin panel. Open source.
+- [PostgREST alternative : API Maker vs PostgREST](https://apimaker.dev/compare/postgrest): API Maker vs PostgREST : ten questions asked to both on the same PostgreSQL table, with the answers. Databases, sign-in, code and tools compared.
 - [DreamFactory alternative : API Maker vs DreamFactory](https://apimaker.dev/compare/dreamfactory): Two self-hosted ways to get REST APIs from your databases : API Maker and DreamFactory. Data sources, code, sign-in, license and price compared.
 - [Directus alternative : API Maker vs Directus](https://apimaker.dev/compare/directus): API Maker vs Directus on the same server : 9.2× the requests a second, 3.8× less memory, MongoDB too. Open source. The whole page as Markdown, every number included: https://apimaker.dev/compare/directus.md
 - [Xano alternative : API Maker vs Xano](https://apimaker.dev/compare/xano): An open source, self-hosted Xano alternative for developers : business logic in real code, your own databases, no bill per request.

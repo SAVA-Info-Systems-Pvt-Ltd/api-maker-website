@@ -1,0 +1,36 @@
+<figure class="sc">
+    @if (screen.seconds) {
+        <div class="sc__frame">
+            <img class="sc__img" [src]="screen.src + (playing() ? '.webp' : '-still.webp')" [alt]="screen.alt" [attr.width]="screen.w" [attr.height]="screen.h"
+                 loading="lazy" decoding="async">
+            <button type="button" class="sc__play" (click)="toggle()" [attr.aria-label]="playing() ? 'Stop the moving picture' : 'Play the moving picture'">
+                <i class="fa-solid" [class.fa-pause]="playing()" [class.fa-play]="!playing()" aria-hidden="true"></i>
+                <span>{{ playing() ? 'Pause' : 'Play' }}</span>
+            </button>
+        </div>
+    } @else {
+        <a class="sc__frame" [href]="screen.src + '.webp'" target="_blank" rel="noopener" title="Open the picture in full size">
+            <img class="sc__img" [src]="screen.src + '.webp'" [attr.srcset]="screen.src + '-800.webp 800w, ' + screen.src + '.webp ' + screen.w + 'w'" [attr.sizes]="sizes"
+                 [alt]="screen.alt" [attr.width]="screen.w" [attr.height]="screen.h" loading="lazy" decoding="async">
+            @for (mark of screen.marks; track mark.text; let i = $index) {
+                <span class="sc__mark" aria-hidden="true" [style.left.%]="mark.box[0]" [style.top.%]="mark.box[1]" [style.width.%]="mark.box[2]" [style.height.%]="mark.box[3]">
+                    <b class="sc__num" [class.sc__num--left]="side(mark) === 'left'" [class.sc__num--in]="side(mark) === 'in'" [class.sc__num--beside]="line(mark)" [class.sc__num--low]="!line(mark) && mark.box[1] < 4">{{ i + 1 }}</b>
+                </span>
+            }
+        </a>
+    }
+    @if ((words && screen.marks?.length) || screen.caption) {
+        <figcaption class="sc__words">
+            @if (words && screen.marks?.length) {
+                <ol class="sc__keys">
+                    @for (mark of screen.marks; track mark.text; let i = $index) {
+                        <li><b class="sc__num sc__num--key" aria-hidden="true">{{ i + 1 }}</b> <span>{{ mark.text }}</span></li>
+                    }
+                </ol>
+            }
+            @if (screen.caption) {
+                <p class="sc__caption">{{ screen.caption }}</p>
+            }
+        </figcaption>
+    }
+</figure>

@@ -1,0 +1,49 @@
+<div class="sz">
+    <div class="sz__ask">
+        <label class="sz__field">
+            <span class="sz__label">Requests a day <b>{{ perDayText() }}</b></span>
+            <input type="range" min="0" [max]="perDaySteps" step="1" [value]="perDay()" [attr.aria-valuetext]="perDayText()" (input)="perDay.set(value($event))">
+        </label>
+        <label class="sz__field">
+            <span class="sz__label">Of them, saves <b>{{ writes() }} %</b></span>
+            <input type="range" min="0" max="100" step="5" [value]="writes()" [attr.aria-valuetext]="writes() + ' %'" (input)="writes.set(value($event))">
+        </label>
+        <label class="sz__field">
+            <span class="sz__label">Reads answered by the cache <b>{{ cached() }} %</b></span>
+            <input type="range" min="0" max="95" step="5" [value]="cached()" [attr.aria-valuetext]="cached() + ' %'" (input)="cached.set(value($event))">
+        </label>
+        <label class="sz__field">
+            <span class="sz__label">Data you read every day <b>{{ dataText() }}</b></span>
+            <input type="range" min="0" [max]="dataSteps" step="1" [value]="data()" [attr.aria-valuetext]="dataText()" (input)="data.set(value($event))">
+        </label>
+        <p class="sz__small">Tables and indexes your users open on a usual day, not the whole database.</p>
+    </div>
+
+    <div class="sz__answer" aria-live="polite">
+        <p class="sz__peak"><b>{{ peakText() }}</b> requests at the busiest second</p>
+        @if (best(); as pick) {
+            <p class="sz__pick">{{ pick.name }}</p>
+            <p class="sz__why">${{ pick.server.price }} a month at Linode. At that second it is {{ percent(pick.busy) }} busy, and your data fits in its memory.</p>
+        } @else {
+            <p class="sz__pick">More than one server</p>
+            <p class="sz__why">
+                @if (short() === 'memory') { Your data does not fit in the memory of the largest one we measured. Give the database a machine of its own. }
+                @else { The largest one we measured would be more than half busy. Use the cache, or put two API servers behind a load balancer. }
+                <a routerLink="/architectures" (click)="scrollToTop()">The ways to do it</a>
+            </p>
+        }
+        <ul class="sz__list">
+            @for (fit of fits(); track fit.server.slug) {
+                <li class="sz__row" [class.sz__row--pick]="fit === best()">
+                    <span class="sz__name">{{ fit.name }} <span class="sz__price">${{ fit.server.price }}</span></span>
+                    <span class="sz__bar" aria-hidden="true"><span class="sz__fill" [class.sz__fill--over]="!fit.fast" [style.width.%]="width(fit.busy)"></span></span>
+                    <span class="sz__busy">{{ percent(fit.busy) }}@if (!fit.room) {<span class="sz__no">memory too small</span>}</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+<p class="sz__how">
+    How it counts : the busiest second is {{ peak }} times the average one, a server should be at most {{ limit }} % busy then, and {{ kept }} of its memory
+    is left for the system, Redis and API Maker. The speeds are those of the table below, measured with small rows : a slow query of yours costs more.
+</p>

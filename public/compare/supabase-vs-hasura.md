@@ -4,7 +4,7 @@
 
 - Page: https://apimaker.dev/compare/supabase-vs-hasura
 - This file: https://apimaker.dev/compare/supabase-vs-hasura.md
-- Facts about Supabase and Hasura come from their own pages, read on 8 December 2026. Products change : check their pages before you decide.
+- Facts about Supabase and Hasura come from their own pages, read on 29 December 2026. Products change : check their pages before you decide.
 
 Supabase is a whole backend on Postgres : database, sign-in, files, realtime and functions. Hasura is a GraphQL engine over data sources you connect, with permissions per role. API Maker is the third option : a whole backend like Supabase, answering its APIs, and it also connects to the databases you have, like Hasura, with REST APIs for each table.
 
@@ -24,6 +24,67 @@ Supabase is a whole backend on Postgres : database, sign-in, files, realtime and
 - GraphQL over many sources: Hasura : one GraphQL API across its connectors.
 - REST, measured: API Maker and Hasura on the same server, every number. (https://apimaker.dev/compare/hasura)
 - Keep your Supabase app: API Maker : the same supabase-js code, on your own server. (https://apimaker.dev/supabase-alternative)
+
+## The third option, tried in a minute
+
+Team Tasks is a small app on supabase-js. Here it runs on API Maker, on one computer, without a change in its code.
+
+1. Look first. In the folder of your app, the one which holds supabase/. The plan says each step, the ports and what stands in the way. Nothing changes yet.
+
+It answers in under a second:
+
+```bash
+npm install @sava-info-systems/api-maker-client
+npx api-maker supabase import --plan --db=fresh
+
+Moving the Supabase project team-notes to API Maker
+  1. Checking the project
+  2. Keeping a restore point of the code
+  5. Writing api_maker/ from supabase/
+  6. Making API Maker's database (am-db-team-notes) : migrations and seed
+  …
+Nothing keeps it from starting : run it without --plan.
+```
+
+2. Move it. One command writes the folder api_maker/ beside supabase/, makes a database of its own, runs your migrations and starts the engine. Our app took 11 seconds. supabase/ stays as it is.
+
+The same command, without --plan:
+
+```bash
+npx api-maker supabase import --db=fresh --branch --start
+
+100 % compatible (41 of 41 work as on Supabase) ; 17 file(s) written
+Applied migration 20261201090000
+Seeded the database from supabase/seed.sql (3 statements).
+Done : team-notes is an API Maker project (100 % compatible).
+```
+
+--db=copy, the default, takes the database of your local Supabase with its rows and users. --db=fresh makes a new one from your migrations and your seed.
+
+3. Start your app, as every day. The engine answers on the port and with the keys your .env already has. So the app finds its backend where it was : sign-in, tables, files and live updates.
+
+Nothing to change here:
+
+```ts
+import { createClient } from '@supabase/supabase-js'
+
+export const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!)
+```
+
+Import it from @sava-info-systems/api-maker-client instead, and the client also starts the engine when it does not run.
+
+4. Not for you ? Go back. The code returns to the commit it had, and api_maker/ is put away. It took us a second and a half. The database of Supabase was only read, so there is nothing to repair.
+
+One command:
+
+```bash
+npx api-maker supabase restore
+
+Done : team-notes is as it was at 2026-12-29T01:24:40+05:30.
+Start Supabase : npx supabase start
+```
+
+The whole move, step by step: https://apimaker.dev/supabase-alternative/migrate
 
 ## Questions
 

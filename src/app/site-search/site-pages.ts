@@ -485,7 +485,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "Compatible with Supabase, and the proof",
         "path": "/supabase-alternative/compatibility",
         "group": "Supabase alternative",
-        "text": "What of Supabase API Maker answers today, checked by 191 tests which ran on Supabase itself first. And what is not done yet.",
+        "text": "What of Supabase API Maker answers today, and what it does not : checked with 8,659 answers of Supabase itself, and with Supabase's own tests.",
         "icon": "fa-right-left"
     },
     {
@@ -632,7 +632,7 @@ export const SITE_PAGES: SitePage[] = [
         "title": "PostgREST alternative : API Maker vs PostgREST",
         "path": "/compare/postgrest",
         "group": "Compare",
-        "text": "A PostgREST alternative : REST APIs on PostgreSQL, MySQL, MariaDB and MongoDB, your own code, access control and an admin panel. Open source.",
+        "text": "API Maker vs PostgREST : ten questions asked to both on the same PostgreSQL table, with the answers. Databases, sign-in, code and tools compared.",
         "icon": "fa-scale-balanced"
     },
     {
@@ -667,42 +667,42 @@ export const SITE_PAGES: SitePage[] = [
         "title": "REST API for your database",
         "path": "/rest-api",
         "group": "REST API by database",
-        "text": "Secure REST APIs for every table of PostgreSQL, MySQL, MariaDB and MongoDB : endpoints, tokens and access groups, open source, on your own server.",
+        "text": "What a database API is, and how to get one: REST calls for every table of PostgreSQL, MySQL, MariaDB, MongoDB and TiDB, with real screens. Open source.",
         "icon": "fa-database"
     },
     {
         "title": "REST API for PostgreSQL",
         "path": "/rest-api/postgresql",
         "group": "REST API by database",
-        "text": "A secure REST API for your PostgreSQL database : endpoints for every table, tokens and access groups, your own logic, on your own server.",
+        "text": "Turn PostgreSQL into a REST API in six steps, with real screens: the connection string, the first call, SQL next to REST, and what to lock before it is public.",
         "icon": "fa-database"
     },
     {
         "title": "REST API for MySQL",
         "path": "/rest-api/mysql",
         "group": "REST API by database",
-        "text": "A secure REST API for your MySQL or Percona database : endpoints for every table, tokens and access groups, your own logic, on your server.",
+        "text": "Turn a MySQL database into a REST API in six steps, with real screens: the connection string, the first call, SQL next to REST, and MySQL REST Service compared.",
         "icon": "fa-database"
     },
     {
         "title": "REST API for MariaDB",
         "path": "/rest-api/mariadb",
         "group": "REST API by database",
-        "text": "A secure REST API for your MariaDB database : endpoints for every table, tokens and access groups, your own logic, on your own server.",
+        "text": "Turn a MariaDB database into a REST API in six steps, with real screens: the connection string, the first call, SQL next to REST, and MariaDB vs REST API.",
         "icon": "fa-database"
     },
     {
         "title": "REST API for MongoDB",
         "path": "/rest-api/mongodb",
         "group": "REST API by database",
-        "text": "A secure REST API for your MongoDB : 17 endpoints per collection with aggregation, tokens and access groups, on your own server.",
+        "text": "A REST API for every MongoDB collection, with real screens: 17 calls, aggregation included. With each action of the ended Atlas Data API and its new call.",
         "icon": "fa-database"
     },
     {
         "title": "REST API for TiDB",
         "path": "/rest-api/tidb",
         "group": "REST API by database",
-        "text": "A REST API for your TiDB database : endpoints for every table, tokens and access groups, your own logic. TiDB connects as a MySQL instance.",
+        "text": "A REST API for the TiDB you run yourself, with real screens: connect it as MySQL, call every table, and which TiDB API key does what in TiDB Cloud.",
         "icon": "fa-database"
     },
     {
@@ -716,56 +716,56 @@ export const SITE_PAGES: SitePage[] = [
         "title": "How to auto-generate a REST API",
         "path": "/guides/how-to-auto-generate-a-rest-api",
         "group": "Guides",
-        "text": "An API generator turns the tables of your database into REST endpoints with no CRUD code. What is generated, what you still write, and how to do it.",
+        "text": "Three ways to auto-generate a REST API, and the shortest one step by step: from a database, with real screens. What is generated, and what you still write.",
         "icon": "fa-book-open"
     },
     {
         "title": "How to generate REST APIs from databases",
         "path": "/guides/how-to-generate-rest-apis-from-databases",
         "group": "Guides",
-        "text": "Generate REST APIs from PostgreSQL, MySQL, MariaDB, MongoDB or TiDB : the connection string of each one, the URL of a table and a first request.",
+        "text": "Generate REST APIs from MySQL, PostgreSQL, MariaDB, MongoDB and TiDB: the connection string of each, one filter for all five, and where their answers differ.",
         "icon": "fa-book-open"
     },
     {
         "title": "How to create APIs from a database instantly",
         "path": "/guides/how-to-create-apis-from-databases-instantly",
         "group": "Guides",
-        "text": "Create REST APIs from your database in minutes : install API Maker, add the connection string, get a token and call a table. With curl and a video.",
+        "text": "The easiest way to get an API from a database: connect yours, or let one click install one. Real screens, the first call, and hobby and production setups.",
         "icon": "fa-book-open"
     },
     {
         "title": "How to draw an ER diagram of a database",
         "path": "/guides/how-to-draw-an-er-diagram-of-a-database",
         "group": "Guides",
-        "text": "Draw an ER diagram of your PostgreSQL, MySQL, MariaDB or MongoDB tables and the relations between them, even across databases. Steps and a video.",
+        "text": "Draw the ER diagram of a PostgreSQL, MySQL, MariaDB or MongoDB database from its tables, with real screens: relations on a click, export as PNG or SVG.",
         "icon": "fa-book-open"
     },
     {
         "title": "The best tools to auto-generate REST APIs from a database",
         "path": "/guides/best-tools-to-generate-rest-apis-from-a-database",
         "group": "Guides",
-        "text": "Seven tools that generate REST APIs from a database, compared : API Maker, PostgREST, Supabase, Hasura, Directus, NocoDB, DreamFactory.",
+        "text": "Seven tools that generate REST APIs from a database, compared, and which PostgreSQL platforms add realtime, backups and point-in-time recovery.",
         "icon": "fa-book-open"
     },
     {
         "title": "REST API vs a direct database connection",
         "path": "/guides/rest-api-vs-database-connection",
         "group": "Guides",
-        "text": "REST API vs a direct connection to MariaDB, MySQL or PostgreSQL : who may connect, passwords, speed, connection limits, and when to use each one.",
+        "text": "REST API vs a direct connection to MariaDB, MySQL or PostgreSQL : who may connect, 1,000 callers at once measured, and how to move an app step by step.",
         "icon": "fa-book-open"
     },
     {
         "title": "How to secure a PostgreSQL API before you make it public",
         "path": "/guides/how-to-secure-a-postgresql-api",
         "group": "Guides",
-        "text": "A checklist to secure a PostgreSQL-backed API before it is public : private port, own role, TLS, tokens, row rules, validation, limits, logs, backups.",
+        "text": "Nine steps to secure a PostgreSQL-backed API before it is public, each with code or a real screen and what a stranger gets : 401, 403 or no row.",
         "icon": "fa-book-open"
     },
     {
         "title": "What size server do you need for a production database and API?",
         "path": "/guides/server-size-for-a-database-and-api",
         "group": "Guides",
-        "text": "What size VPS a production database and API need : requests a second measured on seven servers from $5 to $192 a month, and how to size yours.",
+        "text": "What size VPS or VDS a production database and API need : a calculator from speeds measured on seven servers, $5 to $192 a month, and how to size yours.",
         "icon": "fa-book-open"
     },
     {

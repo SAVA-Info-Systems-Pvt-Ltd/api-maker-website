@@ -8,8 +8,8 @@ export const SQLITE_STORE_PAGE: FeatureInfo = {
         + 'inside API Maker, so there is no database to install and no memory to give to one. Every API, every page and every '
         + 'transaction works the same. MongoDB stays for several API Maker servers, and the data moves from one store to the other '
         + 'in one operation.',
-    metaTitle: 'SQLite Store: API Maker Without MongoDB, for Small Servers',
-    metaDescription: 'API Maker can keep its own data in SQLite inside the engine: no MongoDB to install, about 266 MB less memory, and a move to MongoDB later.',
+    metaTitle: 'SQLite Store: a Backend Engine With No Database to Install',
+    metaDescription: 'API Maker keeps its own data in one SQLite file: no MongoDB to install, about 266 MB less memory. Back up, check and move the file, with real output.',
     facts: [
         { icon: 'fa-database', label: 'Two stores', value: 'SQLite inside API Maker, or MongoDB for several servers' },
         { icon: 'fa-memory', label: 'Memory', value: 'Nothing beside API Maker; an almost empty MongoDB takes about 266 MB' },
@@ -41,6 +41,68 @@ export const SQLITE_STORE_PAGE: FeatureInfo = {
             text: 'Before you add a second API Maker server, move the data to MongoDB: one operation, and the copy is checked.',
         },
     ],
+    walk: {
+        title: 'Look after the file,',
+        accent: 'four commands',
+        intro: 'You never have to. But it is good to know that you can: all of these ran on the store of the API Maker 4.8.1 behind the screens of this website, while it was at work.',
+        steps: [
+            {
+                title: 'See what is in it',
+                text: 'Accounts, schemas, code, settings, secrets: each kind is a collection, and the command counts them.',
+                code: [{
+                    title: 'In the folder of API Maker',
+                    file: 'terminal',
+                    lang: 'text',
+                    code: [
+                        'api-maker store info',
+                        '',
+                        '  am_schemas                                       30',
+                        '  am_secrets                                        1',
+                        '  am_ssr_files                                    210',
+                        '  am_ssr_websites                                  10',
+                        '  am_users                                          2',
+                        '  …',
+                    ].join('\n'),
+                    note: 'In a container it is : docker exec <container> api_maker_be store info.',
+                }],
+            },
+            {
+                title: 'Back it up while it runs',
+                text: 'Do not copy the file yourself: a save may be half way through. This command makes a whole copy, and says its size and its SHA-256, so you can prove later that nothing changed.',
+                code: [{
+                    title: 'One file, ready to put away',
+                    file: 'terminal',
+                    lang: 'text',
+                    code: ['api-maker store backup --to=api_maker-2026-12-29.db', '', '✅ api_maker-2026-12-29.db : 3002368 bytes, SHA-256 b3c9beda83925518ccd4976cf33ca752…'].join('\n'),
+                    note: 'Every setting, every API and every schema of that installation: 3 MB.',
+                }],
+            },
+            {
+                title: 'Check it',
+                text: 'After a crash of the machine, or before an upgrade, let it look at every document and every key of its indexes.',
+                code: [{
+                    title: 'All is well',
+                    file: 'terminal',
+                    lang: 'text',
+                    code: ['api-maker store check', '', '35 collections, 465 documents, 1308 keys of indexes', '✅ The store is sound.'].join('\n'),
+                }],
+            },
+            {
+                title: 'Move to MongoDB the day you add a second server',
+                text: 'Launchpad does this with one button. By hand it is a copy and a check which compares both stores, document by document.',
+                code: [{
+                    title: 'With API Maker stopped',
+                    file: 'terminal',
+                    lang: 'text',
+                    code: [
+                        'api-maker store copy --from=sqlite:data/api_maker.db --to="mongodb://user:password@db-host:27017/api_maker"',
+                        '✅ Copied and verified : both stores hold the same.',
+                    ].join('\n'),
+                    note: 'Then name the new store in the .env file, as below, and start API Maker again.',
+                }],
+            },
+        ],
+    },
     points: [
         {
             icon: 'fa-box-open',

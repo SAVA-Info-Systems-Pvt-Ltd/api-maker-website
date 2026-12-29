@@ -9,6 +9,11 @@ import { SUPABASE_IMAGE, SeoCrumb, SeoService } from '../shared/seo.service';
 import { clock, shareImage, videoPath } from '../videos/video-format';
 import { V_WHAT_IS_API_MAKER } from '../videos/data/videos/what-is-api-maker';
 import { VideoPlayerComponent } from '../videos/video-player/video-player.component';
+import { ScreenComponent } from '../shared/walk/screen.component';
+import { WalkComponent } from '../shared/walk/walk.component';
+import type { Screen, WalkStep } from '../shared/walk/walk.types';
+import { ServerSizeComponent } from './server-size/server-size.component';
+import { SupabaseBillComponent } from './supabase-bill/supabase-bill.component';
 import { TOPIC_LOGOS } from './topic-logos';
 import type {
     TopicBlockPart, TopicCard, TopicDuel, TopicFigure, TopicHop, TopicLane, TopicLogo, TopicMetric, TopicPage, TopicPath, TopicRaceGroup,
@@ -303,6 +308,7 @@ interface SectionView {
     intro?: string;
     id?: string;
     note?: string;
+    more?: { label: string; path: string };
     duels?: { names: string[]; items: DuelView[] };
     race?: RaceView;
     tries?: TriesView;
@@ -310,10 +316,11 @@ interface SectionView {
     blocks?: { unit: number; sides: BlockSideView[] };
     shots?: TopicShot[];
     specs?: { items: TopicSpec[]; steps?: TopicStep[] };
-    table?: { rowTitle: string; columns: string[]; rows: RowView[] };
+    table?: { rowTitle: string; columns: string[]; rows: RowView[]; code: boolean[]; said: boolean; wide: boolean };
     tiles?: TileView[];
     sides?: TopicSide[];
     steps?: TopicStep[];
+    walk?: { steps: WalkStep[]; film?: Screen };
     cards?: TopicCard[];
     snippets?: Snippet[];
     items?: string[];
@@ -326,7 +333,7 @@ interface SectionView {
 @Component({
     selector: 'app-topic-page',
     standalone: true,
-    imports: [RouterLink, FooterComponent, VideoPlayerComponent],
+    imports: [RouterLink, FooterComponent, VideoPlayerComponent, ScreenComponent, ServerSizeComponent, SupabaseBillComponent, WalkComponent],
     templateUrl: './topic-page.component.html',
     styleUrls: ['../features/feature-page/feature-page.component.scss', './topic-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -343,6 +350,7 @@ export class TopicPageComponent {
     readonly enterpriseLine = ENTERPRISE_LINE;
     readonly enterprisePath = ENTERPRISE.path;
     readonly openLicense = OPEN_SOURCE.license;
+    readonly logos = TOPIC_LOGOS;
     // What the bars of each race show : the index of its metric, by section
     readonly metrics = signal<Record<number, number>>({});
     // The database each race with sets shows : the index of its set, by section
@@ -370,12 +378,15 @@ export class TopicPageComponent {
             ...(page.faqs?.length && page.sections.some(section => section.nav) ? [{ id: 'questions', label: 'Questions', icon: 'fa-circle-question' }] : []),
         ];
         this.sections = page.sections.map(section => {
-            const view: SectionView = { kind: section.kind, title: section.title, accent: section.accent, intro: section.intro, id: section.id, note: section.note };
+            const view: SectionView = { kind: section.kind, title: section.title, accent: section.accent, intro: section.intro, id: section.id, note: section.note, more: section.more };
             switch (section.kind) {
                 case 'table':
                     view.table = {
                         rowTitle: section.rowTitle,
                         columns: section.columns,
+                        code: section.columns.map((_, i) => !!section.code?.includes(i)),
+                        said: !!section.said,
+                        wide: !!section.wide,
                         rows: section.rows.map(row => ({
                             label: row.label,
                             cells: row.values.map((value, i) => ({ value, logos: (row.logos?.[i] ?? []).map(logoView) })),
@@ -401,6 +412,7 @@ export class TopicPageComponent {
                 case 'specs': view.specs = { items: section.specs, steps: section.steps }; break;
                 case 'choose': view.sides = section.sides; break;
                 case 'steps': view.steps = section.steps; break;
+                case 'walk': view.walk = { steps: section.steps, film: section.film }; break;
                 case 'cards': view.cards = section.cards; break;
                 case 'list': view.items = section.items; break;
                 case 'code':

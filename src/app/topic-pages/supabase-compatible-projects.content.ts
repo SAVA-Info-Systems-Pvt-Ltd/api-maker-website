@@ -3,6 +3,7 @@ import { ATOMIC_CRM_CARD, ATOMIC_CRM_PAGE } from './atomic-crm.content';
 import { GRIDA_CARD, GRIDA_PAGE } from './grida.content';
 import { ZOLA_CARD, ZOLA_PAGE } from './zola.content';
 import { BENCH_LICENSE, blockSide, day, duel, mb, ms, n, secs } from './compatible-parts';
+import { yourAppWalk } from './supabase-alternative.walk';
 import type { TopicPage, TopicRaceRow, TopicSection } from './topic-page.types';
 import MIDDAY_VIDEO from '../videos/data/details/midday-on-api-maker';
 import { V_ATOMIC_CRM_ON_API_MAKER } from '../videos/data/videos/atomic-crm-on-api-maker';
@@ -512,6 +513,7 @@ const INDEX: TopicPage = {
                 { title: 'Equal machines', text: 'Supabase and API Maker, each alone on a small virtual machine of the same size, with the same data and the same calls.' },
             ],
         },
+        yourAppWalk(),
     ],
     topVideos: {
         title: 'Watch the apps',
