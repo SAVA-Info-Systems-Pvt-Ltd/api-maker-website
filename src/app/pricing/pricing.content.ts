@@ -31,7 +31,8 @@ export const ADMIN_ACCOUNT = 'An admin account is one project or one microservic
 // 250 GB, 1.1 TB
 export const gbText = (gb: number): string => gb < 1000 ? `${gb} GB` : `${(gb / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 })} TB`;
 // Whole dollars without cents
-export const usd = (amount: number): string => `$${amount.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`;
+/** `$12`, `$4.80`, and with `digits` the price of a GB: `$0.028`. */
+export const usd = (amount: number, digits = 2): string => `$${amount.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: digits })}`;
 
 // ── API Maker Enterprise, on your own servers ─────────────────
 /*
@@ -178,12 +179,13 @@ export const SSD_STORAGE = { prices: [0.15, 0.18, 0.21] as ZonePrices, least: 10
 export const ssdPriceOf = (gb: number, zone: Zone): number => Math.round(gb * SSD_STORAGE.prices[zone] * 100) / 100;
 
 /*
- * S3 storage is an option, bought once for all the servers : no price of a plan has it. `prices` is for every `block` of GB, by the zone of the city it is in :
- * 1 TB is four of them. `sizes` in GB, for the page, each one so many whole blocks. `downloadPrices` : for every TB (1,000 GB) downloaded from it, from the
- * first GB on. The downloads of a server are its own, and none of them are for S3 storage. Uploads are free. Where it can be : `s3` of pricing-regions.ts.
+ * S3 storage is an option, bought once for all the servers : no price of a plan has it. `prices` is for a GB a month, by the zone of the city it is in : a day
+ * costs its part of a month of what the buckets held that day. It is what Linode asks ($0.02, $0.024, $0.028), with 40% of the Cloud on top, as its root
+ * user decides. `sizes` in GB, for the page. `downloadPrices` : for every TB (1,000 GB) downloaded from it, from the first GB on, Linode's price with 25% on
+ * top. The downloads of a server are its own, and none of them are for S3 storage. Uploads are free. Where it can be : `s3` of pricing-regions.ts.
  */
-export const S3_STORAGE = { block: 250, prices: [7, 9, 10] as ZonePrices, downloadPrices: [6.25, 18.75, 8.75] as ZonePrices, sizes: [250, 500, 1000, 2000, 5000, 10000] };
-export const s3PriceOf = (gb: number, zone: Zone): number => Math.ceil(gb / S3_STORAGE.block) * S3_STORAGE.prices[zone];
+export const S3_STORAGE = { prices: [0.028, 0.0336, 0.0392] as ZonePrices, downloadPrices: [6.25, 18.75, 8.75] as ZonePrices, sizes: [250, 500, 1000, 2000, 5000, 10000] };
+export const s3PriceOf = (gb: number, zone: Zone): number => Math.round(gb * S3_STORAGE.prices[zone] * 100) / 100;
 
 // ── What the question marks at the storage and at the backups explain ──
 // The Cloud says the same in its own pages (api_maker_cloud : environments/shared/help-texts.ts). `isMissing` : what no backup has
@@ -226,9 +228,9 @@ export const storageHelpOf = (id: StorageHelpId, zone: Zone): StorageHelp => {
             example: {
                 title: 'An example: an app with photos',
                 steps: [
-                    `180 GB of photos cost ${s3(180)}, because the first ${S3_STORAGE.block} GB are started.`,
-                    `60 GB of backups come to them. Together they are 240 GB, and still ${s3(240)}.`,
-                    `With 300 GB the next ${S3_STORAGE.block} GB are started: ${s3(300)}.`,
+                    `180 GB of photos cost ${s3(180)}, ${usd(S3_STORAGE.prices[zone], 4)} for each GB.`,
+                    `60 GB of backups come to them. Together they are 240 GB: ${s3(240)}.`,
+                    'Each day costs its part of a month of what they held that day. When you delete files, the next day costs less.',
                     `400 GB of downloads in a month cost ${usd(S3_STORAGE.downloadPrices[zone] * 0.4)}. Uploads are free.`,
                 ],
             },
@@ -622,7 +624,7 @@ export const pricingFaqs = (free: FreePlan): { q: string; a: string }[] => [
     },
     {
         q: 'Is S3 storage in the price of a Cloud plan?',
-        a: `No, it is an option. Every ${S3_STORAGE.block} GB cost ${usd(S3_STORAGE.prices[0])} a month, so 1 TB is ${usd(s3PriceOf(1000, 0))}. In Jakarta they cost ${usd(S3_STORAGE.prices[1])}, in São Paulo ${usd(S3_STORAGE.prices[2])}. `
+        a: `No, it is an option. A GB costs ${usd(S3_STORAGE.prices[0], 4)} a month, for what your buckets hold each day, so 1 TB is ${usd(s3PriceOf(1000, 0))}. In Jakarta a GB costs ${usd(S3_STORAGE.prices[1], 4)}, in São Paulo ${usd(S3_STORAGE.prices[2], 4)}. `
             + 'You buy it once, for all your servers. Without it, your websites and files are on the disk of your server, or in your own S3 account.',
     },
     {

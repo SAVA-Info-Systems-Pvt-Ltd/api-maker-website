@@ -501,7 +501,7 @@
                                 </p>
                                 <input id="pr-s3-size" type="range" min="0" [max]="s3.sizes.length - 1" [value]="s3At()" [attr.aria-valuetext]="amount(s3Size())"
                                        [style.--fill]="filled(s3At() + 1, s3.sizes.length)" (input)="s3At.set(+$any($event.target).value); s3On.set(true)">
-                                <p class="pr-extra__note">{{ usd(s3.prices[s3City().zone]) }} for every {{ s3.block }} GB, in {{ s3City().name }}. Downloads {{ usd(s3.downloadPrices[s3City().zone]) }} a TB, uploads free</p>
+                                <p class="pr-extra__note">{{ usd(s3.prices[s3City().zone], 4) }} a GB a month, for what it holds each day, in {{ s3City().name }}. Downloads {{ usd(s3.downloadPrices[s3City().zone]) }} a TB, uploads free</p>
                             </div>
                         </div>
                         <!-- The daily backup of the server -->
