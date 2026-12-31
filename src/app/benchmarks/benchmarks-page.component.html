@@ -43,6 +43,13 @@
 <app-home-benchmarks></app-home-benchmarks>
 </div>
 
+<!-- The numbers of the page as files : each has its place in the address, /benchmarks#requests and /benchmarks#websockets -->
+<section class="bpage__data container" aria-labelledby="bpage-data-title">
+    <h2 id="bpage-data-title">Download the data</h2>
+    <p class="bpage__data-lead">The numbers of this page as files, to filter, to chart or to check.</p>
+    <app-dataset-list [items]="data" [anchors]="true"></app-dataset-list>
+</section>
+
 <!-- Load tested live, on video -->
 <section class="bpage__watch" aria-label="Load tested live, on video">
     <div class="container">

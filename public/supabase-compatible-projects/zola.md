@@ -300,7 +300,12 @@ Yes. The import keeps a restore point : api-maker supabase restore puts the proj
 - [Supabase self-hosted/v0.8.7](https://github.com/supabase/supabase/tree/self-hosted/v0.8.7/docker)
 - [autocannon](https://github.com/mcollina/autocannon)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/zola.
+## Download the data
+
+- [Zola benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/zola#speed): Screens and calls of an open source AI chat, alone and with the app on the same machine. 36 rows, 2026-12-27. JSON: https://apimaker.dev/json/zola_benchmark.json, CSV: https://apimaker.dev/json/zola_benchmark.csv
+- [Zola test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/zola#tests): Its functions, its pages and a day of use in the browser, passed on both. 20 rows, 2026-12-28. JSON: https://apimaker.dev/json/zola_tests.json, CSV: https://apimaker.dev/json/zola_tests.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/zola. All datasets: https://apimaker.dev/datasets
 
 ## Read next
 

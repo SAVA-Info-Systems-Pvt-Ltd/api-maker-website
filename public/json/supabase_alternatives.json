@@ -1,13 +1,28 @@
 {
-  "name": "Supabase alternatives : database, hosting, license and supabase-js compatibility",
+  "name": "Supabase alternatives, their database, hosting, license and supabase-js compatibility",
+  "description": "16 backends people compare with Supabase, one row each : whether an app keeps its supabase-js code, the database, where it runs, whether you can host it yourself, the license, the day each fact was read and the pages it was read on. The facts come from the own pages of each product. Published by API Maker, one of the products in the list.",
   "page": "https://apimaker.dev/compare/supabase-alternatives",
   "license": {
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "credit": "Credit API Maker (https://apimaker.dev) when you use this data.",
-  "publisher": "API Maker, one of the products in the list",
   "date": "2026-12-21",
+  "modified": "2026-12-31",
+  "columns": {
+    "name": "The product",
+    "website": "Its website",
+    "runsSupabaseJsUnchanged": "Whether supabase-js code runs without a change",
+    "supabaseCode": "What happens to supabase-js code, in words",
+    "database": "The database, empty when the call reads none",
+    "hosting": "Where it runs",
+    "selfHosted": "Whether you can host it yourself",
+    "license": "The license of the product",
+    "checked": "The day the facts were read",
+    "sources": "The pages the facts were read on",
+    "comparison": "The page which compares it with Supabase and API Maker"
+  },
+  "publisher": "API Maker, one of the products in the list",
   "products": [
     {
       "name": "API Maker",

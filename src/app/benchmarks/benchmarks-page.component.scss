@@ -223,6 +223,24 @@
     .bpage__lean-list { grid-template-columns: minmax(0, 1fr); }
 }
 
+// The data : the same title as the part under it
+.bpage__data {
+    padding-top: 3.5rem;
+
+    h2 {
+        margin: 0 0 0.5rem;
+        text-align: center;
+        font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+        color: var(--text-heading);
+    }
+}
+
+.bpage__data-lead {
+    margin: 0 auto 1.5rem;
+    text-align: center;
+    color: var(--text-medium);
+}
+
 // Load tested live, on video : between the results and why it stays small
 .bpage__watch {
     padding: 4rem 0;

@@ -1,4 +1,5 @@
 import type { FeatureCodeLang } from '../features/feature-page/feature-code';
+import type { DocsDataset, SiteDataset } from '../shared/dataset-ld';
 import type { Screen, WalkStep } from '../shared/walk/walk.types';
 import type { VideoChapter, VideoEntry } from '../videos/videos.types';
 
@@ -46,6 +47,7 @@ export interface TopicRow {
     label: string;
     values: string[];       // one per column
     logos?: TopicLogo[][];  // shown above the value of the same column ; [] for none
+    url?: string;           // the label opens this page of another site
 }
 
 // ── The board : one tile per question a reader who is not a developer asks, the answer of each product beside ──
@@ -217,8 +219,8 @@ interface SectionHead {
 
 export type TopicSection =
     // rowTitle : head of the first column ; code : the columns (0 : the first after the labels) which hold code ;
-    // said : the first column holds the words of a server, so it is wide ; wide : it holds a sentence of ours
-    | SectionHead & { kind: 'table'; rowTitle: string; columns: string[]; rows: TopicRow[]; code?: number[]; said?: boolean; wide?: boolean }
+    // said : the first column holds the words of a server, so it is wide ; wide : it holds a sentence of ours ; tight : many columns of numbers
+    | SectionHead & { kind: 'table'; rowTitle: string; columns: string[]; rows: TopicRow[]; code?: number[]; said?: boolean; wide?: boolean; tight?: boolean }
     | SectionHead & { kind: 'board'; tiles: TopicTile[] }
     | SectionHead & { kind: 'choose'; sides: TopicSide[] }
     | SectionHead & { kind: 'steps'; steps: TopicStep[] }
@@ -236,6 +238,7 @@ export type TopicSection =
     | SectionHead & { kind: 'blocks'; unit: number; sides: TopicBlockSide[] }  // unit : MB a square
     | SectionHead & { kind: 'shots'; shots: TopicShot[] }
     | SectionHead & { kind: 'size' }        // the calculator of server-size/ : which server carries a load
+    | SectionHead & { kind: 'datasets'; items: (SiteDataset | DocsDataset)[] }     // each opens its page, with its download links
     | SectionHead & { kind: 'bill' }        // the calculator of supabase-bill/ : a month on Supabase Pro, item by item
     | SectionHead & { kind: 'specs'; specs: TopicSpec[]; steps?: TopicStep[] };
 
@@ -277,6 +280,6 @@ export interface TopicPage {
     sources?: { label: string; url: string }[];
     related: TopicLink[];
     markdown?: boolean;                         // also written as <path>.md for AI assistants (build-work/llms.ts) ; the page opens it on a click
-    jsonLd?: Record<string, unknown>[];         // more structured data : a Dataset for a benchmark
-    dataLicense?: { name: string; url: string };    // the license of the numbers on the page : shown under the sources, and the `license` of its Dataset
+    jsonLd?: Record<string, unknown>[];         // more structured data
+    datasets?: SiteDataset[];                   // the data of the page (shared/datasets/) : its download links and its license near the end, and the Dataset search engines read
 }

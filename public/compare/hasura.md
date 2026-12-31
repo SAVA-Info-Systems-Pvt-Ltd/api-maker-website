@@ -427,7 +427,11 @@ Its own APIs are REST : one call picks fields, brings related rows and filters o
 - [MuleSoft documentation](https://docs.mulesoft.com/general/)
 - [WunderGraph Cosmo](https://cosmo-docs.wundergraph.com/overview)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/hasura.
+## Download the data
+
+- [Hasura v2, Hasura v3 and API Maker benchmark on the same server](https://apimaker.dev/compare/hasura#benchmark): The same server, PostgreSQL and MongoDB : answers a second, latency and the CPU each answer costs. 47 rows, 2026-12-08. JSON: https://apimaker.dev/json/hasura_benchmark.json, CSV: https://apimaker.dev/json/hasura_benchmark.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/hasura. All datasets: https://apimaker.dev/datasets
 
 ## Video
 

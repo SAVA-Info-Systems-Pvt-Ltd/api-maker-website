@@ -1,7 +1,9 @@
 import { ATOMIC_CRM as RUN } from '../shared/atomic-crm-data';
+import { ATOMIC_CRM_BENCHMARK } from '../shared/datasets/atomic_crm_benchmark';
+import { ATOMIC_CRM_TESTS } from '../shared/datasets/atomic_crm_tests';
 import ATOMIC_CRM_VIDEO from '../videos/data/details/atomic-crm-on-api-maker';
 import { V_ATOMIC_CRM_ON_API_MAKER } from '../videos/data/videos/atomic-crm-on-api-maker';
-import { BENCH_LICENSE, blockSide, day, duel, mb, n, one, secs } from './compatible-parts';
+import { blockSide, day, duel, mb, n, one, secs } from './compatible-parts';
 import type { TopicPage, TopicRaceRow, TopicSection } from './topic-page.types';
 
 /*
@@ -327,25 +329,6 @@ const FAQS = [
     { q: 'Can I go back to Supabase?', a: 'Yes. The import keeps a restore point : npx api-maker supabase restore puts the project back as it was. The supabase folder of Atomic CRM is never changed.' },
 ];
 
-const dataset = (id: string, name: string, description: string, file: string, measured: string[], keywords: string[]): Record<string, unknown> => ({
-    '@type': 'Dataset',
-    '@id': `${URL_OF_PAGE}#${id}`,
-    name,
-    description,
-    url: `${URL_OF_PAGE}#${id}`,
-    datePublished: AM.at.slice(0, 10),
-    creator: { '@id': 'https://apimaker.dev/#organization' },
-    isAccessibleForFree: true,
-    keywords: ['Atomic CRM', 'open source CRM', 'API Maker', 'Supabase', ...keywords],
-    measurementTechnique: id === 'speed' ? `autocannon, ${BENCH.settings.rounds} rounds of ${BENCH.settings.duration} s, QEMU virtual machine (HVF)` : 'Playwright, Vitest, and the recorded answers of Supabase',
-    variableMeasured: measured,
-    license: BENCH_LICENSE.url,
-    distribution: [
-        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `https://apimaker.dev/json/${file}.json` },
-        { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `https://apimaker.dev/json/${file}.csv` },
-    ],
-});
-
 const META = `Atomic CRM, the open source React CRM, runs on API Maker in place of Supabase with ${IMPORTS} changed. ${ALL_PASSED.toLocaleString('en-US')} tests pass, ${mb(LESS_MEMORY)} less memory.`;
 if (META.length > 160) fail(`the meta description has ${META.length} characters`);
 
@@ -399,12 +382,6 @@ export const ATOMIC_CRM_PAGE: TopicPage = {
     ],
     markdown: true,
     jsonLd: [
-        dataset('speed', `Atomic CRM on API Maker and on Supabase : benchmark, ${DATE}`,
-            `The screens and calls of Atomic CRM (an open source CRM built on Supabase), measured on API Maker and on self-hosted Supabase, each alone on one virtual machine of ${MACHINE_WORDS} : screens a second, requests a second, latency, memory at rest, start time.`,
-            'atomic_crm_benchmark', ['Screens per second', 'Requests per second', 'p99 latency', 'Memory at rest', 'Start time'], ['self-hosted CRM', 'benchmark', 'react-admin']),
-        dataset('tests', `Atomic CRM on API Maker and on Supabase : tests passed, ${DATE}`,
-            `The browser tests of Atomic CRM and ${CALLS} checks of the calls it makes, on API Maker and on Supabase : passed, failed and skipped, for each part.`,
-            'atomic_crm_tests', ['Tests passed', 'Tests failed', 'Tests skipped'], ['compatibility', 'supabase-js', 'end-to-end tests']),
         {
             '@type': 'TechArticle',
             headline: `Atomic CRM on API Maker : an open source CRM without Supabase, ${IMPORTS} changed`,
@@ -415,7 +392,7 @@ export const ATOMIC_CRM_PAGE: TopicPage = {
             publisher: { '@id': 'https://apimaker.dev/#organization' },
         },
     ],
-    dataLicense: BENCH_LICENSE,
+    datasets: [ATOMIC_CRM_BENCHMARK, ATOMIC_CRM_TESTS],
 };
 
 // What the list page of the family says of it

@@ -1,7 +1,9 @@
 import { ZOLA as RUN } from '../shared/zola-data';
+import { ZOLA_BENCHMARK } from '../shared/datasets/zola_benchmark';
+import { ZOLA_TESTS } from '../shared/datasets/zola_tests';
 import ZOLA_VIDEO from '../videos/data/details/zola-on-api-maker';
 import { V_ZOLA_ON_API_MAKER } from '../videos/data/videos/zola-on-api-maker';
-import { BENCH_LICENSE, blockSide, day, duel, mb, n, one, secs } from './compatible-parts';
+import { blockSide, day, duel, mb, n, one, secs } from './compatible-parts';
 import type { TopicPage, TopicRaceRow, TopicSection } from './topic-page.types';
 
 /*
@@ -413,25 +415,6 @@ const FAQS = [
     { q: 'Can I go back to Supabase?', a: 'Yes. The import keeps a restore point : api-maker supabase restore puts the project back as it was. The supabase folder is never changed.' },
 ];
 
-const dataset = (id: string, name: string, description: string, file: string, measured: string[], keywords: string[]): Record<string, unknown> => ({
-    '@type': 'Dataset',
-    '@id': `${URL_OF_PAGE}#${id}`,
-    name,
-    description,
-    url: `${URL_OF_PAGE}#${id}`,
-    datePublished: AM.at.slice(0, 10),
-    creator: { '@id': 'https://apimaker.dev/#organization' },
-    isAccessibleForFree: true,
-    keywords: ['Zola', 'open source AI chat', 'API Maker', 'Supabase', ...keywords],
-    measurementTechnique: id === 'speed' ? `autocannon, ${BENCH.settings.rounds} rounds of ${BENCH.settings.duration} s within a tenth of the best one, QEMU virtual machine (HVF)` : 'Vitest against the recorded answers of Supabase, and Playwright in a browser',
-    variableMeasured: measured,
-    license: BENCH_LICENSE.url,
-    distribution: [
-        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `https://apimaker.dev/json/${file}.json` },
-        { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `https://apimaker.dev/json/${file}.csv` },
-    ],
-});
-
 const META = `Zola, the open source AI chat, runs on API Maker in place of Supabase with ${IMPORTS} changed. ${n(ALL_PASSED)} checks pass, ${mb(LESS_MEMORY)} less memory.`;
 if (META.length > 160) fail(`the meta description has ${META.length} characters`);
 
@@ -483,12 +466,6 @@ export const ZOLA_PAGE: TopicPage = {
     ],
     markdown: true,
     jsonLd: [
-        dataset('speed', `Zola on API Maker and on Supabase : benchmark, ${DATE}`,
-            `The screens and calls of Zola (an open source AI chat, built on Supabase), measured on API Maker and on self-hosted Supabase, each alone on a virtual machine of ${MACHINE_WORDS} : screens a second, requests a second, latency, live updates, memory at rest, start time, and Zola itself on the same machine.`,
-            'zola_benchmark', ['Screens per second', 'Requests per second', 'p99 latency', 'Latency of live updates', 'Memory at rest', 'Start time'], ['self-hosted', 'benchmark', 'Next.js', 'chat history', 'realtime']),
-        dataset('tests', `Zola on API Maker and on Supabase : tests passed, ${DATE}`,
-            `${CALLS} tests of the functions of Zola, its pages in a browser and a day of use, on API Maker and on Supabase : passed, failed and skipped, for each part.`,
-            'zola_tests', ['Tests passed', 'Tests failed', 'Tests skipped'], ['compatibility', 'supabase-js', 'Next.js', 'end-to-end tests']),
         {
             '@type': 'TechArticle',
             headline: `Zola on API Maker : an open source AI chat without Supabase, ${IMPORTS} changed`,
@@ -499,7 +476,7 @@ export const ZOLA_PAGE: TopicPage = {
             publisher: { '@id': 'https://apimaker.dev/#organization' },
         },
     ],
-    dataLicense: BENCH_LICENSE,
+    datasets: [ZOLA_BENCHMARK, ZOLA_TESTS],
 };
 
 // What the list page of the family says of it

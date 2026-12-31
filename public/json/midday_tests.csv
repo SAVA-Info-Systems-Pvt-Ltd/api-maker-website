@@ -1,0 +1,9 @@
+system,suite,passed,failed,skipped
+"API Maker","Midday's own tests","1252","0","1"
+"API Maker","Midday API's end-to-end tests (REST)","78","0","0"
+"API Maker","Midday files end-to-end tests","6","0","0"
+"API Maker","Calls to Supabase (recorded answers)","53","0","0"
+"Supabase (self-hosted)","Midday's own tests","1252","0","1"
+"Supabase (self-hosted)","Midday API's end-to-end tests (REST)","78","0","0"
+"Supabase (self-hosted)","Midday files end-to-end tests","6","0","0"
+"Supabase (self-hosted)","Calls to Supabase (recorded answers)","53","0","0"

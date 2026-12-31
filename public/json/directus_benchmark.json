@@ -1,0 +1,1594 @@
+{
+  "name": "Directus and API Maker benchmark on identical servers",
+  "description": "Directus 12.7.0 and API Maker 4.6.0 on identical cloud servers of 2 vCPUs and 4 GB of memory, with the same rows in PostgreSQL and MySQL, and MongoDB on API Maker. 57 rows, one for each call on each product and database : requests a second, latency, and the CPU each answer costs. The JSON file also has every round, the memory, the install and restart times, and the sets of Directus settings which were tried first. Published by API Maker, one of the products measured.",
+  "page": "https://apimaker.dev/compare/directus",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "date": "2026-12-08",
+  "modified": "2026-12-31",
+  "columns": {
+    "system": "The product",
+    "version": "The version of the product",
+    "database": "The database, empty when the call reads none",
+    "call": "The name of the call",
+    "description": "What the call does",
+    "caller": "public, or signed in",
+    "requestsPerSecond": "Requests answered in a second",
+    "p50Ms": "Half of the answers came within, in ms",
+    "p99Ms": "99 % of the answers came within, in ms",
+    "cpuMsPerRequest": "CPU of the whole server for one request, in ms",
+    "serverBusyPercent": "How busy the CPU of the server was, in percent",
+    "requests": "Requests in all rounds",
+    "errors": "Failed answers",
+    "answerBytes": "The size of an answer, in bytes"
+  },
+  "measuredOn": "API Maker Enterprise, which runs on the same engine as the open source API Maker",
+  "machine": {
+    "vcpus": 2,
+    "memoryMb": 3915,
+    "cpu": "AMD EPYC 7713",
+    "os": "Ubuntu 24.04.5 LTS"
+  },
+  "settings": {
+    "tool": "autocannon 8.0.0",
+    "connections": 100,
+    "secondsPerRound": 15,
+    "rounds": 3,
+    "warmupSeconds": 5,
+    "kept": "median of the rounds",
+    "tableData": "https://apimaker.dev/json/benchmark_dataset.json"
+  },
+  "protocol": "HTTP",
+  "servers": [
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "installSeconds": 47.6,
+      "diskMb": 1153,
+      "restartMs": [
+        67,
+        84,
+        94,
+        89,
+        67
+      ],
+      "requests": 10732804,
+      "errors": 0
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "installSeconds": 170.5,
+      "diskMb": 2880,
+      "restartMs": [
+        15684,
+        15616,
+        15843,
+        15507,
+        15977,
+        16001,
+        15104
+      ],
+      "requests": 1029750,
+      "errors": 0
+    }
+  ],
+  "calls": [
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "public",
+      "requestsPerSecond": 4175.61,
+      "p50Ms": 23,
+      "p99Ms": 37,
+      "cpuMsPerRequest": 0.488,
+      "serverBusyPercent": 99.9,
+      "requests": 187412,
+      "errors": 0,
+      "answerBytes": 2735,
+      "roundsRequestsPerSecond": [
+        4124,
+        4176,
+        4196
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "signed in",
+      "requestsPerSecond": 3836.74,
+      "p50Ms": 25,
+      "p99Ms": 42,
+      "cpuMsPerRequest": 0.532,
+      "serverBusyPercent": 100,
+      "requests": 171063,
+      "errors": 0,
+      "answerBytes": 2735,
+      "roundsRequestsPerSecond": [
+        3848,
+        3837,
+        3721
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "public",
+      "requestsPerSecond": 4930,
+      "p50Ms": 20,
+      "p99Ms": 26,
+      "cpuMsPerRequest": 0.414,
+      "serverBusyPercent": 100,
+      "requests": 222115,
+      "errors": 0,
+      "answerBytes": 594,
+      "roundsRequestsPerSecond": [
+        4957,
+        4922,
+        4930
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "signed in",
+      "requestsPerSecond": 4266.47,
+      "p50Ms": 23,
+      "p99Ms": 36,
+      "cpuMsPerRequest": 0.478,
+      "serverBusyPercent": 100,
+      "requests": 192847,
+      "errors": 0,
+      "answerBytes": 594,
+      "roundsRequestsPerSecond": [
+        4368,
+        4222,
+        4266
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "query",
+      "description": "Filter, sort, limit and pick fields",
+      "caller": "public",
+      "requestsPerSecond": 3188.2,
+      "p50Ms": 30,
+      "p99Ms": 47,
+      "cpuMsPerRequest": 0.639,
+      "serverBusyPercent": 100,
+      "requests": 142125,
+      "errors": 0,
+      "answerBytes": 755,
+      "roundsRequestsPerSecond": [
+        3059,
+        3188,
+        3229
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "insert",
+      "description": "Insert one row",
+      "caller": "public",
+      "requestsPerSecond": 1749.2,
+      "p50Ms": 54,
+      "p99Ms": 106,
+      "cpuMsPerRequest": 1.157,
+      "serverBusyPercent": 99.2,
+      "requests": 78784,
+      "errors": 0,
+      "answerBytes": 598,
+      "roundsRequestsPerSecond": [
+        1806,
+        1749,
+        1697
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "code-get-all",
+      "description": "Your own code, reading the table",
+      "caller": "public",
+      "requestsPerSecond": 2554.6,
+      "p50Ms": 39,
+      "p99Ms": 61,
+      "cpuMsPerRequest": 0.799,
+      "serverBusyPercent": 100,
+      "requests": 114668,
+      "errors": 0,
+      "answerBytes": 2734,
+      "roundsRequestsPerSecond": [
+        2430,
+        2662,
+        2555
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "hook",
+      "description": "Read a whole table, a hook or rule keeps the rows of the user",
+      "caller": "signed in",
+      "requestsPerSecond": 2686.2,
+      "p50Ms": 37,
+      "p99Ms": 57,
+      "cpuMsPerRequest": 0.758,
+      "serverBusyPercent": 99.9,
+      "requests": 120062,
+      "errors": 0,
+      "answerBytes": 2735,
+      "roundsRequestsPerSecond": [
+        2730,
+        2686,
+        2589
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "public",
+      "requestsPerSecond": 13564.54,
+      "p50Ms": 7,
+      "p99Ms": 13,
+      "cpuMsPerRequest": 0.149,
+      "serverBusyPercent": 99.1,
+      "requests": 604630,
+      "errors": 0,
+      "answerBytes": 2737,
+      "roundsRequestsPerSecond": [
+        13601,
+        13147,
+        13565
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "signed in",
+      "requestsPerSecond": 10743.2,
+      "p50Ms": 9,
+      "p99Ms": 17,
+      "cpuMsPerRequest": 0.189,
+      "serverBusyPercent": 99.4,
+      "requests": 484499,
+      "errors": 0,
+      "answerBytes": 2737,
+      "roundsRequestsPerSecond": [
+        10697,
+        10862,
+        10743
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MongoDB",
+      "call": "get-by-id-cached",
+      "description": "Read one row by its id from the cache",
+      "caller": "public",
+      "requestsPerSecond": 15268,
+      "p50Ms": 6,
+      "p99Ms": 14,
+      "cpuMsPerRequest": 0.131,
+      "serverBusyPercent": 98.5,
+      "requests": 694158,
+      "errors": 0,
+      "answerBytes": 596,
+      "roundsRequestsPerSecond": [
+        15236,
+        15268,
+        15774
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "public",
+      "requestsPerSecond": 6114.27,
+      "p50Ms": 16,
+      "p99Ms": 20,
+      "cpuMsPerRequest": 0.334,
+      "serverBusyPercent": 99.8,
+      "requests": 271103,
+      "errors": 0,
+      "answerBytes": 2424,
+      "roundsRequestsPerSecond": [
+        6114,
+        6147,
+        5815
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "signed in",
+      "requestsPerSecond": 5299.34,
+      "p50Ms": 18,
+      "p99Ms": 26,
+      "cpuMsPerRequest": 0.386,
+      "serverBusyPercent": 99.9,
+      "requests": 236807,
+      "errors": 0,
+      "answerBytes": 2424,
+      "roundsRequestsPerSecond": [
+        5299,
+        5182,
+        5308
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "public",
+      "requestsPerSecond": 6591.34,
+      "p50Ms": 15,
+      "p99Ms": 18,
+      "cpuMsPerRequest": 0.306,
+      "serverBusyPercent": 98.9,
+      "requests": 294681,
+      "errors": 0,
+      "answerBytes": 561,
+      "roundsRequestsPerSecond": [
+        6591,
+        6597,
+        6460
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "signed in",
+      "requestsPerSecond": 5666.27,
+      "p50Ms": 17,
+      "p99Ms": 21,
+      "cpuMsPerRequest": 0.359,
+      "serverBusyPercent": 99.9,
+      "requests": 253226,
+      "errors": 0,
+      "answerBytes": 561,
+      "roundsRequestsPerSecond": [
+        5531,
+        5686,
+        5666
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "query",
+      "description": "Filter, sort, limit and pick fields",
+      "caller": "public",
+      "requestsPerSecond": 5812.94,
+      "p50Ms": 17,
+      "p99Ms": 21,
+      "cpuMsPerRequest": 0.351,
+      "serverBusyPercent": 99.9,
+      "requests": 258397,
+      "errors": 0,
+      "answerBytes": 671,
+      "roundsRequestsPerSecond": [
+        5817,
+        5813,
+        5597
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "insert",
+      "description": "Insert one row",
+      "caller": "public",
+      "requestsPerSecond": 1942.6,
+      "p50Ms": 51,
+      "p99Ms": 60,
+      "cpuMsPerRequest": 0.974,
+      "serverBusyPercent": 92.7,
+      "requests": 86229,
+      "errors": 0,
+      "answerBytes": 569,
+      "roundsRequestsPerSecond": [
+        1839,
+        1943,
+        1967
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "code-get-all",
+      "description": "Your own code, reading the table",
+      "caller": "public",
+      "requestsPerSecond": 3508.47,
+      "p50Ms": 28,
+      "p99Ms": 32,
+      "cpuMsPerRequest": 0.582,
+      "serverBusyPercent": 99.9,
+      "requests": 156293,
+      "errors": 0,
+      "answerBytes": 2424,
+      "roundsRequestsPerSecond": [
+        3529,
+        3383,
+        3508
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "hook",
+      "description": "Read a whole table, a hook or rule keeps the rows of the user",
+      "caller": "signed in",
+      "requestsPerSecond": 3596.34,
+      "p50Ms": 27,
+      "p99Ms": 32,
+      "cpuMsPerRequest": 0.567,
+      "serverBusyPercent": 100,
+      "requests": 161284,
+      "errors": 0,
+      "answerBytes": 2424,
+      "roundsRequestsPerSecond": [
+        3556,
+        3602,
+        3596
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "public",
+      "requestsPerSecond": 14051.47,
+      "p50Ms": 6,
+      "p99Ms": 11,
+      "cpuMsPerRequest": 0.144,
+      "serverBusyPercent": 99.4,
+      "requests": 624226,
+      "errors": 0,
+      "answerBytes": 2426,
+      "roundsRequestsPerSecond": [
+        14051,
+        14105,
+        13462
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "signed in",
+      "requestsPerSecond": 10855.2,
+      "p50Ms": 9,
+      "p99Ms": 14,
+      "cpuMsPerRequest": 0.187,
+      "serverBusyPercent": 99.6,
+      "requests": 486980,
+      "errors": 0,
+      "answerBytes": 2426,
+      "roundsRequestsPerSecond": [
+        10855,
+        10879,
+        10733
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "MySQL",
+      "call": "get-by-id-cached",
+      "description": "Read one row by its id from the cache",
+      "caller": "public",
+      "requestsPerSecond": 15744,
+      "p50Ms": 6,
+      "p99Ms": 12,
+      "cpuMsPerRequest": 0.125,
+      "serverBusyPercent": 96.8,
+      "requests": 709130,
+      "errors": 0,
+      "answerBytes": 563,
+      "roundsRequestsPerSecond": [
+        15730,
+        15804,
+        15744
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "",
+      "call": "code",
+      "description": "Your own code, no database",
+      "caller": "public",
+      "requestsPerSecond": 10431.74,
+      "p50Ms": 9,
+      "p99Ms": 14,
+      "cpuMsPerRequest": 0.195,
+      "serverBusyPercent": 99.6,
+      "requests": 464263,
+      "errors": 0,
+      "answerBytes": 399,
+      "roundsRequestsPerSecond": [
+        10432,
+        10062,
+        10459
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "public",
+      "requestsPerSecond": 5116.14,
+      "p50Ms": 19,
+      "p99Ms": 23,
+      "cpuMsPerRequest": 0.399,
+      "serverBusyPercent": 99.9,
+      "requests": 229197,
+      "errors": 0,
+      "answerBytes": 2424,
+      "roundsRequestsPerSecond": [
+        5119,
+        5116,
+        5047
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "signed in",
+      "requestsPerSecond": 4572.67,
+      "p50Ms": 21,
+      "p99Ms": 27,
+      "cpuMsPerRequest": 0.446,
+      "serverBusyPercent": 99.8,
+      "requests": 206766,
+      "errors": 0,
+      "answerBytes": 2424,
+      "roundsRequestsPerSecond": [
+        4573,
+        4538,
+        4675
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "public",
+      "requestsPerSecond": 5706.8,
+      "p50Ms": 17,
+      "p99Ms": 20,
+      "cpuMsPerRequest": 0.358,
+      "serverBusyPercent": 100,
+      "requests": 258415,
+      "errors": 0,
+      "answerBytes": 561,
+      "roundsRequestsPerSecond": [
+        5829,
+        5707,
+        5694
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "signed in",
+      "requestsPerSecond": 5008.94,
+      "p50Ms": 19,
+      "p99Ms": 24,
+      "cpuMsPerRequest": 0.402,
+      "serverBusyPercent": 98.4,
+      "requests": 224544,
+      "errors": 0,
+      "answerBytes": 561,
+      "roundsRequestsPerSecond": [
+        5009,
+        4915,
+        5047
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "query",
+      "description": "Filter, sort, limit and pick fields",
+      "caller": "public",
+      "requestsPerSecond": 4870.27,
+      "p50Ms": 20,
+      "p99Ms": 24,
+      "cpuMsPerRequest": 0.418,
+      "serverBusyPercent": 99.9,
+      "requests": 219443,
+      "errors": 0,
+      "answerBytes": 671,
+      "roundsRequestsPerSecond": [
+        4917,
+        4870,
+        4843
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "insert",
+      "description": "Insert one row",
+      "caller": "public",
+      "requestsPerSecond": 2314.47,
+      "p50Ms": 41,
+      "p99Ms": 57,
+      "cpuMsPerRequest": 0.86,
+      "serverBusyPercent": 97.6,
+      "requests": 105679,
+      "errors": 0,
+      "answerBytes": 569,
+      "roundsRequestsPerSecond": [
+        2314,
+        2443,
+        2289
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "code-get-all",
+      "description": "Your own code, reading the table",
+      "caller": "public",
+      "requestsPerSecond": 3073.94,
+      "p50Ms": 32,
+      "p99Ms": 38,
+      "cpuMsPerRequest": 0.664,
+      "serverBusyPercent": 99.9,
+      "requests": 137570,
+      "errors": 0,
+      "answerBytes": 2423,
+      "roundsRequestsPerSecond": [
+        2998,
+        3074,
+        3101
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "hook",
+      "description": "Read a whole table, a hook or rule keeps the rows of the user",
+      "caller": "signed in",
+      "requestsPerSecond": 3169.54,
+      "p50Ms": 31,
+      "p99Ms": 35,
+      "cpuMsPerRequest": 0.643,
+      "serverBusyPercent": 99.9,
+      "requests": 141761,
+      "errors": 0,
+      "answerBytes": 2424,
+      "roundsRequestsPerSecond": [
+        3099,
+        3183,
+        3170
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "public",
+      "requestsPerSecond": 13768.8,
+      "p50Ms": 7,
+      "p99Ms": 12,
+      "cpuMsPerRequest": 0.147,
+      "serverBusyPercent": 99,
+      "requests": 617166,
+      "errors": 0,
+      "answerBytes": 2426,
+      "roundsRequestsPerSecond": [
+        13769,
+        13889,
+        13488
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "signed in",
+      "requestsPerSecond": 10903.74,
+      "p50Ms": 9,
+      "p99Ms": 14,
+      "cpuMsPerRequest": 0.185,
+      "serverBusyPercent": 98.5,
+      "requests": 489469,
+      "errors": 0,
+      "answerBytes": 2426,
+      "roundsRequestsPerSecond": [
+        10904,
+        10925,
+        10805
+      ]
+    },
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "database": "PostgreSQL",
+      "call": "get-by-id-cached",
+      "description": "Read one row by its id from the cache",
+      "caller": "public",
+      "requestsPerSecond": 16018.14,
+      "p50Ms": 6,
+      "p99Ms": 12,
+      "cpuMsPerRequest": 0.125,
+      "serverBusyPercent": 98.1,
+      "requests": 717632,
+      "errors": 0,
+      "answerBytes": 563,
+      "roundsRequestsPerSecond": [
+        16039,
+        15788,
+        16018
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "public",
+      "requestsPerSecond": 595.47,
+      "p50Ms": 164,
+      "p99Ms": 216,
+      "cpuMsPerRequest": 2.533,
+      "serverBusyPercent": 74,
+      "requests": 26785,
+      "errors": 0,
+      "answerBytes": 2736,
+      "roundsRequestsPerSecond": [
+        564,
+        595,
+        626
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "signed in",
+      "requestsPerSecond": 523.14,
+      "p50Ms": 186,
+      "p99Ms": 331,
+      "cpuMsPerRequest": 2.828,
+      "serverBusyPercent": 72.6,
+      "requests": 22464,
+      "errors": 0,
+      "answerBytes": 2736,
+      "roundsRequestsPerSecond": [
+        447,
+        523,
+        528
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "public",
+      "requestsPerSecond": 617.47,
+      "p50Ms": 159,
+      "p99Ms": 186,
+      "cpuMsPerRequest": 2.458,
+      "serverBusyPercent": 74.2,
+      "requests": 27028,
+      "errors": 0,
+      "answerBytes": 962,
+      "roundsRequestsPerSecond": [
+        566,
+        617,
+        618
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "signed in",
+      "requestsPerSecond": 538.4,
+      "p50Ms": 181,
+      "p99Ms": 331,
+      "cpuMsPerRequest": 2.778,
+      "serverBusyPercent": 73.4,
+      "requests": 24214,
+      "errors": 0,
+      "answerBytes": 962,
+      "roundsRequestsPerSecond": [
+        520,
+        556,
+        538
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "query",
+      "description": "Filter, sort, limit and pick fields",
+      "caller": "public",
+      "requestsPerSecond": 629.4,
+      "p50Ms": 155,
+      "p99Ms": 191,
+      "cpuMsPerRequest": 2.456,
+      "serverBusyPercent": 75.9,
+      "requests": 28237,
+      "errors": 0,
+      "answerBytes": 1083,
+      "roundsRequestsPerSecond": [
+        612,
+        629,
+        641
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "insert",
+      "description": "Insert one row",
+      "caller": "public",
+      "requestsPerSecond": 247.6,
+      "p50Ms": 387,
+      "p99Ms": 875,
+      "cpuMsPerRequest": 6.74,
+      "serverBusyPercent": 81.8,
+      "requests": 11525,
+      "errors": 0,
+      "answerBytes": 965,
+      "roundsRequestsPerSecond": [
+        233,
+        287,
+        248
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "code-get-all",
+      "description": "Your own code, reading the table",
+      "caller": "public",
+      "requestsPerSecond": 606.74,
+      "p50Ms": 160,
+      "p99Ms": 348,
+      "cpuMsPerRequest": 2.568,
+      "serverBusyPercent": 76.4,
+      "requests": 28131,
+      "errors": 0,
+      "answerBytes": 2682,
+      "roundsRequestsPerSecond": [
+        668,
+        601,
+        607
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "hook",
+      "description": "Read a whole table, a hook or rule keeps the rows of the user",
+      "caller": "signed in",
+      "requestsPerSecond": 489.47,
+      "p50Ms": 200,
+      "p99Ms": 404,
+      "cpuMsPerRequest": 2.939,
+      "serverBusyPercent": 70.5,
+      "requests": 22016,
+      "errors": 0,
+      "answerBytes": 2736,
+      "roundsRequestsPerSecond": [
+        484,
+        494,
+        489
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "public",
+      "requestsPerSecond": 1409,
+      "p50Ms": 69,
+      "p99Ms": 141,
+      "cpuMsPerRequest": 1.293,
+      "serverBusyPercent": 89.4,
+      "requests": 65059,
+      "errors": 0,
+      "answerBytes": 2736,
+      "roundsRequestsPerSecond": [
+        1374,
+        1409,
+        1554
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "signed in",
+      "requestsPerSecond": 1133.07,
+      "p50Ms": 86,
+      "p99Ms": 112,
+      "cpuMsPerRequest": 1.504,
+      "serverBusyPercent": 83.6,
+      "requests": 51093,
+      "errors": 0,
+      "answerBytes": 2736,
+      "roundsRequestsPerSecond": [
+        1062,
+        1133,
+        1211
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "MySQL",
+      "call": "get-by-id-cached",
+      "description": "Read one row by its id from the cache",
+      "caller": "public",
+      "requestsPerSecond": 1627.07,
+      "p50Ms": 60,
+      "p99Ms": 88,
+      "cpuMsPerRequest": 1.144,
+      "serverBusyPercent": 91.3,
+      "requests": 74897,
+      "errors": 0,
+      "answerBytes": 962,
+      "roundsRequestsPerSecond": [
+        1790,
+        1576,
+        1627
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "",
+      "call": "code",
+      "description": "Your own code, no database",
+      "caller": "public",
+      "requestsPerSecond": 2387.14,
+      "p50Ms": 40,
+      "p99Ms": 85,
+      "cpuMsPerRequest": 0.842,
+      "serverBusyPercent": 98.5,
+      "requests": 108142,
+      "errors": 0,
+      "answerBytes": 746,
+      "roundsRequestsPerSecond": [
+        2387,
+        2374,
+        2450
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "public",
+      "requestsPerSecond": 554.6,
+      "p50Ms": 177,
+      "p99Ms": 318,
+      "cpuMsPerRequest": 2.714,
+      "serverBusyPercent": 73.8,
+      "requests": 24475,
+      "errors": 0,
+      "answerBytes": 2756,
+      "roundsRequestsPerSecond": [
+        522,
+        555,
+        555
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "get-all",
+      "description": "Read a whole table (10 rows)",
+      "caller": "signed in",
+      "requestsPerSecond": 495.47,
+      "p50Ms": 196,
+      "p99Ms": 420,
+      "cpuMsPerRequest": 2.953,
+      "serverBusyPercent": 71.6,
+      "requests": 22176,
+      "errors": 0,
+      "answerBytes": 2756,
+      "roundsRequestsPerSecond": [
+        456,
+        495,
+        526
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "public",
+      "requestsPerSecond": 590.87,
+      "p50Ms": 166,
+      "p99Ms": 196,
+      "cpuMsPerRequest": 2.593,
+      "serverBusyPercent": 75.2,
+      "requests": 26453,
+      "errors": 0,
+      "answerBytes": 964,
+      "roundsRequestsPerSecond": [
+        567,
+        606,
+        591
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "get-by-id",
+      "description": "Read one row by its id",
+      "caller": "signed in",
+      "requestsPerSecond": 541.74,
+      "p50Ms": 180,
+      "p99Ms": 212,
+      "cpuMsPerRequest": 2.777,
+      "serverBusyPercent": 73.8,
+      "requests": 24217,
+      "errors": 0,
+      "answerBytes": 964,
+      "roundsRequestsPerSecond": [
+        517,
+        542,
+        556
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "query",
+      "description": "Filter, sort, limit and pick fields",
+      "caller": "public",
+      "requestsPerSecond": 616.34,
+      "p50Ms": 158,
+      "p99Ms": 188,
+      "cpuMsPerRequest": 2.554,
+      "serverBusyPercent": 77.2,
+      "requests": 28484,
+      "errors": 0,
+      "answerBytes": 1083,
+      "roundsRequestsPerSecond": [
+        611,
+        672,
+        616
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "insert",
+      "description": "Insert one row",
+      "caller": "public",
+      "requestsPerSecond": 297.94,
+      "p50Ms": 320,
+      "p99Ms": 839,
+      "cpuMsPerRequest": 5.4,
+      "serverBusyPercent": 79,
+      "requests": 13192,
+      "errors": 0,
+      "answerBytes": 966,
+      "roundsRequestsPerSecond": [
+        277,
+        298,
+        304
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "code-get-all",
+      "description": "Your own code, reading the table",
+      "caller": "public",
+      "requestsPerSecond": 577.6,
+      "p50Ms": 170,
+      "p99Ms": 219,
+      "cpuMsPerRequest": 2.66,
+      "serverBusyPercent": 75.2,
+      "requests": 26042,
+      "errors": 0,
+      "answerBytes": 2702,
+      "roundsRequestsPerSecond": [
+        578,
+        569,
+        589
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "hook",
+      "description": "Read a whole table, a hook or rule keeps the rows of the user",
+      "caller": "signed in",
+      "requestsPerSecond": 465.27,
+      "p50Ms": 211,
+      "p99Ms": 565,
+      "cpuMsPerRequest": 3.138,
+      "serverBusyPercent": 71.6,
+      "requests": 20859,
+      "errors": 0,
+      "answerBytes": 2756,
+      "roundsRequestsPerSecond": [
+        473,
+        453,
+        465
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "public",
+      "requestsPerSecond": 1432.4,
+      "p50Ms": 68,
+      "p99Ms": 95,
+      "cpuMsPerRequest": 1.266,
+      "serverBusyPercent": 88.9,
+      "requests": 63637,
+      "errors": 0,
+      "answerBytes": 2756,
+      "roundsRequestsPerSecond": [
+        1363,
+        1432,
+        1448
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "get-all-cached",
+      "description": "Read a whole table (10 rows) from the cache",
+      "caller": "signed in",
+      "requestsPerSecond": 1172.14,
+      "p50Ms": 83,
+      "p99Ms": 110,
+      "cpuMsPerRequest": 1.453,
+      "serverBusyPercent": 83.4,
+      "requests": 52717,
+      "errors": 0,
+      "answerBytes": 2756,
+      "roundsRequestsPerSecond": [
+        1152,
+        1190,
+        1172
+      ]
+    },
+    {
+      "system": "Directus",
+      "version": "12.7.0",
+      "database": "PostgreSQL",
+      "call": "get-by-id-cached",
+      "description": "Read one row by its id from the cache",
+      "caller": "public",
+      "requestsPerSecond": 1614.07,
+      "p50Ms": 59,
+      "p99Ms": 133,
+      "cpuMsPerRequest": 1.137,
+      "serverBusyPercent": 89.6,
+      "requests": 72692,
+      "errors": 0,
+      "answerBytes": 964,
+      "roundsRequestsPerSecond": [
+        1567,
+        1614,
+        1665
+      ]
+    }
+  ],
+  "memory": [
+    {
+      "system": "API Maker",
+      "database": "PostgreSQL",
+      "productMb": [
+        51.1,
+        84.1
+      ],
+      "proxyMb": null,
+      "redisMb": [
+        3.6,
+        4
+      ],
+      "databaseMb": [
+        64.2,
+        100.6
+      ],
+      "serverMb": [
+        595,
+        667
+      ],
+      "each": "at rest, highest under load"
+    },
+    {
+      "system": "API Maker",
+      "database": "MySQL",
+      "productMb": [
+        51,
+        86
+      ],
+      "proxyMb": null,
+      "redisMb": [
+        3.7,
+        4
+      ],
+      "databaseMb": [
+        430.2,
+        453
+      ],
+      "serverMb": [
+        970,
+        1032
+      ],
+      "each": "at rest, highest under load"
+    },
+    {
+      "system": "API Maker",
+      "database": "MongoDB",
+      "productMb": [
+        51.2,
+        69.5
+      ],
+      "proxyMb": null,
+      "redisMb": [
+        4,
+        4
+      ],
+      "databaseMb": [
+        102.5,
+        193.4
+      ],
+      "serverMb": [
+        673,
+        755
+      ],
+      "each": "at rest, highest under load"
+    },
+    {
+      "system": "Directus",
+      "database": "PostgreSQL",
+      "productMb": [
+        193.1,
+        390.7
+      ],
+      "proxyMb": [
+        57.3,
+        68.2
+      ],
+      "redisMb": null,
+      "databaseMb": [
+        56.3,
+        75.6
+      ],
+      "serverMb": [
+        784,
+        1021
+      ],
+      "each": "at rest, highest under load"
+    },
+    {
+      "system": "Directus",
+      "database": "MySQL",
+      "productMb": [
+        196.1,
+        399.1
+      ],
+      "proxyMb": [
+        52.9,
+        66.9
+      ],
+      "redisMb": null,
+      "databaseMb": [
+        491,
+        494
+      ],
+      "serverMb": [
+        1247,
+        1449
+      ],
+      "each": "at rest, highest under load"
+    }
+  ],
+  "directusSettingsTried": [
+    {
+      "processes": 1,
+      "logLevel": "info",
+      "store": "redis",
+      "frozen": false,
+      "public": {
+        "rps": 224.47,
+        "rounds": [
+          196,
+          224
+        ]
+      },
+      "token": {
+        "rps": 205.74,
+        "rounds": [
+          206,
+          205
+        ]
+      },
+      "busyPercent": 72.8,
+      "directusCpu": 1.2,
+      "directusPeakMB": 404.6,
+      "kept": false
+    },
+    {
+      "processes": 1,
+      "logLevel": "info",
+      "store": "redis",
+      "frozen": true,
+      "public": {
+        "rps": 498.2,
+        "rounds": [
+          434,
+          498
+        ]
+      },
+      "token": {
+        "rps": 464.6,
+        "rounds": [
+          408,
+          465
+        ]
+      },
+      "busyPercent": 82.2,
+      "directusCpu": 1.1,
+      "directusPeakMB": 371.2,
+      "kept": false
+    },
+    {
+      "processes": 2,
+      "logLevel": "info",
+      "store": "redis",
+      "frozen": true,
+      "public": {
+        "rps": 478.6,
+        "rounds": [
+          391,
+          479
+        ]
+      },
+      "token": {
+        "rps": 406.14,
+        "rounds": [
+          387,
+          406
+        ]
+      },
+      "busyPercent": 98.6,
+      "directusCpu": 1.39,
+      "directusPeakMB": 536.9,
+      "kept": false
+    },
+    {
+      "processes": 2,
+      "logLevel": "warn",
+      "store": "redis",
+      "frozen": true,
+      "public": {
+        "rps": 499,
+        "rounds": [
+          475,
+          499
+        ]
+      },
+      "token": {
+        "rps": 442.94,
+        "rounds": [
+          443,
+          430
+        ]
+      },
+      "busyPercent": 99.8,
+      "directusCpu": 1.44,
+      "directusPeakMB": 528.7,
+      "kept": false
+    },
+    {
+      "processes": 1,
+      "logLevel": "warn",
+      "store": "memory",
+      "frozen": true,
+      "public": {
+        "rps": 558.07,
+        "rounds": [
+          517,
+          558
+        ]
+      },
+      "token": {
+        "rps": 510.67,
+        "rounds": [
+          475,
+          511
+        ]
+      },
+      "busyPercent": 75,
+      "directusCpu": 1.02,
+      "directusPeakMB": 344.6,
+      "kept": true
+    }
+  ],
+  "getAllByConnections": [
+    {
+      "system": "API Maker",
+      "connections": 10,
+      "requestsPerSecond": 4806.07,
+      "p50Ms": 1,
+      "p99Ms": 4,
+      "errors": 0
+    },
+    {
+      "system": "API Maker",
+      "connections": 50,
+      "requestsPerSecond": 5262.8,
+      "p50Ms": 9,
+      "p99Ms": 13,
+      "errors": 0
+    },
+    {
+      "system": "API Maker",
+      "connections": 100,
+      "requestsPerSecond": 5161.47,
+      "p50Ms": 19,
+      "p99Ms": 22,
+      "errors": 0
+    },
+    {
+      "system": "API Maker",
+      "connections": 250,
+      "requestsPerSecond": 4735.34,
+      "p50Ms": 52,
+      "p99Ms": 60,
+      "errors": 0
+    },
+    {
+      "system": "API Maker",
+      "connections": 500,
+      "requestsPerSecond": 4715.87,
+      "p50Ms": 105,
+      "p99Ms": 114,
+      "errors": 0
+    },
+    {
+      "system": "Directus",
+      "connections": 10,
+      "requestsPerSecond": 556.34,
+      "p50Ms": 16,
+      "p99Ms": 34,
+      "errors": 0
+    },
+    {
+      "system": "Directus",
+      "connections": 50,
+      "requestsPerSecond": 539.34,
+      "p50Ms": 88,
+      "p99Ms": 181,
+      "errors": 0
+    },
+    {
+      "system": "Directus",
+      "connections": 100,
+      "requestsPerSecond": 628.34,
+      "p50Ms": 153,
+      "p99Ms": 295,
+      "errors": 0
+    },
+    {
+      "system": "Directus",
+      "connections": 250,
+      "requestsPerSecond": 539.27,
+      "p50Ms": 435,
+      "p99Ms": 3389,
+      "errors": 0
+    },
+    {
+      "system": "Directus",
+      "connections": 500,
+      "requestsPerSecond": 543.21,
+      "p50Ms": 846,
+      "p99Ms": 7155,
+      "errors": 0
+    }
+  ]
+}

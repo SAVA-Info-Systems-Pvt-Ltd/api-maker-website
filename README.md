@@ -340,6 +340,7 @@ of Bootstrap and Font Awesome, so a new class works at once.
 |---|---|
 | `pnpm start` | Development server on port **5612**. |
 | `pnpm run build` | The full production build (see below). The site is in `dist/api_maker_website/browser/`. |
+| `pnpm run generate-datasets` | Writes the datasets of `/datasets` from `src/app/shared/*-data.ts` and `build-work/datasets/`: `public/json/*.json` and `.csv`, and `src/app/shared/datasets/`. Their names and descriptions are in `build-work/datasets-meta.ts`. |
 | `pnpm run generate-llms` | Writes `public/llms.txt`, `public/llms-full.txt` and the list the site search reads, from the pages themselves. |
 | `pnpm run purge-css` | Writes the trimmed Bootstrap and Font Awesome stylesheets to `src/vendor/purged/` (not in git). |
 | `pnpm run enterprise-door` | Checks the links of the built pages against the rules of `src/app/shared/editions.ts`. |
@@ -349,7 +350,7 @@ of Bootstrap and Font Awesome, so a new class works at once.
 | `pnpm run indexnow` | Lists the pages that changed (add `-- --send` to send them to the IndexNow search engines). Run it after a deploy. |
 
 > [!NOTE]
-> **Maintainer scripts.** `generate-videos` and `tour-list` read the private video project and the other repositories of
+> **Maintainer scripts.** `generate-videos`, `tour-list` and `import-datasets` read the private video project and the other repositories of
 > API Maker, which are not part of this repository, so they do not work on a plain clone.
 
 A production build to a folder of your own, without touching `public/`:
@@ -362,7 +363,8 @@ pnpm exec ng build --configuration production --output-path /tmp/api-maker-websi
 
 `pnpm run build` runs these steps in this order and stops at the first one that fails:
 
-1. `generate-llms`: writes `llms.txt`, `llms-full.txt` and the search list.
+1. `generate-datasets`: writes the datasets of `/datasets` (`public/json/`, JSON and CSV), and what the pages say of them.
+   Then `generate-llms`: writes `llms.txt`, `llms-full.txt` and the search list.
 2. `purge-css`: keeps only the Bootstrap and Font Awesome rules that the code of the site uses.
 3. `ng build --configuration production`: compiles the app and prerenders every route (`server.ts` is the server entry
    of the Angular SSR builder).

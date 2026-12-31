@@ -17,8 +17,6 @@ export const secs = (value: number) => `${one(value)} s`;
 export const times = (a: number, b: number) => (a / b >= 100 ? `${Math.round(a / b)}×` : `${(a / b).toFixed(1)}×`);
 export const day = (date: string) => new Date(`${date.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export const BENCH_LICENSE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
-
 // The parts of each side : the name a reader knows, what it does, its color in the squares of memory (as on /compare/supabase)
 const PARTS: { test: RegExp; name: string; role: string; tone: number }[] = [
     { test: /^am-db-|^supabase-db$/, name: 'PostgreSQL 17', role: 'database', tone: 1 },

@@ -197,7 +197,12 @@ On a machine of 2 vCPUs and 4 GB, API Maker answered 1.1× to 6.6× as many of M
 - [Supabase self-hosted v0.8.6](https://github.com/supabase/supabase/tree/self-hosted/v0.8.6/docker)
 - [autocannon](https://github.com/mcollina/autocannon)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/midday.
+## Download the data
+
+- [Midday benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/midday#speed): The calls of an open source finance app, on API Maker and on Supabase. 18 rows, 2026-12-17. JSON: https://apimaker.dev/json/midday_benchmark.json, CSV: https://apimaker.dev/json/midday_benchmark.csv
+- [Midday test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/midday#tests): Its own tests, passed on both, by suite. The JSON has each package. 8 rows, 2026-12-17. JSON: https://apimaker.dev/json/midday_tests.json, CSV: https://apimaker.dev/json/midday_tests.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/midday. All datasets: https://apimaker.dev/datasets
 
 ## Read next
 

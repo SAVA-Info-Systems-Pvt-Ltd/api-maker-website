@@ -621,21 +621,3 @@ export const DIRECTUS_BENCH_FAQS: { q: string; a: string }[] = [
             + 'for an hour cost less than one dollar.',
     },
 ];
-
-// The benchmark as data, for search engines and AI assistants
-export const DIRECTUS_BENCH_DATASET: Record<string, unknown> = {
-    '@type': 'Dataset',
-    '@id': `${PAGE}#benchmark`,
-    name: `API Maker vs Directus benchmark, ${DATE}`,
-    description: `API Maker ${AM.version} and Directus ${DX.version} on two identical ${PLAN.plan} servers (${RUN.vcpus} vCPUs, ${RAM_GB} GB, `
-        + `${RUN.cpu}), with the same rows in PostgreSQL and MySQL, and MongoDB on API Maker : requests a second, p99 latency and CPU of `
-        + `${AM.results.length + DX.results.length} measured APIs, memory of every process, install and restart times, and the Directus settings tried.`,
-    url: `${PAGE}#benchmark`,
-    datePublished: RUN.date,
-    creator: { '@id': 'https://apimaker.dev/#organization' },
-    isAccessibleForFree: true,
-    keywords: ['API Maker', 'Directus', 'benchmark', 'PostgreSQL', 'MySQL', 'MongoDB', 'REST API', 'headless CMS', 'self-hosted'],
-    measurementTechnique: `autocannon ${RUN.autocannon}, ${RUN.connections} connections, ${RUN.duration} s, ${RUN.rounds} rounds, plain HTTP`,
-    variableMeasured: ['Requests per second', 'p99 latency', 'CPU per request', 'Memory at rest', 'Memory under load', 'Install time', 'Restart time'],
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${PAGE}.md` }],
-};

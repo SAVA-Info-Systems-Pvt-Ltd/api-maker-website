@@ -248,7 +248,12 @@ Yes. The import keeps a restore point : npx api-maker supabase restore puts the 
 - [Supabase self-hosted/v0.8.7](https://github.com/supabase/supabase/tree/self-hosted/v0.8.7/docker)
 - [autocannon](https://github.com/mcollina/autocannon)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/atomic-crm.
+## Download the data
+
+- [Atomic CRM benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/atomic-crm#speed): Whole screens a second and single calls of an open source CRM, on both. 28 rows, 2026-12-22. JSON: https://apimaker.dev/json/atomic_crm_benchmark.json, CSV: https://apimaker.dev/json/atomic_crm_benchmark.csv
+- [Atomic CRM test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/atomic-crm#tests): Browser tests and recorded answers of Supabase, passed on both. 13 rows, 2026-12-22. JSON: https://apimaker.dev/json/atomic_crm_tests.json, CSV: https://apimaker.dev/json/atomic_crm_tests.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/atomic-crm. All datasets: https://apimaker.dev/datasets
 
 ## Read next
 

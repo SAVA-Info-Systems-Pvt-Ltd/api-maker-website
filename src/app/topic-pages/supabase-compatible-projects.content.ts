@@ -1,8 +1,10 @@
+import { MIDDAY_BENCHMARK } from '../shared/datasets/midday_benchmark';
+import { MIDDAY_TESTS } from '../shared/datasets/midday_tests';
 import { MIDDAY as RUN } from '../shared/midday-data';
 import { ATOMIC_CRM_CARD, ATOMIC_CRM_PAGE } from './atomic-crm.content';
 import { GRIDA_CARD, GRIDA_PAGE } from './grida.content';
 import { ZOLA_CARD, ZOLA_PAGE } from './zola.content';
-import { BENCH_LICENSE, blockSide, day, duel, mb, ms, n, secs } from './compatible-parts';
+import { blockSide, day, duel, mb, ms, n, secs } from './compatible-parts';
 import { yourAppWalk } from './supabase-alternative.walk';
 import type { TopicPage, TopicRaceRow, TopicSection } from './topic-page.types';
 import MIDDAY_VIDEO from '../videos/data/details/midday-on-api-maker';
@@ -351,46 +353,6 @@ const FAQS = [
     },
 ];
 
-const MIDDAY_DATASET: Record<string, unknown> = {
-    '@type': 'Dataset',
-    '@id': `${MIDDAY_PAGE}#speed`,
-    name: `Midday on API Maker and on Supabase : benchmark, ${DATE}`,
-    description: `The calls Midday (an open source finance app built on Supabase) makes, measured on API Maker and on self-hosted Supabase, `
-        + `each alone on one virtual machine of ${BENCH.machine.given.cpus} vCPUs and ${BENCH.machine.given.memoryMb / 1024} GB : answers a second, `
-        + 'p99 latency, memory at rest, start time, live updates.',
-    url: `${MIDDAY_PAGE}#speed`,
-    datePublished: AM.at.slice(0, 10),
-    creator: { '@id': 'https://apimaker.dev/#organization' },
-    isAccessibleForFree: true,
-    keywords: ['Midday', 'API Maker', 'Supabase', 'self-hosted', 'benchmark', 'supabase-js', 'migration'],
-    measurementTechnique: `autocannon, ${BENCH.settings.rounds} rounds of ${BENCH.settings.duration} s, QEMU virtual machine (HVF)`,
-    variableMeasured: ['Requests per second', 'p99 latency', 'Memory at rest', 'Start time', 'Realtime delivery'],
-    license: BENCH_LICENSE.url,
-    distribution: [
-        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://apimaker.dev/json/midday_benchmark.json' },
-        { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${MIDDAY_PAGE}.md` },
-    ],
-};
-
-// The tests as data : the file is written by build-work/datasets.ts from the same data
-const MIDDAY_TESTS_DATASET: Record<string, unknown> = {
-    '@type': 'Dataset',
-    '@id': `${MIDDAY_PAGE}#tests`,
-    name: `Midday on API Maker and on Supabase : tests passed, ${DATE}`,
-    description: `The tests of Midday (an open source finance app built on Supabase) run on API Maker and on self-hosted Supabase : `
-        + `its own ${n(MIDDAY_RUN)} tests, the ${n(E2E)} end-to-end tests of its API, ${n(FILES)} of its files and ${n(CALLS)} calls to Supabase checked `
-        + `against ${n(T.conformance.goldens)} recorded answers. Passed, failed and skipped, per suite and per package of Midday.`,
-    url: `${MIDDAY_PAGE}#tests`,
-    datePublished: RUN.checked,
-    creator: { '@id': 'https://apimaker.dev/#organization' },
-    isAccessibleForFree: true,
-    keywords: ['Midday', 'API Maker', 'Supabase', 'tests', 'compatibility', 'supabase-js', 'end-to-end'],
-    measurementTechnique: "Midday's own test runner, end-to-end tests over REST, and the recorded answers of Supabase",
-    variableMeasured: ['Tests passed', 'Tests failed', 'Tests skipped'],
-    license: BENCH_LICENSE.url,
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://apimaker.dev/json/midday_tests.json' }],
-};
-
 export const MIDDAY_ARTICLE: Record<string, unknown> = {
     '@type': 'TechArticle',
     headline: 'Midday on API Maker : a Supabase compatible project with one line changed',
@@ -451,8 +413,8 @@ const MIDDAY: TopicPage = {
         { label: 'Zola', path: ZOLA_PAGE.path, text: `An open source AI chat on API Maker, ${ZOLA_CARD.lines} changed.`, icon: 'fa-comments' },
     ],
     markdown: true,
-    jsonLd: [MIDDAY_DATASET, MIDDAY_TESTS_DATASET, MIDDAY_ARTICLE],
-    dataLicense: BENCH_LICENSE,
+    jsonLd: [MIDDAY_ARTICLE],
+    datasets: [MIDDAY_BENCHMARK, MIDDAY_TESTS],
 };
 
 // The apps of the family, as their pages name them

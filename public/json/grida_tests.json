@@ -1,17 +1,26 @@
 {
-  "name": "Grida on API Maker and on Supabase : tests passed",
+  "name": "Grida test results, self-hosted Supabase and API Maker",
+  "description": "Does Grida, an open source design tool built on Supabase, work the same on another backend ? The same tests ran on self-hosted Supabase and on API Maker : its own database tests and browser tests, recorded answers of Supabase, its pages, and a working day in the browser. 30 rows, one for each suite and backend, with the tests which passed, failed and were skipped. The JSON file also says how many lines of the app were changed. Published by API Maker, one of the products measured.",
   "page": "https://apimaker.dev/supabase-compatible-projects/grida",
   "license": {
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "date": "2026-12-27",
+  "modified": "2026-12-31",
+  "columns": {
+    "system": "The product",
+    "suite": "The tests",
+    "passed": "Tests which passed",
+    "failed": "Tests which failed",
+    "skipped": "Tests which were skipped"
+  },
   "grida": {
     "repository": "https://github.com/gridaco/grida",
     "commit": "acf2f0e7ad13398fdc43dca47d7bff0f0b4598f8",
     "license": "Apache-2.0"
   },
-  "date": "2026-12-27",
   "codeChanged": {
     "withSupabaseJs": 0,
     "withApiMakerClient": {

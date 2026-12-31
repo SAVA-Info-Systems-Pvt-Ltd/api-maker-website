@@ -1,5 +1,6 @@
 import type { TopicLink, TopicPage, TopicRow, TopicSection } from './topic-page.types';
 import { ENTERPRISE, OPEN_SOURCE, PACKAGES, listWords } from '../shared/editions';
+import { SUPABASE_ALTERNATIVES as SUPABASE_ALTERNATIVES_DATA } from '../shared/datasets/supabase_alternatives';
 import { SUPABASE_ALTERNATIVES } from '../shared/supabase-alternatives-data';
 import { thirdOptionWalk } from './supabase-alternative.walk';
 
@@ -77,7 +78,6 @@ const SOURCES = {
 // ── Supabase alternatives : the list ───────────────────────────────────────────────────────────────────────────
 
 const ALTERNATIVES_URL = 'https://apimaker.dev/compare/supabase-alternatives';
-const DATA_LICENSE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
 
 const ALTERNATIVES_LIST: Record<string, unknown> = {
     '@type': 'ItemList',
@@ -85,26 +85,6 @@ const ALTERNATIVES_LIST: Record<string, unknown> = {
     name: 'Supabase alternatives',
     numberOfItems: SUPABASE_ALTERNATIVES.length,
     itemListElement: SUPABASE_ALTERNATIVES.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: a.website })),
-};
-
-// The file is written by build-work/datasets.ts from the same data
-const ALTERNATIVES_DATASET: Record<string, unknown> = {
-    '@type': 'Dataset',
-    '@id': `${ALTERNATIVES_URL}#dataset`,
-    name: 'Supabase alternatives : database, hosting, license and supabase-js compatibility',
-    description: `${SUPABASE_ALTERNATIVES.length} backends people compare with Supabase : whether an app keeps its supabase-js code, the database, `
-        + 'where it runs, whether it can be self-hosted, the license, and the pages each fact was read on.',
-    url: ALTERNATIVES_URL,
-    dateModified: '2026-12-21',
-    creator: { '@id': 'https://apimaker.dev/#organization' },
-    isAccessibleForFree: true,
-    keywords: ['Supabase', 'Supabase alternative', 'backend as a service', 'open source', 'self-hosted', 'API Maker'],
-    license: DATA_LICENSE.url,
-    distribution: [
-        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://apimaker.dev/json/supabase_alternatives.json' },
-        { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://apimaker.dev/json/supabase_alternatives.csv' },
-        { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${ALTERNATIVES_URL}.md` },
-    ],
 };
 
 const ALTERNATIVES_PAGE: TopicPage = {
@@ -130,7 +110,6 @@ const ALTERNATIVES_PAGE: TopicPage = {
             rowTitle: 'Product',
             columns: ['Keeps your supabase-js code', 'Database', 'Where it runs', 'License'],
             rows: SUPABASE_ALTERNATIVES.map(a => ({ label: a.name, values: [a.supabaseCode, a.database, a.hosting, a.license] })),
-            note: 'The same rows as data, free to use with a link to this page : /json/supabase_alternatives.json and /json/supabase_alternatives.csv.',
         },
         {
             kind: 'table',
@@ -196,8 +175,8 @@ const ALTERNATIVES_PAGE: TopicPage = {
         SOURCES.neonFromSupabase, SOURCES.convexSelfHosting, SOURCES.nhostGithub, SOURCES.amplify, SOURCES.planetscaleDocs, SOURCES.mongodbLicense],
     related: [PILLAR, SELF_HOSTED, VS_SUPABASE, { label: 'All comparisons', path: '/compare', text: 'API Maker beside other backends', icon: 'fa-scale-balanced' }],
     markdown: true,
-    jsonLd: [ALTERNATIVES_LIST, ALTERNATIVES_DATASET],
-    dataLicense: DATA_LICENSE,
+    jsonLd: [ALTERNATIVES_LIST],
+    datasets: [SUPABASE_ALTERNATIVES_DATA],
 };
 
 // ── Supabase vs Firebase ───────────────────────────────────────────────────────────────────────────────────────

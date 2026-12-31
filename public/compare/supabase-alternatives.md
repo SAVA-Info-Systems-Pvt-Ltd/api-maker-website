@@ -29,8 +29,6 @@ The right Supabase alternative depends on one question first : do you want to ke
 | Directus | No : its own APIs | SQL databases | Your servers, on every plan | MSCL, free under $5M of revenue |
 | Xano | No : its own APIs | Postgres, managed by Xano | Hosted by Xano | Commercial |
 
-The same rows as data, free to use with a link to this page : /json/supabase_alternatives.json and /json/supabase_alternatives.csv.
-
 ## Which one fits you ?
 
 Start from the reason you look for one. It decides more than any list of features.
@@ -161,7 +159,11 @@ A backend on your own server costs the server. API Maker is free and open source
 - [PlanetScale documentation](https://planetscale.com/docs)
 - [MongoDB licensing](https://www.mongodb.com/legal/licensing/community-edition)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/supabase-alternatives.
+## Download the data
+
+- [Supabase alternatives, their database, hosting, license and supabase-js compatibility](https://apimaker.dev/compare/supabase-alternatives): The backends people compare with Supabase : database, hosting, license, whether supabase-js keeps working, and the pages each fact was read on. 16 rows, 2026-12-21. JSON: https://apimaker.dev/json/supabase_alternatives.json, CSV: https://apimaker.dev/json/supabase_alternatives.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/supabase-alternatives. All datasets: https://apimaker.dev/datasets
 
 ## Read next
 

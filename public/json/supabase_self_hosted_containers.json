@@ -1,0 +1,252 @@
+{
+  "name": "Self-hosted Supabase memory and CPU, container by container",
+  "description": "How much RAM and CPU self-hosted Supabase needs. 16 rows, one for each container of its Docker setup and for each part of API Maker on an identical server : the version, the memory at rest and the highest under load, the CPU at rest and under load, and the memory with only the containers of the REST API running. Measured on cloud servers of 2 vCPUs and 4 GB of memory. Published by API Maker, one of the products measured.",
+  "page": "https://apimaker.dev/compare/supabase#memory",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "date": "2026-12-08",
+  "modified": "2026-12-31",
+  "columns": {
+    "system": "Self-hosted Supabase, or API Maker on an identical server",
+    "container": "The name of the container or the process",
+    "name": "The program in it",
+    "role": "What it does",
+    "version": "The version of the program or of its image",
+    "memoryAtRestMb": "Memory with no request ; empty : not started then",
+    "memoryHighestUnderLoadMb": "The most memory in the runs of the benchmark",
+    "cpuAtRestVcpu": "CPU with no request, in vCPU",
+    "cpuUnderLoadVcpu": "CPU while a whole table is read by 100 connections, in vCPU of 2",
+    "memoryAtRestOnlyRestApiMb": "Memory at rest with only the containers the REST API needs ; empty : not started then"
+  },
+  "measuredOn": "API Maker Enterprise, which runs on the same engine as the open source API Maker",
+  "machine": {
+    "vcpus": 2,
+    "memoryMb": 3915,
+    "cpu": "AMD EPYC 7713",
+    "os": "Ubuntu 24.04.5 LTS"
+  },
+  "settings": {
+    "tool": "autocannon 8.0.0",
+    "connections": 100,
+    "secondsPerRound": 15,
+    "rounds": 2,
+    "warmupSeconds": 5,
+    "kept": "the highest of every run",
+    "tableData": "https://apimaker.dev/json/benchmark_dataset.json"
+  },
+  "servers": [
+    {
+      "system": "API Maker",
+      "version": "4.6.0",
+      "serverMemoryAtRestMb": 542,
+      "serverMemoryHighestMb": 938,
+      "cpuBusyAtRestPercent": 1.7,
+      "dockerImagesGb": 1.1
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "version": "0.8.6",
+      "serverMemoryAtRestMb": 1785,
+      "serverMemoryHighestMb": 2302,
+      "cpuBusyAtRestPercent": 16.5,
+      "dockerImagesGb": 9.6
+    }
+  ],
+  "containers": [
+    {
+      "system": "API Maker",
+      "container": "API Maker",
+      "name": "API Maker",
+      "role": "The APIs, HTTPS and access",
+      "version": "4.6.0",
+      "memoryAtRestMb": 53.6,
+      "memoryHighestUnderLoadMb": 92.2,
+      "cpuAtRestVcpu": 0.001,
+      "cpuUnderLoadVcpu": 1.19,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "API Maker",
+      "container": "postgres",
+      "name": "PostgreSQL",
+      "role": "The database",
+      "version": "18.7",
+      "memoryAtRestMb": 25.4,
+      "memoryHighestUnderLoadMb": 96.1,
+      "cpuAtRestVcpu": 0,
+      "cpuUnderLoadVcpu": 0.77,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "API Maker",
+      "container": "redis_api_maker",
+      "name": "Redis",
+      "role": "The cache",
+      "version": "7.4.12",
+      "memoryAtRestMb": 3.6,
+      "memoryHighestUnderLoadMb": 4,
+      "cpuAtRestVcpu": 0.005,
+      "cpuUnderLoadVcpu": 0.01,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "API Maker",
+      "container": "API Maker sandbox",
+      "name": "Sandbox",
+      "role": "Your own code",
+      "version": null,
+      "memoryAtRestMb": null,
+      "memoryHighestUnderLoadMb": 329.7,
+      "cpuAtRestVcpu": 0,
+      "cpuUnderLoadVcpu": 0,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-studio",
+      "name": "Studio",
+      "role": "The admin screen",
+      "version": "2026.11.30",
+      "memoryAtRestMb": 269.3,
+      "memoryHighestUnderLoadMb": 280.2,
+      "cpuAtRestVcpu": 0.071,
+      "cpuUnderLoadVcpu": 0.05,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "realtime-dev.supabase-realtime",
+      "name": "Realtime",
+      "role": "Live updates over WebSockets",
+      "version": "2.177.1",
+      "memoryAtRestMb": 200.8,
+      "memoryHighestUnderLoadMb": 206.5,
+      "cpuAtRestVcpu": 0.006,
+      "cpuUnderLoadVcpu": 0.01,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-pooler",
+      "name": "Supavisor",
+      "role": "The connection pooler",
+      "version": "2.10.2",
+      "memoryAtRestMb": 166.9,
+      "memoryHighestUnderLoadMb": 173.2,
+      "cpuAtRestVcpu": 0.013,
+      "cpuUnderLoadVcpu": 0.02,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-storage",
+      "name": "Storage",
+      "role": "The API of the files",
+      "version": "1.98.7",
+      "memoryAtRestMb": 147.4,
+      "memoryHighestUnderLoadMb": 84,
+      "cpuAtRestVcpu": 0.013,
+      "cpuUnderLoadVcpu": 0.02,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-meta",
+      "name": "postgres-meta",
+      "role": "The database API of Studio",
+      "version": "0.100.1",
+      "memoryAtRestMb": 116.9,
+      "memoryHighestUnderLoadMb": 119.5,
+      "cpuAtRestVcpu": 0.045,
+      "cpuUnderLoadVcpu": 0.06,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-db",
+      "name": "PostgreSQL",
+      "role": "The database",
+      "version": "17.6.1.136",
+      "memoryAtRestMb": 93.5,
+      "memoryHighestUnderLoadMb": 184.7,
+      "cpuAtRestVcpu": 0.02,
+      "cpuUnderLoadVcpu": 0.35,
+      "memoryAtRestOnlyRestApiMb": 103.2
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-edge-functions",
+      "name": "Edge Runtime",
+      "role": "Edge Functions",
+      "version": "1.79.2",
+      "memoryAtRestMb": 34.9,
+      "memoryHighestUnderLoadMb": 496.1,
+      "cpuAtRestVcpu": 0.014,
+      "cpuUnderLoadVcpu": 0.02,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-envoy",
+      "name": "Envoy",
+      "role": "The API gateway",
+      "version": "1.39.6",
+      "memoryAtRestMb": 25.1,
+      "memoryHighestUnderLoadMb": 71.3,
+      "cpuAtRestVcpu": 0.009,
+      "cpuUnderLoadVcpu": 0.41,
+      "memoryAtRestOnlyRestApiMb": 65.2
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-imgproxy",
+      "name": "imgproxy",
+      "role": "Resizing of images",
+      "version": "4.0.25",
+      "memoryAtRestMb": 17.1,
+      "memoryHighestUnderLoadMb": 34.5,
+      "cpuAtRestVcpu": 0.028,
+      "cpuUnderLoadVcpu": 0.03,
+      "memoryAtRestOnlyRestApiMb": null
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-rest",
+      "name": "PostgREST",
+      "role": "The REST API of the tables",
+      "version": "14.18",
+      "memoryAtRestMb": 12.3,
+      "memoryHighestUnderLoadMb": 85.8,
+      "cpuAtRestVcpu": 0.015,
+      "cpuUnderLoadVcpu": 0.54,
+      "memoryAtRestOnlyRestApiMb": 84.1
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-caddy",
+      "name": "Caddy",
+      "role": "HTTPS in front",
+      "version": "2",
+      "memoryAtRestMb": 10.9,
+      "memoryHighestUnderLoadMb": 97.6,
+      "cpuAtRestVcpu": 0,
+      "cpuUnderLoadVcpu": 0.36,
+      "memoryAtRestOnlyRestApiMb": 39.1
+    },
+    {
+      "system": "Supabase (self-hosted)",
+      "container": "supabase-auth",
+      "name": "GoTrue",
+      "role": "Sign-in and users",
+      "version": "2.199.0",
+      "memoryAtRestMb": 9.7,
+      "memoryHighestUnderLoadMb": 13.7,
+      "cpuAtRestVcpu": 0.014,
+      "cpuUnderLoadVcpu": 0.02,
+      "memoryAtRestOnlyRestApiMb": 9.6
+    }
+  ]
+}

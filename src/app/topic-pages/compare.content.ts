@@ -4,15 +4,19 @@ import { V_API_MAKER_VS_SUPABASE } from '../videos/data/videos/api-maker-vs-supa
 import { V_API_MAKER_VS_HASURA } from '../videos/data/videos/api-maker-vs-hasura';
 import { V_API_MAKER_VS_DIRECTUS } from '../videos/data/videos/api-maker-vs-directus';
 import { BENCH_SERVERS } from '../shared/benchmark-data';
+import { DIRECTUS_BENCHMARK } from '../shared/datasets/directus_benchmark';
+import { HASURA_BENCHMARK } from '../shared/datasets/hasura_benchmark';
+import { SUPABASE_BENCHMARK } from '../shared/datasets/supabase_benchmark';
+import { SUPABASE_SELF_HOSTED_CONTAINERS } from '../shared/datasets/supabase_self_hosted_containers';
 import { ENTERPRISE, MARKETPLACE_WORDS, OPEN_SOURCE, isEnterpriseOnly, listWords } from '../shared/editions';
 import { FEATURES } from '../features/features';
 import { API_OR_CONNECTION_GUIDE, TOOLS_GUIDE } from './guides-choosing.content';
 import { INSTANT_FILM, installerSteps, startStep } from './rest-api.walk';
 import { SUPABASE_COMPARE_CARDS, SUPABASE_COMPARE_PAGES } from './compare-supabase.content';
-import { SUPABASE_BENCH, SUPABASE_BENCH_ANSWER, SUPABASE_BENCH_DATASET, SUPABASE_BENCH_FAQS, SUPABASE_BENCH_META, SUPABASE_BENCH_WHY, SUPABASE_SPEED } from './supabase-benchmark.content';
-import { HASURA_BENCH, HASURA_BENCH_ANSWER, HASURA_BENCH_DATASET, HASURA_BENCH_FAQS, HASURA_BENCH_META, HASURA_BENCH_WHY, HASURA_SPEED } from './hasura-benchmark.content';
+import { SUPABASE_BENCH, SUPABASE_BENCH_ANSWER, SUPABASE_BENCH_FAQS, SUPABASE_BENCH_META, SUPABASE_BENCH_WHY, SUPABASE_SPEED } from './supabase-benchmark.content';
+import { HASURA_BENCH, HASURA_BENCH_ANSWER, HASURA_BENCH_FAQS, HASURA_BENCH_META, HASURA_BENCH_WHY, HASURA_SPEED } from './hasura-benchmark.content';
 import {
-    DIRECTUS_BENCH, DIRECTUS_BENCH_ANSWER, DIRECTUS_BENCH_DATASET, DIRECTUS_BENCH_FAQS, DIRECTUS_BENCH_META, DIRECTUS_BENCH_WHY, DIRECTUS_RESTART, DIRECTUS_SPEED,
+    DIRECTUS_BENCH, DIRECTUS_BENCH_ANSWER, DIRECTUS_BENCH_FAQS, DIRECTUS_BENCH_META, DIRECTUS_BENCH_WHY, DIRECTUS_RESTART, DIRECTUS_SPEED,
 } from './directus-benchmark.content';
 
 /*
@@ -26,10 +30,6 @@ import {
  */
 
 const CHECKED = '29 December 2026';
-
-// The benchmark numbers may be reused by anyone who credits API Maker (owner's choice, 10 Dec 2026). The page says it
-// under its sources, and its Dataset markup carries it : Google asks for a `license` on every Dataset.
-const BENCH_LICENSE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
 
 // What every comparison says about API Maker, in the same words : the open source edition, and what Enterprise adds
 // (src/app/shared/editions.ts : the owner's rules of 16 Dec 2026, every word true for the edition it names)
@@ -716,8 +716,7 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             { label: 'Supabase Compatible Projects', path: '/supabase-compatible-projects', text: 'Zola, Grida, Atomic CRM and Midday on API Maker : their own tests, measured on a small machine', icon: 'fa-plug' },
         ],
         markdown: true,
-        jsonLd: [{ ...SUPABASE_BENCH_DATASET, license: BENCH_LICENSE.url }],
-        dataLicense: BENCH_LICENSE,
+        datasets: [SUPABASE_BENCHMARK, SUPABASE_SELF_HOSTED_CONTAINERS],
     },
 
     hasura: {
@@ -860,8 +859,7 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             GENERATED_APIS_LINK,
         ],
         markdown: true,
-        jsonLd: [{ ...HASURA_BENCH_DATASET, license: BENCH_LICENSE.url }],
-        dataLicense: BENCH_LICENSE,
+        datasets: [HASURA_BENCHMARK],
     },
 
     postgrest: {
@@ -1186,8 +1184,7 @@ export const COMPARE_PAGES: Record<string, TopicPage> = {
             GENERATED_APIS_LINK,
         ],
         markdown: true,
-        jsonLd: [{ ...DIRECTUS_BENCH_DATASET, license: BENCH_LICENSE.url }],
-        dataLicense: BENCH_LICENSE,
+        datasets: [DIRECTUS_BENCHMARK],
     },
 
     xano: {

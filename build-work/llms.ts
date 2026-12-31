@@ -64,6 +64,7 @@ function load() {
     const { COMPARE_PAGES } = require(path.join(APP, 'topic-pages', 'compare.content'));
     const { REST_API_PAGES } = require(path.join(APP, 'topic-pages', 'rest-api.content'));
     const { GUIDE_PAGES } = require(path.join(APP, 'topic-pages', 'guides.content'));
+    const { DATASET_PAGES } = require(path.join(APP, 'topic-pages', 'datasets.content'));
     const { SUPABASE_NUMBERS } = require(path.join(APP, 'topic-pages', 'supabase-benchmark.content'));
     const editions = require(path.join(APP, 'shared', 'editions'));
     const { ENTERPRISE_CATEGORIES, ENTERPRISE_ITEMS } = require(path.join(APP, 'enterprise', 'enterprise'));
@@ -78,6 +79,7 @@ function load() {
             { name: 'REST API by database', pages: Object.values(REST_API_PAGES).filter(page => !ofEnterprise(page)) },
             { name: 'Guides', pages: Object.values(GUIDE_PAGES) },
             { name: 'Comparisons', pages: Object.values(COMPARE_PAGES) },
+            { name: 'Datasets', pages: Object.values(DATASET_PAGES) },
         ],
         supabaseNumbers: <Record<string, unknown>>SUPABASE_NUMBERS,
         // API Maker Enterprise : its pages start from /enterprise (one door, src/app/shared/editions.ts), so they are a part of
@@ -174,6 +176,10 @@ function alternativesTable(): string[] {
     return lines;
 }
 
+// Datasets with the address of each file, a line for each
+const datasetLines = (items: any[]): string[] => items.map(item =>
+    `- [${item.name}](${item.url ?? SITE + item.path}): ${item.text} ${number(item.rows)} rows, ${item.date}. ${item.files.map((file: any) => `${file.format}: ${file.url.startsWith('/') ? SITE : ''}${file.url}`).join(', ')}`);
+
 function llmsTxt(data: ReturnType<typeof load>): string {
     const lines = ['# API Maker', '', ...INTRO, ''];
     const kinds = 'feature page, database page, guide, comparison, deployment architecture and microservices pattern';
@@ -187,6 +193,10 @@ function llmsTxt(data: ReturnType<typeof load>): string {
         for (const page of family.pages) {
             const markdown = page.markdown ? ` The whole page as Markdown, every number included: ${SITE}${page.path}.md` : '';
             lines.push(`- [${page.title}](${SITE}${page.path}): ${page.metaDescription}${markdown}`);
+        }
+        if (family.name === 'Datasets') {
+            const { DOCS_DATASETS, SITE_DATASETS } = require(path.join(APP, 'shared', 'datasets', 'all'));
+            lines.push(...datasetLines([...SITE_DATASETS, ...DOCS_DATASETS]));
         }
         lines.push('');
     }
@@ -627,6 +637,8 @@ function sectionsText(page: any, codeLangOf: (file: string) => string, level: st
                 const where = card.path ? ` (${SITE}${card.path})` : card.url ? ` (${card.url})` : '';
                 lines.push(`- ${card.title}: ${card.text}${leads}${where}`);
             }
+        } else if (section.kind === 'datasets') {
+            lines.push(...datasetLines(section.items));
         } else if (section.kind === 'list') {
             for (const item of section.items) lines.push(`- ${item}`);
         } else {
@@ -653,9 +665,11 @@ function questionsText(page: any, level: string): string[] {
         for (const source of page.sources) lines.push(`- [${source.label}](${source.url})`);
         lines.push('');
     }
-    // The license of the numbers, as the page says it under its sources
-    if (page.dataLicense) {
-        lines.push(`You may reuse these benchmark numbers under ${page.dataLicense.name} (${page.dataLicense.url}): credit API Maker and link to ${SITE}${page.path}.`, '');
+    // The files of the page and their license, as the page says it
+    if (page.datasets?.length) {
+        const { DATA_LICENSE } = require(path.join(APP, 'shared', 'dataset-ld'));
+        lines.push(`${level} Download the data`, '', ...datasetLines(page.datasets), '',
+            `Free to use under ${DATA_LICENSE.name} (${DATA_LICENSE.url}): credit API Maker and link to ${SITE}${page.path}. All datasets: ${SITE}/datasets`, '');
     }
     return lines;
 }
@@ -784,6 +798,8 @@ function sitePages(data: ReturnType<typeof load>): SitePage[] {
         { title: 'Install API Maker', path: '/api-maker-one-click-install-options', group: 'Pages', text: 'The desktop app, npm or Docker', icon: 'fa-cloud-arrow-up', words: 'install server vps docker npm ubuntu one click' },
         { title: 'Videos', path: '/videos', group: 'Pages', text: 'Every feature on video, with chapters and a transcript', icon: 'fa-circle-play', words: 'course youtube watch learn tutorial' },
         { title: 'Benchmarks', path: '/benchmarks', group: 'Pages', text: 'Speed measured under real load', icon: 'fa-gauge-high', words: 'performance speed requests latency memory' },
+        { title: 'Datasets', path: '/datasets', group: 'Pages', text: 'Supabase prices and errors, benchmarks : as JSON and CSV', icon: 'fa-table', words: 'data dataset open data json csv download benchmark numbers research' },
+        { title: 'Open source Supabase projects', path: '/datasets/open-source-supabase-projects', group: 'Pages', text: 'Real projects, their tables, policies and functions', icon: 'fa-code-branch', words: 'github examples apps templates starter row level security migrations' },
         { title: 'Deployment architectures', path: '/architectures', group: 'Pages', text: 'From one server to a global fleet', icon: 'fa-diagram-project', words: 'deploy cluster servers vps' },
         { title: 'Documentation', path: DOCS, group: 'Pages', text: 'Installation, every API, query parameters, settings and examples', icon: 'fa-book', words: 'docs reference help guide api' },
         { title: 'Platform tree', path: '/platform-tree', group: 'Pages', text: 'The structure of the generated REST APIs', icon: 'fa-folder-tree', words: 'urls endpoints paths api tree' },

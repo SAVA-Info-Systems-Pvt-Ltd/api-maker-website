@@ -1,23 +1,21 @@
 import { BENCH_SERVERS } from '../../shared/benchmark-data';
+import { SUPABASE_ADDONS as ADDONS, SUPABASE_COMPUTE, SUPABASE_METERS as METERS, SUPABASE_PRICES } from '../../shared/supabase-pricing-data';
+import type { Meter } from '../../shared/supabase-pricing-data';
 
 /*
- * What a month on the Pro plan of Supabase costs, by its own price list : https://supabase.com/pricing and the pages below
- * https://supabase.com/docs/guides/platform/manage-your-usage, read on PRICES_READ. Read them again before you change a number.
+ * What a month on the Pro plan of Supabase costs, by its own price list (shared/supabase-pricing-data.ts) and the pages below
+ * https://supabase.com/docs/guides/platform/manage-your-usage.
  * Connections, messages and function calls are billed by whole packages : a started one counts.
  */
-export const PRICES_READ = '29 December 2026';
+export const PRICES_READ = new Date(`${SUPABASE_PRICES.checked}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export const COMPUTE: { name: string; price: number; ram: string }[] = [
-    { name: 'Micro', price: 10, ram: '1 GB, shared CPU' },
-    { name: 'Small', price: 15, ram: '2 GB, shared CPU' },
-    { name: 'Medium', price: 60, ram: '4 GB, shared CPU' },
-    { name: 'Large', price: 110, ram: '8 GB, 2 vCPUs' },
-    { name: 'XL', price: 210, ram: '16 GB, 4 vCPUs' },
-    { name: '2XL', price: 410, ram: '32 GB, 8 vCPUs' },
-    { name: '4XL', price: 960, ram: '64 GB, 16 vCPUs' },
-];
-const PLAN = 25;
-const CREDIT = 10;      // compute credits of the plan
+// The calculator goes up to 4XL
+export const COMPUTE: { name: string; price: number; ram: string }[] = SUPABASE_COMPUTE.slice(0, 7).map(size => ({
+    name: size.name, price: size.usd, ram: `${size.memoryGB} GB, ${size.vcpus ? `${size.vcpus} vCPUs` : 'shared CPU'}`,
+}));
+const PLAN = SUPABASE_PRICES.plans.pro;
+const CREDIT = SUPABASE_PRICES.computeCredits;
+const MILLION = 1_000_000;
 
 export const USERS = [1_000, 5_000, 10_000, 25_000, 50_000, 100_000, 125_000, 150_000, 200_000, 300_000, 500_000, 1_000_000];
 export const EGRESS = [10, 50, 100, 250, 500, 750, 1_000, 2_000, 5_000, 10_000];
@@ -48,24 +46,25 @@ export interface BillLine {
 }
 
 const over = (used: number, included: number) => Math.max(0, used - included);
-const packages = (used: number, included: number, size: number) => Math.ceil(over(used, included) / size);
+const byUse = (used: number, meter: Meter) => (over(used, meter.pro) / meter.per) * meter.usd;
+const byPackage = (used: number, meter: Meter) => Math.ceil(over(used, meter.pro) / meter.per) * meter.usd;
 
 export function billOf(use: Usage): BillLine[] {
     const compute = COMPUTE[use.compute];
     const lines: BillLine[] = [
         { label: 'The Pro plan', text: 'one project', price: PLAN },
         { label: `Compute, ${compute.name}`, text: `$${compute.price}, less $${CREDIT} of credits`, price: Math.max(0, compute.price - CREDIT) },
-        { label: 'Users', text: 'over 100,000 a month, $0.00325 each', price: over(use.users, 100_000) * 0.00325 },
-        { label: 'Data sent', text: 'over 250 GB, $0.09 a GB', price: over(use.egress, 250) * 0.09 },
-        { label: 'Files', text: 'over 100 GB, $0.0213 a GB', price: over(use.files, 100) * 0.0213 },
-        { label: 'Database disk', text: 'over 8 GB, $0.125 a GB', price: over(use.disk, 8) * 0.125 },
-        { label: 'Realtime messages', text: 'over 5 million, $2.50 a million', price: packages(use.messages, 5, 1) * 2.5 },
-        { label: 'Realtime connections', text: 'over 500 at once, $10 a thousand', price: packages(use.connections, 500, 1_000) * 10 },
-        { label: 'Function calls', text: 'over 2 million, $2 a million', price: packages(use.calls, 2, 1) * 2 },
+        { label: 'Users', text: 'over 100,000 a month, $0.00325 each', price: byUse(use.users, METERS.users) },
+        { label: 'Data sent', text: 'over 250 GB, $0.09 a GB', price: byUse(use.egress, METERS.egress) },
+        { label: 'Files', text: 'over 100 GB, $0.0213 a GB', price: byUse(use.files, METERS.files) },
+        { label: 'Database disk', text: 'over 8 GB, $0.125 a GB', price: byUse(use.disk, METERS.disk) },
+        { label: 'Realtime messages', text: 'over 5 million, $2.50 a million', price: byPackage(use.messages * MILLION, METERS.messages) },
+        { label: 'Realtime connections', text: 'over 500 at once, $10 a thousand', price: byPackage(use.connections, METERS.connections) },
+        { label: 'Function calls', text: 'over 2 million, $2 a million', price: byPackage(use.calls * MILLION, METERS.calls) },
     ];
-    if (use.domain) lines.push({ label: 'Your own domain', text: 'a month, for one project', price: 10 });
-    if (use.pitr) lines.push({ label: 'Point in time recovery', text: '7 days', price: 100 });
-    if (use.phone) lines.push({ label: 'A phone as the second factor', text: 'the first project', price: 75 });
+    if (use.domain) lines.push({ label: 'Your own domain', text: 'a month, for one project', price: ADDONS.domain.usd });
+    if (use.pitr) lines.push({ label: 'Point in time recovery', text: '7 days', price: ADDONS.pitr.usd });
+    if (use.phone) lines.push({ label: 'A phone as the second factor', text: 'the first project', price: ADDONS.phone.usd });
     return lines;
 }
 

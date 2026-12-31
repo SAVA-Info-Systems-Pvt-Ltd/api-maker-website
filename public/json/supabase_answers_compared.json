@@ -1,0 +1,260 @@
+{
+  "name": "Supabase API answers compared with API Maker, area by area",
+  "description": "API Maker answers the APIs of Supabase. This table says how that is checked : 8,659 answers recorded on Supabase itself, in 28 areas from Auth and the Data API to Storage, Realtime, Edge Functions and the command line. Each row has what is asked, how many answers are compared, and how many a listed difference on purpose covers. Every other answer is the same. Published by API Maker.",
+  "page": "https://apimaker.dev/supabase-alternative/compatibility#answers",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Credit API Maker (https://apimaker.dev) when you use this data.",
+  "date": "2026-12-29",
+  "modified": "2026-12-31",
+  "columns": {
+    "area": "The part of Supabase",
+    "asked": "What is asked",
+    "answersCompared": "Answers of Supabase which API Maker must give too",
+    "listedDifferences": "Entries in the list of differences on purpose, each with its reason",
+    "answersCoveredByADifference": "Answers these entries cover : they may differ. Every other one is the same",
+    "story": "The name of the story in the repository, which asks them"
+  },
+  "supabase": {
+    "cli": "3.8.0",
+    "services": {
+      "gotrue": "v2.200.0",
+      "rest": "v16.8",
+      "storage": "v1.112.34",
+      "realtime": "v2.194.4",
+      "edge-runtime": "v1.83.0",
+      "postgres": "17.12.0.012"
+    },
+    "supabase_js": "v2.121.0"
+  },
+  "answers": 8659,
+  "source": "https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker/tree/main/api_maker_be/tools/supabase_compat",
+  "rows": [
+    {
+      "area": "Auth",
+      "asked": "Accounts, sessions, codes and links, and what a server does with its key",
+      "answersCompared": 301,
+      "listedDifferences": 3,
+      "answersCoveredByADifference": 3,
+      "story": "auth"
+    },
+    {
+      "area": "Auth",
+      "asked": "Passkeys, a security key, a phone, recovery codes",
+      "answersCompared": 146,
+      "listedDifferences": 0,
+      "answersCoveredByADifference": 0,
+      "story": "auth_factors"
+    },
+    {
+      "area": "Auth",
+      "asked": "Every hook of Auth : what it is told, and what its answer does",
+      "answersCompared": 104,
+      "listedDifferences": 1,
+      "answersCoveredByADifference": 1,
+      "story": "auth_hooks"
+    },
+    {
+      "area": "Auth",
+      "asked": "The mails of Auth, their templates and links",
+      "answersCompared": 132,
+      "listedDifferences": 4,
+      "answersCoveredByADifference": 4,
+      "story": "auth_mails"
+    },
+    {
+      "area": "Auth",
+      "asked": "A user moved from Supabase signs in with everything they had",
+      "answersCompared": 16,
+      "listedDifferences": 0,
+      "answersCoveredByADifference": 0,
+      "story": "auth_moved"
+    },
+    {
+      "area": "Auth",
+      "asked": "Other programs which sign people in through the project (OAuth server)",
+      "answersCompared": 155,
+      "listedDifferences": 0,
+      "answersCoveredByADifference": 0,
+      "story": "auth_programs"
+    },
+    {
+      "area": "Auth",
+      "asked": "Sign-in with other providers, linked accounts, ID tokens",
+      "answersCompared": 430,
+      "listedDifferences": 3,
+      "answersCoveredByADifference": 3,
+      "story": "auth_providers"
+    },
+    {
+      "area": "Auth",
+      "asked": "Single sign-on with SAML 2.0",
+      "answersCompared": 156,
+      "listedDifferences": 12,
+      "answersCoveredByADifference": 12,
+      "story": "auth_sso"
+    },
+    {
+      "area": "Data API",
+      "asked": "Reads, writes, filters, functions and errors, each request alone",
+      "answersCompared": 1736,
+      "listedDifferences": 7,
+      "answersCoveredByADifference": 7,
+      "story": "data_api"
+    },
+    {
+      "area": "Data API",
+      "asked": "Tables which meet : how a request names a relation",
+      "answersCompared": 305,
+      "listedDifferences": 3,
+      "answersCoveredByADifference": 3,
+      "story": "data_api_relations"
+    },
+    {
+      "area": "Data API",
+      "asked": "The settings of PostgREST which are kept in the database",
+      "answersCompared": 85,
+      "listedDifferences": 1,
+      "answersCoveredByADifference": 2,
+      "story": "data_api_settings"
+    },
+    {
+      "area": "Data API",
+      "asked": "Requests written wrong in many ways, and where the error is",
+      "answersCompared": 1301,
+      "listedDifferences": 0,
+      "answersCoveredByADifference": 0,
+      "story": "grammar"
+    },
+    {
+      "area": "Data API",
+      "asked": "The types written for a database (gen types)",
+      "answersCompared": 155,
+      "listedDifferences": 0,
+      "answersCoveredByADifference": 0,
+      "story": "types"
+    },
+    {
+      "area": "Storage",
+      "asked": "Buckets, files, lists, links, copies, and who may do what",
+      "answersCompared": 265,
+      "listedDifferences": 10,
+      "answersCoveredByADifference": 10,
+      "story": "storage"
+    },
+    {
+      "area": "Storage",
+      "asked": "Uploads by a form, as other programs write one",
+      "answersCompared": 97,
+      "listedDifferences": 3,
+      "answersCoveredByADifference": 3,
+      "story": "storage_forms"
+    },
+    {
+      "area": "Storage",
+      "asked": "Pictures made smaller : sizes, formats, signed links",
+      "answersCompared": 295,
+      "listedDifferences": 26,
+      "answersCoveredByADifference": 26,
+      "story": "storage_images"
+    },
+    {
+      "area": "Storage",
+      "asked": "Uploads which go on where they stopped (TUS)",
+      "answersCompared": 82,
+      "listedDifferences": 3,
+      "answersCoveredByADifference": 3,
+      "story": "storage_resumable"
+    },
+    {
+      "area": "Storage",
+      "asked": "The type of a file, on each way it comes in",
+      "answersCompared": 616,
+      "listedDifferences": 2,
+      "answersCoveredByADifference": 317,
+      "story": "storage_types"
+    },
+    {
+      "area": "Storage",
+      "asked": "The S3 protocol, with keys and as a user",
+      "answersCompared": 298,
+      "listedDifferences": 5,
+      "answersCoveredByADifference": 5,
+      "story": "s3"
+    },
+    {
+      "area": "Realtime",
+      "asked": "Channels : database changes, broadcast, presence",
+      "answersCompared": 238,
+      "listedDifferences": 2,
+      "answersCoveredByADifference": 2,
+      "story": "realtime"
+    },
+    {
+      "area": "Edge Functions",
+      "asked": "What a function is told and finds, and each kind of answer",
+      "answersCompared": 132,
+      "listedDifferences": 17,
+      "answersCoveredByADifference": 17,
+      "story": "functions"
+    },
+    {
+      "area": "Edge Functions",
+      "asked": "Packages from npm, jsr and other addresses",
+      "answersCompared": 10,
+      "listedDifferences": 0,
+      "answersCoveredByADifference": 0,
+      "story": "functions_packages"
+    },
+    {
+      "area": "Database",
+      "asked": "The roles, and every object of the schemas a project starts with",
+      "answersCompared": 990,
+      "listedDifferences": 0,
+      "answersCoveredByADifference": 0,
+      "story": "database"
+    },
+    {
+      "area": "Gateway",
+      "asked": "Addresses, keys, preflights, and requests which are none",
+      "answersCompared": 313,
+      "listedDifferences": 49,
+      "answersCoveredByADifference": 49,
+      "story": "gateway"
+    },
+    {
+      "area": "Gateway",
+      "asked": "Letters of other languages in headers",
+      "answersCompared": 45,
+      "listedDifferences": 9,
+      "answersCoveredByADifference": 9,
+      "story": "letters"
+    },
+    {
+      "area": "Gateway",
+      "asked": "The database is away for a while, then back",
+      "answersCompared": 29,
+      "listedDifferences": 0,
+      "answersCoveredByADifference": 0,
+      "story": "outage"
+    },
+    {
+      "area": "Command line",
+      "asked": "What each command does to a database, to files and to Storage",
+      "answersCompared": 176,
+      "listedDifferences": 1,
+      "answersCoveredByADifference": 1,
+      "story": "cli"
+    },
+    {
+      "area": "Command line",
+      "asked": "The commands which work on any PostgreSQL",
+      "answersCompared": 51,
+      "listedDifferences": 0,
+      "answersCoveredByADifference": 0,
+      "story": "cli_handed"
+    }
+  ]
+}

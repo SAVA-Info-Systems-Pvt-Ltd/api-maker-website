@@ -1,17 +1,26 @@
 {
-  "name": "Atomic CRM on API Maker and on Supabase : tests passed",
+  "name": "Atomic CRM test results, self-hosted Supabase and API Maker",
+  "description": "Does Atomic CRM, an open source CRM built on Supabase, work the same on another backend ? The same tests ran on self-hosted Supabase and on API Maker : its own browser tests, and recorded answers of Supabase to the calls it makes. 13 rows, one for each suite and backend, with the tests which passed, failed and were skipped. The JSON file also says how many lines of the app were changed. Published by API Maker, one of the products measured.",
   "page": "https://apimaker.dev/supabase-compatible-projects/atomic-crm",
   "license": {
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "date": "2026-12-22",
+  "modified": "2026-12-31",
+  "columns": {
+    "system": "The product",
+    "suite": "The tests",
+    "passed": "Tests which passed",
+    "failed": "Tests which failed",
+    "skipped": "Tests which were skipped"
+  },
   "atomicCrm": {
     "repository": "https://github.com/marmelab/atomic-crm",
     "commit": "06572fa83cfc4b341a8d8830c7a4fcb6bf0a1f52",
     "license": "MIT"
   },
-  "date": "2026-12-22",
   "codeChanged": {
     "withSupabaseJs": 0,
     "withApiMakerClient": {

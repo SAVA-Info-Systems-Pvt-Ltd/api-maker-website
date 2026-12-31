@@ -4419,6 +4419,23 @@ The prices of Supabase's Pro plan, as its pricing page gives them. The Free plan
 | Point in time recovery | $100 a month per 7 days | Your own backups |
 | Custom domain | $10 a month per domain | Your domain |
 
+### Supabase compute sizes, and their price
+
+Each project runs on a compute size of its own. The paid plans hold $10 of credits a month, which pay for one Micro.
+
+| Size | A month | Memory | CPU | Direct connections | Through the pooler |
+|---|---|---|---|---|---|
+| Micro | $10 | 1 GB | Shared | 60 | 200 |
+| Small | $15 | 2 GB | Shared | 90 | 400 |
+| Medium | $60 | 4 GB | Shared | 120 | 600 |
+| Large | $110 | 8 GB | 2 vCPUs | 160 | 800 |
+| XL | $210 | 16 GB | 4 vCPUs | 240 | 1,000 |
+| 2XL | $410 | 32 GB | 8 vCPUs | 380 | 1,500 |
+| 4XL | $960 | 64 GB | 16 vCPUs | 480 | 3,000 |
+| 8XL | $1,870 | 128 GB | 32 vCPUs | 490 | 6,000 |
+| 12XL | $2,800 | 192 GB | 48 vCPUs | 500 | 9,000 |
+| 16XL | $3,730 | 256 GB | 64 vCPUs | 500 | 12,000 |
+
 ### The Free plan, and its limits
 
 Supabase's Free plan has two projects, 500 MB of database and 5 GB of egress, and pauses a project after a week without activity.
@@ -4468,6 +4485,12 @@ API Maker is free and open source : you pay for the server it runs on. API Maker
 - [Project pausing](https://supabase.com/docs/guides/platform/free-project-pausing)
 - [Realtime pricing](https://supabase.com/docs/guides/realtime/pricing)
 - [Self-hosting Supabase with Docker](https://supabase.com/docs/guides/self-hosting/docker)
+
+### Download the data
+
+- [Supabase pricing, plans, compute sizes, quotas and overage costs](https://apimaker.dev/supabase-alternative/pricing#compute): The plans, the ten compute sizes with their memory and connections, the quotas of Free, Pro and Team, and what each unit above them costs. 29 rows, 2026-12-31. JSON: https://apimaker.dev/json/supabase_pricing.json, CSV: https://apimaker.dev/json/supabase_pricing.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-alternative/pricing. All datasets: https://apimaker.dev/datasets
 
 ## Supabase's REST API, answered by API Maker
 
@@ -6197,6 +6220,41 @@ Not there, or not the same.
 - Edge Functions : Deno.openKv, Deno.cron.
 - Platform : branching and Supabase's Management API.
 
+### What is compared, area by area
+
+8,659 answers of Supabase, recorded and asked again of API Maker. 477 of them may differ, on purpose : most take a request which Supabase refuses. Each of these is in a list, with its reason. Every other answer is the same.
+
+| What is asked | Part of Supabase | Answers compared | May differ, on purpose |
+|---|---|---|---|
+| Accounts, sessions, codes and links, and what a server does with its key | Auth | 301 | 3 |
+| Passkeys, a security key, a phone, recovery codes | Auth | 146 | None |
+| Every hook of Auth : what it is told, and what its answer does | Auth | 104 | 1 |
+| The mails of Auth, their templates and links | Auth | 132 | 4 |
+| A user moved from Supabase signs in with everything they had | Auth | 16 | None |
+| Other programs which sign people in through the project (OAuth server) | Auth | 155 | None |
+| Sign-in with other providers, linked accounts, ID tokens | Auth | 430 | 3 |
+| Single sign-on with SAML 2.0 | Auth | 156 | 12 |
+| Reads, writes, filters, functions and errors, each request alone | Data API | 1,736 | 7 |
+| Tables which meet : how a request names a relation | Data API | 305 | 3 |
+| The settings of PostgREST which are kept in the database | Data API | 85 | 2 |
+| Requests written wrong in many ways, and where the error is | Data API | 1,301 | None |
+| The types written for a database (gen types) | Data API | 155 | None |
+| Buckets, files, lists, links, copies, and who may do what | Storage | 265 | 10 |
+| Uploads by a form, as other programs write one | Storage | 97 | 3 |
+| Pictures made smaller : sizes, formats, signed links | Storage | 295 | 26 |
+| Uploads which go on where they stopped (TUS) | Storage | 82 | 3 |
+| The type of a file, on each way it comes in | Storage | 616 | 317 |
+| The S3 protocol, with keys and as a user | Storage | 298 | 5 |
+| Channels : database changes, broadcast, presence | Realtime | 238 | 2 |
+| What a function is told and finds, and each kind of answer | Edge Functions | 132 | 17 |
+| Packages from npm, jsr and other addresses | Edge Functions | 10 | None |
+| The roles, and every object of the schemas a project starts with | Database | 990 | None |
+| Addresses, keys, preflights, and requests which are none | Gateway | 313 | 49 |
+| Letters of other languages in headers | Gateway | 45 | 9 |
+| The database is away for a while, then back | Gateway | 29 | None |
+| What each command does to a database, to files and to Storage | Command line | 176 | 1 |
+| The commands which work on any PostgreSQL | Command line | 51 | None |
+
 ### How it is checked
 
 Everything Supabase has is in a list of 1,191 lines, and 28 stories ask both sides. TeamBoard is a Supabase app made for this : teams, projects, tasks, comments, labels, files, live updates.
@@ -6221,6 +6279,12 @@ Supabase CLI 3.8.0 with supabase-js 2.121.0, Postgres 17.12, GoTrue 2.200, Postg
 ### Sources
 
 - [Supabase on GitHub](https://github.com/supabase/supabase)
+
+### Download the data
+
+- [Supabase API answers compared with API Maker, area by area](https://apimaker.dev/supabase-alternative/compatibility#answers): How many answers of Supabase each version of API Maker must give too, by area, and how many a listed difference covers. 28 rows, 2026-12-29. JSON: https://apimaker.dev/json/supabase_answers_compared.json, CSV: https://apimaker.dev/json/supabase_answers_compared.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-alternative/compatibility. All datasets: https://apimaker.dev/datasets
 
 ## Your Lovable app, on a backend of your own
 
@@ -6724,7 +6788,12 @@ Yes. The import keeps a restore point : api-maker supabase restore puts the proj
 - [Supabase self-hosted/v0.8.7](https://github.com/supabase/supabase/tree/self-hosted/v0.8.7/docker)
 - [autocannon](https://github.com/mcollina/autocannon)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/zola.
+### Download the data
+
+- [Zola benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/zola#speed): Screens and calls of an open source AI chat, alone and with the app on the same machine. 36 rows, 2026-12-27. JSON: https://apimaker.dev/json/zola_benchmark.json, CSV: https://apimaker.dev/json/zola_benchmark.csv
+- [Zola test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/zola#tests): Its functions, its pages and a day of use in the browser, passed on both. 20 rows, 2026-12-28. JSON: https://apimaker.dev/json/zola_tests.json, CSV: https://apimaker.dev/json/zola_tests.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/zola. All datasets: https://apimaker.dev/datasets
 
 ## Grida, a Supabase compatible project with API Maker
 
@@ -6992,7 +7061,12 @@ Yes. The import keeps a restore point : api-maker supabase restore puts the proj
 - [Supabase self-hosted/v0.8.7](https://github.com/supabase/supabase/tree/self-hosted/v0.8.7/docker)
 - [autocannon](https://github.com/mcollina/autocannon)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/grida.
+### Download the data
+
+- [Grida benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/grida#speed): Screens and calls of an open source design tool. The JSON has its live cursors. 32 rows, 2026-12-27. JSON: https://apimaker.dev/json/grida_benchmark.json, CSV: https://apimaker.dev/json/grida_benchmark.csv
+- [Grida test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/grida#tests): Database tests, browser tests and recorded answers, passed on both. 30 rows, 2026-12-27. JSON: https://apimaker.dev/json/grida_tests.json, CSV: https://apimaker.dev/json/grida_tests.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/grida. All datasets: https://apimaker.dev/datasets
 
 ## Atomic CRM, a Supabase compatible project with API Maker
 
@@ -7233,7 +7307,12 @@ Yes. The import keeps a restore point : npx api-maker supabase restore puts the 
 - [Supabase self-hosted/v0.8.7](https://github.com/supabase/supabase/tree/self-hosted/v0.8.7/docker)
 - [autocannon](https://github.com/mcollina/autocannon)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/atomic-crm.
+### Download the data
+
+- [Atomic CRM benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/atomic-crm#speed): Whole screens a second and single calls of an open source CRM, on both. 28 rows, 2026-12-22. JSON: https://apimaker.dev/json/atomic_crm_benchmark.json, CSV: https://apimaker.dev/json/atomic_crm_benchmark.csv
+- [Atomic CRM test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/atomic-crm#tests): Browser tests and recorded answers of Supabase, passed on both. 13 rows, 2026-12-22. JSON: https://apimaker.dev/json/atomic_crm_tests.json, CSV: https://apimaker.dev/json/atomic_crm_tests.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/atomic-crm. All datasets: https://apimaker.dev/datasets
 
 ## Midday, a Supabase compatible project with API Maker
 
@@ -7423,7 +7502,12 @@ On a machine of 2 vCPUs and 4 GB, API Maker answered 1.1× to 6.6× as many of M
 - [Supabase self-hosted v0.8.6](https://github.com/supabase/supabase/tree/self-hosted/v0.8.6/docker)
 - [autocannon](https://github.com/mcollina/autocannon)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/midday.
+### Download the data
+
+- [Midday benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/midday#speed): The calls of an open source finance app, on API Maker and on Supabase. 18 rows, 2026-12-17. JSON: https://apimaker.dev/json/midday_benchmark.json, CSV: https://apimaker.dev/json/midday_benchmark.csv
+- [Midday test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/midday#tests): Its own tests, passed on both, by suite. The JSON has each package. 8 rows, 2026-12-17. JSON: https://apimaker.dev/json/midday_tests.json, CSV: https://apimaker.dev/json/midday_tests.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/midday. All datasets: https://apimaker.dev/datasets
 
 # Open source and install
 
@@ -10863,8 +10947,6 @@ Facts about these products come from their own pages, read on 21 December 2026 a
 | Directus | No : its own APIs | SQL databases | Your servers, on every plan | MSCL, free under $5M of revenue |
 | Xano | No : its own APIs | Postgres, managed by Xano | Hosted by Xano | Commercial |
 
-The same rows as data, free to use with a link to this page : /json/supabase_alternatives.json and /json/supabase_alternatives.csv.
-
 ### Which one fits you ?
 
 Start from the reason you look for one. It decides more than any list of features.
@@ -10996,7 +11078,11 @@ A backend on your own server costs the server. API Maker is free and open source
 - [PlanetScale documentation](https://planetscale.com/docs)
 - [MongoDB licensing](https://www.mongodb.com/legal/licensing/community-edition)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/supabase-alternatives.
+### Download the data
+
+- [Supabase alternatives, their database, hosting, license and supabase-js compatibility](https://apimaker.dev/compare/supabase-alternatives): The backends people compare with Supabase : database, hosting, license, whether supabase-js keeps working, and the pages each fact was read on. 16 rows, 2026-12-21. JSON: https://apimaker.dev/json/supabase_alternatives.json, CSV: https://apimaker.dev/json/supabase_alternatives.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/supabase-alternatives. All datasets: https://apimaker.dev/datasets
 
 ## Supabase vs Firebase, and a third option
 
@@ -12569,7 +12655,12 @@ Yes. A project from Supabase keeps Supabase Realtime : database changes read fro
 - [Self-hosting Supabase with Docker](https://supabase.com/docs/guides/self-hosting/docker)
 - [Supabase on GitHub](https://github.com/supabase/supabase)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/supabase.
+### Download the data
+
+- [Self-hosted Supabase and API Maker benchmark on identical servers](https://apimaker.dev/compare/supabase#benchmark): The same rows on two identical servers, over HTTPS : answers a second, p50, p99 and the first call after a restart. 26 rows, 2026-12-08. JSON: https://apimaker.dev/json/supabase_benchmark.json, CSV: https://apimaker.dev/json/supabase_benchmark.csv
+- [Self-hosted Supabase memory and CPU, container by container](https://apimaker.dev/compare/supabase#memory): What each container of the Docker setup uses at rest and under load, in memory and CPU, with the version of its image. 16 rows, 2026-12-08. JSON: https://apimaker.dev/json/supabase_self_hosted_containers.json, CSV: https://apimaker.dev/json/supabase_self_hosted_containers.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/supabase. All datasets: https://apimaker.dev/datasets
 
 ## Hasura alternative : API Maker vs Hasura
 
@@ -12994,7 +13085,11 @@ Its own APIs are REST : one call picks fields, brings related rows and filters o
 - [MuleSoft documentation](https://docs.mulesoft.com/general/)
 - [WunderGraph Cosmo](https://cosmo-docs.wundergraph.com/overview)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/hasura.
+### Download the data
+
+- [Hasura v2, Hasura v3 and API Maker benchmark on the same server](https://apimaker.dev/compare/hasura#benchmark): The same server, PostgreSQL and MongoDB : answers a second, latency and the CPU each answer costs. 47 rows, 2026-12-08. JSON: https://apimaker.dev/json/hasura_benchmark.json, CSV: https://apimaker.dev/json/hasura_benchmark.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/hasura. All datasets: https://apimaker.dev/datasets
 
 ## PostgREST alternative : API Maker vs PostgREST
 
@@ -13785,7 +13880,11 @@ It has an admin panel for the people who build the APIs. For people who edit dat
 - [NocoDB on GitHub](https://github.com/nocodb/nocodb)
 - [PocketBase on GitHub](https://github.com/pocketbase/pocketbase)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/directus.
+### Download the data
+
+- [Directus and API Maker benchmark on identical servers](https://apimaker.dev/compare/directus#benchmark): PostgreSQL, MySQL and MongoDB : every round of every API, and the five sets of Directus settings tried first. 57 rows, 2026-12-08. JSON: https://apimaker.dev/json/directus_benchmark.json, CSV: https://apimaker.dev/json/directus_benchmark.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/directus. All datasets: https://apimaker.dev/datasets
 
 ## Xano alternative : API Maker vs Xano
 
@@ -14066,6 +14165,270 @@ Firebase is a platform your app talks to through its SDKs, in the cloud of Googl
 - [Cloud Functions for Firebase](https://firebase.google.com/docs/functions)
 - [Firebase pricing](https://firebase.google.com/pricing)
 - [Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite/connect_firestore)
+
+# Datasets
+
+## Open datasets about backends
+
+URL: https://apimaker.dev/datasets
+
+Markdown: https://apimaker.dev/datasets.md
+
+27 datasets with 2,689 rows, free to download as JSON and CSV. What Supabase costs and what its errors mean, how fast Supabase, Hasura, Directus and API Maker answer, and what open source projects build with Supabase. Each one says when it was made and how.
+
+### Data about Supabase
+
+Prices, errors, features, memory, alternatives, and the projects people build with it.
+
+- [Supabase alternatives, their database, hosting, license and supabase-js compatibility](https://apimaker.dev/compare/supabase-alternatives): The backends people compare with Supabase : database, hosting, license, whether supabase-js keeps working, and the pages each fact was read on. 16 rows, 2026-12-21. JSON: https://apimaker.dev/json/supabase_alternatives.json, CSV: https://apimaker.dev/json/supabase_alternatives.csv
+- [Supabase pricing, plans, compute sizes, quotas and overage costs](https://apimaker.dev/supabase-alternative/pricing#compute): The plans, the ten compute sizes with their memory and connections, the quotas of Free, Pro and Team, and what each unit above them costs. 29 rows, 2026-12-31. JSON: https://apimaker.dev/json/supabase_pricing.json, CSV: https://apimaker.dev/json/supabase_pricing.csv
+- [Self-hosted Supabase memory and CPU, container by container](https://apimaker.dev/compare/supabase#memory): What each container of the Docker setup uses at rest and under load, in memory and CPU, with the version of its image. 16 rows, 2026-12-08. JSON: https://apimaker.dev/json/supabase_self_hosted_containers.json, CSV: https://apimaker.dev/json/supabase_self_hosted_containers.csv
+- [Supabase API answers compared with API Maker, area by area](https://apimaker.dev/supabase-alternative/compatibility#answers): How many answers of Supabase each version of API Maker must give too, by area, and how many a listed difference covers. 28 rows, 2026-12-29. JSON: https://apimaker.dev/json/supabase_answers_compared.json, CSV: https://apimaker.dev/json/supabase_answers_compared.csv
+- [Open source projects built with Supabase, and how they use it](https://apimaker.dev/datasets/open-source-supabase-projects#projects): Real apps, templates and tools on GitHub : their stars and license, and how many migrations, tables, policies and functions each one has. 68 rows, 2026-12-31. JSON: https://apimaker.dev/json/open_source_supabase_projects.json, CSV: https://apimaker.dev/json/open_source_supabase_projects.csv
+- [Supabase API surface : every setting, endpoint, operator, method and command](https://docs.apimaker.dev/v4/docs/supabase/compatibility.html#data): Each setting with its default, each endpoint, REST operator, supabase-js method and CLI command, read out of the sources of Supabase. Each row says what API Maker does with it. 1,191 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/supabase_api_surface.json, CSV: https://docs.apimaker.dev/data/supabase_api_surface.csv
+- [Supabase features on API Maker : what works, what is different, what is not there](https://docs.apimaker.dev/v4/docs/supabase/compatibility.html#works): Part by part : what works, what is different on purpose, what is not there, and what to use in its place. 56 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/supabase_compatibility.json, CSV: https://docs.apimaker.dev/data/supabase_compatibility.csv
+- [Supabase error codes : status, message and fix](https://docs.apimaker.dev/v4/docs/supabase/error-codes.html#data): PGRST codes, PostgreSQL codes, and the errors of Auth, Storage and Edge Functions : the status, the message, and what to do about it. 111 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/supabase_error_codes.json, CSV: https://docs.apimaker.dev/data/supabase_error_codes.csv
+
+See the open source projects: https://apimaker.dev/datasets/open-source-supabase-projects
+
+### Backend benchmarks
+
+Requests a second, latency, CPU and memory of backends you host yourself.
+
+- [Backend benchmarks in one table, Supabase, Hasura, Directus and API Maker](https://apimaker.dev/datasets#backend-benchmarks): Every measurement of this site in the same columns : product, version, server, database, call, answers a second, p50 and p99. Made to filter and to chart. 517 rows, 2026-12-27. JSON: https://apimaker.dev/json/backend_benchmarks.json, CSV: https://apimaker.dev/json/backend_benchmarks.csv
+- [Backend speed by number of connections, Supabase, Hasura, Directus and API Maker](https://apimaker.dev/datasets#speed-by-connections): The same read with 10 to 500 connections at once : answers a second, p99 latency and errors of each product. 45 rows, 2026-12-08. JSON: https://apimaker.dev/json/backend_speed_by_connections.json, CSV: https://apimaker.dev/json/backend_speed_by_connections.csv
+- [REST API benchmark on seven cloud servers, PostgreSQL, MySQL and MongoDB](https://apimaker.dev/benchmarks#requests): API Maker from 1 to 8 vCPUs on MongoDB, PostgreSQL and MySQL : answers a second of each API, memory, and the price of the server. 21 rows, 2026-10-12. JSON: https://apimaker.dev/json/rest_benchmark.json, CSV: https://apimaker.dev/json/rest_benchmark.csv
+- [WebSocket benchmark on seven cloud servers, clients, memory and notifications](https://apimaker.dev/benchmarks#websockets): How many clients one server holds, the memory of each, notifications a second and how long they take. The JSON has the clusters too. 7 rows, 2026-10-14. JSON: https://apimaker.dev/json/websocket_benchmark.json, CSV: https://apimaker.dev/json/websocket_benchmark.csv
+- [Self-hosted Supabase and API Maker benchmark on identical servers](https://apimaker.dev/compare/supabase#benchmark): The same rows on two identical servers, over HTTPS : answers a second, p50, p99 and the first call after a restart. 26 rows, 2026-12-08. JSON: https://apimaker.dev/json/supabase_benchmark.json, CSV: https://apimaker.dev/json/supabase_benchmark.csv
+- [Hasura v2, Hasura v3 and API Maker benchmark on the same server](https://apimaker.dev/compare/hasura#benchmark): The same server, PostgreSQL and MongoDB : answers a second, latency and the CPU each answer costs. 47 rows, 2026-12-08. JSON: https://apimaker.dev/json/hasura_benchmark.json, CSV: https://apimaker.dev/json/hasura_benchmark.csv
+- [Directus and API Maker benchmark on identical servers](https://apimaker.dev/compare/directus#benchmark): PostgreSQL, MySQL and MongoDB : every round of every API, and the five sets of Directus settings tried first. 57 rows, 2026-12-08. JSON: https://apimaker.dev/json/directus_benchmark.json, CSV: https://apimaker.dev/json/directus_benchmark.csv
+
+### Real apps on two backends
+
+Four open source apps built on Supabase, run on Supabase and on API Maker : their speed, and the tests which passed.
+
+- [Midday benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/midday#speed): The calls of an open source finance app, on API Maker and on Supabase. 18 rows, 2026-12-17. JSON: https://apimaker.dev/json/midday_benchmark.json, CSV: https://apimaker.dev/json/midday_benchmark.csv
+- [Midday test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/midday#tests): Its own tests, passed on both, by suite. The JSON has each package. 8 rows, 2026-12-17. JSON: https://apimaker.dev/json/midday_tests.json, CSV: https://apimaker.dev/json/midday_tests.csv
+- [Atomic CRM benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/atomic-crm#speed): Whole screens a second and single calls of an open source CRM, on both. 28 rows, 2026-12-22. JSON: https://apimaker.dev/json/atomic_crm_benchmark.json, CSV: https://apimaker.dev/json/atomic_crm_benchmark.csv
+- [Atomic CRM test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/atomic-crm#tests): Browser tests and recorded answers of Supabase, passed on both. 13 rows, 2026-12-22. JSON: https://apimaker.dev/json/atomic_crm_tests.json, CSV: https://apimaker.dev/json/atomic_crm_tests.csv
+- [Grida benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/grida#speed): Screens and calls of an open source design tool. The JSON has its live cursors. 32 rows, 2026-12-27. JSON: https://apimaker.dev/json/grida_benchmark.json, CSV: https://apimaker.dev/json/grida_benchmark.csv
+- [Grida test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/grida#tests): Database tests, browser tests and recorded answers, passed on both. 30 rows, 2026-12-27. JSON: https://apimaker.dev/json/grida_tests.json, CSV: https://apimaker.dev/json/grida_tests.csv
+- [Zola benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/zola#speed): Screens and calls of an open source AI chat, alone and with the app on the same machine. 36 rows, 2026-12-27. JSON: https://apimaker.dev/json/zola_benchmark.json, CSV: https://apimaker.dev/json/zola_benchmark.csv
+- [Zola test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/zola#tests): Its functions, its pages and a day of use in the browser, passed on both. 20 rows, 2026-12-28. JSON: https://apimaker.dev/json/zola_tests.json, CSV: https://apimaker.dev/json/zola_tests.csv
+
+### Reference tables
+
+Tables of the docs, to search in your editor or to give to an AI assistant.
+
+- [MongoDB query operators and their SQL](https://docs.apimaker.dev/v4/docs/apis-all/query-params/find.html#data): Each operator of a filter, an example, the rows it returns and the SQL which says the same. It names the ones no SQL table can answer. 40 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/mongodb_operators_to_sql.json, CSV: https://docs.apimaker.dev/data/mongodb_operators_to_sql.csv
+- [Database column types as JSON : MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server and Oracle](https://docs.apimaker.dev/v4/docs/schema/data-types.html#data): Vectors, bytes, shapes, intervals, arrays and big numbers of six databases, and the JSON value each one becomes in a REST API. 62 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/database_types_as_json.json, CSV: https://docs.apimaker.dev/data/database_types_as_json.csv
+- [API security checks : findings, severity and what they mean](https://docs.apimaker.dev/v4/docs/apis-security/api-security-report-reference.html#data): A checklist for any backend : open rows, public APIs, broad rights, secrets in code, SQL injection, SSRF, with the severity of each. 67 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/api_security_checks.json, CSV: https://docs.apimaker.dev/data/api_security_checks.csv
+- [API Maker error messages, AM_00001 to AM_00125](https://docs.apimaker.dev/v4/docs/apis-all/error-codes.html#data): Each AM_ code, its message and when it is answered. For error handling, translations and AI assistants. 100 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/api_maker_error_messages.json, CSV: https://docs.apimaker.dev/data/api_maker_error_messages.csv
+
+### One read, every product
+
+Reading a table of ten rows from PostgreSQL, with 100 connections, on cloud servers of 2 vCPUs and 4 GB. The file has every other call too.
+
+| Product | Its speed | API Maker in the same run | Protocol |
+|---|---|---|---|
+| Supabase (self-hosted) 0.8.6 | 631 a second, 99 % within 626 ms | 4,960 a second, 99 % within 24 ms | HTTPS |
+| Hasura v2 2.51.9 | 677 a second, 99 % within 305 ms | 5,083 a second, 99 % within 36 ms | HTTP |
+| Hasura v3 engine 2026.10.05 | 1,058 a second, 99 % within 178 ms | 5,083 a second, 99 % within 36 ms | HTTP |
+| Directus 12.7.0 | 555 a second, 99 % within 318 ms | 5,116 a second, 99 % within 23 ms | HTTP |
+
+Compare a row only with itself : each run had its own servers. Hasura answered GraphQL, the others REST. Hasura and Directus had Caddy in front, as their docs advise.
+
+### More people at the same time
+
+The same read with more and more connections : answers a second, and the time in which 99 % of them came.
+
+| Product | 10 connections | 50 | 100 | 200 to 250 | 400 to 500 |
+|---|---|---|---|---|---|
+| Supabase (self-hosted) | 665 a second, 36 ms | 672 a second, 266 ms | 658 a second, 582 ms | 598 a second, 1,001 ms | 628 a second, 1,952 ms |
+| API Maker, beside Supabase | 4,778 a second, 4 ms | 5,014 a second, 12 ms | 4,899 a second, 23 ms | 4,699 a second, 58 ms | 4,263 a second, 261 ms |
+| Hasura v3 engine | 1,058 a second, 18 ms | 1,018 a second, 88 ms | 889 a second, 230 ms | 1,023 a second, 349 ms | 1,035 a second, 587 ms |
+| Hasura v2 | 828 a second, 24 ms | 681 a second, 94 ms | 677 a second, 295 ms | 672 a second, 994 ms | 686 a second, 1,514 ms |
+| API Maker, beside Hasura | 5,107 a second, 3 ms | 5,167 a second, 15 ms | 5,222 a second, 23 ms | 4,909 a second, 50 ms | 4,798 a second, 100 ms |
+| Directus | 556 a second, 34 ms | 539 a second, 181 ms | 628 a second, 295 ms | 539 a second, 3,389 ms | 543 a second, 7,155 ms |
+| API Maker, beside Directus | 4,806 a second, 4 ms | 5,263 a second, 13 ms | 5,161 a second, 22 ms | 4,735 a second, 60 ms | 4,716 a second, 114 ms |
+
+The run with Hasura had 200 and 400 connections, the two others 250 and 500.
+
+### Use the files
+
+The address of a file stays the same when its data is updated.
+
+Get one file:
+
+```bash
+curl -O https://apimaker.dev/json/backend_benchmarks.csv
+```
+
+The calls of one benchmark, in Python:
+
+```python
+import csv, io, urllib.request
+
+request = urllib.request.Request("https://apimaker.dev/json/backend_benchmarks.csv", headers={"User-Agent": "datasets-example"})
+rows = csv.DictReader(io.TextIOWrapper(urllib.request.urlopen(request), "utf8"))
+
+# Rows of one benchmark ran on the same servers, so they can be compared
+for row in rows:
+    if row["benchmark"] == "API Maker vs Supabase" and row["caller"] == "public":
+        print(row["system"], "|", row["call"], "|", row["perSecond"], "a second")
+```
+
+
+### How we make them
+
+- Every number was measured by us, or read on a page which the file names. Nothing is estimated.
+- Each JSON file says when, on which machine and with which versions. The page of a dataset has the method.
+- API Maker is ours, and one of the products measured. The commands are on the pages, so you can run them yourself.
+- Facts about other products come from their own pages. Products change : look at the date before you decide.
+
+### Questions
+
+**May I use these datasets in my article or my product?**
+
+Yes, under CC BY 4.0 : also for work you sell. Credit API Maker and link to the page of the dataset.
+
+**Who made the benchmarks?**
+
+We did, the makers of API Maker, and API Maker is one of the products in them. The servers, the settings and the commands are on the page of each benchmark.
+
+**Which API Maker was measured?**
+
+API Maker Enterprise, which runs on the same engine as the open source API Maker.
+
+**How do I know when a file changed?**
+
+Each JSON file has two days in it : "date" is the last day the data is of, "modified" is the day the file changed last.
+
+**What is the difference between the JSON and the CSV?**
+
+The CSV has the rows, for a spreadsheet or a notebook. The JSON has the same rows, what each column means, the machine and the method.
+
+## Open source projects built with Supabase
+
+URL: https://apimaker.dev/datasets/open-source-supabase-projects
+
+Markdown: https://apimaker.dev/datasets/open-source-supabase-projects.md
+
+68 projects on GitHub which keep their Supabase database in the repository, so you can read how they do it : the tables, the Row Level Security policies, the functions. 83 % of the ones with migrations write policies, and half of them have 10 tables or fewer.
+
+Read on GitHub on 31 December 2026.
+
+### How they use Supabase
+
+Counted in the SQL files of their migrations.
+
+- 83 % write policies: 52 of 63 projects with migrations have Row Level Security policies in them. The others may guard their rows on a server of their own.
+- 10 tables in the middle: Half of the projects make 10 tables or fewer. The largest one makes 289.
+- 90 % write SQL functions: 57 of 63 keep logic in the database, and 45 of 63 have triggers.
+- 19 have Edge Functions: 19 of 68 projects keep Edge Functions in their repository. Most run their own code elsewhere.
+- 44 % use Storage in SQL: 28 of 63 make buckets, or write policies for files, in their migrations.
+- 35 % use Realtime: 22 of 63 name Realtime in their migrations, 12 of 63 use pgvector, 6 of 63 plan jobs with pg_cron.
+
+### Every project, by its stars
+
+| Repository | Stars | License | Migrations | Tables | Policies | SQL functions | Edge Functions | Its SQL uses |
+|---|---|---|---|---|---|---|---|---|
+| dimthink/PriceAI | 9,152 | Other | 148 | 50 | 7 | 114 | 0 | – |
+| vercel/nextjs-subscription-payments | 7,694 | MIT | 1 | 5 | 5 | 1 | 0 | Realtime |
+| srizzon/git-city | 6,034 | AGPL-3.0 | 192 | 149 | 117 | 140 | 0 | Storage, Realtime, pg_cron |
+| melgarafael/DeskcommCRM | 5,886 | MIT | 971 | 289 | 663 | 1,126 | 0 | Storage, Realtime, pgvector |
+| ArnasDon/wacrm | 5,308 | MIT | 72 | 37 | 157 | 74 | 0 | Storage, Realtime, pgvector |
+| gridaco/grida | 2,758 | Apache-2.0 | 88 | 118 | 150 | 214 | 0 | Storage, Realtime, pgvector |
+| scosman/CMSaasStarter | 2,375 | MIT | 2 | 3 | 5 | 1 | 0 | Storage |
+| akdeb/ElatoAI | 2,149 | Other | 13 | 6 | 16 | 1 | 0 | Realtime, pgvector |
+| gronxb/hot-updater | 1,892 | Other | 2 | 29 | 0 | 2 | 0 | – |
+| lucasastorian/llmwiki | 1,859 | Apache-2.0 | 11 | 9 | 10 | 15 | 0 | – |
+| marmelab/atomic-crm | 1,535 | MIT | 43 | 11 | 39 | 41 | 6 | Storage |
+| firecrawl/open-scouts | 1,384 | None found | 12 | 12 | 18 | 10 | 2 | pgvector |
+| devtodollars/mvp-boilerplate | 996 | MIT | 4 | 7 | 7 | 1 | 5 | Realtime |
+| usebasejump/basejump | 940 | MIT | 4 | 6 | 13 | 30 | 2 | – |
+| KolbySisk/next-supabase-stripe-starter | 824 | MIT | 1 | 5 | 5 | 1 | 0 | Realtime |
+| matiasbattocchia/open-bsp-api | 756 | Unlicense | 264 | 45 | 256 | 428 | 25 | Storage, Realtime, pg_cron |
+| nolly-studio/cult-directory-template | 683 | Other | 7 | 6 | 12 | 5 | 0 | Storage |
+| chroxify/feedbase | 678 | AGPL-3.0 | 6 | 14 | 60 | 2 | 0 | Storage |
+| theaiautomators/insights-lm-public | 663 | MIT | 1 | 6 | 30 | 5 | 9 | Storage, Realtime, pgvector |
+| freddy-schuetz/n8n-claw | 566 | None found | 10 | 28 | 0 | 8 | 0 | pgvector |
+| different-ai/embedbase | 520 | MIT | 8 | 3 | 0 | 2 | 2 | pgvector |
+| Priyanshu-byte-coder/devtrack | 480 | MIT | 11 | 36 | 0 | 6 | 0 | – |
+| makerkit/nextjs-saas-starter-kit-lite | 468 | MIT | 1 | 1 | 3 | 4 | 0 | Storage |
+| MarsX-dev/devhunt | 433 | MIT | 1 | 0 | 0 | 1 | 0 | – |
+| coremvp/Hikari | 387 | Other | 3 | 8 | 9 | 1 | 0 | Realtime |
+| bndkt/sharemystack | 386 | None found | 32 | 10 | 20 | 9 | 1 | Storage |
+| Leon-Drq/openagentskill | 378 | MIT | 56 | 20 | 33 | 59 | 0 | Storage |
+| tinbase/tinbase | 367 | MIT | 2 | 10 | 23 | 3 | 0 | Storage |
+| fancyboi999/Loomic | 342 | MIT | 29 | 31 | 87 | 25 | 0 | Storage |
+| feeddeck/feeddeck | 321 | MIT | 12 | 6 | 14 | 18 | 12 | Storage, pg_cron |
+| shutootaki/bookwith | 318 | AGPL-3.0 | 1 | 0 | 0 | 0 | 0 | – |
+| pgflow-dev/pgflow | 317 | Apache-2.0 | 51 | 18 | 0 | 184 | 14 | Realtime, pg_cron |
+| Razikus/supabase-nextjs-template | 316 | Apache-2.0 | 4 | 1 | 5 | 1 | 0 | Storage |
+| nastaso/cloudcertprep | 315 | MIT | 0 | 0 | 0 | 0 | 1 | – |
+| ilhamfp/pasal | 295 | AGPL-3.0 | 57 | 12 | 22 | 19 | 0 | Storage |
+| nolly-studio/ai-chatbot-supabase | 288 | Other | 12 | 7 | 33 | 7 | 0 | Storage |
+| MarcosCamara01/ecommerce-template | 254 | MIT | 1 | 0 | 1 | 0 | 0 | Storage |
+| 1146345502/aural-oss | 242 | MIT | 5 | 17 | 56 | 6 | 0 | Storage |
+| taishikato/chatsage | 240 | Apache-2.0 | 2 | 5 | 9 | 3 | 0 | Realtime, pgvector |
+| htsecurity/movil-abuelos | 234 | MIT | 9 | 15 | 44 | 26 | 0 | Storage |
+| CelestialRipple/Gamer | 222 | GPL-3.0 | 0 | 0 | 0 | 0 | 4 | – |
+| marmelab/ra-supabase | 199 | MIT | 4 | 8 | 0 | 0 | 0 | – |
+| TheHasnatBD/uMe | 191 | None found | 5 | 12 | 37 | 7 | 0 | Storage, Realtime |
+| nphivu414/ai-fusion-kit | 189 | MIT | 8 | 11 | 22 | 4 | 0 | Realtime |
+| Jaaneek/t3-supabase-app-router | 184 | None found | 1 | 1 | 3 | 1 | 0 | – |
+| cipherstash/stack | 176 | MIT | 0 | 0 | 0 | 0 | 1 | – |
+| argus-sight/refund-swatter-lite | 172 | Apache-2.0 | 1 | 10 | 11 | 11 | 19 | – |
+| simplyblock/vela | 163 | Apache-2.0 | 68 | 58 | 91 | 44 | 47 | Storage, Realtime, pgvector |
+| FoodShutter-Development-Team/FoodShutter | 162 | MIT | 0 | 0 | 0 | 0 | 2 | – |
+| elymsyr/dungeon-master-tool | 143 | Other | 131 | 82 | 189 | 369 | 0 | Storage, Realtime, pg_cron |
+| akutishevsky/nutrition-mcp | 134 | MIT | 50 | 31 | 14 | 45 | 0 | Storage |
+| kizivat/saas-kit | 129 | Other | 1 | 4 | 3 | 2 | 0 | – |
+| usagizmo/webapp-template | 129 | MIT | 1 | 2 | 11 | 2 | 0 | Storage, Realtime |
+| sculptdotfun/viberank | 124 | MIT | 29 | 17 | 13 | 28 | 0 | – |
+| elevenlabs/captions.events | 123 | None found | 3 | 2 | 6 | 0 | 0 | Realtime |
+| plhery/peek-delivery-tracker | 122 | AGPL-3.0 | 1,152 | 108 | 12 | 1,196 | 0 | Realtime |
+| adrianhajdin/cartograph | 121 | None found | 8 | 12 | 11 | 5 | 0 | Realtime |
+| xuya227939/full-stack | 119 | None found | 2 | 11 | 5 | 9 | 0 | – |
+| Saas-Starter-Kit/Saas-Kit-supabase | 115 | None found | 1 | 3 | 4 | 1 | 0 | – |
+| engageintellect/sveltekit-supabase | 114 | None found | 1 | 1 | 0 | 0 | 0 | – |
+| frank99-owl/go-daily | 113 | Other | 12 | 10 | 9 | 7 | 0 | – |
+| salarzeidanlou/todofy | 111 | Other | 8 | 8 | 13 | 5 | 1 | – |
+| Ibrahem3/burhan-platform | 110 | AGPL-3.0 | 22 | 12 | 69 | 24 | 0 | Storage |
+| mmvergara/supadart | 109 | MIT | 2 | 15 | 0 | 0 | 0 | pgvector |
+| zernonia/vista | 108 | MIT | 0 | 0 | 0 | 0 | 2 | – |
+| t1mmen/srtd | 105 | MIT | 5 | 1 | 2 | 4 | 0 | – |
+| Achyuth072/kagelin | 104 | AGPL-3.0 | 93 | 12 | 25 | 86 | 2 | Realtime, pg_cron |
+| JimmyLv/ChatVox | 102 | GPL-3.0 | 3 | 4 | 0 | 4 | 0 | pgvector |
+
+Counted are statements in migration files. A table made twice counts twice, and what somebody clicked in Supabase's Studio is not there. The numbers say how much SQL a project keeps, not whether it is safe.
+
+### How we counted
+
+1. One search. Every public repository with the GitHub topic "supabase" and 100 stars or more, forks left out. The repositories of Supabase itself are left out too : 226 stayed.
+2. One rule. A project counts when a supabase folder in it has a migration or an Edge Function. Folders of tests do not count. 68 projects passed.
+3. The same count for all. A script read the SQL of the migrations, without the comments, and counted the statements. No code of a project ran. The file names the commit which was read.
+
+### Questions
+
+**Why is a project I know not in the list?**
+
+It may have no "supabase" topic on GitHub, fewer stars, or no migrations in its repository. Midday and Zola are such apps : they use Supabase, and keep no migrations in the repository.
+
+**Does a project without policies leave its data open?**
+
+Not by itself. Many projects ask the database only from their own server, or keep their policies in another place. The table counts statements, it checks no project.
+
+**Can such a project run on my own server?**
+
+Yes. Supabase can be self-hosted, and API Maker answers Supabase's APIs as one open source program. We ran four such apps on it, with their own tests : Midday, Atomic CRM, Grida and Zola.
+
+### Download the data
+
+- [Open source projects built with Supabase, and how they use it](https://apimaker.dev/datasets/open-source-supabase-projects#projects): Real apps, templates and tools on GitHub : their stars and license, and how many migrations, tables, policies and functions each one has. 68 rows, 2026-12-31. JSON: https://apimaker.dev/json/open_source_supabase_projects.json, CSV: https://apimaker.dev/json/open_source_supabase_projects.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/datasets/open-source-supabase-projects. All datasets: https://apimaker.dev/datasets
 
 # Deployment architectures
 

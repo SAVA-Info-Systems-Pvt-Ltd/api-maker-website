@@ -1,17 +1,26 @@
 {
-  "name": "Zola on API Maker and on Supabase : tests passed",
+  "name": "Zola test results, self-hosted Supabase and API Maker",
+  "description": "Does Zola, an open source AI chat built on Supabase, work the same on another backend ? The same tests ran on self-hosted Supabase and on API Maker : the functions of the app against recorded answers of Supabase, its pages in a browser, and a day of use. 20 rows, one for each suite and backend, with the tests which passed, failed and were skipped. The JSON file also says how many lines of the app were changed. Published by API Maker, one of the products measured.",
   "page": "https://apimaker.dev/supabase-compatible-projects/zola",
   "license": {
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "date": "2026-12-28",
+  "modified": "2026-12-31",
+  "columns": {
+    "system": "The product",
+    "suite": "The tests",
+    "passed": "Tests which passed",
+    "failed": "Tests which failed",
+    "skipped": "Tests which were skipped"
+  },
   "zola": {
     "repository": "https://github.com/ibelick/zola",
     "commit": "a1390f0f75481ae94a01d06d197e5e7bd83414f4",
     "license": "Apache-2.0"
   },
-  "date": "2026-12-28",
   "codeChanged": {
     "withSupabaseJs": 0,
     "withApiMakerClient": {

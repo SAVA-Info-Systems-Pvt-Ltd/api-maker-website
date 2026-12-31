@@ -275,7 +275,12 @@ Yes. The import keeps a restore point : api-maker supabase restore puts the proj
 - [Supabase self-hosted/v0.8.7](https://github.com/supabase/supabase/tree/self-hosted/v0.8.7/docker)
 - [autocannon](https://github.com/mcollina/autocannon)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/grida.
+## Download the data
+
+- [Grida benchmark, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/grida#speed): Screens and calls of an open source design tool. The JSON has its live cursors. 32 rows, 2026-12-27. JSON: https://apimaker.dev/json/grida_benchmark.json, CSV: https://apimaker.dev/json/grida_benchmark.csv
+- [Grida test results, self-hosted Supabase and API Maker](https://apimaker.dev/supabase-compatible-projects/grida#tests): Database tests, browser tests and recorded answers, passed on both. 30 rows, 2026-12-27. JSON: https://apimaker.dev/json/grida_tests.json, CSV: https://apimaker.dev/json/grida_tests.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/supabase-compatible-projects/grida. All datasets: https://apimaker.dev/datasets
 
 ## Read next
 

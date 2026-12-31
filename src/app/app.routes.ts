@@ -32,8 +32,8 @@ const MICROSERVICE_SLUGS = [
 ];
 
 // Pages of src/app/topic-pages, by family : comparisons, the REST API of each database, guides, the move from Supabase
-// (a page for each part of Supabase), API Maker as an open source project, and how to install it. Each family also has a list
-// page at its root ; the last two are that page alone.
+// (a page for each part of Supabase), the datasets, API Maker as an open source project, and how to install it. Each family also has a
+// list page at its root ; open source, Rust and the install are that page alone.
 const TOPIC_SLUGS: Record<string, string[]> = {
     'supabase-alternative': [
         'self-hosted', 'migrate', 'pricing', 'rest-api', 'auth', 'emails-and-sms', 'row-level-security', 'storage', 'realtime',
@@ -53,6 +53,7 @@ const TOPIC_SLUGS: Record<string, string[]> = {
         'how-to-secure-a-postgresql-api', 'server-size-for-a-database-and-api',
     ],
     'open-source': [],
+    'datasets': ['open-source-supabase-projects'],
     'supabase-alternative-in-rust': [],
     'api-maker-one-click-install-options': [],
 };
@@ -430,6 +431,8 @@ export const TOPIC_PAGE_FILES = {
     'https://apimaker.dev/supabase-compatible-projects/grida': 'src/app/topic-pages/grida.content.ts | src/app/shared/grida-data.ts',
     'https://apimaker.dev/supabase-compatible-projects/atomic-crm': 'src/app/topic-pages/atomic-crm.content.ts | src/app/shared/atomic-crm-data.ts',
     'https://apimaker.dev/supabase-compatible-projects/midday': 'src/app/topic-pages/supabase-compatible-projects.content.ts | src/app/shared/midday-data.ts | src/app/topic-pages/supabase-alternative.walk.ts',
+    'https://apimaker.dev/datasets': 'src/app/topic-pages/datasets.content.ts | build-work/datasets-meta.ts | build-work/datasets.ts',
+    'https://apimaker.dev/datasets/open-source-supabase-projects': 'src/app/topic-pages/datasets.content.ts | build-work/datasets/open-source-supabase-projects.json | build-work/datasets.ts',
     'https://apimaker.dev/open-source': 'src/app/topic-pages/open-source.content.ts | src/app/shared/editions.ts',
     'https://apimaker.dev/supabase-alternative-in-rust': 'src/app/topic-pages/supabase-alternative-in-rust.content.ts | src/app/shared/editions.ts | src/app/topic-pages/supabase-alternative.walk.ts',
     'https://apimaker.dev/api-maker-one-click-install-options': 'src/app/topic-pages/install.content.ts | public/v4/docker-compose.yml | src/app/topic-pages/rest-api.walk.ts',
@@ -533,6 +536,7 @@ function resolveTopicPage(route: ActivatedRouteSnapshot) {
         case 'supabase-compatible-projects': return import('./topic-pages/supabase-compatible-projects.content').then(m => m.COMPATIBLE_PAGES[slug]);
         case 'compare': return import('./topic-pages/compare.content').then(m => m.COMPARE_PAGES[slug]);
         case 'rest-api': return import('./topic-pages/rest-api.content').then(m => m.REST_API_PAGES[slug]);
+        case 'datasets': return import('./topic-pages/datasets.content').then(m => m.DATASET_PAGES[slug]);
         case 'open-source': return import('./topic-pages/open-source.content').then(m => m.OPEN_SOURCE_PAGE);
         case 'supabase-alternative-in-rust': return import('./topic-pages/supabase-alternative-in-rust.content').then(m => m.RUST_PAGE);
         case 'api-maker-one-click-install-options': return import('./topic-pages/install.content').then(m => m.INSTALL_PAGE);

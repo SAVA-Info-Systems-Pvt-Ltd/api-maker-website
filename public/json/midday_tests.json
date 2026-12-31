@@ -1,5 +1,6 @@
 {
-  "name": "Midday on API Maker and on Supabase : tests passed",
+  "name": "Midday test results, self-hosted Supabase and API Maker",
+  "description": "Does Midday, an open source finance app built on Supabase, work the same on another backend ? The same tests ran on self-hosted Supabase and on API Maker : its own tests, the end-to-end tests of its API and its files, and recorded answers of Supabase. 8 rows, one for each suite and backend, with the tests which passed, failed and were skipped. The JSON file also says how many lines of the app were changed. Published by API Maker, one of the products measured.",
   "page": "https://apimaker.dev/supabase-compatible-projects/midday",
   "license": {
     "name": "CC BY 4.0",
@@ -7,6 +8,14 @@
   },
   "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
   "date": "2026-12-17",
+  "modified": "2026-12-31",
+  "columns": {
+    "system": "The product",
+    "suite": "The tests",
+    "passed": "Tests which passed",
+    "failed": "Tests which failed",
+    "skipped": "Tests which were skipped"
+  },
   "midday": {
     "repository": "https://github.com/midday-ai/midday",
     "commit": "51587319f26a0ffaa9dfccab1920373cb65689b7",

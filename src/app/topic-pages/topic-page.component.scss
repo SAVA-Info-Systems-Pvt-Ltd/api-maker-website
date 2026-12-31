@@ -160,6 +160,28 @@
     }
 }
 
+// Many columns of numbers : no number is broken. On a phone a row is a card, its numbers three beside each other
+.tp-table--tight {
+    th,
+    td {
+        padding: 0.7rem 0.8rem;
+        overflow-wrap: normal;
+    }
+
+    td:not(:last-child) { white-space: nowrap; }
+    thead th { letter-spacing: 0.03em; }
+}
+
+// A row which names a page of another site
+.tp-table__link {
+    color: var(--fx-accent-2);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible { color: var(--fx-accent-2); text-decoration: underline; }
+}
+
 // The first column says whole sentences : the messages of a server
 .tp-table--said tbody th {
     width: 44%;
@@ -987,6 +1009,22 @@
 
             &:last-child { margin-bottom: 0; }
         }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .tp-table--tight tbody {
+        tr {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.55rem 0.75rem;
+        }
+
+        th,
+        td:last-child { grid-column: 1 / -1; }
+
+        th,
+        td { margin-bottom: 0; }
     }
 }
 

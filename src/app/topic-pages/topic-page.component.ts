@@ -5,6 +5,9 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FooterComponent } from '../footer/footer.component';
 import { FeatureToken, codeLangOf, highlightCode } from '../features/feature-page/feature-code';
 import { ENTERPRISE, ENTERPRISE_LINE, OPEN_SOURCE } from '../shared/editions';
+import { DatasetListComponent } from '../shared/dataset-list/dataset-list.component';
+import { datasetLd } from '../shared/dataset-ld';
+import type { DocsDataset, SiteDataset } from '../shared/dataset-ld';
 import { SUPABASE_IMAGE, SeoCrumb, SeoService } from '../shared/seo.service';
 import { clock, shareImage, videoPath } from '../videos/video-format';
 import { V_WHAT_IS_API_MAKER } from '../videos/data/videos/what-is-api-maker';
@@ -26,6 +29,7 @@ interface LogoView { name: string; src: string }
 
 interface RowView {
     label: string;
+    url?: string;
     cells: { value: string; logos: LogoView[] }[];
 }
 
@@ -316,7 +320,7 @@ interface SectionView {
     blocks?: { unit: number; sides: BlockSideView[] };
     shots?: TopicShot[];
     specs?: { items: TopicSpec[]; steps?: TopicStep[] };
-    table?: { rowTitle: string; columns: string[]; rows: RowView[]; code: boolean[]; said: boolean; wide: boolean };
+    table?: { rowTitle: string; columns: string[]; rows: RowView[]; code: boolean[]; said: boolean; wide: boolean; tight: boolean };
     tiles?: TileView[];
     sides?: TopicSide[];
     steps?: TopicStep[];
@@ -324,6 +328,7 @@ interface SectionView {
     cards?: TopicCard[];
     snippets?: Snippet[];
     items?: string[];
+    datasets?: (SiteDataset | DocsDataset)[];
 }
 
 /**
@@ -333,7 +338,7 @@ interface SectionView {
 @Component({
     selector: 'app-topic-page',
     standalone: true,
-    imports: [RouterLink, FooterComponent, VideoPlayerComponent, ScreenComponent, ServerSizeComponent, SupabaseBillComponent, WalkComponent],
+    imports: [RouterLink, DatasetListComponent, FooterComponent, VideoPlayerComponent, ScreenComponent, ServerSizeComponent, SupabaseBillComponent, WalkComponent],
     templateUrl: './topic-page.component.html',
     styleUrls: ['../features/feature-page/feature-page.component.scss', './topic-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -342,7 +347,7 @@ export class TopicPageComponent {
     page!: TopicPage;
     sections: SectionView[] = [];
     copied = -1;
-    // "On this page" : the sections which have a link, then the questions
+    // "On this page" : the sections which have a link, then the data and the questions
     nav: { id: string; label: string; icon: string }[] = [];
     // The page as Markdown for AI assistants (build-work/llms.ts writes it), when it has one
     markdownPath: string | null = null;
@@ -375,6 +380,7 @@ export class TopicPageComponent {
         this.nav = [
             ...(page.topVideos && page.sections.some(section => section.nav) ? [{ id: 'video', label: 'Video', icon: 'fa-circle-play' }] : []),
             ...page.sections.flatMap(section => (section.id && section.nav ? [{ id: section.id, ...section.nav }] : [])),
+            ...(page.datasets && page.sections.some(section => section.nav) ? [{ id: 'data', label: 'Data', icon: 'fa-download' }] : []),
             ...(page.faqs?.length && page.sections.some(section => section.nav) ? [{ id: 'questions', label: 'Questions', icon: 'fa-circle-question' }] : []),
         ];
         this.sections = page.sections.map(section => {
@@ -387,8 +393,10 @@ export class TopicPageComponent {
                         code: section.columns.map((_, i) => !!section.code?.includes(i)),
                         said: !!section.said,
                         wide: !!section.wide,
+                        tight: !!section.tight,
                         rows: section.rows.map(row => ({
                             label: row.label,
+                            url: row.url,
                             cells: row.values.map((value, i) => ({ value, logos: (row.logos?.[i] ?? []).map(logoView) })),
                         })),
                     };
@@ -415,6 +423,7 @@ export class TopicPageComponent {
                 case 'walk': view.walk = { steps: section.steps, film: section.film }; break;
                 case 'cards': view.cards = section.cards; break;
                 case 'list': view.items = section.items; break;
+                case 'datasets': view.datasets = section.items; break;
                 case 'code':
                     view.snippets = section.snippets.map(snippet => ({
                         ...snippet,
@@ -437,7 +446,7 @@ export class TopicPageComponent {
                 : page.video && page.video !== V_WHAT_IS_API_MAKER ? shareImage(page.video) : undefined,
             crumbs,
             faqs: page.faqs,
-            jsonLd: page.jsonLd ?? [],
+            jsonLd: [...(page.datasets ?? []).map(datasetLd), ...(page.jsonLd ?? [])],
         });
         this.cdr.markForCheck();
     }

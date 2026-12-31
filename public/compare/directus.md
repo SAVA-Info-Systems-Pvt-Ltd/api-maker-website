@@ -493,7 +493,11 @@ It has an admin panel for the people who build the APIs. For people who edit dat
 - [NocoDB on GitHub](https://github.com/nocodb/nocodb)
 - [PocketBase on GitHub](https://github.com/pocketbase/pocketbase)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/directus.
+## Download the data
+
+- [Directus and API Maker benchmark on identical servers](https://apimaker.dev/compare/directus#benchmark): PostgreSQL, MySQL and MongoDB : every round of every API, and the five sets of Directus settings tried first. 57 rows, 2026-12-08. JSON: https://apimaker.dev/json/directus_benchmark.json, CSV: https://apimaker.dev/json/directus_benchmark.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/directus. All datasets: https://apimaker.dev/datasets
 
 ## Video
 

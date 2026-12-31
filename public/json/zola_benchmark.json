@@ -1,17 +1,34 @@
 {
-  "name": "Zola on API Maker and on Supabase : screens a second, requests a second, latency, live updates and memory",
+  "name": "Zola benchmark, self-hosted Supabase and API Maker",
+  "description": "How fast the backend of Zola, an open source AI chat built on Supabase, answers on self-hosted Supabase and on API Maker. The same app data and the same calls, each backend alone on a virtual machine of 2 vCPUs and 4 GB of memory. 36 rows, one for each call on each backend : whole screens a second, requests a second, p50 and p99 latency, CPU and memory, for the backend alone and with the app on the same machine. The JSON file also has every round, the memory at rest and the start time. Published by API Maker, one of the products measured.",
   "page": "https://apimaker.dev/supabase-compatible-projects/zola",
   "license": {
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "date": "2026-12-27",
+  "modified": "2026-12-31",
+  "columns": {
+    "system": "The product",
+    "part": "What ran on the machine",
+    "call": "The name of the call",
+    "description": "What the call does",
+    "requestsPerScreen": "Requests one screen makes, empty for a single call",
+    "connections": "Connections at once",
+    "screensPerSecond": "Whole screens answered in a second, empty for a single call",
+    "requestsPerSecond": "Requests answered in a second",
+    "p50Ms": "Half of the answers came within, in ms",
+    "p99Ms": "99 % of the answers came within, in ms",
+    "cpuBusyPercent": "How busy the CPU of the machine was, in percent",
+    "memoryUsedMb": "Memory used on the machine, in MB",
+    "failedRequests": "Requests which failed"
+  },
   "zola": {
     "repository": "https://github.com/ibelick/zola",
     "commit": "a1390f0f75481ae94a01d06d197e5e7bd83414f4",
     "license": "Apache-2.0"
   },
-  "date": "2026-12-27",
   "machine": {
     "vcpus": 2,
     "memoryMb": 4096,

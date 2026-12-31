@@ -661,21 +661,3 @@ export const HASURA_BENCH_FAQS: { q: string; a: string }[] = [
         a: `Yes. The install commands and the load are on this page and the ten rows are public. Two ${PLAN.plan} servers for an hour cost less than a dollar.`,
     },
 ];
-
-// The benchmark as data, for search engines and AI assistants
-export const HASURA_BENCH_DATASET: Record<string, unknown> = {
-    '@type': 'Dataset',
-    '@id': `${PAGE}#benchmark`,
-    name: `API Maker vs Hasura benchmark, ${DATE}`,
-    description: `API Maker ${AM.version}, Hasura ${V2.version} and the Hasura v3 engine ${V3.version} on the same ${PLAN.plan} server `
-        + `(${RUN.vcpus} vCPUs, ${RAM_GB} GB, ${RUN.cpu}), with the same rows in PostgreSQL and MongoDB : requests a second and p99 latency `
-        + `of ${AM.results.length + V2.results.length + V3.results.length} measured APIs, memory and CPU of every process, install time.`,
-    url: `${PAGE}#benchmark`,
-    datePublished: RUN.date,
-    creator: { '@id': 'https://apimaker.dev/#organization' },
-    isAccessibleForFree: true,
-    keywords: ['API Maker', 'Hasura', 'benchmark', 'PostgreSQL', 'MongoDB', 'REST API', 'GraphQL', 'self-hosted'],
-    measurementTechnique: `autocannon ${RUN.autocannon}, ${RUN.connections} connections, ${RUN.duration} s, ${RUN.rounds} rounds`,
-    variableMeasured: ['Requests per second', 'p99 latency', 'Memory at rest', 'CPU use', 'Install time'],
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${PAGE}.md` }],
-};

@@ -168,7 +168,7 @@
             @if (section.table; as table) {
                 <div class="tp-table__frame" [class.tp-table__frame--narrow]="table.columns.length < 2">
                     <!-- data-scrollwrap : the app must not move this table into a scroll box of its own -->
-                    <table class="tp-table" [class.tp-table--said]="table.said" [class.tp-table--wide]="table.wide" data-scrollwrap="1">
+                    <table class="tp-table" [class.tp-table--said]="table.said" [class.tp-table--wide]="table.wide" [class.tp-table--tight]="table.tight" data-scrollwrap="1">
                         <thead>
                             <tr>
                                 <th scope="col">{{ table.rowTitle }}</th>
@@ -180,7 +180,13 @@
                         <tbody>
                             @for (row of table.rows; track row.label) {
                                 <tr>
-                                    <th scope="row">{{ row.label }}</th>
+                                    <th scope="row">
+                                        @if (row.url) {
+                                            <a class="tp-table__link" [href]="row.url" target="_blank" rel="noopener">{{ row.label }}</a>
+                                        } @else {
+                                            {{ row.label }}
+                                        }
+                                    </th>
                                     @for (cell of row.cells; track $index) {
                                         <td [attr.data-label]="table.columns[$index]">
                                             <!-- The text names every logo : the logos are for the eye only -->
@@ -753,6 +759,10 @@
                 </div>
             }
 
+            @if (section.datasets; as datasets) {
+                <app-dataset-list [items]="datasets" [pages]="true" [license]="false"></app-dataset-list>
+            }
+
             @if (section.note) {
                 <p class="tp-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>{{ section.note }}</span></p>
             }
@@ -784,6 +794,18 @@
                     </figcaption>
                 </figure>
             </div>
+        </div>
+    </section>
+}
+
+@if (page.datasets; as datasets) {
+    <section class="fx-section" id="data" aria-labelledby="tp-data">
+        <div class="container">
+            <div class="fx-head">
+                <h2 id="tp-data" class="fx-head__title">Download the <span class="fx-grad">data</span></h2>
+                <p class="fx-head__sub">The numbers of this page as files, to filter, to chart or to check.</p>
+            </div>
+            <app-dataset-list [items]="datasets"></app-dataset-list>
         </div>
     </section>
 }
@@ -840,14 +862,6 @@
             <p class="tp-md">
                 <i class="fa-brands fa-markdown" aria-hidden="true"></i>
                 <span>For AI assistants : <a role="link" tabindex="0" (click)="openMarkdown()" (keydown.enter)="openMarkdown()">this page as Markdown</a>, every number included.</span>
-            </p>
-        }
-
-        <!-- The license of the numbers : also the `license` of the Dataset markup of the page -->
-        @if (page.dataLicense; as license) {
-            <p class="tp-md">
-                <i class="fa-brands fa-creative-commons" aria-hidden="true"></i>
-                <span>You may reuse these benchmark numbers under <a [href]="license.url" target="_blank" rel="license noopener">{{ license.name }}</a> : credit API Maker and link to this page.</span>
             </p>
         }
     </div>

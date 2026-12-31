@@ -2,6 +2,10 @@ import type { TopicAction, TopicFact, TopicLink, TopicPage, TopicRow, TopicSecti
 import { V_ATOMIC_CRM_ON_API_MAKER } from '../videos/data/videos/atomic-crm-on-api-maker';
 import { BENCH_SERVERS } from '../shared/benchmark-data';
 import { ENTERPRISE, MARKETPLACE_WORDS, OPEN_SOURCE, PACKAGES } from '../shared/editions';
+import { SUPABASE_ANSWERS_COMPARED } from '../shared/datasets/supabase_answers_compared';
+import { SUPABASE_PRICING } from '../shared/datasets/supabase_pricing';
+import { ANSWERS } from '../shared/datasets-tables';
+import { SUPABASE_COMPUTE } from '../shared/supabase-pricing-data';
 import { ZOLA } from '../shared/zola-data';
 import { SUPABASE_BENCH, SUPABASE_NUMBERS as NUM } from './supabase-benchmark.content';
 import {
@@ -642,6 +646,20 @@ const PRICING: TopicPage = {
             ],
         },
         {
+            kind: 'table',
+            id: 'compute',
+            nav: { label: 'Compute sizes', icon: 'fa-microchip' },
+            title: 'Supabase compute sizes,',
+            accent: 'and their price',
+            intro: 'Each project runs on a compute size of its own. The paid plans hold $10 of credits a month, which pay for one Micro.',
+            rowTitle: 'Size',
+            columns: ['A month', 'Memory', 'CPU', 'Direct connections', 'Through the pooler'],
+            rows: SUPABASE_COMPUTE.map(size => ({
+                label: size.name,
+                values: [`$${size.usd.toLocaleString('en-US')}`, `${size.memoryGB} GB`, size.vcpus ? `${size.vcpus} vCPUs` : 'Shared', size.direct.toLocaleString('en-US'), size.pooler.toLocaleString('en-US')],
+            })),
+        },
+        {
             kind: 'cards',
             title: 'The Free plan,',
             accent: 'and its limits',
@@ -672,6 +690,7 @@ const PRICING: TopicPage = {
         { q: 'What is egress on Supabase?', a: 'The data sent from Supabase to your users : database answers, Auth, Storage downloads, Edge Functions and Realtime. Pro includes 250 GB a month, then $0.09 per GB.' },
         { q: 'How much does API Maker cost?', a: `API Maker is free and open source : you pay for the server it runs on. ${ENTERPRISE.name} is billed by AWS, Google Cloud or Azure, on their marketplaces.` },
     ],
+    datasets: [SUPABASE_PRICING],
     sources: [SUPABASE_SOURCE.pricing, SUPABASE_SOURCE.egress, SUPABASE_SOURCE.pausing, SUPABASE_SOURCE.realtimePricing, SUPABASE_SOURCE.docker],
     related: [part('self-hosted'), part('migrate'), COMPARE_LINK, PILLAR_LINK],
 };
@@ -1765,6 +1784,9 @@ const CLIENTS: TopicPage = {
 
 // ── Compatibility ──────────────────────────────────────────────────────────────────────────────────────────────
 
+// The answers of a column of ANSWERS, all areas together
+const count = (column: 2 | 4) => ANSWERS.reduce((sum, row) => sum + row[column], 0).toLocaleString('en-US');
+
 const COMPATIBILITY: TopicPage = {
     path: '/supabase-alternative/compatibility',
     name: 'Compatibility',
@@ -1819,6 +1841,17 @@ const COMPATIBILITY: TopicPage = {
             'Platform : branching and Supabase\'s Management API.',
         ], 'Not there, or not the same.'),
         {
+            kind: 'table',
+            id: 'answers',
+            title: 'What is compared,',
+            accent: 'area by area',
+            wide: true,
+            intro: `${count(2)} answers of Supabase, recorded and asked again of API Maker. ${count(4)} of them may differ, on purpose : most take a request which Supabase refuses. Each of these is in a list, with its reason. Every other answer is the same.`,
+            rowTitle: 'What is asked',
+            columns: ['Part of Supabase', 'Answers compared', 'May differ, on purpose'],
+            rows: ANSWERS.map(([area, asked, answers, , covered]) => ({ label: asked, values: [area, answers.toLocaleString('en-US'), covered ? covered.toLocaleString('en-US') : 'None'] })),
+        },
+        {
             kind: 'specs',
             title: 'How it is',
             accent: 'checked',
@@ -1837,6 +1870,7 @@ const COMPATIBILITY: TopicPage = {
         { q: 'Is API Maker fully compatible with Supabase?', a: 'With the APIs of Supabase an app calls, yes, for what the table above lists. The list under it says what is not done yet.' },
         { q: 'Which versions of Supabase were checked?', a: `Supabase CLI 3.8.0 with supabase-js 2.121.0, Postgres 17.12, GoTrue 2.200, PostgREST 16.8, Realtime 2.194 and Storage 1.112.` },
     ],
+    datasets: [SUPABASE_ANSWERS_COMPARED],
     sources: [SUPABASE_SOURCE.github],
     related: [PROJECTS_LINK, ZOLA_LINK, part('migrate'), PILLAR_LINK],
 };

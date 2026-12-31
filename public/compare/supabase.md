@@ -366,7 +366,12 @@ Yes. A project from Supabase keeps Supabase Realtime : database changes read fro
 - [Self-hosting Supabase with Docker](https://supabase.com/docs/guides/self-hosting/docker)
 - [Supabase on GitHub](https://github.com/supabase/supabase)
 
-You may reuse these benchmark numbers under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/supabase.
+## Download the data
+
+- [Self-hosted Supabase and API Maker benchmark on identical servers](https://apimaker.dev/compare/supabase#benchmark): The same rows on two identical servers, over HTTPS : answers a second, p50, p99 and the first call after a restart. 26 rows, 2026-12-08. JSON: https://apimaker.dev/json/supabase_benchmark.json, CSV: https://apimaker.dev/json/supabase_benchmark.csv
+- [Self-hosted Supabase memory and CPU, container by container](https://apimaker.dev/compare/supabase#memory): What each container of the Docker setup uses at rest and under load, in memory and CPU, with the version of its image. 16 rows, 2026-12-08. JSON: https://apimaker.dev/json/supabase_self_hosted_containers.json, CSV: https://apimaker.dev/json/supabase_self_hosted_containers.csv
+
+Free to use under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit API Maker and link to https://apimaker.dev/compare/supabase. All datasets: https://apimaker.dev/datasets
 
 ## Video
 

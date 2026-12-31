@@ -473,21 +473,3 @@ export const SUPABASE_BENCH_FAQS: { q: string; a: string }[] = [
         a: `Yes. The install commands and the load are on this page and the ten rows are public. Four ${PLAN.plan} servers for an hour cost less than one dollar.`,
     },
 ];
-
-// The benchmark as data, for search engines and AI assistants
-export const SUPABASE_BENCH_DATASET: Record<string, unknown> = {
-    '@type': 'Dataset',
-    '@id': `${PAGE}#benchmark`,
-    name: `API Maker vs Supabase benchmark, ${DATE}`,
-    description: `API Maker ${AM.version} and self-hosted Supabase ${SB.version} on two identical ${PLAN.plan} servers (${RUN.vcpus} vCPUs, `
-        + `${RAM_GB} GB, ${RUN.cpu}), with the same rows in PostgreSQL and HTTPS on both : requests a second and p99 latency of `
-        + `${AM.results.length + SB.results.length} measured APIs, memory and CPU of every process, install and restart times.`,
-    url: `${PAGE}#benchmark`,
-    datePublished: RUN.date,
-    creator: { '@id': 'https://apimaker.dev/#organization' },
-    isAccessibleForFree: true,
-    keywords: ['API Maker', 'Supabase', 'benchmark', 'PostgreSQL', 'REST API', 'PostgREST', 'Edge Functions', 'self-hosted'],
-    measurementTechnique: `autocannon ${RUN.autocannon}, ${RUN.connections} connections, ${RUN.duration} s, ${RUN.rounds} rounds, over HTTPS`,
-    variableMeasured: ['Requests per second', 'p99 latency', 'Memory at rest', 'CPU use', 'Install time', 'Restart time'],
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${PAGE}.md` }],
-};

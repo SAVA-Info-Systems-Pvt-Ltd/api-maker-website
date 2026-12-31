@@ -1,0 +1,37 @@
+<ul class="ds">
+    @for (item of rows; track item.id) {
+        <li class="ds__item" [attr.id]="anchors ? item.fragment : null">
+            <span class="ds__icon" aria-hidden="true"><i class="fa-solid {{ item.icon }}"></i></span>
+            <div class="ds__body">
+                <h3 class="ds__name">
+                    @if (!pages) {
+                        {{ item.name }}
+                    } @else if (item.path) {
+                        <a [routerLink]="item.path" [fragment]="item.fragment" (click)="toTop(item.fragment)">{{ item.name }}</a>
+                    } @else {
+                        <a [href]="item.url" target="_blank" rel="noopener">{{ item.name }}</a>
+                    }
+                </h3>
+                <p class="ds__text">{{ item.text }}</p>
+                <p class="ds__facts">{{ item.facts }}</p>
+            </div>
+            <div class="ds__files">
+                @for (file of item.links; track file.url) {
+                    <a class="ds__file" [href]="file.url" [attr.download]="file.name" [attr.aria-label]="'Download ' + file.name + ', ' + file.size">
+                        <i class="fa-solid fa-download" aria-hidden="true"></i><span>{{ file.format }}</span><small>{{ file.size }}</small>
+                    </a>
+                }
+            </div>
+        </li>
+    }
+</ul>
+@if (license) {
+    <p class="ds__license">
+        <i class="fa-brands fa-creative-commons" aria-hidden="true"></i>
+        <span>Free to use under <a [href]="terms.url" target="_blank" rel="license noopener">{{ terms.name }}</a>, also in your own work : credit API Maker and link to this page.
+            @if (!pages) {
+                <a [routerLink]="all" (click)="toTop()">All datasets</a>
+            }
+        </span>
+    </p>
+}

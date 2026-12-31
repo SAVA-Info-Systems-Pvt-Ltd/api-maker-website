@@ -1,5 +1,6 @@
 {
-  "name": "Midday on API Maker and on Supabase : requests a second, latency and memory",
+  "name": "Midday benchmark, self-hosted Supabase and API Maker",
+  "description": "How fast the backend of Midday, an open source finance app built on Supabase, answers on self-hosted Supabase and on API Maker. The same app data and the same calls, each backend alone on a virtual machine of 2 vCPUs and 4 GB of memory. 18 rows, one for each call on each backend : requests a second, p50 and p99 latency, and CPU. The JSON file also has every round, the memory at rest and the start time. Published by API Maker, one of the products measured.",
   "page": "https://apimaker.dev/supabase-compatible-projects/midday",
   "license": {
     "name": "CC BY 4.0",
@@ -7,6 +8,19 @@
   },
   "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
   "date": "2026-12-17",
+  "modified": "2026-12-31",
+  "columns": {
+    "system": "The product",
+    "call": "The name of the call",
+    "description": "What the call does",
+    "connections": "Connections at once",
+    "requestsPerSecond": "Requests answered in a second",
+    "p50Ms": "Half of the answers came within, in ms",
+    "p99Ms": "99 % of the answers came within, in ms",
+    "notSuccess": "Answers with another status than 2xx",
+    "connectionErrors": "Connections which failed",
+    "cpuBusyPercent": "How busy the CPU of the machine was, in percent"
+  },
   "machine": {
     "vcpus": 2,
     "memoryMb": 4096,

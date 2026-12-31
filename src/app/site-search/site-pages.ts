@@ -68,6 +68,22 @@ export const SITE_PAGES: SitePage[] = [
         "words": "performance speed requests latency memory"
     },
     {
+        "title": "Datasets",
+        "path": "/datasets",
+        "group": "Pages",
+        "text": "Supabase prices and errors, benchmarks : as JSON and CSV",
+        "icon": "fa-table",
+        "words": "data dataset open data json csv download benchmark numbers research"
+    },
+    {
+        "title": "Open source Supabase projects",
+        "path": "/datasets/open-source-supabase-projects",
+        "group": "Pages",
+        "text": "Real projects, their tables, policies and functions",
+        "icon": "fa-code-branch",
+        "words": "github examples apps templates starter row level security migrations"
+    },
+    {
         "title": "Deployment architectures",
         "path": "/architectures",
         "group": "Pages",

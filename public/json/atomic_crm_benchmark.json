@@ -1,17 +1,32 @@
 {
-  "name": "Atomic CRM on API Maker and on Supabase : screens a second, requests a second, latency and memory",
+  "name": "Atomic CRM benchmark, self-hosted Supabase and API Maker",
+  "description": "How fast the backend of Atomic CRM, an open source CRM built on Supabase, answers on self-hosted Supabase and on API Maker. The same app data and the same calls, each backend alone on a virtual machine of 2 vCPUs and 4 GB of memory. 28 rows, one for each call on each backend : whole screens a second, requests a second, p50 and p99 latency, and CPU. The JSON file also has every round, the memory at rest and the start time. Published by API Maker, one of the products measured.",
   "page": "https://apimaker.dev/supabase-compatible-projects/atomic-crm",
   "license": {
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "credit": "Credit API Maker (https://apimaker.dev) when you use these numbers.",
+  "date": "2026-12-22",
+  "modified": "2026-12-31",
+  "columns": {
+    "system": "The product",
+    "call": "The name of the call",
+    "description": "What the call does",
+    "requestsPerScreen": "Requests one screen makes, empty for a single call",
+    "connections": "Connections at once",
+    "screensPerSecond": "Whole screens answered in a second, empty for a single call",
+    "requestsPerSecond": "Requests answered in a second",
+    "p50Ms": "Half of the answers came within, in ms",
+    "p99Ms": "99 % of the answers came within, in ms",
+    "cpuBusyPercent": "How busy the CPU of the machine was, in percent",
+    "failedRequests": "Requests which failed"
+  },
   "atomicCrm": {
     "repository": "https://github.com/marmelab/atomic-crm",
     "commit": "06572fa83cfc4b341a8d8830c7a4fcb6bf0a1f52",
     "license": "MIT"
   },
-  "date": "2026-12-22",
   "machine": {
     "vcpus": 2,
     "memoryMb": 4096,

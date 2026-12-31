@@ -1,0 +1,241 @@
+{
+ "recorded": "2026-12-29",
+ "supabase": {
+  "cli": "3.8.0",
+  "services": {
+   "gotrue": "v2.200.0",
+   "rest": "v16.8",
+   "storage": "v1.112.34",
+   "realtime": "v2.194.4",
+   "edge-runtime": "v1.83.0",
+   "postgres": "17.12.0.012"
+  },
+  "supabase_js": "v2.121.0"
+ },
+ "rows": [
+  {
+   "area": "Auth",
+   "story": "auth",
+   "asked": "Accounts, sessions, codes and links, and what a server does with its key",
+   "answers": 301,
+   "noted": 3,
+   "covered": 3
+  },
+  {
+   "area": "Auth",
+   "story": "auth_factors",
+   "asked": "Passkeys, a security key, a phone, recovery codes",
+   "answers": 146,
+   "noted": 0,
+   "covered": 0
+  },
+  {
+   "area": "Auth",
+   "story": "auth_hooks",
+   "asked": "Every hook of Auth : what it is told, and what its answer does",
+   "answers": 104,
+   "noted": 1,
+   "covered": 1
+  },
+  {
+   "area": "Auth",
+   "story": "auth_mails",
+   "asked": "The mails of Auth, their templates and links",
+   "answers": 132,
+   "noted": 4,
+   "covered": 4
+  },
+  {
+   "area": "Auth",
+   "story": "auth_moved",
+   "asked": "A user moved from Supabase signs in with everything they had",
+   "answers": 16,
+   "noted": 0,
+   "covered": 0
+  },
+  {
+   "area": "Auth",
+   "story": "auth_programs",
+   "asked": "Other programs which sign people in through the project (OAuth server)",
+   "answers": 155,
+   "noted": 0,
+   "covered": 0
+  },
+  {
+   "area": "Auth",
+   "story": "auth_providers",
+   "asked": "Sign-in with other providers, linked accounts, ID tokens",
+   "answers": 430,
+   "noted": 3,
+   "covered": 3
+  },
+  {
+   "area": "Auth",
+   "story": "auth_sso",
+   "asked": "Single sign-on with SAML 2.0",
+   "answers": 156,
+   "noted": 12,
+   "covered": 12
+  },
+  {
+   "area": "Data API",
+   "story": "data_api",
+   "asked": "Reads, writes, filters, functions and errors, each request alone",
+   "answers": 1736,
+   "noted": 7,
+   "covered": 7
+  },
+  {
+   "area": "Data API",
+   "story": "data_api_relations",
+   "asked": "Tables which meet : how a request names a relation",
+   "answers": 305,
+   "noted": 3,
+   "covered": 3
+  },
+  {
+   "area": "Data API",
+   "story": "data_api_settings",
+   "asked": "The settings of PostgREST which are kept in the database",
+   "answers": 85,
+   "noted": 1,
+   "covered": 2
+  },
+  {
+   "area": "Data API",
+   "story": "grammar",
+   "asked": "Requests written wrong in many ways, and where the error is",
+   "answers": 1301,
+   "noted": 0,
+   "covered": 0
+  },
+  {
+   "area": "Data API",
+   "story": "types",
+   "asked": "The types written for a database (gen types)",
+   "answers": 155,
+   "noted": 0,
+   "covered": 0
+  },
+  {
+   "area": "Storage",
+   "story": "storage",
+   "asked": "Buckets, files, lists, links, copies, and who may do what",
+   "answers": 265,
+   "noted": 10,
+   "covered": 10
+  },
+  {
+   "area": "Storage",
+   "story": "storage_forms",
+   "asked": "Uploads by a form, as other programs write one",
+   "answers": 97,
+   "noted": 3,
+   "covered": 3
+  },
+  {
+   "area": "Storage",
+   "story": "storage_images",
+   "asked": "Pictures made smaller : sizes, formats, signed links",
+   "answers": 295,
+   "noted": 26,
+   "covered": 26
+  },
+  {
+   "area": "Storage",
+   "story": "storage_resumable",
+   "asked": "Uploads which go on where they stopped (TUS)",
+   "answers": 82,
+   "noted": 3,
+   "covered": 3
+  },
+  {
+   "area": "Storage",
+   "story": "storage_types",
+   "asked": "The type of a file, on each way it comes in",
+   "answers": 616,
+   "noted": 2,
+   "covered": 317
+  },
+  {
+   "area": "Storage",
+   "story": "s3",
+   "asked": "The S3 protocol, with keys and as a user",
+   "answers": 298,
+   "noted": 5,
+   "covered": 5
+  },
+  {
+   "area": "Realtime",
+   "story": "realtime",
+   "asked": "Channels : database changes, broadcast, presence",
+   "answers": 238,
+   "noted": 2,
+   "covered": 2
+  },
+  {
+   "area": "Edge Functions",
+   "story": "functions",
+   "asked": "What a function is told and finds, and each kind of answer",
+   "answers": 132,
+   "noted": 17,
+   "covered": 17
+  },
+  {
+   "area": "Edge Functions",
+   "story": "functions_packages",
+   "asked": "Packages from npm, jsr and other addresses",
+   "answers": 10,
+   "noted": 0,
+   "covered": 0
+  },
+  {
+   "area": "Database",
+   "story": "database",
+   "asked": "The roles, and every object of the schemas a project starts with",
+   "answers": 990,
+   "noted": 0,
+   "covered": 0
+  },
+  {
+   "area": "Gateway",
+   "story": "gateway",
+   "asked": "Addresses, keys, preflights, and requests which are none",
+   "answers": 313,
+   "noted": 49,
+   "covered": 49
+  },
+  {
+   "area": "Gateway",
+   "story": "letters",
+   "asked": "Letters of other languages in headers",
+   "answers": 45,
+   "noted": 9,
+   "covered": 9
+  },
+  {
+   "area": "Gateway",
+   "story": "outage",
+   "asked": "The database is away for a while, then back",
+   "answers": 29,
+   "noted": 0,
+   "covered": 0
+  },
+  {
+   "area": "Command line",
+   "story": "cli",
+   "asked": "What each command does to a database, to files and to Storage",
+   "answers": 176,
+   "noted": 1,
+   "covered": 1
+  },
+  {
+   "area": "Command line",
+   "story": "cli_handed",
+   "asked": "The commands which work on any PostgreSQL",
+   "answers": 51,
+   "noted": 0,
+   "covered": 0
+  }
+ ]
+}
