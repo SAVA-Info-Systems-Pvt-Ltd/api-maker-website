@@ -443,6 +443,6 @@ Bootstrap are under their own licenses, named at the head of their files in `src
 API Maker is made by SAVA Info Systems. It is not part of Supabase, and Supabase does not endorse it. Supabase is a
 trademark of its owner.
 
-Copyright 2026 SAVA Info Systems Private Limited.
+Copyright 2026-2027 SAVA Info Systems Private Limited.
 
 <p align="right"><a href="#readme">Back to top</a></p>

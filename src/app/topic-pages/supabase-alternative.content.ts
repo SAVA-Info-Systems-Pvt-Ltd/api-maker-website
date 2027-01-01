@@ -800,7 +800,7 @@ const REST_API: TopicPage = {
                     `    query: {`,
                     "        text: `select date_trunc('month', created_at) as month, sum(amount) as total",
                     "               from public.orders where created_at >= $1 group by 1 order by 1`,",
-                    `        values: ['2026-01-01'],`,
+                    `        values: ['2027-01-01'],`,
                     `    },`,
                     `});`,
                 ].join('\n'),

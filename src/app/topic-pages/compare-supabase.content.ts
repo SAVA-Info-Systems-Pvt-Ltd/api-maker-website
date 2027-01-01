@@ -91,7 +91,7 @@ const ALTERNATIVES_PAGE: TopicPage = {
     path: '/compare/supabase-alternatives',
     name: 'Supabase alternatives',
     parent: PARENT,
-    metaTitle: 'Supabase Alternatives in 2026, Compared Side by Side',
+    metaTitle: 'Supabase Alternatives in 2027, Compared Side by Side',
     metaDescription: 'Supabase alternatives compared : API Maker, self-hosted Supabase, Firebase, Appwrite, PocketBase, Neon, Convex, Nhost and more. License, database, hosting.',
     chip: CHIP,
     title: 'Supabase alternatives, compared',
