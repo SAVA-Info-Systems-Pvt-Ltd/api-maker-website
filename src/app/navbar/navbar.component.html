@@ -38,6 +38,7 @@
                 </div>
             </li>
             <li><a routerLink="/videos"        routerLinkActive="active" ariaCurrentWhenActive="page" (click)="scrollToTop()">Videos</a></li>
+            <li><a routerLink="/blog"          routerLinkActive="active" ariaCurrentWhenActive="page" (click)="scrollToTop()">Blog</a></li>
             <li>
                 <a href="https://docs.apimaker.dev" target="_blank" rel="noopener" title="Docs (opens in a new tab)">
                     Docs <i class="fa-solid fa-arrow-up-right-from-square float-nav__ext" aria-hidden="true"></i>
@@ -136,6 +137,11 @@
            (click)="closeMenu(); scrollToTop()">
             <span class="nav-drawer__icon"><i class="fas fa-play-circle"></i></span>
             Videos
+        </a>
+        <a routerLink="/blog" routerLinkActive="active"
+           (click)="closeMenu(); scrollToTop()">
+            <span class="nav-drawer__icon"><i class="fas fa-pen-nib"></i></span>
+            Blog
         </a>
         <a routerLink="/about" routerLinkActive="active"
            (click)="closeMenu(); scrollToTop()">

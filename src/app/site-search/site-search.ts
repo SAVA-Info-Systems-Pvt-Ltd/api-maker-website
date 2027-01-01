@@ -10,7 +10,7 @@ import type { Found, FoundGroup, SitePage, TitlePart } from './site-search.types
 // a little better (a title which starts with the word, against a word of the title) : the page of Launchpad comes
 // before its eight videos.
 const GROUP_WEIGHT: Record<string, number> = {
-    'Pages': 30, 'Features': 26, 'Compare': 20, 'REST API by database': 16, 'Guides': 14, 'Enterprise': 12, 'Architectures': 10,
+    'Pages': 30, 'Features': 26, 'Compare': 20, 'REST API by database': 16, 'Guides': 14, 'Blog': 14, 'Enterprise': 12, 'Architectures': 10,
     'Videos': 0,
 };
 const MOST_IN_A_GROUP = 8;

@@ -1,20 +1,20 @@
 # Open datasets about backends
 
-> 32 open datasets about backends, as JSON and CSV : Supabase prices, errors and features, benchmarks of Supabase, Hasura and Directus, and open source projects.
+> 33 open datasets about backends, as JSON and CSV : Supabase prices, errors and features, benchmarks of Supabase, Hasura and Directus, and open source projects.
 
 - Page: https://apimaker.dev/datasets
 - This file: https://apimaker.dev/datasets.md
 
-32 datasets with 4,619 rows, free to download as JSON and CSV. What Supabase costs and what its errors mean, how fast Supabase, Hasura, Directus and API Maker answer, and what open source projects build with Supabase. Each one says when it was made and how.
+33 datasets with 4,637 rows, free to download as JSON and CSV. What Supabase costs and what its errors mean, how fast Supabase, Hasura, Directus and API Maker answer, and what open source projects build with Supabase. Each one says when it was made and how.
 
 ## At a glance
 
-- Datasets: 32
-- Rows: 4,619
+- Datasets: 33
+- Rows: 4,637
 - Formats: JSON and CSV
 - License: CC BY 4.0, credit API Maker
 - Sign-up: None
-- Newest data: 31 December 2026
+- Newest data: 2 January 2027
 
 ## Data about Supabase
 
@@ -33,7 +33,7 @@ See the open source projects: https://apimaker.dev/datasets/open-source-supabase
 
 ## Backend benchmarks
 
-Requests a second, latency, CPU and memory of backends you host yourself.
+Requests a second, latency, CPU and memory of backends you host yourself, and the speed of tools which make PDFs.
 
 - [Backend benchmarks in one table, Supabase, Hasura, Directus and API Maker](https://apimaker.dev/datasets#backend-benchmarks): Every measurement of this site in the same columns : product, version, server, database, call, answers a second, p50 and p99. Made to filter and to chart. 517 rows, 2026-12-27. JSON: https://apimaker.dev/json/backend_benchmarks.json, CSV: https://apimaker.dev/json/backend_benchmarks.csv
 - [Backend speed by number of connections, Supabase, Hasura, Directus and API Maker](https://apimaker.dev/datasets#speed-by-connections): The same read with 10 to 500 connections at once : answers a second, p99 latency and errors of each product. 45 rows, 2026-12-08. JSON: https://apimaker.dev/json/backend_speed_by_connections.json, CSV: https://apimaker.dev/json/backend_speed_by_connections.csv
@@ -42,6 +42,7 @@ Requests a second, latency, CPU and memory of backends you host yourself.
 - [Self-hosted Supabase and API Maker benchmark on identical servers](https://apimaker.dev/compare/supabase#benchmark): The same rows on two identical servers, over HTTPS : answers a second, p50, p99 and the first call after a restart. 26 rows, 2026-12-08. JSON: https://apimaker.dev/json/supabase_benchmark.json, CSV: https://apimaker.dev/json/supabase_benchmark.csv
 - [Hasura v2, Hasura v3 and API Maker benchmark on the same server](https://apimaker.dev/compare/hasura#benchmark): The same server, PostgreSQL and MongoDB : answers a second, latency and the CPU each answer costs. 47 rows, 2026-12-08. JSON: https://apimaker.dev/json/hasura_benchmark.json, CSV: https://apimaker.dev/json/hasura_benchmark.csv
 - [Directus and API Maker benchmark on identical servers](https://apimaker.dev/compare/directus#benchmark): PostgreSQL, MySQL and MongoDB : every round of every API, and the five sets of Directus settings tried first. 57 rows, 2026-12-08. JSON: https://apimaker.dev/json/directus_benchmark.json, CSV: https://apimaker.dev/json/directus_benchmark.csv
+- [HTML to PDF benchmark : bloodpdf, Puppeteer, PDFKit, pdfmake, react-pdf, jsPDF, pdf-lib, WeasyPrint and wkhtmltopdf](https://apimaker.dev/blog/html-to-pdf-nodejs-without-puppeteer#tools): The same invoice by nine PDF tools on one small core : PDFs a second, memory, the first PDF, the size of the file and of the tool. 18 rows, 2027-01-02. JSON: https://apimaker.dev/json/html_to_pdf_benchmark.json, CSV: https://apimaker.dev/json/html_to_pdf_benchmark.csv
 
 ## Real apps on two backends
 

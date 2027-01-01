@@ -76,6 +76,14 @@ export const SITE_PAGES: SitePage[] = [
         "words": "data dataset open data json csv download benchmark numbers research"
     },
     {
+        "title": "Blog",
+        "path": "/blog",
+        "group": "Pages",
+        "text": "Tests and how-to posts, with the code and the data",
+        "icon": "fa-pen-nib",
+        "words": "blog posts articles tutorial news"
+    },
+    {
         "title": "Open source Supabase projects",
         "path": "/datasets/open-source-supabase-projects",
         "group": "Pages",
@@ -783,6 +791,13 @@ export const SITE_PAGES: SitePage[] = [
         "group": "Guides",
         "text": "What size VPS or VDS a production database and API need : a calculator from speeds measured on seven servers, $5 to $192 a month, and how to size yours.",
         "icon": "fa-book-open"
+    },
+    {
+        "title": "HTML to PDF in Node.js without Puppeteer: an invoice API, and 9 tools measured",
+        "path": "/blog/html-to-pdf-nodejs-without-puppeteer",
+        "group": "Blog",
+        "text": "Build an invoice PDF API in Node.js without Puppeteer, on 1 CPU core and 1 GB. 9 tools measured: speed, memory, first PDF, file size. Code and data.",
+        "icon": "fa-pen-nib"
     },
     {
         "title": "All-in-one server",

@@ -1,10 +1,11 @@
 import type { FeatureCodeLang } from '../features/feature-page/feature-code';
 import type { DocsDataset, SiteDataset } from '../shared/dataset-ld';
+import type { SeoImage } from '../shared/seo.service';
 import type { Screen, WalkStep } from '../shared/walk/walk.types';
 import type { VideoChapter, VideoEntry } from '../videos/videos.types';
 
 /*
- * Content of a topic page : a comparison (/compare), the REST API of one database (/rest-api) or a guide (/guides).
+ * Content of a topic page : a comparison (/compare), the REST API of one database (/rest-api), a guide (/guides) or a post of the blog (/blog).
  * Every claim must be true today. A fact about API Maker comes from the docs or the code ; a fact about another product
  * comes from its own pages, listed in `sources`, with the day they were read in `checked`.
  */
@@ -207,6 +208,45 @@ export interface TopicShot {
     text: string;
 }
 
+// One measure of several tools, a bar each on one scale. A tool without a value says why in `none`
+export interface TopicBarPanel {
+    label: string;          // 'PDFs a second'
+    better: 'more' | 'less';
+    bars: { name: string; value: number; text: string; mark?: boolean }[];   // mark : the tool the page is about, in the color of the brand
+}
+
+// A file the page made, with a picture of its first page : <picture>.webp
+export interface TopicDocument {
+    title: string;
+    text: string;
+    picture: string;
+    width: number;
+    height: number;
+    alt: string;
+    files: { label: string; url: string; icon: string }[];
+}
+
+// A post of the blog in a list
+export interface TopicPostCard {
+    title: string;
+    text: string;
+    path: string;
+    picture: SeoImage;
+    published: string;      // '2027-01-02'
+    minutes: number;
+    topics: string[];
+}
+
+// What makes a page a post : the line under its answer, its markup as an article, and its picture in a shared link
+export interface TopicPost {
+    author: string;
+    published: string;      // '2027-01-02'
+    modified: string;
+    minutes: number;        // to read it
+    topics: string[];
+    image: SeoImage;
+}
+
 interface SectionHead {
     title: string;
     accent: string;         // end of the title, in the colors of the brand
@@ -237,6 +277,9 @@ export type TopicSection =
     | SectionHead & { kind: 'paths'; paths: TopicPath[] }
     | SectionHead & { kind: 'blocks'; unit: number; sides: TopicBlockSide[] }  // unit : MB a square
     | SectionHead & { kind: 'shots'; shots: TopicShot[] }
+    | SectionHead & { kind: 'bars'; panels: TopicBarPanel[] }
+    | SectionHead & { kind: 'documents'; documents: TopicDocument[] }
+    | SectionHead & { kind: 'posts'; posts: TopicPostCard[] }
     | SectionHead & { kind: 'size' }        // the calculator of server-size/ : which server carries a load
     | SectionHead & { kind: 'datasets'; items: (SiteDataset | DocsDataset)[] }     // each opens its page, with its download links
     | SectionHead & { kind: 'bill' }        // the calculator of supabase-bill/ : a month on Supabase Pro, item by item
@@ -281,5 +324,6 @@ export interface TopicPage {
     related: TopicLink[];
     markdown?: boolean;                         // also written as <path>.md for AI assistants (build-work/llms.ts) ; the page opens it on a click
     jsonLd?: Record<string, unknown>[];         // more structured data
+    post?: TopicPost;                           // a post of the blog
     datasets?: SiteDataset[];                   // the data of the page (shared/datasets/) : its download links and its license near the end, and the Dataset search engines read
 }

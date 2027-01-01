@@ -1,0 +1,20 @@
+{
+  "number": "INV-2027-0142",
+  "issued": "2027-01-01",
+  "due": "2027-01-15",
+  "currency": "USD",
+  "from": { "name": "Northwind Studio", "address": ["18 Harbour Lane", "Bristol BS1 4QA", "United Kingdom"], "email": "billing@northwind.example" },
+  "to": { "name": "Blue Fern Cafe Ltd", "address": ["7 Market Street", "Leeds LS1 6DT", "United Kingdom"], "email": "accounts@bluefern.example" },
+  "taxRate": 20,
+  "items": [
+    { "text": "Website design, 5 pages", "qty": 1, "price": 1800 },
+    { "text": "Online ordering page", "qty": 1, "price": 950 },
+    { "text": "Product photos", "qty": 24, "price": 12.5 },
+    { "text": "Menu translation (French, Spanish)", "qty": 2, "price": 140 },
+    { "text": "Hosting, 12 months", "qty": 12, "price": 15 },
+    { "text": "Email setup, per mailbox", "qty": 6, "price": 20 },
+    { "text": "Staff training, per hour", "qty": 3, "price": 65 },
+    { "text": "Support plan, per month", "qty": 6, "price": 45 }
+  ],
+  "note": "Thank you for your business. Please pay within 14 days."
+}

@@ -8,7 +8,7 @@ import { ENTERPRISE, ENTERPRISE_LINE, OPEN_SOURCE } from '../shared/editions';
 import { DatasetListComponent } from '../shared/dataset-list/dataset-list.component';
 import { datasetLd } from '../shared/dataset-ld';
 import type { DocsDataset, SiteDataset } from '../shared/dataset-ld';
-import { SUPABASE_IMAGE, SeoCrumb, SeoService } from '../shared/seo.service';
+import { SITE_URL, SUPABASE_IMAGE, SeoCrumb, SeoService, pageUrl } from '../shared/seo.service';
 import { clock, shareImage, videoPath } from '../videos/video-format';
 import { V_WHAT_IS_API_MAKER } from '../videos/data/videos/what-is-api-maker';
 import { VideoPlayerComponent } from '../videos/video-player/video-player.component';
@@ -19,7 +19,7 @@ import { ServerSizeComponent } from './server-size/server-size.component';
 import { SupabaseBillComponent } from './supabase-bill/supabase-bill.component';
 import { TOPIC_LOGOS } from './topic-logos';
 import type {
-    TopicBlockPart, TopicCard, TopicDuel, TopicFigure, TopicHop, TopicLane, TopicLogo, TopicMetric, TopicPage, TopicPath, TopicRaceGroup,
+    TopicBarPanel, TopicBlockPart, TopicCard, TopicDocument, TopicDuel, TopicFigure, TopicHop, TopicLane, TopicLogo, TopicMetric, TopicPage, TopicPath, TopicPost, TopicPostCard, TopicRaceGroup,
     TopicRaceRow, TopicRaceSet, TopicSection, TopicShot, TopicSide, TopicSnippet, TopicSpec, TopicStep, TopicTile,
 } from './topic-page.types';
 
@@ -108,6 +108,9 @@ interface TriesView {
     rows: { label: string; chips: string[]; text?: string; kept: boolean; bars: RaceBar[] }[];
     us: { label: string; text: string; values: string[] };
 }
+
+// A panel of bars, the longest one full
+type BarPanelView = Omit<TopicBarPanel, 'bars'> & { bars: { name: string; text: string; mark: boolean; pct: number }[] };
 
 type HopView = TopicHop & { src?: string };
 
@@ -216,6 +219,35 @@ function raceGroups(
     }));
 }
 
+function barPanelView(panel: TopicBarPanel): BarPanelView {
+    const max = Math.max(...panel.bars.map(bar => bar.value));
+    return { ...panel, bars: panel.bars.map(bar => ({ name: bar.name, text: bar.text, mark: !!bar.mark, pct: pctOf(bar.value, max) })) };
+}
+
+const dayText = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// The Article of a post, for search engines
+function postLd(page: TopicPage, post: TopicPost): Record<string, unknown> {
+    const url = pageUrl(page.path);
+    return {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        headline: page.title,
+        description: page.metaDescription,
+        url,
+        mainEntityOfPage: { '@id': `${url}#webpage` },
+        image: { '@type': 'ImageObject', url: post.image.url, width: post.image.width, height: post.image.height },
+        datePublished: post.published,
+        dateModified: post.modified,
+        inLanguage: 'en',
+        keywords: post.topics,
+        timeRequired: `PT${post.minutes}M`,
+        author: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: post.author, url: SITE_URL },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@type': 'Blog', '@id': `${SITE_URL}/blog#blog`, name: 'API Maker blog', url: `${SITE_URL}/blog` },
+    };
+}
+
 function pathView(path: TopicPath): TopicPath & { hops: HopView[] } {
     return {
         ...path,
@@ -319,6 +351,9 @@ interface SectionView {
     paths?: (TopicPath & { hops: HopView[] })[];
     blocks?: { unit: number; sides: BlockSideView[] };
     shots?: TopicShot[];
+    bars?: BarPanelView[];
+    documents?: TopicDocument[];
+    posts?: (TopicPostCard & { day: string })[];
     specs?: { items: TopicSpec[]; steps?: TopicStep[] };
     table?: { rowTitle: string; columns: string[]; rows: RowView[]; code: boolean[]; said: boolean; wide: boolean; tight: boolean };
     tiles?: TileView[];
@@ -417,6 +452,9 @@ export class TopicPageComponent {
                 case 'paths': view.paths = section.paths.map(pathView); break;
                 case 'blocks': view.blocks = { unit: section.unit, sides: section.sides.map((side, i) => blockView(section.unit, side, i === 0)) }; break;
                 case 'shots': view.shots = section.shots; break;
+                case 'bars': view.bars = section.panels.map(barPanelView); break;
+                case 'documents': view.documents = section.documents; break;
+                case 'posts': view.posts = section.posts.map(post => ({ ...post, day: dayText(post.published) })); break;
                 case 'specs': view.specs = { items: section.specs, steps: section.steps }; break;
                 case 'choose': view.sides = section.sides; break;
                 case 'steps': view.steps = section.steps; break;
@@ -442,13 +480,18 @@ export class TopicPageComponent {
             path: page.path,
             // A shared link shows the import which changes on a page about Supabase, the video of the page on the others (API
             // Maker vs Hasura...) ; the general video gets the card of the site
-            image: /^\/(supabase-alternative|supabase-compatible-projects|compare\/supabase-)/.test(page.path) ? SUPABASE_IMAGE
+            image: page.post ? page.post.image : /^\/(supabase-alternative|supabase-compatible-projects|compare\/supabase-)/.test(page.path) ? SUPABASE_IMAGE
                 : page.video && page.video !== V_WHAT_IS_API_MAKER ? shareImage(page.video) : undefined,
             crumbs,
             faqs: page.faqs,
-            jsonLd: [...(page.datasets ?? []).map(datasetLd), ...(page.jsonLd ?? [])],
+            article: page.post,
+            jsonLd: [...(page.post ? [postLd(page, page.post)] : []), ...(page.datasets ?? []).map(datasetLd), ...(page.jsonLd ?? [])],
         });
         this.cdr.markForCheck();
+    }
+
+    day(date: string): string {
+        return dayText(date);
     }
 
     clock(seconds: number): string {

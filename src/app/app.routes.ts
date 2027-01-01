@@ -32,7 +32,7 @@ const MICROSERVICE_SLUGS = [
 ];
 
 // Pages of src/app/topic-pages, by family : comparisons, the REST API of each database, guides, the move from Supabase
-// (a page for each part of Supabase), the datasets, API Maker as an open source project, and how to install it. Each family also has a
+// (a page for each part of Supabase), the blog, the datasets, API Maker as an open source project, and how to install it. Each family also has a
 // list page at its root ; open source, Rust and the install are that page alone.
 const TOPIC_SLUGS: Record<string, string[]> = {
     'supabase-alternative': [
@@ -52,6 +52,8 @@ const TOPIC_SLUGS: Record<string, string[]> = {
         'how-to-draw-an-er-diagram-of-a-database', 'best-tools-to-generate-rest-apis-from-a-database', 'rest-api-vs-database-connection',
         'how-to-secure-a-postgresql-api', 'server-size-for-a-database-and-api',
     ],
+    // The blog : its list, then the posts, newest first
+    'blog': ['html-to-pdf-nodejs-without-puppeteer'],
     'open-source': [],
     'datasets': ['open-source-supabase-projects'],
     'supabase-alternative-in-rust': [],
@@ -431,6 +433,8 @@ export const TOPIC_PAGE_FILES = {
     'https://apimaker.dev/supabase-compatible-projects/grida': 'src/app/topic-pages/grida.content.ts | src/app/shared/grida-data.ts',
     'https://apimaker.dev/supabase-compatible-projects/atomic-crm': 'src/app/topic-pages/atomic-crm.content.ts | src/app/shared/atomic-crm-data.ts',
     'https://apimaker.dev/supabase-compatible-projects/midday': 'src/app/topic-pages/supabase-compatible-projects.content.ts | src/app/shared/midday-data.ts | src/app/topic-pages/supabase-alternative.walk.ts',
+    'https://apimaker.dev/blog': 'src/app/topic-pages/blog.content.ts',
+    'https://apimaker.dev/blog/html-to-pdf-nodejs-without-puppeteer': 'src/app/topic-pages/blog-html-to-pdf.content.ts | src/app/shared/pdf-benchmark-data.ts',
     'https://apimaker.dev/datasets': 'src/app/topic-pages/datasets.content.ts | build-work/datasets-meta.ts | build-work/datasets.ts',
     'https://apimaker.dev/datasets/open-source-supabase-projects': 'src/app/topic-pages/datasets.content.ts | build-work/datasets/open-source-supabase-projects.json | build-work/datasets.ts',
     'https://apimaker.dev/open-source': 'src/app/topic-pages/open-source.content.ts | src/app/shared/editions.ts',
@@ -536,6 +540,7 @@ function resolveTopicPage(route: ActivatedRouteSnapshot) {
         case 'supabase-compatible-projects': return import('./topic-pages/supabase-compatible-projects.content').then(m => m.COMPATIBLE_PAGES[slug]);
         case 'compare': return import('./topic-pages/compare.content').then(m => m.COMPARE_PAGES[slug]);
         case 'rest-api': return import('./topic-pages/rest-api.content').then(m => m.REST_API_PAGES[slug]);
+        case 'blog': return import('./topic-pages/blog.content').then(m => m.BLOG_PAGES[slug]);
         case 'datasets': return import('./topic-pages/datasets.content').then(m => m.DATASET_PAGES[slug]);
         case 'open-source': return import('./topic-pages/open-source.content').then(m => m.OPEN_SOURCE_PAGE);
         case 'supabase-alternative-in-rust': return import('./topic-pages/supabase-alternative-in-rust.content').then(m => m.RUST_PAGE);

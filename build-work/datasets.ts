@@ -16,6 +16,7 @@
  * - supabase_alternatives : /compare/supabase-alternatives, the products people compare with Supabase
  * - supabase_answers_compared : /supabase-alternative/compatibility, how many answers of Supabase are compared, by area
  * - open_source_supabase_projects : /datasets/open-source-supabase-projects, what projects on GitHub do with Supabase
+ * - html_to_pdf_benchmark : /blog/html-to-pdf-nodejs-without-puppeteer, nine PDF tools on one invoice
  * - backend_benchmarks : /datasets, every measurement of the ones above in one table
  * - backend_speed_by_connections : /datasets, the same read with more and more connections, on every product
  *
@@ -33,6 +34,7 @@ import * as path from 'path';
 import { ATOMIC_CRM } from '../src/app/shared/atomic-crm-data';
 import { GRIDA } from '../src/app/shared/grida-data';
 import { MIDDAY } from '../src/app/shared/midday-data';
+import { PDF_BENCHMARK } from '../src/app/shared/pdf-benchmark-data';
 import { SUPABASE_ALTERNATIVES } from '../src/app/shared/supabase-alternatives-data';
 import { ZOLA } from '../src/app/shared/zola-data';
 import { VS_DIRECTUS } from '../src/app/shared/directus-benchmark-data';
@@ -113,6 +115,33 @@ function writeCsv(file: string, rows: Record<string, unknown>[], ld: string, day
     console.log(`datasets: public/json/${id}.json and .csv, ${rows.length} rows${modified === TODAY && modified !== before ? ', changed' : ''}`);
 }
 writeCsv('supabase_alternatives.csv', alternatives, '/compare/supabase-alternatives#dataset', alternatives.map(a => a.checked));
+
+// ── The blog : nine tools which make a PDF of the same invoice ──
+
+const PDF_PAGE = '/blog/html-to-pdf-nodejs-without-puppeteer';
+const pdfRows = PDF_BENCHMARK.tools.flatMap(tool => [
+    { tool: tool.name, toolVersion: tool.version, input: tool.input, runsOn: tool.engine, license: tool.license, document: 'An invoice of 8 lines', pages: tool.pages,
+        pdfsPerSecond: tool.perSecond, msPerPdf: tool.msEach, peakMemoryMb: tool.memoryMb, firstPdfMs: tool.coldMs, fileKb: tool.fileKb, diskMb: tool.diskMb },
+    { tool: tool.name, toolVersion: tool.version, input: tool.input, runsOn: tool.engine, license: tool.license, document: 'An invoice of 500 lines', pages: tool.longPages,
+        pdfsPerSecond: tool.longPerSecond, msPerPdf: tool.longMsEach, peakMemoryMb: tool.longMemoryMb, firstPdfMs: null, fileKb: tool.longFileKb, diskMb: tool.diskMb },
+]);
+write('html_to_pdf_benchmark.json', {
+    page: `https://apimaker.dev${PDF_PAGE}`,
+    license: LICENSE,
+    credit: CREDIT,
+    date: PDF_BENCHMARK.date,
+    machine: {
+        cores: PDF_BENCHMARK.box.cores, shareOfTheCore: PDF_BENCHMARK.box.cap, memoryGb: PDF_BENCHMARK.box.memoryGb, swapMb: PDF_BENCHMARK.box.swapMb, host: PDF_BENCHMARK.box.machine, os: PDF_BENCHMARK.box.os,
+        nodeJs: PDF_BENCHMARK.box.node, madeToBeLike: 'Linode Nanode 1 GB, $5 a month', geekbench6OfTheNanode: PDF_BENCHMARK.box.nanodeScore, geekbench6OfTheHost: PDF_BENCHMARK.box.machineScore,
+    },
+    settings: { rounds: PDF_BENCHMARK.rounds, secondsPerRound: PDF_BENCHMARK.secondsPerRound, warmupSeconds: PDF_BENCHMARK.warmupSeconds, coldStarts: PDF_BENCHMARK.coldStarts, kept: 'the median of the rounds' },
+    results: pdfRows,
+    // Each round by itself, and the processor time of one PDF on a full core of the host
+    rounds: PDF_BENCHMARK.tools.map(tool => ({ tool: tool.name, onePage: tool.rounds, fiveHundredLines: tool.longRounds, cpuMsPerPdf: tool.cpuMsEach })),
+    // The invoice API of the post, on API Maker : HTTP, the check of the body, the HTML and the PDF by bloodpdf
+    invoiceApi: { apiMaker: PDF_BENCHMARK.apiMaker, redis: PDF_BENCHMARK.redis, memoryAtRestMb: PDF_BENCHMARK.api.restMb, loads: PDF_BENCHMARK.api.loads },
+});
+writeCsv('html_to_pdf_benchmark.csv', pdfRows, `${PDF_PAGE}#dataset`);
 
 // ── Midday : the speed ──
 

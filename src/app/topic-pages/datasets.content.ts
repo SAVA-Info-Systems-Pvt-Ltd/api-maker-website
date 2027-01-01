@@ -86,7 +86,7 @@ const INDEX: TopicPage = {
         },
         {
             kind: 'datasets', id: 'benchmarks', nav: { label: 'Benchmarks', icon: 'fa-gauge-high' }, title: 'Backend', accent: 'benchmarks',
-            intro: 'Requests a second, latency, CPU and memory of backends you host yourself.', items: group('benchmarks'),
+            intro: 'Requests a second, latency, CPU and memory of backends you host yourself, and the speed of tools which make PDFs.', items: group('benchmarks'),
         },
         {
             kind: 'datasets', id: 'apps', nav: { label: 'Real apps', icon: 'fa-window-maximize' }, title: 'Real apps on', accent: 'two backends',

@@ -206,6 +206,19 @@ export const META: Record<string, DatasetMeta> = {
         variables: [...SPEED, 'CPU per request', 'Memory at rest', 'Memory under load', 'Install time', 'Restart time'],
         published: '2026-12-08',
     },
+    html_to_pdf_benchmark: {
+        group: 'benchmarks', icon: 'fa-file-lines', path: '/blog/html-to-pdf-nodejs-without-puppeteer#tools',
+        text: 'The same invoice by nine PDF tools on one small core : PDFs a second, memory, the first PDF, the size of the file and of the tool.',
+        name: 'HTML to PDF benchmark : bloodpdf, Puppeteer, PDFKit, pdfmake, react-pdf, jsPDF, pdf-lib, WeasyPrint and wkhtmltopdf',
+        aliases: ['HTML to PDF benchmark', 'Node.js PDF library benchmark'],
+        description: (rows, json) => `Nine tools which make PDF files made the same invoice, each alone in the same box : one processor core at ${json.machine.shareOfTheCore * 100} % and ${json.machine.memoryGb} GB of memory, close to a cloud server of $5 a month. `
+            + `${rows} rows, two for each tool : an invoice of 8 lines and one of 500 lines. Each row has the PDFs a second, the time of one PDF, the most memory used, the time from the start to the first PDF, and the size of the file and of the tool. `
+            + 'The JSON file also has each round, the processor time of one PDF, and the load test of an invoice API made with API Maker and bloodpdf. Published by API Maker, which makes none of the nine tools.',
+        keywords: ['HTML to PDF', 'PDF generation', 'Node.js', 'benchmark', 'bloodpdf', 'Puppeteer', 'PDFKit', 'pdfmake', 'react-pdf', 'jsPDF', 'pdf-lib', 'WeasyPrint', 'wkhtmltopdf', 'invoice'],
+        technique: json => `${json.settings.rounds} rounds of ${json.settings.secondsPerRound} s after ${json.settings.warmupSeconds} s of warm-up, ${json.settings.kept}, each tool alone in a Docker container with a limit on its processor and memory`,
+        variables: ['PDFs per second', 'Time per PDF', 'Peak memory', 'Time to the first PDF', 'File size', 'Disk space'],
+        published: '2027-01-02',
+    },
     midday_benchmark: {
         group: 'apps', icon: 'fa-file-invoice-dollar', path: '/supabase-compatible-projects/midday#speed',
         text: 'The calls of an open source finance app, on API Maker and on Supabase.',
@@ -326,6 +339,8 @@ export const COLUMNS: Record<string, string> = {
     license: 'The license of the product', memoryPerClientKb: 'Memory of one more client on the whole server, in KB', memoryUsedMb: 'Memory used on the machine, in MB', name: 'The product', notificationsPerSecond: 'Notifications a second, each for one person',
     notificationsReceived: 'Every notification the clients received', notSuccess: 'Answers with another status than 2xx', p50Ms: 'Half of the answers came within, in ms', p99Ms: '99 % of the answers came within, in ms', part: 'What ran on the machine',
     passed: 'Tests which passed', protocol: 'HTTP or HTTPS', plan: 'The plan of the server at Linode', priceUsdPerMonth: 'Its price in US dollars a month', ramGB: 'Its memory, in GB', redisKbPerClient: 'Memory of one more client in Redis, in KB', report: 'The page with the whole run',
+    diskMb: 'Space of the tool on disk, in MB', document: 'What was made', fileKb: 'The size of the PDF, in KB', firstPdfMs: 'From the start of the program to the first PDF, in ms ; empty when not measured', input: 'What you give the tool', msPerPdf: 'The time of one PDF, in ms',
+    pages: 'Pages of the PDF', pdfsPerSecond: 'PDFs made in a second', peakMemoryMb: 'The most memory the box used, in MB', runsOn: 'What the tool is made of', tool: 'The PDF tool', toolVersion: 'The version of the PDF tool',
     requests: 'Requests in all rounds', requestsPerScreen: 'Requests one screen makes, empty for a single call', requestsPerSecond: 'Requests answered in a second', restartClients: 'Clients connected when API Maker was restarted',
     restartSeconds: 'Every client was back after, in seconds', runsSupabaseJsUnchanged: 'Whether supabase-js code runs without a change', screensPerSecond: 'Whole screens answered in a second, empty for a single call', selfHosted: 'Whether you can host it yourself',
     server: 'The server, as the docs name it', serverBusyPercent: 'How busy the CPU of the server was, in percent', serverMemoryUsedFullMb: 'Memory used on the whole server with every client connected, in MB', skipped: 'Tests which were skipped',

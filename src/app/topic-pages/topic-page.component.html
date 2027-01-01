@@ -35,6 +35,16 @@
                         <span>{{ enterpriseLine }} <a [routerLink]="enterprisePath" (click)="scrollToTop()">About Enterprise</a></span>
                     </p>
                 }
+                @if (page.post; as post) {
+                    <p class="tp-byline">
+                        <span><i class="fa-solid fa-user" aria-hidden="true"></i> {{ post.author }}</span>
+                        <span><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <time [attr.datetime]="post.published">{{ day(post.published) }}</time></span>
+                        @if (post.modified !== post.published) {
+                            <span>Updated <time [attr.datetime]="post.modified">{{ day(post.modified) }}</time></span>
+                        }
+                        <span><i class="fa-solid fa-clock" aria-hidden="true"></i> {{ post.minutes }} min read</span>
+                    </p>
+                }
                 @if (page.checked) {
                     <p class="tp-checked"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> {{ page.checked }}</p>
                 }
@@ -613,6 +623,76 @@
                                 <p class="tp-shot__text">{{ shot.text }}</p>
                             </figcaption>
                         </figure>
+                    }
+                </div>
+            }
+
+            <!-- Bars : one measure of several tools, a panel each. The tool of the page has the color of the brand -->
+            @if (section.bars; as panels) {
+                <div class="tp-bars">
+                    @for (panel of panels; track panel.label) {
+                        <figure class="tp-bars__panel">
+                            <figcaption class="tp-bars__head">
+                                <h3 class="tp-bars__label">{{ panel.label }}</h3>
+                                <span class="tp-bars__better">{{ panel.better === 'more' ? 'More is better' : 'Less is better' }}</span>
+                            </figcaption>
+                            <ul class="tp-bars__list">
+                                @for (bar of panel.bars; track bar.name) {
+                                    <li class="tp-bars__row" [class.tp-bars__row--mark]="bar.mark">
+                                        <span class="tp-bars__name">{{ bar.name }}</span>
+                                        <span class="tp-bars__track" aria-hidden="true"><span class="tp-bars__fill" [style.width.%]="bar.pct"></span></span>
+                                        <span class="tp-bars__value">{{ bar.text }}</span>
+                                    </li>
+                                }
+                            </ul>
+                        </figure>
+                    }
+                </div>
+            }
+
+            <!-- Files the page made : the first page as a picture, and the file itself -->
+            @if (section.documents; as documents) {
+                <div class="tp-docs">
+                    @for (document of documents; track document.title) {
+                        <article class="tp-docs__item">
+                            <a class="tp-docs__sheet" [href]="document.files[0].url" target="_blank" rel="noopener">
+                                <img [src]="document.picture + '.webp'" [alt]="document.alt" [attr.width]="document.width" [attr.height]="document.height" loading="lazy" decoding="async">
+                            </a>
+                            <div class="tp-docs__body">
+                                <h3 class="tp-docs__title">{{ document.title }}</h3>
+                                <p class="tp-docs__text">{{ document.text }}</p>
+                                <p class="tp-docs__files">
+                                    @for (file of document.files; track file.url) {
+                                        <a class="fx-btn fx-btn--ghost" [href]="file.url" target="_blank" rel="noopener"><i class="fa-solid {{ file.icon }}" aria-hidden="true"></i> {{ file.label }}</a>
+                                    }
+                                </p>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+
+            <!-- The posts of the blog, newest first -->
+            @if (section.posts; as posts) {
+                <div class="tp-posts">
+                    @for (post of posts; track post.path; let first = $first) {
+                        <article class="tp-post">
+                            <a class="tp-post__link" [routerLink]="post.path" (click)="scrollToTop()">
+                                <img class="tp-post__picture" [src]="post.picture.url.replace('https://apimaker.dev/', '')" [alt]="post.picture.alt" [attr.width]="post.picture.width" [attr.height]="post.picture.height"
+                                     [attr.loading]="first ? 'eager' : 'lazy'" decoding="async">
+                                <span class="tp-post__body">
+                                    <span class="tp-post__meta"><time [attr.datetime]="post.published">{{ post.day }}</time> · {{ post.minutes }} min read</span>
+                                    <span class="tp-post__title" role="heading" aria-level="3">{{ post.title }}</span>
+                                    <span class="tp-post__text">{{ post.text }}</span>
+                                    <span class="tp-post__topics">
+                                        @for (topic of post.topics; track topic) {
+                                            <span>{{ topic }}</span>
+                                        }
+                                    </span>
+                                    <span class="tp-post__go">Read the post <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                                </span>
+                            </a>
+                        </article>
                     }
                 </div>
             }

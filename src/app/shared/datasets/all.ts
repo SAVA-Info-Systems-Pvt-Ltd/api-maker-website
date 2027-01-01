@@ -13,6 +13,7 @@ import { WEBSOCKET_BENCHMARK } from './websocket_benchmark';
 import { SUPABASE_BENCHMARK } from './supabase_benchmark';
 import { HASURA_BENCHMARK } from './hasura_benchmark';
 import { DIRECTUS_BENCHMARK } from './directus_benchmark';
+import { HTML_TO_PDF_BENCHMARK } from './html_to_pdf_benchmark';
 import { MIDDAY_BENCHMARK } from './midday_benchmark';
 import { MIDDAY_TESTS } from './midday_tests';
 import { ATOMIC_CRM_BENCHMARK } from './atomic_crm_benchmark';
@@ -35,6 +36,7 @@ export const SITE_DATASETS: SiteDataset[] = [
     SUPABASE_BENCHMARK,
     HASURA_BENCHMARK,
     DIRECTUS_BENCHMARK,
+    HTML_TO_PDF_BENCHMARK,
     MIDDAY_BENCHMARK,
     MIDDAY_TESTS,
     ATOMIC_CRM_BENCHMARK,

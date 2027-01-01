@@ -64,6 +64,7 @@ function load() {
     const { COMPARE_PAGES } = require(path.join(APP, 'topic-pages', 'compare.content'));
     const { REST_API_PAGES } = require(path.join(APP, 'topic-pages', 'rest-api.content'));
     const { GUIDE_PAGES } = require(path.join(APP, 'topic-pages', 'guides.content'));
+    const { BLOG_PAGES } = require(path.join(APP, 'topic-pages', 'blog.content'));
     const { DATASET_PAGES } = require(path.join(APP, 'topic-pages', 'datasets.content'));
     const { SUPABASE_NUMBERS } = require(path.join(APP, 'topic-pages', 'supabase-benchmark.content'));
     const editions = require(path.join(APP, 'shared', 'editions'));
@@ -79,6 +80,7 @@ function load() {
             { name: 'REST API by database', pages: Object.values(REST_API_PAGES).filter(page => !ofEnterprise(page)) },
             { name: 'Guides', pages: Object.values(GUIDE_PAGES) },
             { name: 'Comparisons', pages: Object.values(COMPARE_PAGES) },
+            { name: 'Blog', pages: Object.values(BLOG_PAGES) },
             { name: 'Datasets', pages: Object.values(DATASET_PAGES) },
         ],
         supabaseNumbers: <Record<string, unknown>>SUPABASE_NUMBERS,
@@ -601,6 +603,15 @@ function sectionsText(page: any, codeLangOf: (file: string) => string, level: st
             });
         } else if (section.kind === 'shots') {
             for (const shot of section.shots) lines.push(`- ${shot.title}: ${shot.text} (${SITE}/${shot.src}.webp)`);
+        } else if (section.kind === 'bars') {
+            // A column a measure, a row a tool
+            const tools: string[] = [...new Set<string>(section.panels.flatMap((panel: any) => panel.bars.map((bar: any) => bar.name)))];
+            lines.push(tableRow(['Tool', ...section.panels.map((panel: any) => `${panel.label} (${panel.better} is better)`)]), `|${'---|'.repeat(section.panels.length + 1)}`);
+            for (const tool of tools) lines.push(tableRow([tool, ...section.panels.map((panel: any) => panel.bars.find((bar: any) => bar.name === tool)?.text ?? '–')]));
+        } else if (section.kind === 'documents') {
+            for (const doc of section.documents) lines.push(`- ${doc.title}: ${doc.text} ${doc.files.map((file: any) => `${file.label}: ${SITE}${file.url}`).join(', ')}`);
+        } else if (section.kind === 'posts') {
+            for (const post of section.posts) lines.push(`- [${post.title}](${SITE}${post.path}), ${post.published}: ${post.text}`);
         } else if (section.kind === 'specs') {
             for (const spec of section.specs) lines.push(`- ${spec.label}: ${spec.value}`);
             if (section.steps?.length) {
@@ -634,7 +645,7 @@ function sectionsText(page: any, codeLangOf: (file: string) => string, level: st
         } else if (section.kind === 'cards') {
             for (const card of section.cards) {
                 const leads = card.leads?.length ? ` (API Maker: ${card.leads.join(', ')})` : '';
-                const where = card.path ? ` (${SITE}${card.path})` : card.url ? ` (${card.url})` : '';
+                const where = card.path ? ` (${SITE}${card.path})` : card.url ? ` (${card.url.startsWith('/') ? SITE : ''}${card.url})` : '';
                 lines.push(`- ${card.title}: ${card.text}${leads}${where}`);
             }
         } else if (section.kind === 'datasets') {
@@ -699,6 +710,7 @@ function pageMarkdown(page: any, codeLangOf: (file: string) => string): string {
     const edition = editionLine(page)[0];
     if (edition) lines.push(`- ${edition}`);
     if (page.checked) lines.push(`- ${page.checked}`);
+    if (page.post) lines.push(`- Written by ${page.post.author}, published ${page.post.published}, changed ${page.post.modified}`);
     lines.push('', page.answer, '');
     if (page.facts?.length) {
         lines.push(`## ${page.factsTitle ?? 'At a glance'}`, '');
@@ -799,6 +811,7 @@ function sitePages(data: ReturnType<typeof load>): SitePage[] {
         { title: 'Videos', path: '/videos', group: 'Pages', text: 'Every feature on video, with chapters and a transcript', icon: 'fa-circle-play', words: 'course youtube watch learn tutorial' },
         { title: 'Benchmarks', path: '/benchmarks', group: 'Pages', text: 'Speed measured under real load', icon: 'fa-gauge-high', words: 'performance speed requests latency memory' },
         { title: 'Datasets', path: '/datasets', group: 'Pages', text: 'Supabase prices and errors, benchmarks : as JSON and CSV', icon: 'fa-table', words: 'data dataset open data json csv download benchmark numbers research' },
+        { title: 'Blog', path: '/blog', group: 'Pages', text: 'Tests and how-to posts, with the code and the data', icon: 'fa-pen-nib', words: 'blog posts articles tutorial news' },
         { title: 'Open source Supabase projects', path: '/datasets/open-source-supabase-projects', group: 'Pages', text: 'Real projects, their tables, policies and functions', icon: 'fa-code-branch', words: 'github examples apps templates starter row level security migrations' },
         { title: 'Deployment architectures', path: '/architectures', group: 'Pages', text: 'From one server to a global fleet', icon: 'fa-diagram-project', words: 'deploy cluster servers vps' },
         { title: 'Documentation', path: DOCS, group: 'Pages', text: 'Installation, every API, query parameters, settings and examples', icon: 'fa-book', words: 'docs reference help guide api' },
@@ -820,10 +833,12 @@ function sitePages(data: ReturnType<typeof load>): SitePage[] {
         'Comparisons': { group: 'Compare', icon: 'fa-scale-balanced' },
         'REST API by database': { group: 'REST API by database', icon: 'fa-database' },
         'Guides': { group: 'Guides', icon: 'fa-book-open' },
+        'Blog': { group: 'Blog', icon: 'fa-pen-nib' },
     };
     for (const name of Object.keys(families)) {
         const family = data.topics.find(item => item.name === name);
-        for (const page of family?.pages ?? []) {
+        // The list of the blog is among the pages above
+        for (const page of (family?.pages ?? []).filter(item => item.path !== '/blog')) {
             pages.push({ title: page.title, path: page.path, group: families[name].group, text: oneLine(page.metaDescription), icon: families[name].icon });
         }
     }
@@ -866,6 +881,38 @@ function sitePagesTs(data: ReturnType<typeof load>): string {
     ].join('\n');
 }
 
+// The feed of the blog, for readers of feeds : https://apimaker.dev/blog/rss.xml
+function blogRss(data: ReturnType<typeof load>): string {
+    const xml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const posts = (data.topics.find(family => family.name === 'Blog')?.pages ?? []).filter(page => page.post)
+        .sort((a, b) => b.post.published.localeCompare(a.post.published));
+    const day = (date: string) => new Date(`${date}T00:00:00Z`).toUTCString();
+    return [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        '<channel>',
+        '    <title>API Maker blog</title>',
+        `    <link>${SITE}/blog</link>`,
+        '    <description>Tests and how-to posts about backends, with the code and the data.</description>',
+        '    <language>en</language>',
+        ...(posts.length ? [`    <lastBuildDate>${day(posts.map(post => post.post.modified).sort().at(-1))}</lastBuildDate>`] : []),
+        `    <atom:link href="${SITE}/blog/rss.xml" rel="self" type="application/rss+xml"/>`,
+        ...posts.flatMap(page => [
+            '    <item>',
+            `        <title>${xml(page.title)}</title>`,
+            `        <link>${SITE}${page.path}</link>`,
+            `        <guid isPermaLink="true">${SITE}${page.path}</guid>`,
+            `        <pubDate>${day(page.post.published)}</pubDate>`,
+            `        <description>${xml(page.metaDescription)}</description>`,
+            ...page.post.topics.map((topic: string) => `        <category>${xml(topic)}</category>`),
+            '    </item>',
+        ]),
+        '</channel>',
+        '</rss>',
+        '',
+    ].join('\n');
+}
+
 // Run as a script (npm run generate-llms) ; build-work/markdown.ts imports the builders above without running it
 function main(): void {
     try {
@@ -883,6 +930,8 @@ function main(): void {
             `export const SUPABASE_NUMBERS = ${JSON.stringify(data.supabaseNumbers, null, 4)} as const;`,
             '',
         ].join('\n'), { encoding: 'utf8' });
+        fs.mkdirSync(path.join(ROOT, 'public', 'blog'), { recursive: true });
+        fs.writeFileSync(path.join(ROOT, 'public', 'blog', 'rss.xml'), blogRss(data), { encoding: 'utf8' });
         for (const page of [...data.topics.flatMap(family => family.pages), ...data.enterprise.databases].filter(page => page.markdown)) {
             const file = path.join(ROOT, 'public', `${page.path}.md`);
             fs.mkdirSync(path.dirname(file), { recursive: true });

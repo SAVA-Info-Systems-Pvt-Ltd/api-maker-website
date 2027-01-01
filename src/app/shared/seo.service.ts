@@ -39,6 +39,7 @@ export interface PageSeo {
     crumbs?: SeoCrumb[];
     faqs?: { q: string; a: string }[];      // questions the page shows, word for word
     jsonLd?: Record<string, unknown>[];     // more structured data about the page
+    article?: { published: string; modified: string; author: string; topics: string[] };    // a post of the blog
     noindex?: boolean;                      // kept out of search engines : robots noindex, and out of the sitemap (build-work/sitemap.ts)
 }
 
@@ -64,7 +65,8 @@ export class SeoService {
         this.tag('property', 'og:description', page.description);
         this.tag('property', 'og:url', url);
         const image = page.image ?? DEFAULT_IMAGE;
-        this.tag('property', 'og:type', 'website');
+        this.tag('property', 'og:type', page.article ? 'article' : 'website');
+        this.articleTags(page.article);
         this.tag('property', 'og:image', image.url);
         this.tag('property', 'og:image:secure_url', image.url);
         this.tag('property', 'og:image:type', image.url.endsWith('.jpg') ? 'image/jpeg' : 'image/png');
@@ -77,6 +79,18 @@ export class SeoService {
         this.tag('name', 'twitter:image:alt', image.alt);
         this.canonical(url);
         this.structuredData(page, url);
+    }
+
+    // The days and the topics of a post ; the next page has none of them
+    private articleTags(article: PageSeo['article']): void {
+        this.doc.head.querySelectorAll('meta[property^="article:"]').forEach(tag => tag.remove());
+        if (!article) return;
+        this.meta.addTags([
+            { property: 'article:published_time', content: article.published },
+            { property: 'article:modified_time', content: article.modified },
+            { property: 'article:author', content: article.author },
+            ...article.topics.map(topic => ({ property: 'article:tag', content: topic })),
+        ]);
     }
 
     private tag(attribute: 'name' | 'property', key: string, content: string): void {
