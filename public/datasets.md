@@ -1,16 +1,16 @@
 # Open datasets about backends
 
-> 27 open datasets about backends, as JSON and CSV : Supabase prices, errors and features, benchmarks of Supabase, Hasura and Directus, and open source projects.
+> 32 open datasets about backends, as JSON and CSV : Supabase prices, errors and features, benchmarks of Supabase, Hasura and Directus, and open source projects.
 
 - Page: https://apimaker.dev/datasets
 - This file: https://apimaker.dev/datasets.md
 
-27 datasets with 2,689 rows, free to download as JSON and CSV. What Supabase costs and what its errors mean, how fast Supabase, Hasura, Directus and API Maker answer, and what open source projects build with Supabase. Each one says when it was made and how.
+32 datasets with 4,619 rows, free to download as JSON and CSV. What Supabase costs and what its errors mean, how fast Supabase, Hasura, Directus and API Maker answer, and what open source projects build with Supabase. Each one says when it was made and how.
 
 ## At a glance
 
-- Datasets: 27
-- Rows: 2,689
+- Datasets: 32
+- Rows: 4,619
 - Formats: JSON and CSV
 - License: CC BY 4.0, credit API Maker
 - Sign-up: None
@@ -60,6 +60,11 @@ Four open source apps built on Supabase, run on Supabase and on API Maker : thei
 
 Tables of the docs, to search in your editor or to give to an AI assistant.
 
+- [Column types from one database to another : 1,165 conversions, each one tried](https://docs.apimaker.dev/v4/docs/databases/data-types.html#data): What each column type becomes on five other databases. The edge values of every type were moved and read back : which ones changed, and which were refused. 1,165 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/database_type_conversions.json, CSV: https://docs.apimaker.dev/data/database_type_conversions.csv
+- [Column types of six databases, side by side](https://docs.apimaker.dev/v4/docs/databases/data-types.html#all): All types of MySQL, MariaDB, PostgreSQL, SQL Server, Oracle and MongoDB : what each one holds, its other names, and its equivalent on the others. 233 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/database_column_types.json, CSV: https://docs.apimaker.dev/data/database_column_types.csv
+- [Database error codes compared : MySQL, MariaDB, PostgreSQL, SQL Server, Oracle and MongoDB](https://docs.apimaker.dev/v4/docs/databases/error-codes.html#data): The same mistake on six databases, made on purpose : its code and message on each, whether trying again helps, and the HTTP status to answer. 207 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/database_error_codes.json, CSV: https://docs.apimaker.dev/data/database_error_codes.csv
+- [PostgreSQL error codes with their HTTP status and what to do](https://docs.apimaker.dev/v4/docs/databases/postgresql-error-codes.html#data): Every SQLSTATE of PostgreSQL 18, what to do about it, and the HTTP status Supabase and PostgREST answer. 252 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/postgresql_error_codes.json, CSV: https://docs.apimaker.dev/data/postgresql_error_codes.csv
+- [Connection strings of six databases for 73 drivers and tools](https://docs.apimaker.dev/v4/docs/Database-connection-string/index.html#data): For Node.js, Python, Go, Java, .NET, PHP, Ruby, Rust and the command line, each one opened on a real server : how to write the password, and whether it encrypts. 73 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/database_connection_strings.json, CSV: https://docs.apimaker.dev/data/database_connection_strings.csv
 - [MongoDB query operators and their SQL](https://docs.apimaker.dev/v4/docs/apis-all/query-params/find.html#data): Each operator of a filter, an example, the rows it returns and the SQL which says the same. It names the ones no SQL table can answer. 40 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/mongodb_operators_to_sql.json, CSV: https://docs.apimaker.dev/data/mongodb_operators_to_sql.csv
 - [Database column types as JSON : MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server and Oracle](https://docs.apimaker.dev/v4/docs/schema/data-types.html#data): Vectors, bytes, shapes, intervals, arrays and big numbers of six databases, and the JSON value each one becomes in a REST API. 62 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/database_types_as_json.json, CSV: https://docs.apimaker.dev/data/database_types_as_json.csv
 - [API security checks : findings, severity and what they mean](https://docs.apimaker.dev/v4/docs/apis-security/api-security-report-reference.html#data): A checklist for any backend : open rows, public APIs, broad rights, secrets in code, SQL injection, SSRF, with the severity of each. 67 rows, 2026-12-31. JSON: https://docs.apimaker.dev/data/api_security_checks.json, CSV: https://docs.apimaker.dev/data/api_security_checks.csv
